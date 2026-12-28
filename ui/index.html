@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Laguna 3D View</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="bar"></header>
+<main>
+  <aside id="left">
+    <nav class="tabs" id="tabsL"></nav>
+    <div class="search" hidden><input id="q" type="search"></div>
+    <div class="pane" id="p-modelos"></div>
+    <div class="pane" id="p-arvore" hidden></div>
+    <div class="pane" id="p-vistas" hidden></div>
+    <div class="pane" id="p-conjuntos" hidden></div>
+  </aside>
+  <section id="stage">
+    <div id="view"></div>
+    <div id="empty">
+      <h1></h1>
+      <p></p>
+      <button id="open0" class="primary"></button>
+    </div>
+    <div id="mover" hidden></div>
+    <div id="hint" hidden></div>
+    <div id="toasts" role="status"></div>
+  </section>
+  <aside id="right">
+    <nav class="tabs" id="tabsR"></nav>
+    <div class="pane" id="p-props"></div>
+    <div class="pane" id="p-medidas" hidden></div>
+    <div class="pane" id="p-cortes" hidden></div>
+    <div class="pane" id="p-clash" hidden></div>
+  </aside>
+</main>
+<footer><span id="st"></span><span class="fr"><span id="coord"></span><span id="unit"></span></span></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
