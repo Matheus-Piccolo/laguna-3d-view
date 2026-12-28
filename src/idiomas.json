@@ -1,0 +1,3173 @@
+{
+ "Abrir": [
+  "Apri",
+  "Open",
+  "Abrir",
+  "Öffnen",
+  "Ouvrir"
+ ],
+ "Projeto": [
+  "Progetto",
+  "Project",
+  "Proyecto",
+  "Projekt",
+  "Projet"
+ ],
+ "Abrir projeto salvo": [
+  "Apri un progetto salvato",
+  "Open a saved project",
+  "Abrir un proyecto guardado",
+  "Gespeichertes Projekt öffnen",
+  "Ouvrir un projet enregistré"
+ ],
+ "Salvar": [
+  "Salva",
+  "Save",
+  "Guardar",
+  "Speichern",
+  "Enregistrer"
+ ],
+ "Salvar projeto (Ctrl+S)": [
+  "Salva progetto (Ctrl+S)",
+  "Save project (Ctrl+S)",
+  "Guardar proyecto (Ctrl+S)",
+  "Projekt speichern (Strg+S)",
+  "Enregistrer le projet (Ctrl+S)"
+ ],
+ "Exportar": [
+  "Esporta",
+  "Export",
+  "Exportar",
+  "Exportieren",
+  "Exporter"
+ ],
+ "Selecionar": [
+  "Seleziona",
+  "Select",
+  "Seleccionar",
+  "Auswählen",
+  "Sélectionner"
+ ],
+ "Selecionar (Esc)": [
+  "Seleziona (Esc)",
+  "Select (Esc)",
+  "Seleccionar (Esc)",
+  "Auswählen (Esc)",
+  "Sélectionner (Échap)"
+ ],
+ "Distância": [
+  "Distanza",
+  "Distance",
+  "Distancia",
+  "Abstand",
+  "Distance"
+ ],
+ "Medir distância (D)": [
+  "Misura distanza (D)",
+  "Measure distance (D)",
+  "Medir distancia (D)",
+  "Abstand messen (D)",
+  "Mesurer une distance (D)"
+ ],
+ "Ângulo": [
+  "Angolo",
+  "Angle",
+  "Ángulo",
+  "Winkel",
+  "Angle"
+ ],
+ "Medir ângulo (G)": [
+  "Misura angolo (G)",
+  "Measure angle (G)",
+  "Medir ángulo (G)",
+  "Winkel messen (G)",
+  "Mesurer un angle (G)"
+ ],
+ "Coordenada": [
+  "Coordinata",
+  "Coordinate",
+  "Coordenada",
+  "Koordinate",
+  "Coordonnée"
+ ],
+ "Ler X/Y/Z de um ponto (C)": [
+  "Leggi X/Y/Z di un punto (C)",
+  "Read X/Y/Z of a point (C)",
+  "Leer X/Y/Z de un punto (C)",
+  "X/Y/Z eines Punktes ablesen (C)",
+  "Lire X/Y/Z d'un point (C)"
+ ],
+ "Cortar": [
+  "Seziona",
+  "Section",
+  "Cortar",
+  "Schneiden",
+  "Couper"
+ ],
+ "Plano de corte (X) ou caixa de corte (B)": [
+  "Piano di sezione (X) o box di sezione (B)",
+  "Section plane (X) or section box (B)",
+  "Plano de corte (X) o caja de corte (B)",
+  "Schnittebene (X) oder Schnittbox (B)",
+  "Plan de coupe (X) ou boîte de coupe (B)"
+ ],
+ "Ocultar": [
+  "Nascondi",
+  "Hide",
+  "Ocultar",
+  "Ausblenden",
+  "Masquer"
+ ],
+ "Ocultar seleção (H)": [
+  "Nascondi selezione (H)",
+  "Hide selection (H)",
+  "Ocultar selección (H)",
+  "Auswahl ausblenden (H)",
+  "Masquer la sélection (H)"
+ ],
+ "Isolar": [
+  "Isola",
+  "Isolate",
+  "Aislar",
+  "Isolieren",
+  "Isoler"
+ ],
+ "Mostrar só a seleção (I)": [
+  "Mostra solo la selezione (I)",
+  "Show only the selection (I)",
+  "Mostrar solo la selección (I)",
+  "Nur die Auswahl zeigen (I)",
+  "Afficher uniquement la sélection (I)"
+ ],
+ "Apagar": [
+  "Elimina",
+  "Delete",
+  "Eliminar",
+  "Löschen",
+  "Supprimer"
+ ],
+ "Apagar elementos antes de exportar (Delete)": [
+  "Elimina elementi prima di esportare (Canc)",
+  "Delete elements before exporting (Delete)",
+  "Eliminar elementos antes de exportar (Supr)",
+  "Elemente vor dem Export löschen (Entf)",
+  "Supprimer des éléments avant l'export (Suppr)"
+ ],
+ "Desfazer": [
+  "Annulla",
+  "Undo",
+  "Deshacer",
+  "Rückgängig",
+  "Annuler"
+ ],
+ "Mostrar tudo": [
+  "Mostra tutto",
+  "Show all",
+  "Mostrar todo",
+  "Alles zeigen",
+  "Tout afficher"
+ ],
+ "Mostrar tudo (T)": [
+  "Mostra tutto (T)",
+  "Show all (T)",
+  "Mostrar todo (T)",
+  "Alles zeigen (T)",
+  "Tout afficher (T)"
+ ],
+ "Enquadrar": [
+  "Inquadra",
+  "Fit",
+  "Encuadrar",
+  "Einpassen",
+  "Cadrer"
+ ],
+ "Enquadrar a seleção ou tudo (F)": [
+  "Inquadra la selezione o tutto (F)",
+  "Fit the selection or everything (F)",
+  "Encuadrar la selección o todo (F)",
+  "Auswahl oder alles einpassen (F)",
+  "Cadrer la sélection ou l'ensemble (F)"
+ ],
+ "Vistas": [
+  "Viste",
+  "Views",
+  "Vistas",
+  "Ansichten",
+  "Vues"
+ ],
+ "Ortogonal": [
+  "Ortogonale",
+  "Orthographic",
+  "Ortogonal",
+  "Orthogonal",
+  "Orthogonale"
+ ],
+ "Alternar perspectiva e ortogonal (O)": [
+  "Alterna prospettiva e ortogonale (O)",
+  "Switch perspective and orthographic (O)",
+  "Alternar perspectiva y ortogonal (O)",
+  "Zwischen Perspektive und orthogonal wechseln (O)",
+  "Basculer entre perspective et orthogonale (O)"
+ ],
+ "Raio-X": [
+  "Raggi X",
+  "X-ray",
+  "Rayos X",
+  "Röntgen",
+  "Rayons X"
+ ],
+ "Imagem": [
+  "Immagine",
+  "Image",
+  "Imagen",
+  "Bild",
+  "Image"
+ ],
+ "Imagem salva.": [
+  "Immagine salvata.",
+  "Image saved.",
+  "Imagen guardada.",
+  "Bild gespeichert.",
+  "Image enregistrée."
+ ],
+ "Salvar a vista como imagem": [
+  "Salva la vista come immagine",
+  "Save the view as an image",
+  "Guardar la vista como imagen",
+  "Ansicht als Bild speichern",
+  "Enregistrer la vue comme image"
+ ],
+ "Ajuda": [
+  "Aiuto",
+  "Help",
+  "Ayuda",
+  "Hilfe",
+  "Aide"
+ ],
+ "Idioma": [
+  "Lingua",
+  "Language",
+  "Idioma",
+  "Sprache",
+  "Langue"
+ ],
+ "Sobre": [
+  "Informazioni",
+  "About",
+  "Acerca de",
+  "Info",
+  "À propos"
+ ],
+ "Sobre este programa": [
+  "Informazioni sul programma",
+  "About this program",
+  "Acerca de este programa",
+  "Über dieses Programm",
+  "À propos de ce programme"
+ ],
+ "Feito por Matheus Gonçalves Piccolo com Claude Code": [
+  "Creato da Matheus Gonçalves Piccolo con Claude Code",
+  "Made by Matheus Gonçalves Piccolo with Claude Code",
+  "Hecho por Matheus Gonçalves Piccolo con Claude Code",
+  "Erstellt von Matheus Gonçalves Piccolo mit Claude Code",
+  "Créé par Matheus Gonçalves Piccolo avec Claude Code"
+ ],
+ "Versão {0}": [
+  "Versione {0}",
+  "Version {0}",
+  "Versión {0}",
+  "Version {0}",
+  "Version {0}"
+ ],
+ "Fechar": [
+  "Chiudi",
+  "Close",
+  "Cerrar",
+  "Schließen",
+  "Fermer"
+ ],
+ "Unidade das medidas": [
+  "Unità delle misure",
+  "Measurement unit",
+  "Unidad de medida",
+  "Maßeinheit",
+  "Unité de mesure"
+ ],
+ "Milímetros": [
+  "Millimetri",
+  "Millimetres",
+  "Milímetros",
+  "Millimeter",
+  "Millimètres"
+ ],
+ "Centímetros": [
+  "Centimetri",
+  "Centimetres",
+  "Centímetros",
+  "Zentimeter",
+  "Centimètres"
+ ],
+ "Metros": [
+  "Metri",
+  "Metres",
+  "Metros",
+  "Meter",
+  "Mètres"
+ ],
+ "Polegadas decimais": [
+  "Pollici decimali",
+  "Decimal inches",
+  "Pulgadas decimales",
+  "Dezimalzoll",
+  "Pouces décimaux"
+ ],
+ "Polegadas em fração, até 1/16": [
+  "Pollici in frazione, fino a 1/16",
+  "Fractional inches, to 1/16",
+  "Pulgadas en fracción, hasta 1/16",
+  "Zoll als Bruch, bis 1/16",
+  "Pouces en fraction, jusqu'au 1/16"
+ ],
+ "pol": [
+  "pollici",
+  "in",
+  "pulg",
+  "Zoll",
+  "po"
+ ],
+ "modelo": [
+  "modello",
+  "model",
+  "modelo",
+  "Modell",
+  "modèle"
+ ],
+ "modelos": [
+  "modelli",
+  "models",
+  "modelos",
+  "Modelle",
+  "modèles"
+ ],
+ "elemento": [
+  "elemento",
+  "element",
+  "elemento",
+  "Element",
+  "élément"
+ ],
+ "elementos": [
+  "elementi",
+  "elements",
+  "elementos",
+  "Elemente",
+  "éléments"
+ ],
+ "oculto": [
+  "nascosto",
+  "hidden",
+  "oculto",
+  "ausgeblendet",
+  "masqué"
+ ],
+ "ocultos": [
+  "nascosti",
+  "hidden",
+  "ocultos",
+  "ausgeblendet",
+  "masqués"
+ ],
+ "apagado": [
+  "eliminato",
+  "deleted",
+  "eliminado",
+  "gelöscht",
+  "supprimé"
+ ],
+ "apagados": [
+  "eliminati",
+  "deleted",
+  "eliminados",
+  "gelöscht",
+  "supprimés"
+ ],
+ "Caixa em todo o modelo": [
+  "Box su tutto il modello",
+  "Box around the whole model",
+  "Caja en todo el modelo",
+  "Box um das ganze Modell",
+  "Boîte sur tout le modèle"
+ ],
+ "Caixa na seleção": [
+  "Box sulla selezione",
+  "Box around the selection",
+  "Caja en la selección",
+  "Box um die Auswahl",
+  "Boîte sur la sélection"
+ ],
+ "Plano pela face": [
+  "Piano dalla faccia",
+  "Plane from a face",
+  "Plano por la cara",
+  "Ebene an einer Fläche",
+  "Plan depuis une face"
+ ],
+ "Plano horizontal": [
+  "Piano orizzontale",
+  "Horizontal plane",
+  "Plano horizontal",
+  "Horizontale Ebene",
+  "Plan horizontal"
+ ],
+ "Plano em X": [
+  "Piano in X",
+  "Plane in X",
+  "Plano en X",
+  "Ebene in X",
+  "Plan en X"
+ ],
+ "Plano em Y": [
+  "Piano in Y",
+  "Plane in Y",
+  "Plano en Y",
+  "Ebene in Y",
+  "Plan en Y"
+ ],
+ "De cima (planta)": [
+  "Dall'alto (pianta)",
+  "Top (plan)",
+  "Desde arriba (planta)",
+  "Von oben (Grundriss)",
+  "Dessus (plan)"
+ ],
+ "Frente": [
+  "Fronte",
+  "Front",
+  "Frente",
+  "Vorne",
+  "Face"
+ ],
+ "Trás": [
+  "Retro",
+  "Back",
+  "Atrás",
+  "Hinten",
+  "Arrière"
+ ],
+ "Esquerda": [
+  "Sinistra",
+  "Left",
+  "Izquierda",
+  "Links",
+  "Gauche"
+ ],
+ "Direita": [
+  "Destra",
+  "Right",
+  "Derecha",
+  "Rechts",
+  "Droite"
+ ],
+ "De baixo": [
+  "Dal basso",
+  "Bottom",
+  "Desde abajo",
+  "Von unten",
+  "Dessous"
+ ],
+ "Isométrica": [
+  "Isometrica",
+  "Isometric",
+  "Isométrica",
+  "Isometrisch",
+  "Isométrique"
+ ],
+ "Não há nada para apagar com essa opção.": [
+  "Non c'è nulla da eliminare con questa opzione.",
+  "There is nothing to delete with this option.",
+  "No hay nada que eliminar con esta opción.",
+  "Mit dieser Option gibt es nichts zu löschen.",
+  "Il n'y a rien à supprimer avec cette option."
+ ],
+ "elemento apagado": [
+  "elemento eliminato",
+  "element deleted",
+  "elemento eliminado",
+  "Element gelöscht",
+  "élément supprimé"
+ ],
+ "elementos apagados": [
+  "elementi eliminati",
+  "elements deleted",
+  "elementos eliminados",
+  "Elemente gelöscht",
+  "éléments supprimés"
+ ],
+ "{0}. Ctrl+Z desfaz. O arquivo original não muda.": [
+  "{0}. Ctrl+Z annulla. Il file originale non cambia.",
+  "{0}. Ctrl+Z undoes it. The original file does not change.",
+  "{0}. Ctrl+Z lo deshace. El archivo original no cambia.",
+  "{0}. Strg+Z macht es rückgängig. Die Originaldatei bleibt unverändert.",
+  "{0}. Ctrl+Z pour annuler. Le fichier d'origine ne change pas."
+ ],
+ "Seleção": [
+  "Selezione",
+  "Selection",
+  "Selección",
+  "Auswahl",
+  "Sélection"
+ ],
+ "Tudo o que está oculto": [
+  "Tutto ciò che è nascosto",
+  "Everything hidden",
+  "Todo lo que está oculto",
+  "Alles Ausgeblendete",
+  "Tout ce qui est masqué"
+ ],
+ "O que está fora da caixa de corte": [
+  "Ciò che è fuori dal box di sezione",
+  "What is outside the section box",
+  "Lo que está fuera de la caja de corte",
+  "Alles außerhalb der Schnittbox",
+  "Ce qui est hors de la boîte de coupe"
+ ],
+ "Girar": [
+  "Ruotare",
+  "Orbit",
+  "Girar",
+  "Drehen",
+  "Tourner"
+ ],
+ "arrastar com o botão esquerdo": [
+  "trascinare con il tasto sinistro",
+  "drag with the left button",
+  "arrastrar con el botón izquierdo",
+  "mit der linken Maustaste ziehen",
+  "glisser avec le bouton gauche"
+ ],
+ "Mover": [
+  "Spostare",
+  "Move",
+  "Mover",
+  "Verschieben",
+  "Déplacer"
+ ],
+ "arrastar com o botão direito ou o do meio": [
+  "trascinare con il tasto destro o centrale",
+  "drag with the right or middle button",
+  "arrastrar con el botón derecho o central",
+  "mit der rechten oder mittleren Maustaste ziehen",
+  "glisser avec le bouton droit ou central"
+ ],
+ "Aproximar": [
+  "Zoom",
+  "Zoom",
+  "Acercar",
+  "Zoomen",
+  "Zoomer"
+ ],
+ "roda do mouse": [
+  "rotella del mouse",
+  "mouse wheel",
+  "rueda del ratón",
+  "Mausrad",
+  "molette de la souris"
+ ],
+ "Somar à seleção": [
+  "Aggiungere alla selezione",
+  "Add to selection",
+  "Añadir a la selección",
+  "Zur Auswahl hinzufügen",
+  "Ajouter à la sélection"
+ ],
+ "Ctrl + clique": [
+  "Ctrl + clic",
+  "Ctrl + click",
+  "Ctrl + clic",
+  "Strg + Klick",
+  "Ctrl + clic"
+ ],
+ "Enquadrar elemento": [
+  "Inquadrare elemento",
+  "Fit element",
+  "Encuadrar elemento",
+  "Element einpassen",
+  "Cadrer un élément"
+ ],
+ "duplo clique": [
+  "doppio clic",
+  "double click",
+  "doble clic",
+  "Doppelklick",
+  "double clic"
+ ],
+ "Atalhos": [
+  "Scorciatoie",
+  "Shortcuts",
+  "Atajos",
+  "Tastenkürzel",
+  "Raccourcis"
+ ],
+ "Os encaixes aparecem como quadrado (canto), triângulo (meio) e círculo (aresta).": [
+  "Gli snap appaiono come quadrato (vertice), triangolo (punto medio) e cerchio (spigolo).",
+  "Snaps appear as a square (corner), triangle (midpoint) and circle (edge).",
+  "Las referencias aparecen como cuadrado (esquina), triángulo (medio) y círculo (arista).",
+  "Fangpunkte erscheinen als Quadrat (Ecke), Dreieck (Mitte) und Kreis (Kante).",
+  "Les accrochages apparaissent en carré (sommet), triangle (milieu) et cercle (arête)."
+ ],
+ "canto": [
+  "vertice",
+  "corner",
+  "esquina",
+  "Ecke",
+  "sommet"
+ ],
+ "meio": [
+  "punto medio",
+  "midpoint",
+  "medio",
+  "Mitte",
+  "milieu"
+ ],
+ "aresta": [
+  "spigolo",
+  "edge",
+  "arista",
+  "Kante",
+  "arête"
+ ],
+ "Modelos": [
+  "Modelli",
+  "Models",
+  "Modelos",
+  "Modelle",
+  "Modèles"
+ ],
+ "Árvore": [
+  "Struttura",
+  "Tree",
+  "Árbol",
+  "Struktur",
+  "Arborescence"
+ ],
+ "Vistas salvas": [
+  "Viste salvate",
+  "Saved views",
+  "Vistas guardadas",
+  "Ansichten",
+  "Vues"
+ ],
+ "Propriedades": [
+  "Proprietà",
+  "Properties",
+  "Propiedades",
+  "Eigenschaften",
+  "Propriétés"
+ ],
+ "Medidas": [
+  "Misure",
+  "Measurements",
+  "Medidas",
+  "Maße",
+  "Mesures"
+ ],
+ "Cortes": [
+  "Sezioni",
+  "Sections",
+  "Cortes",
+  "Schnitte",
+  "Coupes"
+ ],
+ "não há arquivo .ifc dentro do .ifczip.": [
+  "non c'è alcun file .ifc dentro il file .ifczip.",
+  "there is no .ifc file inside the .ifczip.",
+  "no hay ningún archivo .ifc dentro del .ifczip.",
+  "die .ifczip-Datei enthält keine .ifc-Datei.",
+  "le fichier .ifczip ne contient aucun fichier .ifc."
+ ],
+ "lendo o arquivo": [
+  "lettura del file",
+  "reading the file",
+  "leyendo el archivo",
+  "Datei wird gelesen",
+  "lecture du fichier"
+ ],
+ "lendo propriedades": [
+  "lettura delle proprietà",
+  "reading properties",
+  "leyendo propiedades",
+  "Eigenschaften werden gelesen",
+  "lecture des propriétés"
+ ],
+ "montando a geometria": [
+  "creazione della geometria",
+  "building the geometry",
+  "creando la geometría",
+  "Geometrie wird aufgebaut",
+  "création de la géométrie"
+ ],
+ "lendo o STEP": [
+  "lettura del file STEP",
+  "reading the STEP file",
+  "leyendo el STEP",
+  "STEP-Datei wird gelesen",
+  "lecture du fichier STEP"
+ ],
+ "lendo o STEP, pode levar mais de um minuto": [
+  "lettura del file STEP, può richiedere più di un minuto",
+  "reading the STEP file, this can take over a minute",
+  "leyendo el STEP, puede tardar más de un minuto",
+  "STEP-Datei wird gelesen, das kann über eine Minute dauern",
+  "lecture du fichier STEP, cela peut prendre plus d'une minute"
+ ],
+ "o conteúdo não é de um arquivo {0} válido.": [
+  "il contenuto non è di un file {0} valido.",
+  "the content is not a valid {0} file.",
+  "el contenido no es de un archivo {0} válido.",
+  "der Inhalt ist keine gültige {0}-Datei.",
+  "le contenu n'est pas un fichier {0} valide."
+ ],
+ "falha ao ler o arquivo.": [
+  "errore nella lettura del file.",
+  "the file could not be read.",
+  "error al leer el archivo.",
+  "die Datei konnte nicht gelesen werden.",
+  "échec de la lecture du fichier."
+ ],
+ "o arquivo não tem geometria 3D para mostrar.": [
+  "il file non contiene geometria 3D da mostrare.",
+  "the file has no 3D geometry to show.",
+  "el archivo no tiene geometría 3D para mostrar.",
+  "die Datei enthält keine 3D-Geometrie.",
+  "le fichier ne contient aucune géométrie 3D à afficher."
+ ],
+ "faltou memória ou o arquivo está danificado.": [
+  "memoria insufficiente o file danneggiato.",
+  "not enough memory, or the file is damaged.",
+  "falta memoria o el archivo está dañado.",
+  "zu wenig Speicher oder die Datei ist beschädigt.",
+  "mémoire insuffisante ou fichier endommagé."
+ ],
+ "\"{0}\" abriu a {1} km dos outros modelos. As origens dos arquivos são diferentes: use Posição, na aba Modelos, para alinhar.": [
+  "\"{0}\" si è aperto a {1} km dagli altri modelli. Le origini dei file sono diverse: usa Posizione, nella scheda Modelli, per allinearlo.",
+  "\"{0}\" opened {1} km away from the other models. The file origins differ: use Position, in the Models tab, to align it.",
+  "\"{0}\" se abrió a {1} km de los otros modelos. Los orígenes de los archivos son distintos: use Posición, en la pestaña Modelos, para alinearlo.",
+  "„{0}“ wurde {1} km von den anderen Modellen entfernt geöffnet. Die Ursprünge der Dateien sind verschieden: Mit „Position“ auf der Registerkarte „Modelle“ lässt es sich ausrichten.",
+  "« {0} » s'est ouvert à {1} km des autres modèles. Les origines des fichiers sont différentes : utilisez Position, dans l'onglet Modèles, pour l'aligner."
+ ],
+ "Não foi possível abrir \"{0}\": {1}": [
+  "Impossibile aprire \"{0}\": {1}",
+  "Could not open \"{0}\": {1}",
+  "No se pudo abrir \"{0}\": {1}",
+  "„{0}“ konnte nicht geöffnet werden: {1}",
+  "Impossible d'ouvrir « {0} » : {1}"
+ ],
+ "Mostrar": [
+  "Mostra",
+  "Show",
+  "Mostrar",
+  "Zeigen",
+  "Afficher"
+ ],
+ "Restaurar": [
+  "Ripristina",
+  "Restore",
+  "Restaurar",
+  "Wiederherstellen",
+  "Restaurer"
+ ],
+ ", alinhado pela georreferência": [
+  ", allineato con la georeferenziazione",
+  ", aligned by georeference",
+  ", alineado por la georreferencia",
+  ", über Georeferenz ausgerichtet",
+  ", aligné par géoréférence"
+ ],
+ ", reposicionado": [
+  ", riposizionato",
+  ", repositioned",
+  ", reposicionado",
+  ", verschoben",
+  ", repositionné"
+ ],
+ "Posição": [
+  "Posizione",
+  "Position",
+  "Posición",
+  "Position",
+  "Position"
+ ],
+ "Pintar o modelo inteiro com uma cor": [
+  "Colora tutto il modello con un solo colore",
+  "Paint the whole model with one colour",
+  "Pintar todo el modelo con un color",
+  "Das ganze Modell einfarbig darstellen",
+  "Colorer tout le modèle d'une seule couleur"
+ ],
+ "Cor": [
+  "Colore",
+  "Colour",
+  "Color",
+  "Farbe",
+  "Couleur"
+ ],
+ "Mover em {0} ({1})": [
+  "Sposta in {0} ({1})",
+  "Move in {0} ({1})",
+  "Mover en {0} ({1})",
+  "In {0} verschieben ({1})",
+  "Déplacer en {0} ({1})"
+ ],
+ "Alinhar por dois pontos": [
+  "Allinea con due punti",
+  "Align by two points",
+  "Alinear por dos puntos",
+  "An zwei Punkten ausrichten",
+  "Aligner par deux points"
+ ],
+ "Voltar à posição original": [
+  "Torna alla posizione originale",
+  "Back to the original position",
+  "Volver a la posición original",
+  "Zur ursprünglichen Position zurück",
+  "Revenir à la position d'origine"
+ ],
+ "Outra cor": [
+  "Altro colore",
+  "Other colour",
+  "Otro color",
+  "Andere Farbe",
+  "Autre couleur"
+ ],
+ "Cores originais": [
+  "Colori originali",
+  "Original colours",
+  "Colores originales",
+  "Originalfarben",
+  "Couleurs d'origine"
+ ],
+ "Vermelho": [
+  "Rosso",
+  "Red",
+  "Rojo",
+  "Rot",
+  "Rouge"
+ ],
+ "Laranja": [
+  "Arancione",
+  "Orange",
+  "Naranja",
+  "Orange",
+  "Orange"
+ ],
+ "Amarelo": [
+  "Giallo",
+  "Yellow",
+  "Amarillo",
+  "Gelb",
+  "Jaune"
+ ],
+ "Verde": [
+  "Verde",
+  "Green",
+  "Verde",
+  "Grün",
+  "Vert"
+ ],
+ "Turquesa": [
+  "Turchese",
+  "Turquoise",
+  "Turquesa",
+  "Türkis",
+  "Turquoise"
+ ],
+ "Azul": [
+  "Blu",
+  "Blue",
+  "Azul",
+  "Blau",
+  "Bleu"
+ ],
+ "Roxo": [
+  "Viola",
+  "Purple",
+  "Morado",
+  "Lila",
+  "Violet"
+ ],
+ "Rosa": [
+  "Rosa",
+  "Pink",
+  "Rosa",
+  "Rosa",
+  "Rose"
+ ],
+ "Marrom": [
+  "Marrone",
+  "Brown",
+  "Marrón",
+  "Braun",
+  "Marron"
+ ],
+ "Cinza": [
+  "Grigio",
+  "Grey",
+  "Gris",
+  "Grau",
+  "Gris"
+ ],
+ "Sem pavimento": [
+  "Senza piano",
+  "No storey",
+  "Sin planta",
+  "Ohne Geschoss",
+  "Sans étage"
+ ],
+ "A estrutura do projeto aparece aqui depois que você abrir um modelo.": [
+  "La struttura del progetto appare qui dopo aver aperto un modello.",
+  "The project structure appears here after you open a model.",
+  "La estructura del proyecto aparece aquí después de abrir un modelo.",
+  "Die Projektstruktur erscheint hier, sobald ein Modell geöffnet ist.",
+  "La structure du projet apparaît ici après l'ouverture d'un modèle."
+ ],
+ "Recolher": [
+  "Comprimi",
+  "Collapse",
+  "Contraer",
+  "Einklappen",
+  "Réduire"
+ ],
+ "Expandir": [
+  "Espandi",
+  "Expand",
+  "Expandir",
+  "Ausklappen",
+  "Développer"
+ ],
+ "encontrado": [
+  "trovato",
+  "found",
+  "encontrado",
+  "gefunden",
+  "trouvé"
+ ],
+ "encontrados": [
+  "trovati",
+  "found",
+  "encontrados",
+  "gefunden",
+  "trouvés"
+ ],
+ "Nenhum elemento encontrado. Tente parte do nome ou da classe.": [
+  "Nessun elemento trovato. Prova con una parte del nome o della classe.",
+  "No element found. Try part of the name or class.",
+  "No se encontró ningún elemento. Pruebe con parte del nombre o de la clase.",
+  "Kein Element gefunden. Versuchen Sie es mit einem Teil des Namens oder der Klasse.",
+  "Aucun élément trouvé. Essayez une partie du nom ou de la classe."
+ ],
+ "Selecionar todos": [
+  "Seleziona tutti",
+  "Select all",
+  "Seleccionar todos",
+  "Alle auswählen",
+  "Tout sélectionner"
+ ],
+ "Buscar nome, classe, marca ou GlobalId": [
+  "Cerca nome, classe, tag o GlobalId",
+  "Search name, class, tag or GlobalId",
+  "Buscar nombre, clase, marca o GlobalId",
+  "Name, Klasse, Tag oder GlobalId suchen",
+  "Rechercher nom, classe, repère ou GlobalId"
+ ],
+ "Não foi possível ler as propriedades deste elemento.": [
+  "Impossibile leggere le proprietà di questo elemento.",
+  "Could not read this element's properties.",
+  "No se pudieron leer las propiedades de este elemento.",
+  "Die Eigenschaften dieses Elements konnten nicht gelesen werden.",
+  "Impossible de lire les propriétés de cet élément."
+ ],
+ "Selecionar os {0} iguais": [
+  "Seleziona i {0} uguali",
+  "Select all {0} identical",
+  "Seleccionar los {0} iguales",
+  "Alle {0} gleichen auswählen",
+  "Sélectionner les {0} identiques"
+ ],
+ "Mesma classe e mesmo nome": [
+  "Stessa classe e stesso nome",
+  "Same class and same name",
+  "Misma clase y mismo nombre",
+  "Gleiche Klasse und gleicher Name",
+  "Même classe et même nom"
+ ],
+ "{0} elementos selecionados. Use Ocultar, Isolar ou Apagar, ou selecione apenas um para ver as propriedades.": [
+  "{0} elementi selezionati. Usa Nascondi, Isola o Elimina, oppure selezionane uno solo per vedere le proprietà.",
+  "{0} elements selected. Use Hide, Isolate or Delete, or select just one to see its properties.",
+  "{0} elementos seleccionados. Use Ocultar, Aislar o Eliminar, o seleccione solo uno para ver las propiedades.",
+  "{0} Elemente ausgewählt. Verwenden Sie Ausblenden, Isolieren oder Löschen, oder wählen Sie nur eines aus, um die Eigenschaften zu sehen.",
+  "{0} éléments sélectionnés. Utilisez Masquer, Isoler ou Supprimer, ou n'en sélectionnez qu'un pour voir ses propriétés."
+ ],
+ "Clique em um elemento do modelo para ver as propriedades.": [
+  "Fai clic su un elemento del modello per vedere le proprietà.",
+  "Click an element in the model to see its properties.",
+  "Haga clic en un elemento del modelo para ver las propiedades.",
+  "Klicken Sie auf ein Element im Modell, um seine Eigenschaften zu sehen.",
+  "Cliquez sur un élément du modèle pour voir ses propriétés."
+ ],
+ "Excluir": [
+  "Elimina",
+  "Delete",
+  "Eliminar",
+  "Löschen",
+  "Supprimer"
+ ],
+ "Unidade": [
+  "Unità",
+  "Unit",
+  "Unidad",
+  "Einheit",
+  "Unité"
+ ],
+ "Use Distância, Ângulo ou Coordenada na barra e clique nos pontos do modelo.": [
+  "Usa Distanza, Angolo o Coordinata nella barra e fai clic sui punti del modello.",
+  "Use Distance, Angle or Coordinate in the toolbar and click points on the model.",
+  "Use Distancia, Ángulo o Coordenada en la barra y haga clic en los puntos del modelo.",
+  "Wählen Sie Abstand, Winkel oder Koordinate in der Leiste und klicken Sie auf Punkte im Modell.",
+  "Utilisez Distance, Angle ou Coordonnée dans la barre et cliquez sur les points du modèle."
+ ],
+ "Apagar todas": [
+  "Elimina tutte",
+  "Delete all",
+  "Eliminar todas",
+  "Alle löschen",
+  "Tout supprimer"
+ ],
+ "Horizontal {0}": [
+  "Orizzontale {0}",
+  "Horizontal {0}",
+  "Horizontal {0}",
+  "Horizontal {0}",
+  "Horizontale {0}"
+ ],
+ "Cota": [
+  "Quota",
+  "Elev.",
+  "Cota",
+  "Höhe",
+  "Altitude"
+ ],
+ "Caixa de corte": [
+  "Box di sezione",
+  "Section box",
+  "Caja de corte",
+  "Schnittbox",
+  "Boîte de coupe"
+ ],
+ "Em todo o modelo": [
+  "Su tutto il modello",
+  "Whole model",
+  "En todo el modelo",
+  "Ganzes Modell",
+  "Tout le modèle"
+ ],
+ "Na seleção": [
+  "Sulla selezione",
+  "Selection",
+  "En la selección",
+  "Auswahl",
+  "Sélection"
+ ],
+ "Mostra só o que está dentro da caixa. Arraste as setas de cada face no modelo.": [
+  "Mostra solo ciò che è dentro il box. Trascina le frecce di ogni faccia nel modello.",
+  "Shows only what is inside the box. Drag the arrows on each face in the model.",
+  "Muestra solo lo que está dentro de la caja. Arrastre las flechas de cada cara en el modelo.",
+  "Zeigt nur, was in der Box liegt. Ziehen Sie die Pfeile an den Flächen im Modell.",
+  "Affiche uniquement ce qui est dans la boîte. Faites glisser les flèches de chaque face dans le modèle."
+ ],
+ "máx.": [
+  "max",
+  "max",
+  "máx.",
+  "max.",
+  "max."
+ ],
+ "mín.": [
+  "min",
+  "min",
+  "mín.",
+  "min.",
+  "min."
+ ],
+ "Esconder alças": [
+  "Nascondi maniglie",
+  "Hide handles",
+  "Ocultar controles",
+  "Griffe ausblenden",
+  "Masquer les poignées"
+ ],
+ "Mostrar alças": [
+  "Mostra maniglie",
+  "Show handles",
+  "Mostrar controles",
+  "Griffe zeigen",
+  "Afficher les poignées"
+ ],
+ "Ajustar à seleção": [
+  "Adatta alla selezione",
+  "Fit to selection",
+  "Ajustar a la selección",
+  "An Auswahl anpassen",
+  "Ajuster à la sélection"
+ ],
+ "Recomeçar": [
+  "Ricomincia",
+  "Start over",
+  "Empezar de nuevo",
+  "Neu beginnen",
+  "Recommencer"
+ ],
+ "Apagar o que está fora": [
+  "Elimina ciò che è fuori",
+  "Delete what is outside",
+  "Eliminar lo que está fuera",
+  "Alles außerhalb löschen",
+  "Supprimer ce qui est hors de la boîte"
+ ],
+ "Planos de corte": [
+  "Piani di sezione",
+  "Section planes",
+  "Planos de corte",
+  "Schnittebenen",
+  "Plans de coupe"
+ ],
+ "Pela face": [
+  "Dalla faccia",
+  "From a face",
+  "Por la cara",
+  "An einer Fläche",
+  "Depuis une face"
+ ],
+ "Horizontal": [
+  "Orizzontale",
+  "Horizontal",
+  "Horizontal",
+  "Horizontal",
+  "Horizontal"
+ ],
+ "Em X": [
+  "In X",
+  "In X",
+  "En X",
+  "In X",
+  "En X"
+ ],
+ "Em Y": [
+  "In Y",
+  "In Y",
+  "En Y",
+  "In Y",
+  "En Y"
+ ],
+ "Em Z": [
+  "In Z",
+  "In Z",
+  "En Z",
+  "In Z",
+  "En Z"
+ ],
+ "Crie um plano e arraste o controle para movê-lo.": [
+  "Crea un piano e trascina il cursore per spostarlo.",
+  "Create a plane and drag the slider to move it.",
+  "Cree un plano y arrastre el control para moverlo.",
+  "Erstellen Sie eine Ebene und verschieben Sie sie mit dem Regler.",
+  "Créez un plan et faites glisser le curseur pour le déplacer."
+ ],
+ "Posição {0}": [
+  "Posizione {0}",
+  "Position {0}",
+  "Posición {0}",
+  "Position {0}",
+  "Position {0}"
+ ],
+ "Corte horizontal": [
+  "Sezione orizzontale",
+  "Horizontal section",
+  "Corte horizontal",
+  "Horizontaler Schnitt",
+  "Coupe horizontale"
+ ],
+ "Corte pela face": [
+  "Sezione dalla faccia",
+  "Section from a face",
+  "Corte por la cara",
+  "Schnitt an einer Fläche",
+  "Coupe depuis une face"
+ ],
+ "Corte em {0}": [
+  "Sezione in {0}",
+  "Section in {0}",
+  "Corte en {0}",
+  "Schnitt in {0}",
+  "Coupe en {0}"
+ ],
+ "Posição do corte": [
+  "Posizione della sezione",
+  "Section position",
+  "Posición del corte",
+  "Position des Schnitts",
+  "Position de la coupe"
+ ],
+ "Inverter": [
+  "Inverti",
+  "Flip",
+  "Invertir",
+  "Umkehren",
+  "Inverser"
+ ],
+ "Salvar vista atual": [
+  "Salva vista corrente",
+  "Save current view",
+  "Guardar vista actual",
+  "Aktuelle Ansicht speichern",
+  "Enregistrer la vue actuelle"
+ ],
+ "Vista {0}": [
+  "Vista {0}",
+  "View {0}",
+  "Vista {0}",
+  "Ansicht {0}",
+  "Vue {0}"
+ ],
+ "Uma vista guarda a câmera, os cortes e o que está oculto.": [
+  "Una vista salva la camera, le sezioni e ciò che è nascosto.",
+  "A view stores the camera, the sections and what is hidden.",
+  "Una vista guarda la cámara, los cortes y lo que está oculto.",
+  "Eine Ansicht speichert Kamera, Schnitte und ausgeblendete Elemente.",
+  "Une vue conserve la caméra, les coupes et ce qui est masqué."
+ ],
+ "Nome da vista": [
+  "Nome della vista",
+  "View name",
+  "Nombre de la vista",
+  "Name der Ansicht",
+  "Nom de la vue"
+ ],
+ "Projeto salvo. Ele aponta para os arquivos originais, que continuam onde estão.": [
+  "Progetto salvato. Fa riferimento ai file originali, che restano dove sono.",
+  "Project saved. It points to the original files, which stay where they are.",
+  "Proyecto guardado. Apunta a los archivos originales, que siguen donde están.",
+  "Projekt gespeichert. Es verweist auf die Originaldateien, die an ihrem Ort bleiben.",
+  "Projet enregistré. Il renvoie aux fichiers d'origine, qui restent à leur place."
+ ],
+ "Não foi possível salvar o projeto nesse local.": [
+  "Impossibile salvare il progetto in questa posizione.",
+  "The project could not be saved there.",
+  "No se pudo guardar el proyecto en ese lugar.",
+  "Das Projekt konnte dort nicht gespeichert werden.",
+  "Impossible d'enregistrer le projet à cet emplacement."
+ ],
+ "O projeto atual tem alterações não salvas. Abrir outro mesmo assim?": [
+  "Il progetto corrente ha modifiche non salvate. Aprirne un altro comunque?",
+  "The current project has unsaved changes. Open another one anyway?",
+  "El proyecto actual tiene cambios sin guardar. ¿Abrir otro de todos modos?",
+  "Das aktuelle Projekt hat ungespeicherte Änderungen. Trotzdem ein anderes öffnen?",
+  "Le projet actuel contient des modifications non enregistrées. En ouvrir un autre quand même ?"
+ ],
+ "Esse arquivo não é um projeto válido do Laguna 3D View.": [
+  "Questo file non è un progetto valido di Laguna 3D View.",
+  "This file is not a valid Laguna 3D View project.",
+  "Este archivo no es un proyecto válido de Laguna 3D View.",
+  "Diese Datei ist kein gültiges Projekt von Laguna 3D View.",
+  "Ce fichier n'est pas un projet Laguna 3D View valide."
+ ],
+ "Arquivo não encontrado: {0}. Indique onde ele está.": [
+  "File non trovato: {0}. Indica dove si trova.",
+  "File not found: {0}. Show where it is.",
+  "Archivo no encontrado: {0}. Indique dónde está.",
+  "Datei nicht gefunden: {0}. Geben Sie an, wo sie liegt.",
+  "Fichier introuvable : {0}. Indiquez où il se trouve."
+ ],
+ "Nenhum modelo do projeto pôde ser aberto.": [
+  "Non è stato possibile aprire nessun modello del progetto.",
+  "None of the project's models could be opened.",
+  "No se pudo abrir ningún modelo del proyecto.",
+  "Kein Modell des Projekts konnte geöffnet werden.",
+  "Aucun modèle du projet n'a pu être ouvert."
+ ],
+ "Exportar ou converter": [
+  "Esporta o converti",
+  "Export or convert",
+  "Exportar o convertir",
+  "Exportieren oder konvertieren",
+  "Exporter ou convertir"
+ ],
+ "IFC: mantém propriedades, classes e geometria original": [
+  "IFC: mantiene proprietà, classi e geometria originale",
+  "IFC: keeps properties, classes and original geometry",
+  "IFC: mantiene propiedades, clases y geometría original",
+  "IFC: behält Eigenschaften, Klassen und Originalgeometrie",
+  "IFC : conserve les propriétés, les classes et la géométrie d'origine"
+ ],
+ "STEP: só a geometria, em faces planas, com nomes e cores": [
+  "STEP: solo la geometria, a facce piane, con nomi e colori",
+  "STEP: geometry only, as flat faces, with names and colours",
+  "STEP: solo la geometría, en caras planas, con nombres y colores",
+  "STEP: nur die Geometrie, als ebene Flächen, mit Namen und Farben",
+  "STEP : la géométrie seule, en faces planes, avec noms et couleurs"
+ ],
+ "Juntar tudo em um arquivo": [
+  "Unisci tutto in un file",
+  "Merge everything into one file",
+  "Unir todo en un archivo",
+  "Alles in einer Datei zusammenführen",
+  "Tout réunir dans un fichier"
+ ],
+ "Um arquivo para cada modelo": [
+  "Un file per ogni modello",
+  "One file per model",
+  "Un archivo por modelo",
+  "Eine Datei pro Modell",
+  "Un fichier par modèle"
+ ],
+ "No STEP, curvas viram faces planas e as propriedades não são levadas. ": [
+  "Nel file STEP le curve diventano facce piane e le proprietà non vengono incluse. ",
+  "In STEP, curves become flat faces and properties are not included. ",
+  "En el STEP, las curvas pasan a ser caras planas y las propiedades no se incluyen. ",
+  "Im STEP werden Kurven zu ebenen Flächen, und Eigenschaften werden nicht übernommen. ",
+  "Dans le STEP, les courbes deviennent des faces planes et les propriétés ne sont pas incluses. "
+ ],
+ "Este conjunto é muito detalhado: o arquivo pode passar de 50 MB e demorar para abrir em outros programas; marque só o necessário. ": [
+  "Questo insieme è molto dettagliato: il file può superare 50 MB e aprirsi lentamente in altri programmi; seleziona solo il necessario. ",
+  "This set is very detailed: the file may exceed 50 MB and open slowly in other programs; tick only what you need. ",
+  "Este conjunto es muy detallado: el archivo puede superar 50 MB y abrirse lentamente en otros programas; marque solo lo necesario. ",
+  "Diese Auswahl ist sehr detailliert: Die Datei kann größer als 50 MB werden und in anderen Programmen langsam öffnen; wählen Sie nur das Nötige. ",
+  "Cet ensemble est très détaillé : le fichier peut dépasser 50 Mo et s'ouvrir lentement dans d'autres programmes ; ne cochez que le nécessaire. "
+ ],
+ "Os modelos saem na posição em que estão na tela, inclusive elementos ocultos ou cortados. ": [
+  "I modelli vengono esportati nella posizione in cui sono sullo schermo, compresi gli elementi nascosti o sezionati. ",
+  "Models are exported in the position shown on screen, including hidden or sectioned elements. ",
+  "Los modelos se exportan en la posición en que están en pantalla, incluidos los elementos ocultos o cortados. ",
+  "Die Modelle werden so exportiert, wie sie auf dem Bildschirm liegen, auch ausgeblendete oder geschnittene Elemente. ",
+  "Les modèles sont exportés dans leur position à l'écran, y compris les éléments masqués ou coupés. "
+ ],
+ "Os elementos apagados não saem. ": [
+  "Gli elementi eliminati non vengono esportati. ",
+  "Deleted elements are not exported. ",
+  "Los elementos eliminados no se exportan. ",
+  "Gelöschte Elemente werden nicht exportiert. ",
+  "Les éléments supprimés ne sont pas exportés. "
+ ],
+ "Os originais não são alterados.": [
+  "Gli originali non vengono modificati.",
+  "The originals are not changed.",
+  "Los originales no se modifican.",
+  "Die Originale bleiben unverändert.",
+  "Les originaux ne sont pas modifiés."
+ ],
+ "Levar as cores que escolhi para os modelos": [
+  "Mantieni i colori scelti per i modelli",
+  "Include the colours I chose for the models",
+  "Llevar los colores que elegí para los modelos",
+  "Die für die Modelle gewählten Farben übernehmen",
+  "Conserver les couleurs choisies pour les modèles"
+ ],
+ "Cancelar": [
+  "Annulla",
+  "Cancel",
+  "Cancelar",
+  "Abbrechen",
+  "Annuler"
+ ],
+ "{0} arquivos salvos em {1}.": [
+  "{0} file salvati in {1}.",
+  "{0} files saved in {1}.",
+  "{0} archivos guardados en {1}.",
+  "{0} Dateien in {1} gespeichert.",
+  "{0} fichiers enregistrés dans {1}."
+ ],
+ "Arquivo salvo em {0}.": [
+  "File salvato in {0}.",
+  "File saved to {0}.",
+  "Archivo guardado en {0}.",
+  "Datei gespeichert unter {0}.",
+  "Fichier enregistré dans {0}."
+ ],
+ "Não foi possível exportar: {0}": [
+  "Impossibile esportare: {0}",
+  "Could not export: {0}",
+  "No se pudo exportar: {0}",
+  "Export nicht möglich: {0}",
+  "Impossible d'exporter : {0}"
+ ],
+ " Já salvos: {0}.": [
+  " Già salvati: {0}.",
+  " Already saved: {0}.",
+  " Ya guardados: {0}.",
+  " Bereits gespeichert: {0}.",
+  " Déjà enregistrés : {0}."
+ ],
+ "O modelo está longe da origem, o que programas de CAD não aceitam bem; no STEP ele foi deslocado em X {0}, Y {1} e Z {2} m.": [
+  "Il modello è lontano dall'origine, cosa che i programmi CAD gestiscono male; nel file STEP è stato spostato di X {0}, Y {1} e Z {2} m.",
+  "The model is far from the origin, which CAD programs handle badly; in the STEP file it was shifted by X {0}, Y {1} and Z {2} m.",
+  "El modelo está lejos del origen, algo que los programas CAD no manejan bien; en el STEP se desplazó X {0}, Y {1} y Z {2} m.",
+  "Das Modell liegt weit vom Ursprung entfernt, was CAD-Programme schlecht verarbeiten; im STEP wurde es um X {0}, Y {1} und Z {2} m verschoben.",
+  "Le modèle est loin de l'origine, ce que les logiciels de CAO gèrent mal ; dans le STEP, il a été déplacé de X {0}, Y {1} et Z {2} m."
+ ],
+ "falha ao montar o arquivo.": [
+  "errore nella creazione del file.",
+  "the file could not be built.",
+  "error al crear el archivo.",
+  "die Datei konnte nicht erstellt werden.",
+  "échec de la création du fichier."
+ ],
+ "{0} corpos saíram como sólidos e {1} como superfícies, porque a malha deles não fecha.": [
+  "{0} corpi esportati come solidi e {1} come superfici, perché la loro mesh non è chiusa.",
+  "{0} bodies were exported as solids and {1} as surfaces, because their mesh is not closed.",
+  "{0} cuerpos salieron como sólidos y {1} como superficies, porque su malla no cierra.",
+  "{0} Körper wurden als Volumenkörper und {1} als Flächen exportiert, weil ihr Netz nicht geschlossen ist.",
+  "{0} corps ont été exportés en solides et {1} en surfaces, car leur maillage n'est pas fermé."
+ ],
+ "Convertido de IFC2X3 para IFC4: {0}.": [
+  "Convertito da IFC2X3 a IFC4: {0}.",
+  "Converted from IFC2X3 to IFC4: {0}.",
+  "Convertido de IFC2X3 a IFC4: {0}.",
+  "Von IFC2X3 in IFC4 konvertiert: {0}.",
+  "Converti d'IFC2X3 en IFC4 : {0}."
+ ],
+ "{0} registros sem equivalente no IFC4 ficaram de fora.": [
+  "{0} dati senza equivalente in IFC4 sono stati esclusi.",
+  "{0} records with no IFC4 equivalent were left out.",
+  "{0} registros sin equivalente en IFC4 quedaron fuera.",
+  "{0} Einträge ohne Entsprechung in IFC4 wurden ausgelassen.",
+  "{0} enregistrements sans équivalent en IFC4 ont été écartés."
+ ],
+ "modelos-juntos": [
+  "modelli-uniti",
+  "merged-models",
+  "modelos-unidos",
+  "modelle-zusammen",
+  "modeles-reunis"
+ ],
+ "steps-juntos": [
+  "step-uniti",
+  "merged-steps",
+  "steps-unidos",
+  "step-zusammen",
+  "step-reunis"
+ ],
+ "ifcs-juntos": [
+  "ifc-uniti",
+  "merged-ifcs",
+  "ifcs-unidos",
+  "ifc-zusammen",
+  "ifc-reunis"
+ ],
+ "-exportado": [
+  "-esportato",
+  "-exported",
+  "-exportado",
+  "-exportiert",
+  "-exporte"
+ ],
+ "\"{0}\" foi movido {1}.": [
+  "\"{0}\" è stato spostato di {1}.",
+  "\"{0}\" was moved {1}.",
+  "\"{0}\" se movió {1}.",
+  "„{0}“ wurde um {1} verschoben.",
+  "« {0} » a été déplacé de {1}."
+ ],
+ "Clique no primeiro ponto": [
+  "Fai clic sul primo punto",
+  "Click the first point",
+  "Haga clic en el primer punto",
+  "Klicken Sie auf den ersten Punkt",
+  "Cliquez sur le premier point"
+ ],
+ "Clique no segundo ponto": [
+  "Fai clic sul secondo punto",
+  "Click the second point",
+  "Haga clic en el segundo punto",
+  "Klicken Sie auf den zweiten Punkt",
+  "Cliquez sur le deuxième point"
+ ],
+ "Clique no início do primeiro lado": [
+  "Fai clic sull'inizio del primo lato",
+  "Click the start of the first side",
+  "Haga clic en el inicio del primer lado",
+  "Klicken Sie auf den Anfang des ersten Schenkels",
+  "Cliquez sur le début du premier côté"
+ ],
+ "Clique no vértice do ângulo": [
+  "Fai clic sul vertice dell'angolo",
+  "Click the vertex of the angle",
+  "Haga clic en el vértice del ángulo",
+  "Klicken Sie auf den Scheitelpunkt",
+  "Cliquez sur le sommet de l'angle"
+ ],
+ "Clique no fim do segundo lado": [
+  "Fai clic sulla fine del secondo lato",
+  "Click the end of the second side",
+  "Haga clic en el final del segundo lado",
+  "Klicken Sie auf das Ende des zweiten Schenkels",
+  "Cliquez sur la fin du deuxième côté"
+ ],
+ "Clique no ponto que quer ler": [
+  "Fai clic sul punto da leggere",
+  "Click the point you want to read",
+  "Haga clic en el punto que quiere leer",
+  "Klicken Sie auf den Punkt, den Sie ablesen möchten",
+  "Cliquez sur le point à lire"
+ ],
+ "Clique na face por onde quer cortar": [
+  "Fai clic sulla faccia da cui sezionare",
+  "Click the face to section through",
+  "Haga clic en la cara por donde quiere cortar",
+  "Klicken Sie auf die Fläche für den Schnitt",
+  "Cliquez sur la face où couper"
+ ],
+ "Clique em um ponto do modelo que vai se mover": [
+  "Fai clic su un punto del modello da spostare",
+  "Click a point on the model that will move",
+  "Haga clic en un punto del modelo que se va a mover",
+  "Klicken Sie auf einen Punkt des zu verschiebenden Modells",
+  "Cliquez sur un point du modèle à déplacer"
+ ],
+ "Clique onde esse ponto deve ficar": [
+  "Fai clic dove deve andare quel punto",
+  "Click where that point should go",
+  "Haga clic donde debe quedar ese punto",
+  "Klicken Sie auf die Zielposition dieses Punktes",
+  "Cliquez là où ce point doit aller"
+ ],
+ "Abra seus modelos": [
+  "Apri i tuoi modelli",
+  "Open your models",
+  "Abra sus modelos",
+  "Öffnen Sie Ihre Modelle",
+  "Ouvrez vos modèles"
+ ],
+ "Abrir modelos": [
+  "Apri modelli",
+  "Open models",
+  "Abrir modelos",
+  "Modelle öffnen",
+  "Ouvrir des modèles"
+ ],
+ "Solte os arquivos para abrir": [
+  "Rilascia i file per aprirli",
+  "Drop the files to open them",
+  "Suelte los archivos para abrirlos",
+  "Dateien zum Öffnen hier ablegen",
+  "Déposez les fichiers pour les ouvrir"
+ ],
+ "Identificação": [
+  "Identificazione",
+  "Identification",
+  "Identificación",
+  "Identifikation",
+  "Identification"
+ ],
+ "Classe": [
+  "Classe",
+  "Class",
+  "Clase",
+  "Klasse",
+  "Classe"
+ ],
+ "Nome": [
+  "Nome",
+  "Name",
+  "Nombre",
+  "Name",
+  "Nom"
+ ],
+ "Nome longo": [
+  "Nome esteso",
+  "Long name",
+  "Nombre largo",
+  "Langname",
+  "Nom long"
+ ],
+ "Descrição": [
+  "Descrizione",
+  "Description",
+  "Descripción",
+  "Beschreibung",
+  "Description"
+ ],
+ "Tipo do objeto": [
+  "Tipo di oggetto",
+  "Object type",
+  "Tipo de objeto",
+  "Objekttyp",
+  "Type d'objet"
+ ],
+ "Tipo predefinido": [
+  "Tipo predefinito",
+  "Predefined type",
+  "Tipo predefinido",
+  "Vordefinierter Typ",
+  "Type prédéfini"
+ ],
+ "Marca": [
+  "Tag",
+  "Tag",
+  "Marca",
+  "Tag",
+  "Repère"
+ ],
+ "Elevação": [
+  "Quota altimetrica",
+  "Elevation",
+  "Elevación",
+  "Höhenlage",
+  "Élévation"
+ ],
+ "Altura total": [
+  "Altezza totale",
+  "Overall height",
+  "Altura total",
+  "Gesamthöhe",
+  "Hauteur totale"
+ ],
+ "Largura total": [
+  "Larghezza totale",
+  "Overall width",
+  "Ancho total",
+  "Gesamtbreite",
+  "Largeur totale"
+ ],
+ "Materiais": [
+  "Materiali",
+  "Materials",
+  "Materiales",
+  "Materialien",
+  "Matériaux"
+ ],
+ "Material": [
+  "Materiale",
+  "Material",
+  "Material",
+  "Material",
+  "Matériau"
+ ],
+ "Tipo": [
+  "Tipo",
+  "Type",
+  "Tipo",
+  "Typ",
+  "Type"
+ ],
+ " (do tipo)": [
+  " (del tipo)",
+  " (from type)",
+  " (del tipo)",
+  " (vom Typ)",
+  " (du type)"
+ ],
+ "Dimensões gerais": [
+  "Dimensioni di ingombro",
+  "Overall dimensions",
+  "Dimensiones generales",
+  "Gesamtabmessungen",
+  "Dimensions hors tout"
+ ],
+ "Peça STEP": [
+  "Pezzo STEP",
+  "STEP part",
+  "Pieza STEP",
+  "STEP-Teil",
+  "Pièce STEP"
+ ],
+ "Conjunto STEP": [
+  "Assieme STEP",
+  "STEP assembly",
+  "Conjunto STEP",
+  "STEP-Baugruppe",
+  "Assemblage STEP"
+ ],
+ "Sim": [
+  "Sì",
+  "Yes",
+  "Sí",
+  "Ja",
+  "Oui"
+ ],
+ "Não": [
+  "No",
+  "No",
+  "No",
+  "Nein",
+  "Non"
+ ],
+ "Peça": [
+  "Pezzo",
+  "Part",
+  "Pieza",
+  "Teil",
+  "Pièce"
+ ],
+ "Conjunto": [
+  "Assieme",
+  "Assembly",
+  "Conjunto",
+  "Baugruppe",
+  "Assemblage"
+ ],
+ "Parede": [
+  "Parete",
+  "Wall",
+  "Muro",
+  "Wand",
+  "Mur"
+ ],
+ "Laje": [
+  "Solaio",
+  "Slab",
+  "Losa",
+  "Decke",
+  "Dalle"
+ ],
+ "Viga": [
+  "Trave",
+  "Beam",
+  "Viga",
+  "Träger",
+  "Poutre"
+ ],
+ "Pilar": [
+  "Pilastro",
+  "Column",
+  "Columna",
+  "Stütze",
+  "Poteau"
+ ],
+ "Porta": [
+  "Porta",
+  "Door",
+  "Puerta",
+  "Tür",
+  "Porte"
+ ],
+ "Janela": [
+  "Finestra",
+  "Window",
+  "Ventana",
+  "Fenster",
+  "Fenêtre"
+ ],
+ "Cobertura": [
+  "Copertura",
+  "Roof",
+  "Cubierta",
+  "Dach",
+  "Toiture"
+ ],
+ "Escada": [
+  "Scala",
+  "Stair",
+  "Escalera",
+  "Treppe",
+  "Escalier"
+ ],
+ "Lance de escada": [
+  "Rampa di scala",
+  "Stair flight",
+  "Tramo de escalera",
+  "Treppenlauf",
+  "Volée d'escalier"
+ ],
+ "Rampa": [
+  "Rampa",
+  "Ramp",
+  "Rampa",
+  "Rampe",
+  "Rampe"
+ ],
+ "Lance de rampa": [
+  "Tratto di rampa",
+  "Ramp flight",
+  "Tramo de rampa",
+  "Rampenlauf",
+  "Volée de rampe"
+ ],
+ "Guarda-corpo": [
+  "Parapetto",
+  "Railing",
+  "Barandilla",
+  "Geländer",
+  "Garde-corps"
+ ],
+ "Revestimento": [
+  "Rivestimento",
+  "Covering",
+  "Revestimiento",
+  "Bekleidung",
+  "Revêtement"
+ ],
+ "Fachada cortina": [
+  "Facciata continua",
+  "Curtain wall",
+  "Muro cortina",
+  "Vorhangfassade",
+  "Mur-rideau"
+ ],
+ "Placa": [
+  "Piastra",
+  "Plate",
+  "Placa",
+  "Platte",
+  "Plaque"
+ ],
+ "Perfil": [
+  "Profilo",
+  "Member",
+  "Perfil",
+  "Profil",
+  "Profilé"
+ ],
+ "Fundação": [
+  "Fondazione",
+  "Footing",
+  "Cimentación",
+  "Fundament",
+  "Fondation"
+ ],
+ "Estaca": [
+  "Palo di fondazione",
+  "Pile",
+  "Pilote",
+  "Pfahl",
+  "Pieu"
+ ],
+ "Mobiliário": [
+  "Arredo",
+  "Furniture",
+  "Mobiliario",
+  "Möbel",
+  "Mobilier"
+ ],
+ "Elemento genérico": [
+  "Elemento generico",
+  "Generic element",
+  "Elemento genérico",
+  "Allgemeines Element",
+  "Élément générique"
+ ],
+ "Trecho de rede": [
+  "Tratto di impianto",
+  "Flow segment",
+  "Tramo de red",
+  "Leitungsabschnitt",
+  "Tronçon de réseau"
+ ],
+ "Conexão": [
+  "Raccordo",
+  "Fitting",
+  "Accesorio",
+  "Verbindungsstück",
+  "Raccord"
+ ],
+ "Terminal": [
+  "Terminale",
+  "Terminal",
+  "Terminal",
+  "Endgerät",
+  "Terminal"
+ ],
+ "Controle de rede": [
+  "Controllo di rete",
+  "Flow controller",
+  "Control de red",
+  "Regelorgan",
+  "Organe de réglage"
+ ],
+ "Tubo": [
+  "Tubo",
+  "Pipe",
+  "Tubo",
+  "Rohr",
+  "Tuyau"
+ ],
+ "Conexão de tubo": [
+  "Raccordo per tubi",
+  "Pipe fitting",
+  "Accesorio de tubería",
+  "Rohrverbinder",
+  "Raccord de tuyau"
+ ],
+ "Duto": [
+  "Canale",
+  "Duct",
+  "Conducto",
+  "Luftkanal",
+  "Gaine"
+ ],
+ "Conexão de duto": [
+  "Raccordo per canali",
+  "Duct fitting",
+  "Accesorio de conducto",
+  "Kanalverbinder",
+  "Raccord de gaine"
+ ],
+ "Eletrocalha": [
+  "Passerella portacavi",
+  "Cable tray",
+  "Bandeja portacables",
+  "Kabeltrasse",
+  "Chemin de câbles"
+ ],
+ "Armadura": [
+  "Armatura",
+  "Rebar",
+  "Armadura",
+  "Bewehrung",
+  "Armature"
+ ],
+ "Terreno": [
+  "Sito",
+  "Site",
+  "Terreno",
+  "Grundstück",
+  "Terrain"
+ ],
+ "Edificação": [
+  "Edificio",
+  "Building",
+  "Edificio",
+  "Gebäude",
+  "Bâtiment"
+ ],
+ "Pavimento": [
+  "Piano",
+  "Storey",
+  "Planta",
+  "Geschoss",
+  "Étage"
+ ],
+ "Ambiente": [
+  "Locale",
+  "Space",
+  "Espacio",
+  "Raum",
+  "Espace"
+ ],
+ "Louça sanitária": [
+  "Sanitario",
+  "Sanitary fixture",
+  "Sanitario",
+  "Sanitärobjekt",
+  "Appareil sanitaire"
+ ],
+ "Luminária": [
+  "Apparecchio di illuminazione",
+  "Light fixture",
+  "Luminaria",
+  "Leuchte",
+  "Luminaire"
+ ],
+ "Sair sem salvar": [
+  "Esci senza salvare",
+  "Exit without saving",
+  "Salir sin guardar",
+  "Ohne Speichern beenden",
+  "Quitter sans enregistrer"
+ ],
+ "Voltar": [
+  "Indietro",
+  "Go back",
+  "Volver",
+  "Zurück",
+  "Retour"
+ ],
+ "O projeto tem alterações não salvas.": [
+  "Il progetto ha modifiche non salvate.",
+  "The project has unsaved changes.",
+  "El proyecto tiene cambios sin guardar.",
+  "Das Projekt hat ungespeicherte Änderungen.",
+  "Le projet contient des modifications non enregistrées."
+ ],
+ "Medidas, vistas, cores, posições e elementos apagados serão perdidos. Os arquivos originais não são alterados.": [
+  "Misure, viste, colori, posizioni ed elementi eliminati andranno persi. I file originali non vengono modificati.",
+  "Measurements, views, colours, positions and deletions will be lost. The original files are not changed.",
+  "Se perderán medidas, vistas, colores, posiciones y elementos eliminados. Los archivos originales no se modifican.",
+  "Maße, Ansichten, Farben, Positionen und Löschungen gehen verloren. Die Originaldateien bleiben unverändert.",
+  "Les mesures, vues, couleurs, positions et suppressions seront perdues. Les fichiers d'origine ne sont pas modifiés."
+ ],
+ "Abrir projeto": [
+  "Apri progetto",
+  "Open project",
+  "Abrir proyecto",
+  "Projekt öffnen",
+  "Ouvrir un projet"
+ ],
+ "Projeto do Laguna 3D View": [
+  "Progetto di Laguna 3D View",
+  "Laguna 3D View project",
+  "Proyecto de Laguna 3D View",
+  "Projekt von Laguna 3D View",
+  "Projet Laguna 3D View"
+ ],
+ "Localizar o arquivo": [
+  "Individua il file",
+  "Locate the file",
+  "Localizar el archivo",
+  "Datei suchen",
+  "Localiser le fichier"
+ ],
+ "formato não aceito.": [
+  "formato non accettato.",
+  "format not accepted.",
+  "formato no aceptado.",
+  "Format nicht unterstützt.",
+  "format non accepté."
+ ],
+ "Salvar projeto": [
+  "Salva progetto",
+  "Save project",
+  "Guardar proyecto",
+  "Projekt speichern",
+  "Enregistrer le projet"
+ ],
+ "projeto": [
+  "progetto",
+  "project",
+  "proyecto",
+  "projekt",
+  "projet"
+ ],
+ "vista": [
+  "vista",
+  "view",
+  "vista",
+  "ansicht",
+  "vue"
+ ],
+ "Salvar imagem": [
+  "Salva immagine",
+  "Save image",
+  "Guardar imagen",
+  "Bild speichern",
+  "Enregistrer l'image"
+ ],
+ "Imagem PNG": [
+  "Immagine PNG",
+  "PNG image",
+  "Imagen PNG",
+  "PNG-Bild",
+  "Image PNG"
+ ],
+ "Escolher a pasta dos arquivos": [
+  "Scegli la cartella dei file",
+  "Choose the folder for the files",
+  "Elegir la carpeta de los archivos",
+  "Ordner für die Dateien wählen",
+  "Choisir le dossier des fichiers"
+ ],
+ "Salvar nesta pasta": [
+  "Salva in questa cartella",
+  "Save in this folder",
+  "Guardar en esta carpeta",
+  "In diesem Ordner speichern",
+  "Enregistrer dans ce dossier"
+ ],
+ "Modelo IFC": [
+  "Modello IFC",
+  "IFC model",
+  "Modelo IFC",
+  "IFC-Modell",
+  "Modèle IFC"
+ ],
+ "Modelo STEP": [
+  "Modello STEP",
+  "STEP model",
+  "Modelo STEP",
+  "STEP-Modell",
+  "Modèle STEP"
+ ],
+ "esse arquivo está aberto no programa. Escolha outro nome.": [
+  "questo file è aperto nel programma. Scegli un altro nome.",
+  "this file is open in the program. Choose another name.",
+  "ese archivo está abierto en el programa. Elija otro nombre.",
+  "diese Datei ist im Programm geöffnet. Wählen Sie einen anderen Namen.",
+  "ce fichier est ouvert dans le programme. Choisissez un autre nom."
+ ],
+ "o arquivo não tem a seção DATA.": [
+  "il file non contiene la sezione DATA.",
+  "the file has no DATA section.",
+  "el archivo no tiene la sección DATA.",
+  "die Datei enthält keinen DATA-Abschnitt.",
+  "le fichier ne contient pas de section DATA."
+ ],
+ "\"{0}\" usa um esquema IFC não reconhecido ({1}).": [
+  "\"{0}\" usa uno schema IFC non riconosciuto ({1}).",
+  "\"{0}\" uses an unrecognised IFC schema ({1}).",
+  "\"{0}\" usa un esquema IFC no reconocido ({1}).",
+  "„{0}“ verwendet ein unbekanntes IFC-Schema ({1}).",
+  "« {0} » utilise un schéma IFC non reconnu ({1})."
+ ],
+ "não dá para juntar IFC4X3 com versões anteriores. Exporte todos na mesma versão.": [
+  "non è possibile unire IFC4X3 con versioni precedenti. Esporta tutti nella stessa versione.",
+  "IFC4X3 cannot be merged with earlier versions. Export them all in the same version.",
+  "no se puede unir IFC4X3 con versiones anteriores. Exporte todos en la misma versión.",
+  "IFC4X3 kann nicht mit älteren Versionen zusammengeführt werden. Exportieren Sie alle in derselben Version.",
+  "IFC4X3 ne peut pas être réuni avec des versions antérieures. Exportez-les tous dans la même version."
+ ],
+ "\"{0}\" não tem um IfcProject.": [
+  "\"{0}\" non contiene un IfcProject.",
+  "\"{0}\" has no IfcProject.",
+  "\"{0}\" no tiene un IfcProject.",
+  "„{0}“ enthält kein IfcProject.",
+  "« {0} » ne contient pas d'IfcProject."
+ ],
+ "Peças STEP e DWG entram no IFC como elementos genéricos, com faces planas. ": [
+  "I pezzi STEP e DWG entrano nell'IFC come elementi generici, a facce piane. ",
+  "STEP and DWG parts go into the IFC as generic elements, with flat faces. ",
+  "Las piezas STEP y DWG entran en el IFC como elementos genéricos, con caras planas. ",
+  "STEP- und DWG-Teile werden im IFC zu allgemeinen Elementen mit ebenen Flächen. ",
+  "Les pièces STEP et DWG entrent dans l'IFC comme éléments génériques, en faces planes. "
+ ],
+ "Dois arquivos: modelos IFC em um e STEP ou DWG em outro": [
+  "Due file: modelli IFC in uno e STEP o DWG nell'altro",
+  "Two files: IFC models in one and STEP or DWG in the other",
+  "Dos archivos: modelos IFC en uno y STEP o DWG en otro",
+  "Zwei Dateien: IFC-Modelle in einer, STEP oder DWG in der anderen",
+  "Deux fichiers : modèles IFC dans l'un, STEP ou DWG dans l'autre"
+ ],
+ "DWG: malhas 3D para AutoCAD, com camadas e cores": [
+  "DWG: mesh 3D per AutoCAD, con layer e colori",
+  "DWG: 3D meshes for AutoCAD, with layers and colours",
+  "DWG: mallas 3D para AutoCAD, con capas y colores",
+  "DWG: 3D-Netze für AutoCAD, mit Layern und Farben",
+  "DWG : maillages 3D pour AutoCAD, avec calques et couleurs"
+ ],
+ "No DWG, as peças saem como malhas, não como sólidos editáveis. ": [
+  "Nel file DWG i pezzi diventano mesh, non solidi modificabili. ",
+  "In the DWG, parts become meshes, not editable solids. ",
+  "En el DWG, las piezas salen como mallas, no como sólidos editables. ",
+  "Im DWG werden Teile zu Netzen, nicht zu bearbeitbaren Volumenkörpern. ",
+  "Dans le DWG, les pièces deviennent des maillages, pas des solides modifiables. "
+ ],
+ "lendo o DWG": [
+  "lettura del file DWG",
+  "reading the DWG file",
+  "leyendo el DWG",
+  "DWG-Datei wird gelesen",
+  "lecture du fichier DWG"
+ ],
+ "lendo o DWG, pode levar mais de um minuto": [
+  "lettura del file DWG, può richiedere più di un minuto",
+  "reading the DWG file, this can take over a minute",
+  "leyendo el DWG, puede tardar más de un minuto",
+  "DWG-Datei wird gelesen, das kann über eine Minute dauern",
+  "lecture du fichier DWG, cela peut prendre plus d'une minute"
+ ],
+ "{0}: {1} sólidos não puderam ser lidos e ficaram de fora (handles {2}).": [
+  "{0}: {1} solidi non sono stati letti e sono rimasti esclusi (handle {2}).",
+  "{0}: {1} solids could not be read and were left out (handles {2}).",
+  "{0}: {1} sólidos no se pudieron leer y quedaron fuera (handles {2}).",
+  "{0}: {1} Volumenkörper konnten nicht gelesen werden und fehlen (Handles {2}).",
+  "{0} : {1} solides n'ont pas pu être lus et ont été écartés (handles {2})."
+ ],
+ "{0} não informa a unidade; tratei como milímetros.": [
+  "{0} non indica l'unità; è stato letto in millimetri.",
+  "{0} does not state its unit; it was read as millimetres.",
+  "{0} no indica la unidad; se leyó en milímetros.",
+  "{0} gibt keine Einheit an; die Datei wurde in Millimetern gelesen.",
+  "{0} n'indique pas l'unité ; le fichier a été lu en millimètres."
+ ],
+ "Bloco": [
+  "Blocco",
+  "Block",
+  "Bloque",
+  "Block",
+  "Bloc"
+ ],
+ "Camada": [
+  "Layer",
+  "Layer",
+  "Capa",
+  "Layer",
+  "Calque"
+ ],
+ "Sólido": [
+  "Solido",
+  "Solid",
+  "Sólido",
+  "Volumenkörper",
+  "Solide"
+ ],
+ "Malha": [
+  "Mesh",
+  "Mesh",
+  "Malla",
+  "Netz",
+  "Maillage"
+ ],
+ "Entidade": [
+  "Entità",
+  "Entity",
+  "Entidad",
+  "Objektart",
+  "Entité"
+ ],
+ "Handle": [
+  "Handle",
+  "Handle",
+  "Handle",
+  "Handle",
+  "Handle"
+ ],
+ "Atributos do bloco": [
+  "Attributi del blocco",
+  "Block attributes",
+  "Atributos del bloque",
+  "Blockattribute",
+  "Attributs du bloc"
+ ],
+ "Modelo DWG": [
+  "Modello DWG",
+  "DWG model",
+  "Modelo DWG",
+  "DWG-Modell",
+  "Modèle DWG"
+ ],
+ "Desfazer a última ação de apagar (Ctrl+Z)": [
+  "Annulla l'ultima eliminazione (Ctrl+Z)",
+  "Undo the last deletion (Ctrl+Z)",
+  "Deshacer la última eliminación (Ctrl+Z)",
+  "Letztes Löschen rückgängig machen (Strg+Z)",
+  "Annuler la dernière suppression (Ctrl+Z)"
+ ],
+ "Limpar medidas": [
+  "Cancella misure",
+  "Clear measures",
+  "Limpiar medidas",
+  "Maße löschen",
+  "Effacer mesures"
+ ],
+ "Apagar todas as medidas da tela (M)": [
+  "Cancella tutte le misure dallo schermo (M)",
+  "Clear all measurements from the screen (M)",
+  "Borrar todas las medidas de la pantalla (M)",
+  "Alle Maße vom Bildschirm löschen (M)",
+  "Effacer toutes les mesures de l'écran (M)"
+ ],
+ "A lista parou em {0} resultados. Aumente a tolerância ou compare conjuntos menores.": [
+  "L'elenco si è fermato a {0} risultati. Aumenta la tolleranza o confronta insiemi più piccoli.",
+  "The list stopped at {0} results. Increase the tolerance or compare smaller sets.",
+  "La lista se detuvo en {0} resultados. Aumente la tolerancia o compare conjuntos más pequeños.",
+  "Die Liste endet bei {0} Ergebnissen. Erhöhen Sie die Toleranz oder vergleichen Sie kleinere Gruppen.",
+  "La liste s'est arrêtée à {0} résultats. Augmentez la tolérance ou comparez des ensembles plus petits."
+ ],
+ "Abrir um ou vários IFC, STEP, DWG ou NWD (Ctrl+O)": [
+  "Apri uno o più file IFC, STEP, DWG o NWD (Ctrl+O)",
+  "Open one or more IFC, STEP, DWG or NWD files (Ctrl+O)",
+  "Abrir uno o varios IFC, STEP, DWG o NWD (Ctrl+O)",
+  "Eine oder mehrere IFC-, STEP-, DWG- oder NWD-Dateien öffnen (Strg+O)",
+  "Ouvrir un ou plusieurs fichiers IFC, STEP, DWG ou NWD (Ctrl+O)"
+ ],
+ "Adicionar propriedade": [
+  "Aggiungi proprietà",
+  "Add property",
+  "Añadir propiedad",
+  "Eigenschaft hinzufügen",
+  "Ajouter une propriété"
+ ],
+ "Aprovado": [
+  "Approvato",
+  "Approved",
+  "Aprobado",
+  "Genehmigt",
+  "Approuvé"
+ ],
+ "Arquivo A": [
+  "File A",
+  "File A",
+  "Archivo A",
+  "Datei A",
+  "Fichier A"
+ ],
+ "Arquivo B": [
+  "File B",
+  "File B",
+  "Archivo B",
+  "Datei B",
+  "Fichier B"
+ ],
+ "As propriedades editadas só saem em IFC, NWD e NWC.": [
+  "Le proprietà modificate vengono esportate solo in IFC, NWD e NWC.",
+  "Edited properties are only exported to IFC, NWD and NWC.",
+  "Las propiedades editadas solo se exportan en IFC, NWD y NWC.",
+  "Geänderte Eigenschaften werden nur in IFC, NWD und NWC exportiert.",
+  "Les propriétés modifiées ne sont exportées qu'en IFC, NWD et NWC."
+ ],
+ "Ativo": [
+  "Attivo",
+  "Active",
+  "Activo",
+  "Aktiv",
+  "Actif"
+ ],
+ "Busca, refeita a cada uso": [
+  "Ricerca, rifatta a ogni uso",
+  "Search, rerun on every use",
+  "Búsqueda, se repite en cada uso",
+  "Suche, wird bei jeder Verwendung neu ausgeführt",
+  "Recherche, relancée à chaque utilisation"
+ ],
+ "Buscar": [
+  "Cerca",
+  "Search",
+  "Buscar",
+  "Suchen",
+  "Rechercher"
+ ],
+ "Buscar por propriedade": [
+  "Cerca per proprietà",
+  "Search by property",
+  "Buscar por propiedad",
+  "Nach Eigenschaft suchen",
+  "Rechercher par propriété"
+ ],
+ "Cache do Navisworks": [
+  "Cache di Navisworks",
+  "Navisworks cache",
+  "Caché de Navisworks",
+  "Navisworks-Cache",
+  "Cache Navisworks"
+ ],
+ "Comentário": [
+  "Commento",
+  "Comment",
+  "Comentario",
+  "Kommentar",
+  "Commentaire"
+ ],
+ "Comparar": [
+  "Confronta",
+  "Compare",
+  "Comparar",
+  "Vergleichen",
+  "Comparer"
+ ],
+ "Componentes de código aberto: web-ifc (MPL 2.0), OpenCASCADE e occt-import-js (LGPL 2.1), acadrust (MPL 2.0), NwcIO, three.js, three-mesh-bvh, fflate e Electron (MIT). Sem vínculo com a Autodesk.": [
+  "Componenti open source: web-ifc (MPL 2.0), OpenCASCADE e occt-import-js (LGPL 2.1), acadrust (MPL 2.0), NwcIO, three.js, three-mesh-bvh, fflate ed Electron (MIT). Nessun legame con Autodesk.",
+  "Open source components: web-ifc (MPL 2.0), OpenCASCADE and occt-import-js (LGPL 2.1), acadrust (MPL 2.0), NwcIO, three.js, three-mesh-bvh, fflate and Electron (MIT). Not affiliated with Autodesk.",
+  "Componentes de código abierto: web-ifc (MPL 2.0), OpenCASCADE y occt-import-js (LGPL 2.1), acadrust (MPL 2.0), NwcIO, three.js, three-mesh-bvh, fflate y Electron (MIT). Sin vínculo con Autodesk.",
+  "Open-Source-Komponenten: web-ifc (MPL 2.0), OpenCASCADE und occt-import-js (LGPL 2.1), acadrust (MPL 2.0), NwcIO, three.js, three-mesh-bvh, fflate und Electron (MIT). Keine Verbindung zu Autodesk.",
+  "Composants open source : web-ifc (MPL 2.0), OpenCASCADE et occt-import-js (LGPL 2.1), acadrust (MPL 2.0), NwcIO, three.js, three-mesh-bvh, fflate et Electron (MIT). Sans lien avec Autodesk."
+ ],
+ "Concluir edição": [
+  "Fine modifica",
+  "Finish editing",
+  "Terminar edición",
+  "Bearbeiten beenden",
+  "Terminer"
+ ],
+ "Condição": [
+  "Condizione",
+  "Condition",
+  "Condición",
+  "Bedingung",
+  "Condition"
+ ],
+ "Conjunto {0}": [
+  "Insieme {0}",
+  "Set {0}",
+  "Conjunto {0}",
+  "Gruppe {0}",
+  "Ensemble {0}"
+ ],
+ "Conjuntos": [
+  "Insiemi",
+  "Sets",
+  "Conjuntos",
+  "Gruppen",
+  "Ensembles"
+ ],
+ "Conjuntos salvos": [
+  "Insiemi salvati",
+  "Saved sets",
+  "Conjuntos guardados",
+  "Gespeicherte Gruppen",
+  "Ensembles enregistrés"
+ ],
+ "Dados": [
+  "Dati",
+  "Data",
+  "Datos",
+  "Daten",
+  "Données"
+ ],
+ "Desfazer edições": [
+  "Annulla modifiche",
+  "Undo edits",
+  "Deshacer ediciones",
+  "Änderungen verwerfen",
+  "Annuler les modifications"
+ ],
+ "Desfazer todas": [
+  "Annulla tutte",
+  "Undo all",
+  "Deshacer todas",
+  "Alle rückgängig",
+  "Tout annuler"
+ ],
+ "Editado. Valor original: {0}": [
+  "Modificato. Valore originale: {0}",
+  "Edited. Original value: {0}",
+  "Editado. Valor original: {0}",
+  "Geändert. Ursprünglicher Wert: {0}",
+  "Modifié. Valeur d'origine : {0}"
+ ],
+ "Editar": [
+  "Modifica",
+  "Edit",
+  "Editar",
+  "Bearbeiten",
+  "Modifier"
+ ],
+ "Eixo": [
+  "Asse",
+  "Axis",
+  "Eje",
+  "Achse",
+  "Axe"
+ ],
+ "Eixo vertical": [
+  "Asse verticale",
+  "Vertical axis",
+  "Eje vertical",
+  "Vertikale Achse",
+  "Axe vertical"
+ ],
+ "Eixo {0}": [
+  "Asse {0}",
+  "{0} axis",
+  "Eje {0}",
+  "Achse {0}",
+  "Axe {0}"
+ ],
+ "Elemento A": [
+  "Elemento A",
+  "Element A",
+  "Elemento A",
+  "Element A",
+  "Élément A"
+ ],
+ "Elemento B": [
+  "Elemento B",
+  "Element B",
+  "Elemento B",
+  "Element B",
+  "Élément B"
+ ],
+ "Elementos": [
+  "Elementi",
+  "Elements",
+  "Elementos",
+  "Elemente",
+  "Éléments"
+ ],
+ "Escolha um ou vários arquivos IFC, STEP, DWG, NWD ou NWC, ou arraste-os para esta janela. Eles ficam no seu computador.": [
+  "Scegli uno o più file IFC, STEP, DWG, NWD o NWC, oppure trascinali in questa finestra. Restano sul tuo computer.",
+  "Choose one or more IFC, STEP, DWG, NWD or NWC files, or drag them into this window. They stay on your computer.",
+  "Elija uno o varios archivos IFC, STEP, DWG, NWD o NWC, o arrástrelos a esta ventana. Permanecen en su ordenador.",
+  "Wählen Sie eine oder mehrere IFC-, STEP-, DWG-, NWD- oder NWC-Dateien oder ziehen Sie sie in dieses Fenster. Sie bleiben auf Ihrem Computer.",
+  "Choisissez un ou plusieurs fichiers IFC, STEP, DWG, NWD ou NWC, ou faites-les glisser dans cette fenêtre. Ils restent sur votre ordinateur."
+ ],
+ "Escreva o nome da propriedade.": [
+  "Scrivi il nome della proprietà.",
+  "Enter the property name.",
+  "Escriba el nombre de la propiedad.",
+  "Geben Sie den Namen der Eigenschaft ein.",
+  "Saisissez le nom de la propriété."
+ ],
+ "Exportar BCF": [
+  "Esporta BCF",
+  "Export BCF",
+  "Exportar BCF",
+  "BCF exportieren",
+  "Exporter en BCF"
+ ],
+ "Folga insuficiente": [
+  "Distanza insufficiente",
+  "Clearance too small",
+  "Holgura insuficiente",
+  "Zu geringer Abstand",
+  "Jeu insuffisant"
+ ],
+ "Folga mínima": [
+  "Distanza minima",
+  "Min. clearance",
+  "Holgura mínima",
+  "Mindestabstand",
+  "Jeu minimal"
+ ],
+ "Girar em {0} (graus)": [
+  "Ruota su {0} (gradi)",
+  "Rotate on {0} (degrees)",
+  "Girar en {0} (grados)",
+  "Um {0} drehen (Grad)",
+  "Tourner en {0} (degrés)"
+ ],
+ "Graus": [
+  "Gradi",
+  "Degrees",
+  "Grados",
+  "Grad",
+  "Degrés"
+ ],
+ "Gravar": [
+  "Salva",
+  "Save",
+  "Guardar",
+  "Speichern",
+  "Enregistrer"
+ ],
+ "Grupo": [
+  "Gruppo",
+  "Group",
+  "Grupo",
+  "Gruppe",
+  "Groupe"
+ ],
+ "Interferências": [
+  "Interferenze",
+  "Clashes",
+  "Interferencias",
+  "Kollisionen",
+  "Interférences"
+ ],
+ "Juntar os modelos ou converter para IFC, STEP, DWG ou Navisworks": [
+  "Unisci i modelli o converti in IFC, STEP, DWG o Navisworks",
+  "Merge the models or convert to IFC, STEP, DWG or Navisworks",
+  "Unir los modelos o convertir a IFC, STEP, DWG o Navisworks",
+  "Modelle zusammenführen oder in IFC, STEP, DWG oder Navisworks konvertieren",
+  "Réunir les modèles ou convertir en IFC, STEP, DWG ou Navisworks"
+ ],
+ "Local na árvore": [
+  "Posizione nell'albero",
+  "Location in tree",
+  "Ubicación en el árbol",
+  "Ort in der Struktur",
+  "Emplacement"
+ ],
+ "Mais uma condição": [
+  "Altra condizione",
+  "Add condition",
+  "Otra condición",
+  "Weitere Bedingung",
+  "Autre condition"
+ ],
+ "Modelos IFC, STEP, DWG e Navisworks": [
+  "Modelli IFC, STEP, DWG e Navisworks",
+  "IFC, STEP, DWG and Navisworks models",
+  "Modelos IFC, STEP, DWG y Navisworks",
+  "IFC-, STEP-, DWG- und Navisworks-Modelle",
+  "Modèles IFC, STEP, DWG et Navisworks"
+ ],
+ "Mostrar mais": [
+  "Mostra altre",
+  "Show more",
+  "Mostrar más",
+  "Mehr zeigen",
+  "Afficher plus"
+ ],
+ "Mover ou girar só as peças selecionadas (V)": [
+  "Sposta o ruota solo i pezzi selezionati (V)",
+  "Move or rotate only the selected parts (V)",
+  "Mover o girar solo las piezas seleccionadas (V)",
+  "Nur die ausgewählten Teile verschieben oder drehen (V)",
+  "Déplacer ou tourner uniquement les pièces sélectionnées (V)"
+ ],
+ "Mover peças": [
+  "Sposta pezzi",
+  "Move parts",
+  "Mover piezas",
+  "Teile verschieben",
+  "Déplacer des pièces"
+ ],
+ "Mover {0}": [
+  "Sposta {0}",
+  "Move {0}",
+  "Mover {0}",
+  "{0} verschieben",
+  "Déplacer {0}"
+ ],
+ "Nº": [
+  "N.",
+  "No.",
+  "N.º",
+  "Nr.",
+  "N°"
+ ],
+ "NWC: cache do Navisworks, para anexar no Manage ou Simulate": [
+  "NWC: cache di Navisworks, da aggiungere in Manage o Simulate",
+  "NWC: Navisworks cache, to append in Manage or Simulate",
+  "NWC: caché de Navisworks, para añadir en Manage o Simulate",
+  "NWC: Navisworks-Cache zum Anhängen in Manage oder Simulate",
+  "NWC : cache Navisworks, à ajouter dans Manage ou Simulate"
+ ],
+ "NWD: para o Navisworks, com árvore, cores e propriedades": [
+  "NWD: per Navisworks, con albero, colori e proprietà",
+  "NWD: for Navisworks, with tree, colours and properties",
+  "NWD: para Navisworks, con árbol, colores y propiedades",
+  "NWD: für Navisworks, mit Struktur, Farben und Eigenschaften",
+  "NWD : pour Navisworks, avec arborescence, couleurs et propriétés"
+ ],
+ "Nada encontrado com essas condições.": [
+  "Nessun risultato con queste condizioni.",
+  "Nothing found with these conditions.",
+  "Nada encontrado con esas condiciones.",
+  "Mit diesen Bedingungen wurde nichts gefunden.",
+  "Aucun résultat avec ces conditions."
+ ],
+ "Nenhuma interferência encontrada.": [
+  "Nessuna interferenza trovata.",
+  "No clashes found.",
+  "No se encontraron interferencias.",
+  "Keine Kollisionen gefunden.",
+  "Aucune interférence trouvée."
+ ],
+ "Nome da propriedade": [
+  "Nome della proprietà",
+  "Property name",
+  "Nombre de la propiedad",
+  "Name der Eigenschaft",
+  "Nom de la propriété"
+ ],
+ "Nome do conjunto": [
+  "Nome dell'insieme",
+  "Set name",
+  "Nombre del conjunto",
+  "Name der Gruppe",
+  "Nom de l'ensemble"
+ ],
+ "Novo": [
+  "Nuovo",
+  "New",
+  "Nuevo",
+  "Neu",
+  "Nouveau"
+ ],
+ "Não consegui ler a estrutura de {0}; as peças aparecem sem nome.": [
+  "Impossibile leggere la struttura di {0}; i pezzi appaiono senza nome.",
+  "Could not read the structure of {0}; parts appear without names.",
+  "No se pudo leer la estructura de {0}; las piezas aparecen sin nombre.",
+  "Die Struktur von {0} konnte nicht gelesen werden; die Teile erscheinen ohne Namen.",
+  "Impossible de lire la structure de {0} ; les pièces apparaissent sans nom."
+ ],
+ "Não foi possível verificar: {0}": [
+  "Impossibile verificare: {0}",
+  "Could not check: {0}",
+  "No se pudo verificar: {0}",
+  "Prüfung nicht möglich: {0}",
+  "Vérification impossible : {0}"
+ ],
+ "Onde procurar": [
+  "Dove cercare",
+  "Where to search",
+  "Dónde buscar",
+  "Suchbereich",
+  "Où rechercher"
+ ],
+ "Os modelos abertos aparecem aqui. Você pode juntar quantos arquivos IFC, STEP, DWG e NWD quiser, como arquitetura, estrutura, instalações e equipamentos.": [
+  "I modelli aperti appaiono qui. Puoi unire quanti file IFC, STEP, DWG e NWD vuoi, come architettura, struttura, impianti e macchinari.",
+  "Open models appear here. You can combine as many IFC, STEP, DWG and NWD files as you like, such as architecture, structure, services and equipment.",
+  "Los modelos abiertos aparecen aquí. Puede unir cuantos archivos IFC, STEP, DWG y NWD quiera, como arquitectura, estructura, instalaciones y equipos.",
+  "Geöffnete Modelle erscheinen hier. Sie können beliebig viele IFC-, STEP-, DWG- und NWD-Dateien kombinieren, etwa Architektur, Tragwerk, Haustechnik und Maschinen.",
+  "Les modèles ouverts apparaissent ici. Vous pouvez réunir autant de fichiers IFC, STEP, DWG et NWD que vous voulez, comme l'architecture, la structure, les réseaux et les équipements."
+ ],
+ "Por dois pontos": [
+  "Per due punti",
+  "By two points",
+  "Por dos puntos",
+  "Über zwei Punkte",
+  "Par deux points"
+ ],
+ "Procurar": [
+  "Cerca",
+  "Look for",
+  "Buscar",
+  "Suchen nach",
+  "Chercher"
+ ],
+ "Propriedade": [
+  "Proprietà",
+  "Property",
+  "Propiedad",
+  "Eigenschaft",
+  "Propriété"
+ ],
+ "Propriedade gravada em {0}.": [
+  "Proprietà salvata su {0}.",
+  "Property saved on {0}.",
+  "Propiedad guardada en {0}.",
+  "Eigenschaft gespeichert für {0}.",
+  "Propriété enregistrée sur {0}."
+ ],
+ "Relatório": [
+  "Report",
+  "Report",
+  "Informe",
+  "Bericht",
+  "Rapport"
+ ],
+ "Relatório de interferências": [
+  "Report delle interferenze",
+  "Clash report",
+  "Informe de interferencias",
+  "Kollisionsbericht",
+  "Rapport d'interférences"
+ ],
+ "Resolvido": [
+  "Risolto",
+  "Resolved",
+  "Resuelto",
+  "Gelöst",
+  "Résolu"
+ ],
+ "Revisado": [
+  "Revisionato",
+  "Reviewed",
+  "Revisado",
+  "Geprüft",
+  "Revu"
+ ],
+ "Salvar a seleção atual": [
+  "Salva la selezione attuale",
+  "Save current selection",
+  "Guardar la selección actual",
+  "Aktuelle Auswahl speichern",
+  "Enregistrer la sélection"
+ ],
+ "Salvar busca": [
+  "Salva ricerca",
+  "Save search",
+  "Guardar búsqueda",
+  "Suche speichern",
+  "Enregistrer la recherche"
+ ],
+ "Seleção atual": [
+  "Selezione attuale",
+  "Current selection",
+  "Selección actual",
+  "Aktuelle Auswahl",
+  "Sélection actuelle"
+ ],
+ "Situação": [
+  "Stato",
+  "Status",
+  "Estado",
+  "Status",
+  "Statut"
+ ],
+ "Sobreposições": [
+  "Sovrapposizioni",
+  "Overlaps",
+  "Superposiciones",
+  "Überschneidungen",
+  "Chevauchements"
+ ],
+ "Sobreposições menores que a tolerância são ignoradas, como peças apenas encostadas.": [
+  "Le sovrapposizioni inferiori alla tolleranza vengono ignorate, come i pezzi solo a contatto.",
+  "Overlaps smaller than the tolerance are ignored, such as parts that only touch.",
+  "Las superposiciones menores que la tolerancia se ignoran, como piezas que solo se tocan.",
+  "Überschneidungen unterhalb der Toleranz werden ignoriert, etwa Teile, die sich nur berühren.",
+  "Les chevauchements inférieurs à la tolérance sont ignorés, comme les pièces qui se touchent seulement."
+ ],
+ "Só arquivos IFC, STEP, DWG, DXF, NWD e NWC são aceitos.": [
+  "Sono accettati solo file IFC, STEP, DWG, DXF, NWD e NWC.",
+  "Only IFC, STEP, DWG, DXF, NWD and NWC files are accepted.",
+  "Solo se aceptan archivos IFC, STEP, DWG, DXF, NWD y NWC.",
+  "Es werden nur IFC-, STEP-, DWG-, DXF-, NWD- und NWC-Dateien unterstützt.",
+  "Seuls les fichiers IFC, STEP, DWG, DXF, NWD et NWC sont acceptés."
+ ],
+ "Só entre arquivos diferentes": [
+  "Solo tra file diversi",
+  "Only between different files",
+  "Solo entre archivos distintos",
+  "Nur zwischen verschiedenen Dateien",
+  "Entre fichiers différents uniquement"
+ ],
+ "Todas as situações": [
+  "Tutti gli stati",
+  "All statuses",
+  "Todos los estados",
+  "Alle Status",
+  "Tous les statuts"
+ ],
+ "Todos": [
+  "Tutti",
+  "All",
+  "Todos",
+  "Alle",
+  "Tous"
+ ],
+ "Tolerância": [
+  "Tolleranza",
+  "Tolerance",
+  "Tolerancia",
+  "Toleranz",
+  "Tolérance"
+ ],
+ "Um NWF só guarda ligações para outros arquivos. No Navisworks, salve como NWD e abra o NWD aqui.": [
+  "Un NWF contiene solo collegamenti ad altri file. In Navisworks salvalo come NWD e apri qui l'NWD.",
+  "An NWF only stores links to other files. In Navisworks, save it as NWD and open the NWD here.",
+  "Un NWF solo guarda enlaces a otros archivos. En Navisworks, guárdelo como NWD y abra aquí el NWD.",
+  "Eine NWF-Datei enthält nur Verknüpfungen zu anderen Dateien. Speichern Sie sie in Navisworks als NWD und öffnen Sie die NWD hier.",
+  "Un NWF ne contient que des liens vers d'autres fichiers. Dans Navisworks, enregistrez-le en NWD et ouvrez le NWD ici."
+ ],
+ "Um conjunto guarda uma seleção ou uma busca para usar de novo, inclusive na verificação de interferências.": [
+  "Un insieme conserva una selezione o una ricerca da riutilizzare, anche nella verifica delle interferenze.",
+  "A set keeps a selection or a search for reuse, including in clash checks.",
+  "Un conjunto guarda una selección o una búsqueda para reutilizarla, también al verificar interferencias.",
+  "Eine Gruppe speichert eine Auswahl oder Suche zur Wiederverwendung, auch für die Kollisionsprüfung.",
+  "Un ensemble conserve une sélection ou une recherche à réutiliser, y compris pour la vérification des interférences."
+ ],
+ "Unidade do arquivo": [
+  "Unità del file",
+  "File unit",
+  "Unidad del archivo",
+  "Einheit der Datei",
+  "Unité du fichier"
+ ],
+ "Valor": [
+  "Valore",
+  "Value",
+  "Valor",
+  "Wert",
+  "Valeur"
+ ],
+ "Verificar": [
+  "Verifica",
+  "Check",
+  "Verificar",
+  "Prüfen",
+  "Vérifier"
+ ],
+ "Vistas, comentários e imagens para abrir em outros programas de BIM": [
+  "Viste, commenti e immagini da aprire in altri programmi BIM",
+  "Views, comments and images to open in other BIM programs",
+  "Vistas, comentarios e imágenes para abrir en otros programas BIM",
+  "Ansichten, Kommentare und Bilder zum Öffnen in anderen BIM-Programmen",
+  "Vues, commentaires et images à ouvrir dans d'autres logiciels BIM"
+ ],
+ "Visualizador, medidor, conversor e verificador de interferências para modelos IFC, STEP, DWG e NWD. Funciona offline e sem login.": [
+  "Visualizzatore, strumento di misura, convertitore e verifica interferenze per modelli IFC, STEP, DWG e NWD. Funziona offline e senza login.",
+  "Viewer, measuring tool, converter and clash checker for IFC, STEP, DWG and NWD models. Works offline, no login.",
+  "Visor, medidor, conversor y verificador de interferencias para modelos IFC, STEP, DWG y NWD. Funciona sin conexión y sin iniciar sesión.",
+  "Betrachter, Messwerkzeug, Konverter und Kollisionsprüfung für IFC-, STEP-, DWG- und NWD-Modelle. Funktioniert offline und ohne Anmeldung.",
+  "Visionneuse, outil de mesure, convertisseur et vérificateur d'interférences pour modèles IFC, STEP, DWG et NWD. Fonctionne hors ligne et sans connexion à un compte."
+ ],
+ "Z (padrão)": [
+  "Z (predefinito)",
+  "Z (default)",
+  "Z (predeterminado)",
+  "Z (Standard)",
+  "Z (par défaut)"
+ ],
+ "com": [
+  "con",
+  "with",
+  "con",
+  "mit",
+  "avec"
+ ],
+ "contém": [
+  "contiene",
+  "contains",
+  "contiene",
+  "enthält",
+  "contient"
+ ],
+ "esse conjunto não existe mais.": [
+  "questo insieme non esiste più.",
+  "this set no longer exists.",
+  "ese conjunto ya no existe.",
+  "diese Gruppe existiert nicht mehr.",
+  "cet ensemble n'existe plus."
+ ],
+ "existe": [
+  "esiste",
+  "exists",
+  "existe",
+  "ist vorhanden",
+  "existe"
+ ],
+ "folga de {0}": [
+  "distanza di {0}",
+  "{0} clearance",
+  "holgura de {0}",
+  "Abstand {0}",
+  "jeu de {0}"
+ ],
+ "interferencias": [
+  "interferenze",
+  "clashes",
+  "interferencias",
+  "kollisionen",
+  "interferences"
+ ],
+ "interferência": [
+  "interferenza",
+  "clash",
+  "interferencia",
+  "Kollision",
+  "interférence"
+ ],
+ "interferências": [
+  "interferenze",
+  "clashes",
+  "interferencias",
+  "Kollisionen",
+  "interférences"
+ ],
+ "lendo o arquivo do Navisworks": [
+  "lettura del file Navisworks",
+  "reading the Navisworks file",
+  "leyendo el archivo de Navisworks",
+  "Navisworks-Datei wird gelesen",
+  "lecture du fichier Navisworks"
+ ],
+ "maior que": [
+  "maggiore di",
+  "greater than",
+  "mayor que",
+  "größer als",
+  "supérieur à"
+ ],
+ "menor que": [
+  "minore di",
+  "less than",
+  "menor que",
+  "kleiner als",
+  "inférieur à"
+ ],
+ "não reconheci a estrutura deste arquivo do Navisworks. Ele pode ter senha ou ser de uma versão antiga.": [
+  "struttura di questo file Navisworks non riconosciuta. Potrebbe avere una password o essere di una versione vecchia.",
+  "the structure of this Navisworks file was not recognised. It may have a password or come from an old version.",
+  "no se reconoció la estructura de este archivo de Navisworks. Puede tener contraseña o ser de una versión antigua.",
+  "die Struktur dieser Navisworks-Datei wurde nicht erkannt. Sie ist eventuell passwortgeschützt oder stammt aus einer alten Version.",
+  "structure de ce fichier Navisworks non reconnue. Il est peut-être protégé par mot de passe ou issu d'une ancienne version."
+ ],
+ "o arquivo NWF só guarda ligações; abra o NWD ou o NWC.": [
+  "il file NWF contiene solo collegamenti; apri l'NWD o l'NWC.",
+  "an NWF file only stores links; open the NWD or NWC.",
+  "el archivo NWF solo guarda enlaces; abra el NWD o el NWC.",
+  "eine NWF-Datei enthält nur Verknüpfungen; öffnen Sie die NWD oder NWC.",
+  "un fichier NWF ne contient que des liens ; ouvrez le NWD ou le NWC."
+ ],
+ "peça movida": [
+  "pezzo spostato",
+  "part moved",
+  "pieza movida",
+  "Teil verschoben",
+  "pièce déplacée"
+ ],
+ "peças movidas": [
+  "pezzi spostati",
+  "parts moved",
+  "piezas movidas",
+  "Teile verschoben",
+  "pièces déplacées"
+ ],
+ "selecione elementos no modelo antes de verificar.": [
+  "seleziona elementi nel modello prima di verificare.",
+  "select elements in the model before checking.",
+  "seleccione elementos en el modelo antes de verificar.",
+  "wählen Sie vor der Prüfung Elemente im Modell aus.",
+  "sélectionnez des éléments dans le modèle avant de vérifier."
+ ],
+ "sobrepõe {0}": [
+  "sovrapposizione {0}",
+  "overlaps by {0}",
+  "se superpone {0}",
+  "Überschneidung {0}",
+  "chevauchement {0}"
+ ],
+ "um dos lados não tem elementos.": [
+  "uno dei due lati non ha elementi.",
+  "one of the sides has no elements.",
+  "uno de los lados no tiene elementos.",
+  "eine der Seiten enthält keine Elemente.",
+  "l'un des côtés ne contient aucun élément."
+ ],
+ "uma peça dentro da outra": [
+  "un pezzo dentro l'altro",
+  "one part inside the other",
+  "una pieza dentro de la otra",
+  "ein Teil liegt im anderen",
+  "une pièce à l'intérieur de l'autre"
+ ],
+ "vistas": [
+  "viste",
+  "views",
+  "vistas",
+  "ansichten",
+  "vues"
+ ],
+ "{0} itens saíram sem imagem.": [
+  "{0} elementi esportati senza immagine.",
+  "{0} items were exported without an image.",
+  "{0} elementos se exportaron sin imagen.",
+  "{0} Einträge wurden ohne Bild exportiert.",
+  "{0} éléments ont été exportés sans image."
+ ],
+ "{0} não informa a unidade; abri como metros. Se o tamanho estiver errado, troque a unidade em Posição.": [
+  "{0} non indica l'unità; aperto in metri. Se le dimensioni sono errate, cambia l'unità in Posizione.",
+  "{0} does not state its unit; it was opened in metres. If the size is wrong, change the unit under Position.",
+  "{0} no indica la unidad; se abrió en metros. Si el tamaño es incorrecto, cambie la unidad en Posición.",
+  "{0} gibt keine Einheit an und wurde in Metern geöffnet. Falls die Größe nicht stimmt, ändern Sie die Einheit unter Position.",
+  "{0} n'indique pas l'unité ; ouvert en mètres. Si la taille est incorrecte, changez l'unité dans Position."
+ ],
+ "{0} peças movidas voltaram à posição original no IFC, porque estão presas a um grid.": [
+  "{0} pezzi spostati sono tornati alla posizione originale nell'IFC, perché legati a una griglia.",
+  "{0} moved parts returned to their original position in the IFC because they are tied to a grid.",
+  "{0} piezas movidas volvieron a su posición original en el IFC porque dependen de una cuadrícula.",
+  "{0} verschobene Teile stehen in der IFC wieder an der ursprünglichen Position, weil sie an ein Raster gebunden sind.",
+  "{0} pièces déplacées sont revenues à leur position d'origine dans l'IFC, car elles dépendent d'une grille."
+ ],
+ "{0}: {1} malhas não puderam ser lidas e ficaram de fora.": [
+  "{0}: {1} mesh non leggibili sono state escluse.",
+  "{0}: {1} meshes could not be read and were left out.",
+  "{0}: {1} mallas no se pudieron leer y quedaron fuera.",
+  "{0}: {1} Netze konnten nicht gelesen werden und fehlen.",
+  "{0} : {1} maillages n'ont pas pu être lus et ont été écartés."
+ ],
+ "é diferente de": [
+  "è diverso da",
+  "is not",
+  "es distinto de",
+  "ist ungleich",
+  "est différent de"
+ ],
+ "é igual a": [
+  "è uguale a",
+  "equals",
+  "es igual a",
+  "ist gleich",
+  "est égal à"
+ ],
+ "D distância, G ângulo, C coordenada, M limpar medidas, V mover peças, X plano de corte, B caixa de corte, H ocultar, I isolar, Delete apagar, Ctrl+Z desfazer, T mostrar tudo, F enquadrar, O ortogonal, E arestas, R raio-X, Esc cancelar": [
+  "D distanza, G angolo, C coordinata, M cancella misure, V sposta pezzi, X piano di taglio, B box di taglio, H nascondi, I isola, Canc elimina, Ctrl+Z annulla, T mostra tutto, F inquadra, O ortogonale, E spigoli, R raggi X, Esc annulla il comando",
+  "D distance, G angle, C coordinate, M clear measurements, V move parts, X section plane, B section box, H hide, I isolate, Delete erase, Ctrl+Z undo, T show all, F fit, O orthographic, E edges, R X-ray, Esc cancel",
+  "D distancia, G ángulo, C coordenada, M limpiar medidas, V mover piezas, X plano de corte, B caja de corte, H ocultar, I aislar, Supr borrar, Ctrl+Z deshacer, T mostrar todo, F encuadrar, O ortogonal, E aristas, R rayos X, Esc cancelar",
+  "D Abstand, G Winkel, C Koordinate, M Maße löschen, V Teile verschieben, X Schnittebene, B Schnittbox, H ausblenden, I isolieren, Entf löschen, Strg+Z rückgängig, T alles zeigen, F einpassen, O orthogonal, E Kanten, R Röntgen, Esc abbrechen",
+  "D distance, G angle, C coordonnée, M effacer les mesures, V déplacer des pièces, X plan de coupe, B boîte de coupe, H masquer, I isoler, Suppr supprimer, Ctrl+Z annuler, T tout afficher, F cadrer, O orthogonale, E arêtes, R rayons X, Échap interrompre"
+ ],
+ "Visual": [
+  "Vista",
+  "Style",
+  "Estilo",
+  "Stil",
+  "Style"
+ ],
+ "Sombreado, arestas ou raio-X (E, R)": [
+  "Ombreggiato, spigoli o raggi X (E, R)",
+  "Shaded, edges or X-ray (E, R)",
+  "Sombreado, aristas o rayos X (E, R)",
+  "Schattiert, Kanten oder Röntgen (E, R)",
+  "Ombré, arêtes ou rayons X (E, R)"
+ ],
+ "Sombreado": [
+  "Ombreggiato",
+  "Shaded",
+  "Sombreado",
+  "Schattiert",
+  "Ombré"
+ ],
+ "Sombreado com arestas": [
+  "Ombreggiato con spigoli",
+  "Shaded with edges",
+  "Sombreado con aristas",
+  "Schattiert mit Kanten",
+  "Ombré avec arêtes"
+ ],
+ "Arestas visíveis": [
+  "Spigoli visibili",
+  "Visible edges",
+  "Aristas visibles",
+  "Sichtbare Kanten",
+  "Arêtes visibles"
+ ],
+ "Arestas visíveis e ocultas": [
+  "Spigoli visibili e nascosti",
+  "Visible and hidden edges",
+  "Aristas visibles y ocultas",
+  "Sichtbare und verdeckte Kanten",
+  "Arêtes visibles et cachées"
+ ],
+ "calculando as arestas": [
+  "calcolo degli spigoli",
+  "computing edges",
+  "calculando las aristas",
+  "Kanten werden berechnet",
+  "calcul des arêtes"
+ ],
+ "na fila": [
+  "in coda",
+  "queued",
+  "en cola",
+  "in der Warteschlange",
+  "en attente"
+ ],
+ "leitura cancelada.": [
+  "lettura annullata.",
+  "reading cancelled.",
+  "lectura cancelada.",
+  "Lesen abgebrochen.",
+  "lecture annulée."
+ ],
+ "Somente o que está visível": [
+  "Solo ciò che è visibile",
+  "Only what is visible",
+  "Solo lo que está visible",
+  "Nur Sichtbares",
+  "Seulement ce qui est visible"
+ ],
+ "Elementos ocultos não saem; os cortados saem inteiros. ": [
+  "Gli elementi nascosti non vengono esportati; quelli tagliati escono interi. ",
+  "Hidden elements are left out; cut elements are exported whole. ",
+  "Los elementos ocultos no se exportan; los cortados salen enteros. ",
+  "Ausgeblendete Elemente werden nicht exportiert; geschnittene Elemente bleiben vollständig. ",
+  "Les éléments masqués ne sont pas exportés ; ceux qui sont coupés sortent entiers. "
+ ],
+ "Clique nas peças no modelo (Ctrl para somar) ou escolha na Árvore. Para mover um modelo inteiro, clique no nome dele em Modelos. Depois arraste as setas.": [
+  "Fai clic sui pezzi nel modello (Ctrl per aggiungere) o sceglili nella Struttura. Per spostare un modello intero, fai clic sul suo nome in Modelli. Poi trascina le frecce.",
+  "Click parts in the model (Ctrl to add) or pick them in the Tree. To move a whole model, click its name under Models. Then drag the arrows.",
+  "Haga clic en las piezas del modelo (Ctrl para sumar) o elíjalas en el Árbol. Para mover un modelo entero, haga clic en su nombre en Modelos. Después arrastre las flechas.",
+  "Klicken Sie auf Teile im Modell (Strg zum Hinzufügen) oder wählen Sie sie in der Struktur. Um ein ganzes Modell zu verschieben, klicken Sie unter Modelle auf seinen Namen. Ziehen Sie dann die Pfeile.",
+  "Cliquez sur les pièces du modèle (Ctrl pour ajouter) ou choisissez-les dans l'Arborescence. Pour déplacer un modèle entier, cliquez sur son nom dans Modèles. Faites ensuite glisser les flèches."
+ ],
+ "Clique para selecionar o modelo inteiro": [
+  "Fai clic per selezionare l'intero modello",
+  "Click to select the whole model",
+  "Haga clic para seleccionar el modelo entero",
+  "Klicken, um das ganze Modell auszuwählen",
+  "Cliquez pour sélectionner le modèle entier"
+ ],
+ "Deslocar a vista": [
+  "Spostare la vista",
+  "Pan",
+  "Desplazar la vista",
+  "Ansicht verschieben",
+  "Déplacer la vue"
+ ],
+ "Mover ou girar o modelo inteiro com as setas": [
+  "Sposta o ruota l'intero modello con le frecce",
+  "Move or rotate the whole model with the arrows",
+  "Mover o girar el modelo entero con las flechas",
+  "Ganzes Modell mit den Pfeilen verschieben oder drehen",
+  "Déplacer ou tourner le modèle entier avec les flèches"
+ ],
+ "Novas versões e avisos de erro:": [
+  "Nuove versioni e segnalazione errori:",
+  "New versions and bug reports:",
+  "Nuevas versiones y avisos de errores:",
+  "Neue Versionen und Fehlermeldungen:",
+  "Nouvelles versions et signalement d'erreurs :"
+ ]
+}

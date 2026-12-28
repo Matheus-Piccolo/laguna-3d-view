@@ -1,0 +1,98 @@
+// Abre arquivos do Navisworks (.nwd e .nwc): geometria, cores, árvore, propriedades e vistas salvas
+import { unzlibSync } from 'fflate';
+import { readNwc, Bad } from './nwc.js';
+import { MAX_VERTS, toLin, newChunk, finish } from './malha.js';
+
+const post = (m, t) => self.postMessage(m, t || []);
+let nodes = [], unit = 1, boxes = new Map();
+const native = async b => new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer());
+const inflate = (b, loose) => (loose || b.length < 20000 ? unzlibSync(b) : native(b));
+const uname = { 1: 'm', .001: 'mm', .01: 'cm', .3048: 'ft', .0254: 'in' };
+
+function lift(P, u) { // pose do fragmento como matriz 3x4 já em metros
+  if (P.m) return { m: [P.m[0], P.m[3], P.m[6], P.m[1], P.m[4], P.m[7], P.m[2], P.m[5], P.m[8]].map(k => k * u), t: P.t.map(k => k * u) };
+  const [x, y, z, w] = P.q || [0, 0, 0, 1], s = (P.s ?? 1) * u;
+  return { m: [1 - 2 * (y * y + z * z), 2 * (x * y - w * z), 2 * (x * z + w * y), 2 * (x * y + w * z), 1 - 2 * (x * x + z * z), 2 * (y * z - w * x), 2 * (x * z - w * y), 2 * (y * z + w * x), 1 - 2 * (x * x + y * y)].map(k => k * s), t: P.t.map(k => k * u) };
+}
+async function load(d) {
+  post({ t: 'progress', p: .03, stage: 'lendo o arquivo do Navisworks' });
+  let r; try { r = await readNwc(d.bytes, inflate, p => post({ t: 'progress', p: .03 + .82 * p, stage: 'lendo o arquivo do Navisworks' })); } catch (e) { if (e instanceof Bad || /unzlib|zlib|invalid|Decompress|corrupt/i.test(String(e))) { console.error(e); throw new Error('não reconheci a estrutura deste arquivo do Navisworks. Ele pode ter senha ou ser de uma versão antiga.'); } throw e; }
+  d.bytes = null; if (r.empty) throw new Error('o arquivo não tem geometria 3D para mostrar.');
+  unit = d.unit || r.unit || 1; const known = !!(d.unit || r.unit);
+  /* árvore: cada peça selecionável é o elemento do projeto, ou a folha quando não há elemento */
+  const list = [null], hid0 = new Set(r.hidden), own = new Map(), els = {}, tree = { id: 0, c: [] };
+  const walk = (n, up) => { const k = { id: list.length, n, up, kids: [] }; list.push(k); for (const c of n.kids || []) k.kids.push(walk(c, k)); return k; };
+  const tops = (r.top || []).map(n => walk(n, null)); nodes = list;
+  const leafOf = new Map(); // folha -> peça
+  const used = new Set(); for (const f of r.frags) if (r.recs[f.rec]?.idx?.length) used.add(f.seq);
+  const loose = (k, o) => { let c = 0; for (const q of k.kids) if (!q.n.x) c += q.kids.length ? loose(q, o) : used.has(q.id) ? 1 : 0; return c; };
+  const assign = (k, e) => { if (k.n.x && (!k.kids.length || loose(k) <= 60)) e = k; else if (k.n.x) e = null; if (!k.kids.length) { if (used.has(k.id)) leafOf.set(k.id, e || k); } for (const c of k.kids) assign(c, e); }; tops.forEach(k => assign(k, null));
+  const label = k => { for (let q = k; q; q = q.up) if (q.n.name) return q.n.name; return k.n.type; };
+  const fileOf = k => { let last = ''; for (let q = k; q; q = q.up) if (q.n.c === 32) return q.n.name || last; else last = q.n.name; return last; };
+  const layerOf = k => { for (let q = k; q; q = q.up) if (/layer/i.test(q.n.cls) && q.n.name) return q.n.name; return ''; };
+  /* malhas */
+  const first = r.frags.find(f => r.recs[f.rec]?.idx?.length); if (!first) throw new Error('o arquivo não tem geometria 3D para mostrar.');
+  const p0 = lift(first.pose, unit), q0 = r.recs[first.rec].pos, origin = [0, 1, 2].map(j => Math.round(p0.m[j * 3] * q0[0] + p0.m[j * 3 + 1] * q0[1] + p0.m[j * 3 + 2] * q0[2] + p0.t[j]) || 0);
+  const by = new Map(); let skipped = 0; for (const f of r.frags) { const g = r.recs[f.rec]; if (!g || g.skip || !g.idx.length) { skipped += g?.skip ? 1 : 0; continue; } const k = leafOf.get(f.seq), id = k ? k.id : f.seq + 1e8; by.has(id) ? by.get(id).push(f) : by.set(id, [f]); }
+  const open = [newChunk(false), newChunk(true)], names = {}; let tris = 0, done = 0;
+  for (const [e, fs] of by) {
+    const box = [1 / 0, 1 / 0, 1 / 0, -1 / 0, -1 / 0, -1 / 0], runs = new Map();
+    for (const f of fs) {
+      const g = r.recs[f.rec], nv = g.pos.length / 3, ni = g.idx.length, a = f.look[3], tr = a < .99 ? 1 : 0; let c = open[tr];
+      if (c.pos.n && c.pos.n / 3 + nv > MAX_VERTS) { for (const [q, s] of runs) if (q === c) { c.items.push(e, s, c.idx.n - s); runs.delete(q); } finish(c, post); c = open[tr] = newChunk(!!tr); }
+      if (!runs.has(c)) runs.set(c, c.idx.n);
+      const base = c.pos.n / 3; c.pos.need(nv * 3); c.nrm.need(nv * 4); c.col.need(nv * 4); c.idx.need(ni); const { m, t } = lift(f.pose, unit), T = t.map((x, j) => x - origin[j]);
+      const col = f.look.slice(0, 3).map(x => toLin(Math.min(1, Math.max(0, x))) * 255), al = Math.max(60, a * 255), flip = m[0] * (m[4] * m[8] - m[5] * m[7]) - m[1] * (m[3] * m[8] - m[5] * m[6]) + m[2] * (m[3] * m[7] - m[4] * m[6]) < 0;
+      let p = c.pos.n, n = c.nrm.n; const P = g.pos, N = g.nrm;
+      for (let i = 0; i < nv * 3; i += 3) {
+        const x = P[i], y = P[i + 1], z = P[i + 2]; let nx = 0, ny = 0, nz = 1, l = 1; if (N) { nx = m[0] * N[i] + m[1] * N[i + 1] + m[2] * N[i + 2]; ny = m[3] * N[i] + m[4] * N[i + 1] + m[5] * N[i + 2]; nz = m[6] * N[i] + m[7] * N[i + 1] + m[8] * N[i + 2]; l = Math.hypot(nx, ny, nz) || 1; }
+        for (let j = 0; j < 3; j++) { const w = m[j * 3] * x + m[j * 3 + 1] * y + m[j * 3 + 2] * z + T[j]; c.pos.a[p++] = w; if (w < box[j]) box[j] = w; if (w > box[j + 3]) box[j + 3] = w; c.col.a[n + j] = col[j]; }
+        c.nrm.a[n] = nx / l * 127; c.nrm.a[n + 1] = ny / l * 127; c.nrm.a[n + 2] = nz / l * 127; c.nrm.a[n + 3] = 0; c.col.a[n + 3] = al; n += 4;
+      }
+      const s = c.idx.n; for (let i = 0; i < ni; i += 3) { c.idx.a[s + i] = base + g.idx[i]; c.idx.a[s + i + 1] = base + g.idx[i + (flip ? 2 : 1)]; c.idx.a[s + i + 2] = base + g.idx[i + (flip ? 1 : 2)]; }
+      c.pos.n = p; c.nrm.n = c.col.n = n; c.idx.n = s + ni; tris += ni / 3;
+    }
+    for (const [c, s] of runs) c.items.push(e, s, c.idx.n - s); boxes.set(e, box);
+    if (++done % 2000 === 0) post({ t: 'progress', p: .85 + .1 * done / by.size, stage: 'montando a geometria' });
+  }
+  r.recs = null; open.forEach(c => c.pos.n && finish(c, post));
+  /* árvore para a tela: só ramos com geometria, peças viram folhas */
+  const hidden = []; const show = (k, h) => {
+    h = h || k.n.hid || hid0.has(k.id); if (by.has(k.id)) { els[k.id] = [k.n.type || 'Item', label(k), '', layerOf(k) || fileOf(k)]; names[k.id] = label(k); if (h) hidden.push(k.id); return { id: k.id, c: k.kids.map(c => show(c, h)).filter(Boolean) }; }
+    const c = k.kids.map(q => show(q, h)).filter(Boolean); if (!c.length) return null; els[k.id] = [k.n.type || 'Item', k.n.name || k.n.type, '', '']; return { id: k.id, c };
+  };
+  for (const k of tops) { const q = show(k, false); if (q) tree.c.push(q); }
+  for (const id of by.keys()) if (id >= 1e8) { els[id] = ['Item', `Item ${id - 1e8}`, '', '']; tree.c.push({ id, c: [] }); }
+  const views = r.views.map(w => ({ name: w.name, p: w.pos.map(x => x * unit), q: w.q, ortho: w.ortho, h: (w.focal > 0 ? w.focal * unit : 20) }));
+  post({ t: 'done', origin, tris, count: by.size, tree, els, unit: 1, map: null, schema: d.kind, names, hidden, views, badParts: r.bad, noTree: !!r.treeError || !r.top, unitKnown: known, srcUnit: uname[unit] || null, skipped });
+  if (r.treeError || r.bad) console.warn('Navisworks', r.version, r.treeError, r.bad, r.why, r.entries);
+}
+
+/* ---------- propriedades ---------- */
+const n = (x, d, loc) => x.toLocaleString(loc, { maximumFractionDigits: d, useGrouping: loc !== 'en-US' });
+function val([, t, v], loc, yn) {
+  if (v === null || v === undefined) return '';
+  switch (t) {
+    case 1: return n(v, 6, loc); case 3: return yn ? yn[v ? 0 : 1] : String(!!v); case 5: { const d = new Date(v * 1000); return isNaN(d) ? String(v) : d.toLocaleString(loc, { timeZone: 'UTC' }); }
+    case 6: return yn ? { m: v * unit } : n(v * unit, 6, loc) + ' m'; case 7: return n(v * 180 / Math.PI, 4, loc) + '°'; case 10: return n(v * unit ** 2, 4, loc) + ' m²'; case 11: return n(v * unit ** 3, 6, loc) + ' m³';
+    case 12: case 13: return v.map(x => n(x, 4, loc)).join('; ');
+  }
+  return String(v);
+}
+// Tudo que vale para a peça: o que é dela, o das partes e o dos níveis acima
+function tabsOf(id) {
+  const k = nodes[id]; if (!k) return []; const out = [], seen = new Set(), add = (q, from) => { for (const t of q.n.tabs || []) if (t.p?.length && !seen.has(t)) { seen.add(t); out.push({ t, from }); } };
+  add(k, ''); let one = k; while (one.kids.length === 1) { one = one.kids[0]; add(one, ''); } for (let q = k.up; q; q = q.up) add(q, q.n.name || q.n.type); return out;
+}
+function props(d) {
+  const k = nodes[d.id], box = boxes.get(d.id), out = [], rows = [['Nome', d.name || k?.n.name || '']]; if (k) rows.unshift(['Classe', k.n.type || k.n.cls]);
+  if (k) { const path = []; for (let q = k.up; q; q = q.up) path.unshift(q.n.name || q.n.type); if (path.length) rows.push(['Local na árvore', path.join(' › ')]); } out.push({ sys: true, name: 'Identificação', rows });
+  if (box) out.push({ sys: true, name: 'Dimensões gerais', rows: ['X', 'Y', 'Z'].map((a, j) => [`Em ${a}`, { m: box[j + 3] - box[j] }]) });
+  for (const { t, from } of tabsOf(d.id)) out.push({ name: t.n + (from ? ` (${from})` : ''), rows: t.p.map(p => [p[0], val(p, d.loc, d.yn)]) }); return out;
+}
+self.onmessage = async ({ data: d }) => {
+  try {
+    if (d.t === 'load') await load(d); else if (d.t === 'props') post({ t: 'props', req: d.req, data: props(d) });
+    else if (d.t === 'table') post({ t: 'props', req: d.req, data: Object.fromEntries(d.ids.map(i => [i, props({ id: i, name: d.names[i], loc: 'en-US', yn: d.yn })])) });
+  } catch (e) { post({ t: 'error', req: d.req, msg: String((e && e.message) || e) }); }
+};
