@@ -1,0 +1,55 @@
+{
+  "name": "laguna-3d-view",
+  "version": "0.7.0",
+  "description": "Laguna 3D View: visualizador de modelos IFC, STEP, DWG e Navisworks",
+  "license": "MIT",
+  "repository": "github:Matheus-Piccolo/laguna-3d-view",
+  "main": "main.js",
+  "scripts": {
+    "construir": "node construir.mjs",
+    "start": "node construir.mjs && electron .",
+    "instalador": "node construir.mjs && electron-builder --win dir --x64 && makensis -DVERSAO=$npm_package_version instalador.nsi"
+  },
+  "author": "Matheus Gonçalves Piccolo",
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "fflate": "^0.8.4",
+    "occt-import-js": "^0.0.23",
+    "playwright": "^1.66.1",
+    "three": "^0.188.0",
+    "three-mesh-bvh": "^0.10.1",
+    "web-ifc": "^0.0.81"
+  },
+  "private": true,
+  "build": {
+    "appId": "br.laguna3dview",
+    "productName": "Laguna 3D View",
+    "electronLanguages": [
+      "pt-BR",
+      "en-US",
+      "it",
+      "es",
+      "de",
+      "fr"
+    ],
+    "files": [
+      "main.js",
+      "preload.js",
+      "ui/**",
+      "build/icon.png",
+      "LICENCAS.txt",
+      "package.json",
+      "src/idiomas.json"
+    ],
+    "directories": {
+      "output": "saida"
+    },
+    "win": {
+      "icon": "build/icon.ico",
+      "target": "dir"
+    },
+    "publish": null
+  }
+}
