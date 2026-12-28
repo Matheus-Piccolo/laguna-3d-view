@@ -1,0 +1,431 @@
+diff --strip-trailing-cr -ru original/src/io/dwg/dwg_document_builder.rs acadrust/src/io/dwg/dwg_document_builder.rs
+--- original/src/io/dwg/dwg_document_builder.rs	2006-07-23 22:21:28.000000000 -0300
++++ acadrust/src/io/dwg/dwg_document_builder.rs	2026-12-28 12:02:52.629136014 -0300
+@@ -909,6 +909,7 @@
+ 
+ /// Builds a `CadDocument` from parsed DWG object data.
+ pub struct DwgDocumentBuilder {
++    skip_flat: bool,
+     obj_reader: DwgObjectReader,
+     /// Whether to use failsafe mode (report skipped records via notifications).
+     failsafe: bool,
+@@ -946,6 +947,7 @@
+     /// Create a new builder wrapping the object reader.
+     pub fn new(obj_reader: DwgObjectReader) -> Self {
+         Self {
++            skip_flat: false,
+             obj_reader,
+             failsafe: false,
+             skip_roundtrip_data: false,
+@@ -1264,6 +1266,10 @@
+         let mut unused_records = 0usize;
+         for result in catalog_results {
+             match result {
++                Ok((_, _, _, type_code)) if self.skip_flat && is_flat_type(type_code) => {
++                    // Visualizador IFC: 2D records are never decoded for a solids-only read
++                    unused_records += 1;
++                }
+                 Ok((handle, _, raw_type_code, type_code)) if is_unused_type(type_code) => {
+                     unused_records += 1;
+                     if unused_records == 1 {
+@@ -8733,6 +8739,11 @@
+     /// The DWG binary uses class numbers (≥500) for non-fixed object types.
+     /// This builds a translation table so the builder can match them against
+     /// the internal OBJ_* constants.
++    /// Visualizador IFC: leave text, curves and other 2D records undecoded.
++    pub fn set_skip_flat(&mut self, on: bool) {
++        self.skip_flat = on;
++    }
++
+     fn build_class_type_map(document: &CadDocument) -> HashMap<i16, i16> {
+         let mut map = HashMap::new();
+         for class in document.classes.iter() {
+@@ -10113,3 +10124,8 @@
+         assert_eq!(insertion, stored);
+     }
+ }
++
++/// Visualizador IFC: entities that carry no 3D faces.
++fn is_flat_type(t: i16) -> bool {
++    matches!(t, 1 | 3 | 10 | 11 | 15..=27 | 31 | 32 | 34..=36 | 40 | 41 | 44..=47 | 77 | 78)
++}
+diff --strip-trailing-cr -ru original/src/io/dwg/dwg_reader.rs acadrust/src/io/dwg/dwg_reader.rs
+--- original/src/io/dwg/dwg_reader.rs	2006-07-23 22:21:28.000000000 -0300
++++ acadrust/src/io/dwg/dwg_reader.rs	2026-12-28 11:44:30.217961674 -0300
+@@ -374,6 +374,9 @@
+     /// byte for byte.
+     #[cfg_attr(feature = "serde", serde(default))]
+     pub skip_roundtrip_data: bool,
++    /// Visualizador IFC: ignore text, curves and other 2D records. Default `false`.
++    #[cfg_attr(feature = "serde", serde(default))]
++    pub solids_only: bool,
+ }
+ 
+ impl Default for DwgReadOptions {
+@@ -387,6 +390,7 @@
+             password: None,
+             defer_solid_reference_point: false,
+             skip_roundtrip_data: false,
++            solids_only: false,
+         }
+     }
+ }
+@@ -1784,6 +1788,7 @@
+                         let mut builder = crate::io::dwg::dwg_document_builder::DwgDocumentBuilder::new(obj_reader);
+                         builder.set_failsafe(failsafe);
+                         builder.set_skip_roundtrip_data(self.options.skip_roundtrip_data);
++                        builder.set_skip_flat(self.options.solids_only);
+                         if let Some(progress) = &self.progress {
+                             builder.set_progress_callback(std::sync::Arc::clone(progress));
+                         }
+diff --strip-trailing-cr -ru original/src/render/tess.rs acadrust/src/render/tess.rs
+--- original/src/render/tess.rs	2006-07-23 22:21:28.000000000 -0300
++++ acadrust/src/render/tess.rs	2026-12-28 12:51:49.376255510 -0300
+@@ -189,7 +189,21 @@
+         let Some(edge) = crate::entities::acis::SatEdge::from_record(record) else {
+             continue;
+         };
+-        let sampled: Vec<Vector3> = sample_edge(document, &edge, tolerance)
++        let mut raw = sample_edge(document, &edge, tolerance);
++        // Visualizador IFC: the vertices are exact; pull the curve ends onto them so
++        // neighbouring edges of the loop meet
++        if raw.len() >= 2 {
++            let span: f64 = raw.windows(2).map(|w| (w[1] - w[0]).length()).sum();
++            let last = raw.len() - 1;
++            for (slot, vertex) in [(0, edge.start_vertex()), (last, edge.end_vertex())] {
++                if let Some(point) = vertex_point(document, vertex) {
++                    if (raw[slot] - point).length() < span * 0.2 {
++                        raw[slot] = point;
++                    }
++                }
++            }
++        }
++        let sampled: Vec<Vector3> = raw
+             .into_iter()
+             .map(|point| place.point(point))
+             .collect();
+@@ -607,8 +621,10 @@
+         facet_cone(&cone, &loops, sense, place, tolerance, tess);
+         return;
+     }
++    // Visualizador IFC: a whole sphere or torus may still carry a loop that is only a vertex
++    let untrimmed = loops.iter().all(|ring| ring.iter().all(|p| (*p - ring[0]).length() < 1e-6));
+     if let Some(sphere) = SatSphereSurface::from_record(surface) {
+-        if loops.is_empty() {
++        if untrimmed {
+             facet_sphere(&sphere, sense, place, tolerance, tess);
+         } else {
+             facet_trimmed_sphere(&sphere, &loops, sense, place, tolerance, tess);
+@@ -616,7 +632,7 @@
+         return;
+     }
+     if let Some(torus) = SatTorusSurface::from_record(surface) {
+-        if loops.is_empty() {
++        if untrimmed {
+             facet_torus(&torus, sense, place, tolerance, tess);
+         } else {
+             facet_trimmed_torus(&torus, &loops, sense, place, tolerance, tess);
+@@ -628,18 +644,30 @@
+             .bspline(document)
+             .or_else(|| spline.offset_in(document).map(|(patch, _)| patch))
+         {
+-            if let Some((parameters, boundaries)) = spline_face_parameters(document, face, edges) {
+-                facet_trimmed_spline(
+-                    &patch,
+-                    &parameters,
+-                    &boundaries,
+-                    sense,
+-                    place,
+-                    tolerance,
+-                    tess,
+-                );
+-            } else {
++            // Visualizador IFC: use stored p-curves only when they agree with the 3D
++            // boundary; otherwise project the boundary on the patch. Drawing the
++            // untrimmed patch would spread far outside the part.
++            let start = tess.triangles.len();
++            let trim = spline_face_parameters(document, face, edges)
++                .filter(|(uv, rings)| trim_fits(&patch, uv, rings, place, tolerance))
++                .or_else(|| project_trim(&patch, &loops, place, tolerance));
++            if let Some((parameters, boundaries)) = trim {
++                facet_trimmed_spline(&patch, &parameters, &boundaries, sense, place, tolerance, tess);
++                if within_boundary(&tess.triangles[start..], &loops) {
++                    return;
++                }
++                tess.triangles.truncate(start);
++                tess.normals.truncate(start);
++            } else if untrimmed {
+                 facet_spline(&patch, sense, place, tolerance, tess);
++                return;
++            }
++            facet_procedural(
++                document, face, &loops, edges, spline.revolution_in(document), place, tolerance, tess,
++            );
++            if !within_boundary(&tess.triangles[start..], &loops) {
++                tess.triangles.truncate(start);
++                tess.normals.truncate(start);
+             }
+         } else {
+             // Procedural splines that save no fitted net (rolling-ball blends,
+@@ -1507,7 +1535,7 @@
+     orient_uv_ccw(&parameters, &mut uv_triangles);
+     delaunay_flip_interior(&parameters, &mut uv_triangles, &boundary_edges);
+     let tolerance = tolerance.abs().max(1e-6);
+-    let max_vertices = 16_384;
++    let max_vertices = 6_000;
+ 
+     // Split only interior edges, sharing every inserted midpoint between the
+     // incident triangles so the refined mesh remains conforming.
+@@ -1538,7 +1566,7 @@
+                 } else {
+                     (va.dot(&vb) / denom).clamp(-1.0, 1.0).acos()
+                 };
+-                if !boundary_edges.contains(&key) && (error > tolerance || (error > 1e-4 && turn > 0.25)) {
++                if !boundary_edges.contains(&key) && (error > tolerance || (error > tolerance * 0.1 && turn > 0.4)) {
+                     split_edges.insert(key);
+                 }
+                 let length_squared = (u1 - u0).powi(2) + (h1 - h0).powi(2);
+@@ -1652,8 +1680,10 @@
+ 
+     let max_flips = triangles.len() * 16;
+     let mut flips = 0usize;
+-    loop {
+-        let mut by_edge: HashMap<(usize, usize), Vec<usize>> = HashMap::new();
++    // Visualizador IFC: a few sweeps are enough for display; unbounded ones took minutes
++    for _ in 0..6 {
++        let mut by_edge: HashMap<(usize, usize), Vec<usize>, std::hash::BuildHasherDefault<EdgeHasher>> =
++            HashMap::with_capacity_and_hasher(triangles.len() * 2, Default::default());
+         for (ti, tri) in triangles.iter().enumerate() {
+             for s in 0..3 {
+                 by_edge
+@@ -3582,7 +3612,13 @@
+     (t0, t1): (f64, f64),
+     at: impl Fn(f64) -> Option<Vector3>,
+ ) -> (f64, f64) {
+-    if edge.sense() != Sense::Reversed {
++    // Visualizador IFC: a `reversed` intcurve runs against its stored spline, so the
++    // edge range is negated even on a forward edge.
++    let curve_reversed = document
++        .resolve(edge.curve())
++        .and_then(SatIntCurve::from_record)
++        .is_some_and(|curve| curve.sense() == Sense::Reversed);
++    if edge.sense() != Sense::Reversed && !curve_reversed {
+         return (t0, t1);
+     }
+     let negated = (-t0, -t1);
+@@ -3600,7 +3636,8 @@
+         any.then_some(total)
+     };
+     match (miss((t0, t1)), miss(negated)) {
+-        (Some(stored), Some(flipped)) if stored < flipped => (t0, t1),
++        (Some(stored), Some(flipped)) if stored < flipped - 1e-9 => (t0, t1),
++        (Some(stored), Some(flipped)) if (stored - flipped).abs() <= 1e-9 && (edge.sense() == Sense::Reversed) == curve_reversed => (t0, t1),
+         _ => negated,
+     }
+ }
+@@ -3717,7 +3754,7 @@
+     if let Some(ellipse) = SatEllipseCurve::from_record(curve) {
+         if let Some(sweep) = ellipse_edge_sweep(document, edge) {
+             if sweep.abs() >= TAU - 1e-8 {
+-                return sample_parameter_with_turn(t0, t0 + sweep, tolerance, 0.08, |parameter| {
++                return sample_parameter_with_turn(t0, t0 + sweep, tolerance, 0.13, |parameter| {
+                     ellipse_point(&ellipse, parameter)
+                 });
+             }
+@@ -3737,8 +3774,8 @@
+                 return sample_parameter_with_turn(
+                     t0,
+                     t1,
+-                    tolerance.min(0.05),
+-                    0.08,
++                    if tolerance > 0.05 { tolerance * 0.5 } else { tolerance },
++                    0.15,
+                     |parameter| {
+                         de_boor(
+                             degree,
+@@ -4070,7 +4107,7 @@
+             (a.dot(&b) / denom).clamp(-1.0, 1.0).acos()
+         }
+     };
+-    if sagitta > tolerance || turn > max_turn {
++    if sagitta > tolerance || (turn > max_turn && (sagitta > tolerance * 0.1 || turn > 0.8)) {
+         subdivide(
+             start,
+             middle_parameter,
+@@ -4094,32 +4131,30 @@
+ }
+ 
+ fn eval_spline(patch: &SatBSplineSurface, u: f64, v: f64) -> Vector3 {
++    // Visualizador IFC: only the rows the v span uses are evaluated, on borrowed controls
+     let columns = patch.control_count_u.max(1);
+     let rows = patch.control_count_v.max(1);
+-    let mut curve = Vec::with_capacity(rows);
+-    for row in 0..rows {
+-        let controls: Vec<[f64; 4]> = (0..columns)
+-            .map(|column| {
+-                patch
+-                    .control_points
+-                    .get(row * columns + column)
+-                    .copied()
+-                    .unwrap_or([0.0, 0.0, 0.0, 1.0])
+-            })
+-            .collect();
+-        curve.push(de_boor_homogeneous(
+-            patch.degree_u,
+-            &patch.u_knots,
+-            &controls,
+-            u,
+-        ));
++    let degree = patch.degree_v.min(rows - 1);
++    let span = spline_span(degree, &patch.v_knots, rows, v);
++    let mut curve = vec![[0.0, 0.0, 0.0, 1.0]; rows];
++    for row in (span - degree)..=span.min(rows - 1) {
++        let start = row * columns;
++        if let Some(controls) = patch.control_points.get(start..start + columns) {
++            curve[row] = de_boor_homogeneous(patch.degree_u, &patch.u_knots, controls, u);
++        }
++    }
++    cartesian(de_boor_homogeneous(patch.degree_v, &patch.v_knots, &curve, v))
++}
++
++fn spline_span(degree: usize, knots: &[f64], count: usize, parameter: f64) -> usize {
++    let a = knots.get(degree).copied().unwrap_or(0.0);
++    let b = knots.get(knots.len().saturating_sub(degree + 1)).copied().unwrap_or(a);
++    let parameter = parameter.clamp(a.min(b), a.max(b));
++    let mut span = degree;
++    while span + 1 < knots.len() && knots[span + 1] <= parameter && span + 1 < count {
++        span += 1;
+     }
+-    cartesian(de_boor_homogeneous(
+-        patch.degree_v,
+-        &patch.v_knots,
+-        &curve,
+-        v,
+-    ))
++    span.min(count - 1).max(degree)
+ }
+ 
+ fn de_boor(degree: usize, knots: &[f64], control: &[[f64; 4]], parameter: f64) -> Vector3 {
+@@ -6414,4 +6449,120 @@
+             "the trimmed band lost surface: triangulated {area:.1} mm2 of the full band {full_band:.1} mm2"
+         );
+     }
+-}
+\ No newline at end of file
++}
++// ---- Visualizador IFC: trims for spline faces without usable p-curves ----
++
++fn bounds_of<'a>(points: impl Iterator<Item = &'a Vector3>) -> Option<(Vector3, Vector3)> {
++    points.fold(None, |b, p| {
++        Some(match b {
++            None => (*p, *p),
++            Some((l, h)) => (
++                Vector3::new(l.x.min(p.x), l.y.min(p.y), l.z.min(p.z)),
++                Vector3::new(h.x.max(p.x), h.y.max(p.y), h.z.max(p.z)),
++            ),
++        })
++    })
++}
++
++/// The mesh may bulge past its boundary, but not by more than the boundary's own size.
++fn within_boundary(triangles: &[Vector3], loops: &[Vec<Vector3>]) -> bool {
++    let (Some((tl, th)), Some((l, h))) = (bounds_of(triangles.iter()), bounds_of(loops.iter().flatten())) else {
++        return false;
++    };
++    let slack = (h - l).length() * 0.6 + 1e-6;
++    tl.x >= l.x - slack && tl.y >= l.y - slack && tl.z >= l.z - slack
++        && th.x <= h.x + slack && th.y <= h.y + slack && th.z <= h.z + slack
++}
++
++fn patch_domain(patch: &SatBSplineSurface) -> (f64, f64, f64, f64) {
++    (
++        knot_start(&patch.u_knots, patch.degree_u), knot_end(&patch.u_knots, patch.degree_u),
++        knot_start(&patch.v_knots, patch.degree_v), knot_end(&patch.v_knots, patch.degree_v),
++    )
++}
++
++fn trim_limit(rings: &[Vec<Vector3>], tolerance: f64) -> f64 {
++    let size = bounds_of(rings.iter().flatten()).map_or(0.0, |(l, h)| (h - l).length());
++    (tolerance * 2.0).max(size * 0.02)
++}
++
++fn trim_fits(patch: &SatBSplineSurface, uv: &[Vec<(f64, f64)>], rings: &[Vec<Vector3>], place: &Placement, tolerance: f64) -> bool {
++    let (u0, u1, v0, v1) = patch_domain(patch);
++    let (eu, ev) = ((u1 - u0) * 1e-6 + 1e-7, (v1 - v0) * 1e-6 + 1e-7);
++    let limit = trim_limit(rings, tolerance);
++    uv.len() == rings.len() && uv.iter().zip(rings).all(|(uv, ring)| {
++        let step = (uv.len() / 12).max(1);
++        uv.len() >= 3 && uv.iter().all(|&(u, v)| u >= u0 - eu && u <= u1 + eu && v >= v0 - ev && v <= v1 + ev)
++            && uv.iter().zip(ring).step_by(step).all(|(&(u, v), p)| (place.point(eval_spline(patch, u, v)) - *p).length() <= limit)
++    })
++}
++
++fn project_trim(patch: &SatBSplineSurface, loops: &[Vec<Vector3>], place: &Placement, tolerance: f64) -> Option<(Vec<Vec<(f64, f64)>>, Vec<Vec<Vector3>>)> {
++    let (u0, u1, v0, v1) = patch_domain(patch);
++    if !(u1 > u0 && v1 > v0) { return None; }
++    let at = |u: f64, v: f64| place.point(eval_spline(patch, u, v));
++    let nu = (patch.control_count_u * 2).clamp(8, 28); let nv = (patch.control_count_v * 2).clamp(8, 28);
++    let grid: Vec<(f64, f64, Vector3)> = (0..=nu).flat_map(|i| (0..=nv).map(move |j| (i, j)))
++        .map(|(i, j)| { let (u, v) = (u0 + (u1 - u0) * i as f64 / nu as f64, v0 + (v1 - v0) * j as f64 / nv as f64); (u, v, at(u, v)) }).collect();
++    let limit = trim_limit(loops, tolerance);
++    let (hu, hv) = ((u1 - u0) * 1e-5, (v1 - v0) * 1e-5);
++    let refine = |p: Vector3, mut u: f64, mut v: f64| {
++        let mut best = (at(u, v) - p).length();
++        for _ in 0..12 {
++            let o = at(u, v); let (ub, vb) = (if u + hu > u1 { -hu } else { hu }, if v + hv > v1 { -hv } else { hv });
++            let du = (at(u + ub, v) - o) / ub; let dv = (at(u, v + vb) - o) / vb; let r = p - o;
++            let (a, b, c, d, e) = (du.dot(&du), du.dot(&dv), dv.dot(&dv), du.dot(&r), dv.dot(&r));
++            let det = a * c - b * b; if det.abs() < 1e-18 * (a * c).max(1e-30) { break }
++            let (mut su, mut sv) = ((d * c - e * b) / det, (a * e - b * d) / det); let mut ok = false;
++            for _ in 0..5 {
++                let (x, y) = ((u + su).clamp(u0, u1), (v + sv).clamp(v0, v1)); let l = (at(x, y) - p).length();
++                if l < best { ok = (best - l) > best * 1e-6; best = l; u = x; v = y; break }
++                su *= 0.5; sv *= 0.5;
++            }
++            if !ok || best < 1e-7 { break }
++        }
++        (u, v, best)
++    };
++    let mut params = Vec::new(); let mut bounds = Vec::new();
++    for ring in loops.iter().filter(|r| r.len() >= 3) {
++        let mut uv: Vec<(f64, f64)> = Vec::with_capacity(ring.len());
++        for p in ring {
++            let mut hit = uv.last().map(|&(u, v)| refine(*p, u, v)).filter(|h| h.2 <= limit * 0.25);
++            if hit.is_none() {
++                let mut near: Vec<(f64, f64, f64)> = grid.iter().map(|g| ((g.2 - *p).length(), g.0, g.1)).collect();
++                near.sort_by(|a, b| a.0.total_cmp(&b.0));
++                hit = near.iter().take(3).map(|g| refine(*p, g.1, g.2)).min_by(|a, b| a.2.total_cmp(&b.2));
++            }
++            let (u, v, d) = hit?; if d > limit { return None }
++            uv.push((u, v));
++        }
++        // a jump across the domain means a closed patch: leave it to the boundary fit
++        for i in 0..uv.len() {
++            let (a, b) = (uv[i], uv[(i + 1) % uv.len()]);
++            if ((a.0 - b.0) / (u1 - u0)).abs() > 0.6 && (ring[i] - ring[(i + 1) % ring.len()]).length() < limit { return None }
++            if ((a.1 - b.1) / (v1 - v0)).abs() > 0.6 && (ring[i] - ring[(i + 1) % ring.len()]).length() < limit { return None }
++        }
++        params.push(uv); bounds.push(ring.clone());
++    }
++    (!params.is_empty()).then_some((params, bounds))
++}
++
++/// Cheap hash for edge keys; the default one dominated the flips.
++#[derive(Default)]
++struct EdgeHasher(u64);
++impl std::hash::Hasher for EdgeHasher {
++    fn finish(&self) -> u64 {
++        self.0
++    }
++    fn write(&mut self, bytes: &[u8]) {
++        for b in bytes {
++            self.write_u64(*b as u64);
++        }
++    }
++    fn write_u64(&mut self, n: u64) {
++        self.0 = (self.0.rotate_left(5) ^ n).wrapping_mul(0x517c_c1b7_2722_0a95);
++    }
++    fn write_usize(&mut self, n: usize) {
++        self.write_u64(n as u64);
++    }
++}
