@@ -12,7 +12,7 @@
 
 ## Baixar
 
-Baixe o arquivo `Instalar-Laguna-3D-View.exe` na [página de versões](https://github.com/Matheus-Piccolo/laguna-3d-view/releases/latest) e abra. Não precisa de administrador.
+**[Baixar o instalador para Windows](https://github.com/Matheus-Piccolo/laguna-3d-view/releases/latest/download/Instalar-Laguna-3D-View.exe)** (109 MB). Não precisa de administrador. As outras versões ficam na [página de versões](https://github.com/Matheus-Piccolo/laguna-3d-view/releases).
 
 O instalador ainda não tem assinatura digital, então o Windows pode mostrar um aviso. Clique em **Mais informações** e depois em **Executar assim mesmo**.
 
@@ -133,5 +133,7 @@ Scarica `Instalar-Laguna-3D-View.exe` dalla [pagina delle versioni](https://gith
 Feito por Matheus Gonçalves Piccolo com Claude Code. Contato: abra uma Issue neste repositório ou fale comigo no [LinkedIn](https://it.linkedin.com/in/matheus-goncalves-piccolo-48473a252).
 
 O código do Laguna 3D View está sob a licença [MIT](LICENSE). Ele usa web-ifc (MPL 2.0), OpenCASCADE e occt-import-js (LGPL 2.1), acadrust (MPL 2.0), NwcIO, three.js, three-mesh-bvh, fflate e Electron (MIT). Os textos completos estão em [LICENCAS.txt](LICENCAS.txt).
+
+Os modelos das imagens são públicos: BSI (2020) "Duplex Apartment Test Files", buildingSMART International, [CC BY 4.0](https://github.com/buildingsmart-community/Community-Sample-Test-Files) (cores alteradas e formatos convertidos), e a casa de exemplo AC20-FZK-Haus, do KIT (Karlsruhe Institute of Technology).
 
 Autodesk, AutoCAD e Navisworks são marcas da Autodesk, Inc. Este programa não tem vínculo com a Autodesk.
