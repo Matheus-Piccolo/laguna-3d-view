@@ -2,9 +2,11 @@
 
 # Laguna 3D View
 
-**Visualizador 3D gratuito de IFC, STEP, DWG e Navisworks (NWD/NWC) para Windows. Funciona offline e sem login.**
+**Converte NWD do Navisworks em geometria CAD (DWG, STEP e IFC) e também grava NWD. Visualizador 3D gratuito para Windows, offline e sem login.**
 
-*Free offline 3D viewer for IFC, STEP, DWG and Navisworks (NWD/NWC) files on Windows. No account needed. [English below](#english).*
+*Free NWD to DWG, STEP and IFC converter and 3D viewer for Windows. It also writes NWD. Offline, no account. [English](#english)*
+
+*Convertitore gratuito da NWD a DWG, STEP e IFC e visualizzatore 3D per Windows. Esporta anche in NWD. Offline, senza account. [Italiano](#italiano)*
 
 ![Tela principal](imagens/principal.png)
 
@@ -14,7 +16,27 @@ Baixe o arquivo `Instalar-Laguna-3D-View.exe` na [página de versões](https://g
 
 O instalador ainda não tem assinatura digital, então o Windows pode mostrar um aviso. Clique em **Mais informações** e depois em **Executar assim mesmo**.
 
-## O que ele faz
+## Converter NWD em DWG, STEP ou IFC
+
+1. Abra o arquivo `.nwd` ou `.nwc`. Não precisa ter o Navisworks instalado.
+2. Clique em **Exportar** e escolha DWG, STEP ou IFC.
+3. Abra o arquivo novo no seu programa de CAD.
+
+![Janela de exportação com um NWD aberto](imagens/exportar.png)
+
+O mesmo modelo, já convertido em DWG:
+
+![Modelo convertido em DWG](imagens/convertido.png)
+
+O caminho contrário também funciona: abra IFC, STEP, DWG ou DXF e exporte em **NWD** ou **NWC**.
+
+**O que esperar da conversão**
+
+- O NWD guarda o modelo em triângulos. Por isso a geometria sai em faces planas (STEP) ou malhas (DWG), boa para referência, medidas e interferências, mas sem o histórico de um sólido paramétrico.
+- Modelos grandes geram arquivos STEP muito pesados. Prefira DWG ou IFC, ou oculte o que não interessa e marque **Somente o que está visível**.
+- Converta só arquivos que você tem autorização para usar.
+
+## O que mais ele faz
 
 - Abre vários arquivos ao mesmo tempo e junta tudo em uma cena
 - Mede distâncias, ângulos e coordenadas em mm, cm, m e polegadas
@@ -25,6 +47,12 @@ O instalador ainda não tem assinatura digital, então o Windows pode mostrar um
 - Cria conjuntos de busca e vistas salvas com comentários
 - Mostra sombreado, com arestas, arestas visíveis, arestas ocultas e raio-X
 - Interface em português, inglês, italiano, espanhol, alemão e francês
+
+| Interferências | Caixa de corte |
+|---|---|
+| ![Verificação de interferências](imagens/interferencias.png) | ![Caixa de corte](imagens/corte.png) |
+| **Mover e girar** | **Arestas** |
+| ![Mover um modelo](imagens/mover.png) | ![Modo com arestas](imagens/arestas.png) |
 
 ## Formatos
 
@@ -66,16 +94,39 @@ Os instaladores publicados são gerados pelo próprio GitHub a partir deste cód
 
 ## English
 
-Laguna 3D View opens IFC, STEP, DWG and Navisworks files together in one 3D scene. It is free, works offline and needs no account.
+Laguna 3D View converts Navisworks **NWD and NWC files to DWG, STEP or IFC**, and exports IFC, STEP, DWG and DXF models to **NWD**. You don't need Navisworks installed. It is also a full 3D viewer that opens all these formats in one scene. It is free, works offline and needs no account.
+
+To convert: open the `.nwd` file, click **Export**, choose DWG, STEP or IFC.
+
+NWD stores triangles, so the result is faceted geometry: flat faces in STEP and meshes in DWG. It works well for reference, measuring and coordination, but it is not a parametric solid. Large models make very heavy STEP files, so prefer DWG or IFC, or export only the visible parts. Convert only files you are allowed to use.
 
 - Measure distances, angles and coordinates
 - Section planes and section box
 - Move and rotate whole models or single parts
 - View and edit properties
 - Clash detection with HTML, CSV and BCF reports
-- Convert between IFC, STEP, DWG, NWD and NWC
 
 Download `Instalar-Laguna-3D-View.exe` from the [releases page](https://github.com/Matheus-Piccolo/laguna-3d-view/releases/latest). The installer and the interface follow your Windows language: English, Portuguese, Italian, Spanish, German or French. The installer is not code-signed yet, so Windows may warn you: choose **More info**, then **Run anyway**.
+
+---
+
+## Italiano
+
+Laguna 3D View converte i file **NWD e NWC di Navisworks in DWG, STEP o IFC** ed esporta modelli IFC, STEP, DWG e DXF in **NWD**. Non serve avere Navisworks installato. È anche un visualizzatore 3D completo che apre tutti questi formati nella stessa scena. È gratuito, funziona offline e non richiede un account.
+
+Per convertire: apri il file `.nwd`, clicca **Esporta** e scegli DWG, STEP o IFC.
+
+Il formato NWD contiene triangoli, quindi il risultato è una geometria a facce piane in STEP e a mesh in DWG. Va bene come riferimento, per misurare e per il coordinamento, ma non è un solido parametrico. I modelli grandi producono file STEP molto pesanti: meglio DWG o IFC, oppure esporta solo ciò che è visibile. Converti solo file che sei autorizzato a usare.
+
+- Misure di distanze, angoli e coordinate
+- Piani e box di sezione
+- Spostamento e rotazione di modelli o singoli pezzi
+- Lettura e modifica delle proprietà
+- Controllo delle interferenze con report HTML, CSV e BCF
+
+Scarica `Instalar-Laguna-3D-View.exe` dalla [pagina delle versioni](https://github.com/Matheus-Piccolo/laguna-3d-view/releases/latest). L'interfaccia segue la lingua di Windows. L'installer non ha ancora una firma digitale: se Windows mostra un avviso, scegli **Ulteriori informazioni** e poi **Esegui comunque**.
+
+---
 
 ## Créditos e licenças
 
