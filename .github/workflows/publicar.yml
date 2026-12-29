@@ -1,0 +1,72 @@
+name: Publicar versão
+
+# Aba Actions > Publicar versão > Run workflow: compila, testa no Windows e publica a versão que está no package.json
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+jobs:
+  compilar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: sudo apt-get update && sudo apt-get install -y nsis
+      - run: npm ci
+      - run: npm run instalador
+      - uses: actions/upload-artifact@v4
+        with:
+          name: instalador
+          path: saida/Instalar-Laguna-3D-View.exe
+          if-no-files-found: error
+
+  testar:
+    needs: compilar
+    runs-on: windows-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: instalador
+      - name: Instala por cima da versão antiga, abre e desinstala
+        shell: pwsh
+        run: |
+          $prog = "$env:LOCALAPPDATA\Programs"
+          foreach ($n in 'Visualizador IFC', 'Vincula') {
+            New-Item -ItemType Directory -Force "$prog\$n" | Out-Null
+            Set-Content "$prog\$n\$n.exe" 'versao antiga'
+          }
+          $p = Start-Process .\Instalar-Laguna-3D-View.exe -ArgumentList '/S' -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "O instalador terminou com o código $($p.ExitCode)" }
+          foreach ($n in 'Visualizador IFC', 'Vincula') { if (Test-Path "$prog\$n") { throw "$n não foi removido" } }
+          $exe = "$prog\Laguna 3D View\Laguna 3D View.exe"
+          if (-not (Test-Path $exe)) { throw 'O programa não foi instalado' }
+          Start-Process $exe
+          Start-Sleep 20
+          $w = Get-Process 'Laguna 3D View' -ErrorAction SilentlyContinue | Where-Object MainWindowTitle
+          if (-not $w) { throw 'A janela do programa não abriu' }
+          Write-Host "Janela aberta: $($w.MainWindowTitle)"
+          Get-Process 'Laguna 3D View' | Stop-Process -Force
+          Start-Sleep 3
+          Start-Process "$prog\Laguna 3D View\Desinstalar.exe" -ArgumentList '/S' -Wait
+          for ($i = 0; $i -lt 30 -and (Test-Path $exe); $i++) { Start-Sleep 1 }
+          if (Test-Path $exe) { throw 'O programa não foi desinstalado' }
+
+  publicar:
+    needs: testar
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: instalador
+      - run: |
+          v=$(node -p "require('./package.json').version")
+          { cat NOVIDADES.md; echo; echo "SHA-256: \`$(sha256sum Instalar-Laguna-3D-View.exe | cut -d' ' -f1)\`"; } > /tmp/notas.md
+          gh release create "v$v" Instalar-Laguna-3D-View.exe --target "$GITHUB_SHA" --title "Laguna 3D View $v" --notes-file /tmp/notas.md
