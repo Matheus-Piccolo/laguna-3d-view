@@ -1350,13 +1350,6 @@
   "Die Originale bleiben unverändert.",
   "Les originaux ne sont pas modifiés."
  ],
- "Levar as cores que escolhi para os modelos": [
-  "Mantieni i colori scelti per i modelli",
-  "Include the colours I chose for the models",
-  "Llevar los colores que elegí para los modelos",
-  "Die für die Modelle gewählten Farben übernehmen",
-  "Conserver les couleurs choisies pour les modèles"
- ],
  "Cancelar": [
   "Annulla",
   "Cancel",
@@ -1405,13 +1398,6 @@
   "error al crear el archivo.",
   "die Datei konnte nicht erstellt werden.",
   "échec de la création du fichier."
- ],
- "{0} corpos saíram como sólidos e {1} como superfícies, porque a malha deles não fecha.": [
-  "{0} corpi esportati come solidi e {1} come superfici, perché la loro mesh non è chiusa.",
-  "{0} bodies were exported as solids and {1} as surfaces, because their mesh is not closed.",
-  "{0} cuerpos salieron como sólidos y {1} como superficies, porque su malla no cierra.",
-  "{0} Körper wurden als Volumenkörper und {1} als Flächen exportiert, weil ihr Netz nicht geschlossen ist.",
-  "{0} corps ont été exportés en solides et {1} en surfaces, car leur maillage n'est pas fermé."
  ],
  "Convertido de IFC2X3 para IFC4: {0}.": [
   "Convertito da IFC2X3 a IFC4: {0}.",
@@ -9147,5 +9133,194 @@
   "Dibujar",
   "Zeichnen",
   "Dessiner"
+ ],
+ "elemento marcado": [
+  "elemento spuntato",
+  "ticked element",
+  "elemento marcado",
+  "Element markiert",
+  "élément coché"
+ ],
+ "elementos marcados": [
+  "elementi spuntati",
+  "ticked elements",
+  "elementos marcados",
+  "Elemente markiert",
+  "éléments cochés"
+ ],
+ "Exportar marcados": [
+  "Esporta spuntati",
+  "Export ticked",
+  "Exportar marcados",
+  "Markierte exportieren",
+  "Exporter les cochés"
+ ],
+ "Mostrar só os marcados": [
+  "Mostra solo gli spuntati",
+  "Show only the ticked ones",
+  "Mostrar solo los marcados",
+  "Nur die markierten zeigen",
+  "Afficher seulement les cochés"
+ ],
+ "Desmarcar tudo": [
+  "Togli tutte le spunte",
+  "Untick all",
+  "Desmarcar todo",
+  "Alle abwählen",
+  "Tout décocher"
+ ],
+ "Marcar para exportar": [
+  "Spunta per esportare",
+  "Tick to export",
+  "Marcar para exportar",
+  "Zum Exportieren markieren",
+  "Cocher pour exporter"
+ ],
+ "Marcar todos": [
+  "Spunta tutti",
+  "Tick all",
+  "Marcar todos",
+  "Alle markieren",
+  "Tout cocher"
+ ],
+ "Zoom neste item": [
+  "Zoom su questo elemento",
+  "Zoom to this item",
+  "Zoom a este elemento",
+  "Auf dieses Element zoomen",
+  "Zoom sur cet élément"
+ ],
+ "Isolar este item": [
+  "Isola questo elemento",
+  "Isolate this item",
+  "Aislar este elemento",
+  "Dieses Element isolieren",
+  "Isoler cet élément"
+ ],
+ "Voltar ao que estava à vista": [
+  "Torna a ciò che era visibile",
+  "Back to what was visible",
+  "Volver a lo que estaba visible",
+  "Zurück zur vorherigen Ansicht",
+  "Revenir à ce qui était visible"
+ ],
+ "Cor deste item": [
+  "Colore di questo elemento",
+  "Colour of this item",
+  "Color de este elemento",
+  "Farbe dieses Elements",
+  "Couleur de cet élément"
+ ],
+ "Cor original": [
+  "Colore originale",
+  "Original colour",
+  "Color original",
+  "Originalfarbe",
+  "Couleur d'origine"
+ ],
+ "Somente os marcados na árvore": [
+  "Solo gli elementi spuntati nell'albero",
+  "Only the items ticked in the tree",
+  "Solo los marcados en el árbol",
+  "Nur die im Baum markierten",
+  "Seulement les éléments cochés dans l'arbre"
+ ],
+ "Saem só os elementos marcados na árvore: {0}. ": [
+  "Vengono esportati solo gli elementi spuntati nell'albero: {0}. ",
+  "Only the elements ticked in the tree are exported: {0}. ",
+  "Solo salen los elementos marcados en el árbol: {0}. ",
+  "Nur die im Baum markierten Elemente werden exportiert: {0}. ",
+  "Seuls les éléments cochés dans l'arbre sont exportés : {0}. "
+ ],
+ "Saem também os marcados que estão ocultos ou cortados. ": [
+  "Vengono esportati anche quelli spuntati ma nascosti o tagliati. ",
+  "Ticked elements that are hidden or cut are exported too. ",
+  "También salen los marcados que están ocultos o cortados. ",
+  "Auch ausgeblendete oder geschnittene markierte Elemente werden exportiert. ",
+  "Les éléments cochés masqués ou coupés sont aussi exportés. "
+ ],
+ "Levar as cores que escolhi": [
+  "Mantieni i colori che ho scelto",
+  "Keep the colours I chose",
+  "Llevar los colores que elegí",
+  "Gewählte Farben übernehmen",
+  "Garder les couleurs que j'ai choisies"
+ ],
+ "-marcados": [
+  "-spuntati",
+  "-ticked",
+  "-marcados",
+  "-markiert",
+  "-coches"
+ ],
+ "Prévia deste item": [
+  "Anteprima di questo elemento",
+  "Preview this item",
+  "Vista previa de este elemento",
+  "Vorschau dieses Elements",
+  "Aperçu de cet élément"
+ ],
+ "Montando a prévia…": [
+  "Creo l'anteprima…",
+  "Building the preview…",
+  "Creando la vista previa…",
+  "Vorschau wird erstellt…",
+  "Création de l'aperçu…"
+ ],
+ "Não foi possível montar a prévia.": [
+  "Impossibile creare l'anteprima.",
+  "The preview could not be built.",
+  "No se pudo crear la vista previa.",
+  "Die Vorschau konnte nicht erstellt werden.",
+  "Impossible de créer l'aperçu."
+ ],
+ "prévia parcial: as {0} maiores peças de {1}": [
+  "anteprima parziale: i {0} pezzi più grandi su {1}",
+  "partial preview: the {0} largest parts of {1}",
+  "vista previa parcial: las {0} piezas más grandes de {1}",
+  "Teilvorschau: die {0} größten Teile von {1}",
+  "aperçu partiel : les {0} plus grandes pièces sur {1}"
+ ],
+ "Desempenho": [
+  "Prestazioni",
+  "Performance",
+  "Rendimiento",
+  "Leistung",
+  "Performances"
+ ],
+ "Placa de vídeo: {0}": [
+  "Scheda video: {0}",
+  "Graphics card: {0}",
+  "Tarjeta gráfica: {0}",
+  "Grafikkarte: {0}",
+  "Carte graphique : {0}"
+ ],
+ "O desenho está sendo feito pelo processador.": [
+  "Il disegno viene fatto dal processore.",
+  "Drawing is being done by the processor.",
+  "El dibujo lo está haciendo el procesador.",
+  "Gezeichnet wird vom Prozessor.",
+  "L'affichage est calculé par le processeur."
+ ],
+ "O 3D está sendo desenhado pelo processador, e não pela placa de vídeo, por isso fica lento. Atualize o driver da placa de vídeo e abra o programa de novo.": [
+  "Il 3D viene disegnato dal processore e non dalla scheda video, per questo è lento. Aggiorna il driver della scheda video e riapri il programma.",
+  "The 3D view is being drawn by the processor instead of the graphics card, so it is slow. Update the graphics driver and open the program again.",
+  "El 3D lo está dibujando el procesador y no la tarjeta gráfica, por eso va lento. Actualiza el controlador de la tarjeta gráfica y abre el programa de nuevo.",
+  "Die 3D-Ansicht wird vom Prozessor statt von der Grafikkarte gezeichnet und ist deshalb langsam. Aktualisieren Sie den Grafiktreiber und öffnen Sie das Programm erneut.",
+  "La 3D est calculée par le processeur et non par la carte graphique, d'où la lenteur. Mettez à jour le pilote de la carte graphique et rouvrez le programme."
+ ],
+ "Geometria na placa agora: {0} MB.": [
+  "Geometria sulla scheda adesso: {0} MB.",
+  "Geometry on the card now: {0} MB.",
+  "Geometría en la tarjeta ahora: {0} MB.",
+  "Geometrie auf der Karte: {0} MB.",
+  "Géométrie sur la carte : {0} Mo."
+ ],
+ "Tudo foi exportado: {0} corpos como sólidos e {1} como superfícies, porque já são abertos no arquivo de origem.": [
+  "Esportato tutto: {0} corpi come solidi e {1} come superfici, perché sono già aperti nel file di origine.",
+  "Everything was exported: {0} bodies as solids and {1} as surfaces, because they are already open in the source file.",
+  "Se exportó todo: {0} cuerpos como sólidos y {1} como superficies, porque ya están abiertos en el archivo de origen.",
+  "Alles wurde exportiert: {0} Körper als Volumenkörper und {1} als Flächen, weil sie schon in der Quelldatei offen sind.",
+  "Tout a été exporté : {0} corps en solides et {1} en surfaces, car ils sont déjà ouverts dans le fichier d'origine."
  ]
 }

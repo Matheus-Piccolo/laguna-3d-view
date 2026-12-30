@@ -181,7 +181,7 @@ export function merge(list, { fileName = 'juntos.ifc', date = new Date(), onProg
   const total = files.reduce((s, f) => s + f.ids.length, 0); let done = 0, off = 0, ctxs = '', projLine = null;
 
   files.forEach((f, fi) => {
-    const { T, color, scale = 1 } = list[fi], U = resize(fi ? units(f) : U0, scale), up = f.fam !== target;
+    const { T, color, tintas, scale = 1 } = list[fi], U = resize(fi ? units(f) : U0, scale), up = f.fam !== target;
     const k = { L: ratio(U, 'LENGTHUNIT'), A: ratio(U, 'AREAUNIT'), V: ratio(U, 'VOLUMEUNIT'), P: ratio(U, 'PLANEANGLEUNIT') };
     const scaled = k.L !== 1 || k.A !== 1 || k.V !== 1 || k.P !== 1;
     // Unidades que mudam de significado no arquivo final: a propriedade passa a apontar para a unidade de origem
@@ -215,14 +215,38 @@ export function merge(list, { fileName = 'juntos.ifc', date = new Date(), onProg
     const get = id => (up ? conv.get(id) || null : P0 && P0.gone.has(id) ? null : f.get(id));
 
     // cor única: reaponta os estilos existentes e cria os que faltam
-    let style = 0; const paint = new Set();
-    if (color) {
+    let style = 0; const extra = [], paint = new Map(), feitos = new Map(), copias = new Map(), forma = new Map();
+    const estilo = color => {
+      if (feitos.has(color)) return feitos.get(color);
       const [r, g, b] = [1, 3, 5].map(i => num(parseInt(color.slice(i, i + 2), 16) / 255)), c = next++, sh = next++, st = next++;
       out(c + o, 'IFCCOLOURRGB', `$,${r},${g},${b}`);
       out(sh + o, 'IFCSURFACESTYLERENDERING', `#${c + o},${target === 'IFC2X3' ? '$' : '0.'},$,$,$,$,$,$,.NOTDEFINED.`);
       out(st + o, 'IFCSURFACESTYLE', `${q('Cor ' + color)},.BOTH.,(#${sh + o})`);
-      style = st + o; if (target === 'IFC2X3') { const p = next++; out(p + o, 'IFCPRESENTATIONSTYLEASSIGNMENT', `(#${style})`); style = p + o; }
-      for (const id of f.all('IFCSHAPEREPRESENTATION')) { const e = get(id); if (e && !/^'(Axis|Box|FootPrint|Annotation|Plan)'$/i.test(e.a[1])) for (const r2 of refs(e.a[3])) { const it = get(r2); if (it && it.t !== 'IFCMAPPEDITEM' && it.t !== 'IFCGEOMETRICCURVESET') paint.add(r2); } }
+      let x = st + o; if (target === 'IFC2X3') { const p = next++; out(p + o, 'IFCPRESENTATIONSTYLEASSIGNMENT', `(#${x})`); x = p + o; } feitos.set(color, x); style = x; return x;
+    };
+    const SEM = /^'(Axis|Box|FootPrint|Annotation|Plan)'$/i, folha = it => it && it.t !== 'IFCMAPPEDITEM' && it.t !== 'IFCGEOMETRICCURVESET';
+    // cor por peça: a geometria usada por peças de cores diferentes (tipos repetidos) ganha uma cópia rasa para cada cor
+    if (tintas && tintas.length) {
+      const cor = new Map(tintas), usa = new Map(), itens = (rep, out2 = [], dep = 0) => { const e = get(rep); if (!e || dep > 20 || SEM.test(e.a[1])) return out2; for (const r2 of refs(e.a[3])) { const it = get(r2); if (!it) continue; if (it.t === 'IFCMAPPEDITEM') { const mp = get(refs(it.a[0])[0]); if (mp) itens(refs(mp.a[1])[0], out2, dep + 1); } else if (folha(it)) out2.push(r2); } return out2; };
+      const donos = new Map(), reps = pds => { const e = get(pds); return e && /^IFCPRODUCT(DEFINITIONSHAPE|REPRESENTATION)$/.test(e.t) ? refs(e.a[2]) : []; };
+      // quem usa cada forma: os elementos da lista e todos os outros que apontam para ela
+      for (let i = 0; i < f.ids.length; i++) { const t = f.types[i]; if (!/^IFC/.test(t) || cor.has(f.ids[i])) continue; const def = attrs(target, t) || attrs(f.fam, t); if (!def || def[6]?.n !== 'Representation') continue; const e = get(f.ids[i]), p = e && refs(e.a[6] || '')[0]; if (p) donos.set(f.ids[i], p); }
+      for (const [id] of cor) { const e = get(id), p = e && refs(e.a[6] || '')[0]; if (p) donos.set(id, p); }
+      for (const [id, p] of donos) { const h = cor.get(id) || color || null; for (const rp of reps(p)) for (const it of itens(rp)) { const s = usa.get(it); s ? s.add(h) : usa.set(it, new Set([h])); } }
+      const fica = new Map(); for (const [it, s] of usa) { const h = s.has(null) ? null : color && s.has(color) ? color : [...s][0]; fica.set(it, h); if (h) paint.set(it, estilo(h)); }
+      const novo = (id, h, sub) => { const n = next++; copias.has(id) || copias.set(id, []); copias.get(id).push([n, sub]); return n; }, memo = new Map();
+      const troca = (id, h, tipo) => {
+        const k = id + h; if (memo.has(k)) return memo.get(k); memo.set(k, null); const e = get(id); let n = null; if (!e) return null;
+        const filhos = tipo === 'pds' ? refs(e.a[2]) : tipo === 'rep' ? (SEM.test(e.a[1]) ? [] : refs(e.a[3])) : tipo === 'item' && e.t === 'IFCMAPPEDITEM' ? refs(e.a[0]).slice(0, 1) : tipo === 'mapa' ? refs(e.a[1]).slice(0, 1) : [], prox = { pds: 'rep', rep: 'item', item: 'mapa', mapa: 'rep' }[tipo];
+        if (tipo === 'item' && folha(e)) { if (fica.has(id) && fica.get(id) !== h) { n = novo(id, h, null); later0.push(n, estilo(h)); } }
+        else { const sub = new Map(); for (const r2 of filhos) { const x = troca(r2, h, prox); if (x) sub.set(r2, x); } if (sub.size) n = novo(id, h, sub); }
+        memo.set(k, n); return n;
+      }, later0 = [];
+      for (const [id, p] of donos) { const h = cor.get(id) || color; if (!h) continue; const n = troca(p, h, 'pds'); if (n) forma.set(id, n); }
+      for (let i = 0; i < later0.length; i += 2) extra.push([later0[i], later0[i + 1]]);
+    } else if (color) {
+      estilo(color);
+      for (const id of f.all('IFCSHAPEREPRESENTATION')) { const e = get(id); if (e && !SEM.test(e.a[1])) for (const r2 of refs(e.a[3])) if (folha(get(r2))) paint.set(r2, style); }
     }
     // posição: cada placement raiz ganha eixos novos, já girados e movidos (em metros, na unidade da base)
     const R = T.R, move = R.some((x, i) => Math.abs(x - (i % 4 ? 0 : 1)) > 1e-12) || T.t.some(x => Math.abs(x) > 1e-9), m0 = U0.get('LENGTHUNIT')?.v ?? 1;
@@ -291,7 +315,8 @@ export function merge(list, { fileName = 'juntos.ifc', date = new Date(), onProg
       if (relEd.has(id)) { open(); const l = refs(e.a[4]).filter(x => !relEd.get(id).has(x)); if (!l.length) continue; e.a[4] = `(${l.map(x => '#' + x)})`; }
       if (placed.has(id)) { open(); e.a[5] = `#\u0001${placed.get(id)}`; }
       if (move && t === 'IFCLOCALPLACEMENT') { open(); if (e.a[0] === '$') { const n = axes(e.a[1]); if (n) e.a[1] = `#\u0001${n}`; } }
-      if (color && t === 'IFCSTYLEDITEM') { open(); const it = refs(e.a[0])[0]; if (paint.has(it)) { paint.delete(it); e.a[1] = `(#\u0001${style})`; } }
+      if (paint.size && t === 'IFCSTYLEDITEM') { open(); const it = refs(e.a[0])[0]; if (paint.has(it)) { e.a[1] = `(#\u0001${paint.get(it)})`; paint.delete(it); } }
+      if (forma.has(id)) { open(); e.a[6] = `#\u0001${forma.get(id) + o}`; }
       if (expl.size) {
         const Q = QTY[t], P = PROP[t];
         if (Q && expl.has(Q)) { open(); if (e.a[2] === '$') e.a[2] = '#' + expl.get(Q); }
@@ -305,11 +330,12 @@ export function merge(list, { fileName = 'juntos.ifc', date = new Date(), onProg
         if (t === 'IFCGEOMETRICREPRESENTATIONCONTEXT' && k.L !== 1) { open(); if (/^[-+.\dE]+$/i.test(e.a[3])) e.a[3] = scaleNums(e.a[3], k.L); }
       }
       let a = e ? e.a.join(',') : f.raw(i);
-      if (fi || move || style || placed.size) a = outside(a, s => s.replace(/#(\u0001?)(\d+)/g, (_, abs, r) => '#' + (abs ? r : map(+r))));
+      const cru = a; if (fi || move || style || placed.size) a = outside(a, s => s.replace(/#(\u0001?)(\d+)/g, (_, abs, r) => '#' + (abs ? r : map(+r))));
       out(id + o, t, a);
+      for (const [n, sub] of copias.get(id) || []) out(n + o, t, outside(cru, s => s.replace(/#(\u0001?)(\d+)/g, (_, abs, r) => '#' + (abs ? r : sub?.has(+r) ? sub.get(+r) + o : map(+r)))));
     }
     for (const l of later) out(...l);
-    for (const it of paint) out(next++ + o, 'IFCSTYLEDITEM', `#${it + o},(#${style}),$`);
+    for (const [it, x] of [...paint, ...extra]) out(next++ + o, 'IFCSTYLEDITEM', `#${it + o},(#${x}),$`);
     off += next;
   });
   projLine.a[7] = projLine.a[7][0] === '(' ? projLine.a[7].slice(0, -1) + ctxs + ')' : ctxs ? `(${ctxs.slice(1)})` : projLine.a[7];

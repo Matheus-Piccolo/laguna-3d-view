@@ -124,7 +124,7 @@ export class Viewer {
     if (first) this.ref = { origin: [...d.origin], map: d.map || null };
     // Com só STEP aberto, o primeiro IFC georreferenciado passa a definir as coordenadas reais
     if (!first && !this.ref.map && d.map && [...this.models.values()].every(x => x.step)) this.ref.map = d.map;
-    const m = { step: /^(STEP|DWG|DXF|NWD|NWC)( 2D)?$/.test(d.schema), plan: d.plan ? { alpha: 1, top: false, ...d.plan, centers: d.centers, marcos: d.marcos, irmaos: new Map((d.irmaos || []).flatMap(g => g.map(i => [i, g]))), travadas: new Set(), retas: retasDe(d.retas), desl: new Set(d.hidden || []) } : null, extras: [], yup: false, id, name, origin: d.origin, map: d.map, chunks: [], items: new Map(), hidden: new Set(), deleted: new Set(), moves: new Map(), orig: new Map(), scale: 1, visible: true, off: [0, 0, 0], rot3: [0, 0, 0], group: new THREE.Group(), feats: new Map(), hasSel: false };
+    const m = { step: /^(STEP|DWG|DXF|NWD|NWC)( 2D)?$/.test(d.schema), plan: d.plan ? { alpha: 1, top: false, ...d.plan, centers: d.centers, marcos: d.marcos, irmaos: new Map((d.irmaos || []).flatMap(g => g.map(i => [i, g]))), travadas: new Set(), retas: retasDe(d.retas), desl: new Set(d.hidden || []) } : null, extras: [], yup: false, id, name, origin: d.origin, map: d.map, chunks: [], items: new Map(), hidden: new Set(), deleted: new Set(), tintas: new Map(), moves: new Map(), orig: new Map(), scale: 1, visible: true, off: [0, 0, 0], rot3: [0, 0, 0], group: new THREE.Group(), feats: new Map(), hasSel: false };
     for (const c of chunks) {
       if (c.eco) { this.addPaged(m, c); continue; }
       this.addPlain(m, c);
@@ -181,7 +181,7 @@ export class Viewer {
       ch.selGeo.setAttribute('position', g.attributes.position); ch.selGeo.setAttribute('normal', g.attributes.normal);
       ch.selGeo.boundingSphere = g.boundingSphere;
       ch.sel = new THREE.Mesh(ch.selGeo, ch.plan === 'wire' ? (this.selWire ||= new THREE.MeshBasicMaterial({ color: '#0a84c6', wireframe: true, depthTest: false, transparent: true })) : this.selMat); ch.sel.visible = false; ch.sel.renderOrder = 2;
-      m.group.add(ch.mesh, ch.sel); m.chunks.push(ch); return ch;
+      m.group.add(ch.mesh, ch.sel); m.chunks.push(ch); if (m.tintas.size) this.tinge(m, ch); return ch;
   }
 
   /* ---------- modo econômico ---------- */
@@ -218,7 +218,7 @@ export class Viewer {
   freeSel(c) { const g = c.selGeo; g.deleteAttribute('position'); g.deleteAttribute('normal'); if (g.index === c.geo.index) g.setIndex(null); g.dispose(); }
   fill(m, c, d) {
     const g = c.geo, keep = c.pin; this.freeSel(c); g.dispose(); const free = a => (keep ? a : a.onUpload(function () { this.array = null; })); if (!c.on) this.used += c.bytes;
-    g.setAttribute('position', free(new THREE.BufferAttribute(d.pos, 3))); g.setAttribute('normal', free(new THREE.BufferAttribute(d.nrm, 4, true))); g.setAttribute('color', free(new THREE.BufferAttribute(d.col, 4, true)));
+    g.setAttribute('position', free(new THREE.BufferAttribute(d.pos, 3))); g.setAttribute('normal', free(new THREE.BufferAttribute(d.nrm, 4, true))); g.setAttribute('color', free(new THREE.BufferAttribute(this.pintado(m, c, d.col, d.idx), 4, true)));
     let x = d.idx, k = x.length; c.full = !(m.hidden.size || m.deleted.size) || this.offs(m, c) === 0; if (!c.full) { x = new Uint32Array(k); k = 0; for (let i = 0; i < c.n; i++) if (!this.off(m, c.items[i * 3])) { const s = c.starts[i], n = c.items[i * 3 + 2]; x.set(d.idx.subarray(s, s + n), k); k += n; } x = k ? x.slice(0, k) : x.slice(0, 3); } else if (keep) x = x.slice();
     g.setIndex(free(new THREE.BufferAttribute(x, 1))); g.setDrawRange(0, k); c.on = true; c.redo = false; c.mesh.visible = true; this.rev = (this.rev || 0) + 1; this.selPaged(m, c, d.idx);
   }
@@ -251,7 +251,7 @@ export class Viewer {
     if (this.arrived.length) this.redraw();
     const miss = all.filter(([, c]) => c.want && (!c.on || c.redo) && !c.busy), now = performance.now(); let idle = false;
     // O que saiu da vista ou ficou tapado deixa a memória depois de alguns segundos
-    for (const [m, c] of all) { if (c.redo && !c.want) this.unload(m, c); if (c.want || !c.on || c.pin) { c.out = 0; continue; } if (!c.out) c.out = now; if (now - c.out > 8000 && !this.moving) this.unload(m, c); else idle = true; } clearTimeout(this.away); if (idle) this.away = setTimeout(() => this.redraw(), 8200);
+    for (const [m, c] of all) { if (c.redo && !c.want) this.unload(m, c); if (c.want || !c.on || c.pin) { c.out = 0; continue; } if (!c.out) c.out = now; if (now - c.out > 8000 && !this.moving && !(this.folga && this.used < this.budget * .85)) this.unload(m, c); else idle = true; } clearTimeout(this.away); if (idle) this.away = setTimeout(() => this.redraw(), 8200);
     for (const [m, c] of miss) {
       if (this.loads >= 4) break; this.loads++; c.busy = true;
       c.read().then(d => { this.arrived.push([m, c, d]); }, e => { this.loads--; c.bad = (c.bad || 0) + 1; if (c.bad > 2) console.error(e); else c.busy = false; }).then(() => this.redraw());
@@ -377,13 +377,31 @@ export class Viewer {
   }
   // Uma cor única para o modelo inteiro; null volta às cores do IFC
   setColor(m, color) {
-    const old = m.mats; m.color = color; m.mats = null;
-    if (color) {
+    const old = m.mats; m.color = color; m.mats = null; if (m.tintas.size) for (const c of m.chunks) this.tinge(m, c);
+    if (color && !m.tintas.size) {
       const mk = o => new THREE.MeshLambertMaterial({ color, side: THREE.DoubleSide, ...o });
       m.mats = { solid: mk({ polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }), glass: mk({ transparent: true, opacity: .4, depthWrite: false }), ghost: mk({ transparent: true, opacity: .28, depthWrite: false }) };
     }
     this.applyMats(); if (old) Object.values(old).forEach(x => x.dispose());
   }
+  // Cores por peça: m.tintas guarda { peça: '#rrggbb' }. As cores do arquivo (c.col) não mudam; o que se desenha é uma cópia pintada
+  pintado(m, c, col, idx) {
+    if (!m.tintas.size) return col; let o = null; const rgb = new Map(), lin = h => { let k = rgb.get(h); if (!k) { const x = new THREE.Color(h); rgb.set(h, (k = [x.r, x.g, x.b].map(y => Math.round(y * 255)))); } return k; };
+    for (let i = 0; i < c.n; i++) { const h = m.tintas.get(c.items[i * 3]) || m.color; if (!h) continue; o ||= col.slice(); const k = lin(h); for (let j = c.starts[i], e = j + c.items[i * 3 + 2]; j < e; j++) { const q = idx[j] * 4; o[q] = k[0]; o[q + 1] = k[1]; o[q + 2] = k[2]; } }
+    return o || col;
+  }
+  tinge(m, c) {
+    if (c.eco) { if (!c.on) return; if (c.mem) { this.fill(m, c, c.mem); if (c.lines) this.lineIndex(m, c); } else c.redo = true; return; }
+    const o = this.pintado(m, c, c.col, c.idx), a = c.geo.attributes.color; if (a.array === o) return;
+    if (a.array !== c.col) { a.array.set(o); a.needsUpdate = true; } else c.geo.setAttribute('color', new THREE.BufferAttribute(o, 4, true));
+  }
+  // Pinta algumas peças; null devolve a cor de antes
+  setTintas(m, pares) {
+    const had = m.tintas.size > 0, mexe = new Set(); for (const [e, h] of pares) { if (!m.items.has(e)) continue; h ? m.tintas.set(e, h) : m.tintas.delete(e); for (const p of m.items.get(e)) mexe.add(p[0]); }
+    if (m.color && had !== m.tintas.size > 0) this.setColor(m, m.color); if (m.color) for (const c of m.chunks) mexe.add(c); for (const c of mexe) this.tinge(m, c); this.redraw();
+  }
+  // Bytes de geometria que estão na placa agora
+  naPlaca() { let n = this.used; for (const m of this.models.values()) for (const c of m.chunks) if (!c.eco && !c.freed) n += c.pos.byteLength + c.nrm.byteLength + c.col.byteLength + c.idx.byteLength; return n; }
   // Reescreve o índice de desenho só com o que está visível
   refreshHidden(m) {
     for (const x of m.extras || []) if (x.userData.ent) x.visible = !this.off(m, x.userData.ent);

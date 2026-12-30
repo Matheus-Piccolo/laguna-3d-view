@@ -13,6 +13,7 @@ import { pesquisa } from './pesquisa.js';
 import { gerente } from './gerente.js';
 import { edicao2d } from './edicao2d.js';
 import { podar, nivel, pecas, lotes } from './lotes.js';
+import { previa } from './previa.js';
 import { strToU8 } from 'fflate';
 import { LANGS, lang, loc, setLang, T, N, P, E, errText, missing } from './idioma.js';
 
@@ -53,8 +54,9 @@ const heap = () => (performance.memory ? Math.round(performance.memory.usedJSHea
 window.addEventListener('error', e => diag('erro', { msg: e.message, onde: `${(e.filename || '').split('/').pop()}:${e.lineno}:${e.colno}`, pilha: String(e.error?.stack || '').slice(0, 900) }));
 window.addEventListener('unhandledrejection', e => diag('erro', { msg: String(e.reason?.message || e.reason).slice(0, 400), pilha: String(e.reason?.stack || '').slice(0, 900) }));
 async function saveLog() { const p = await window.pc.saveLog(); if (p) toast(T('Relatório salvo em {0}. Confira o conteúdo antes de enviar.', p)); }
+// bad: true é erro (vermelho); 'alerta' é aviso, que não impediu nada (triângulo amarelo)
 function toast(msg, bad = false) {
-  const t = el('div', { className: 'toast' + (bad ? ' bad' : '') }, el('span', { textContent: msg }));
+  const t = el('div', { className: 'toast' + (bad === 'alerta' ? ' alerta' : bad ? ' bad' : ''), role: bad ? 'alert' : 'status' }, bad === 'alerta' ? svg('M12 3.5L22 20.5H2z|M12 10v5|M12 17.6v.2') : null, el('span', { textContent: msg }));
   t.append(el('button', { textContent: '×', ariaLabel: T('Fechar'), onclick: () => t.remove() }));
   $('#toasts').append(t); if (!bad) setTimeout(() => t.remove(), 9000);
 }
@@ -66,7 +68,7 @@ const tool = t => v.setTool(v.tool === t ? 'select' : t);
 const SEMBARRA = D2 ? ['med', 'dist', 'ang', 'area', 'del'] : [], RODAPE = D2 ? ['fundo'] : [];
 // 2D: na primeira linha o que se usa toda hora; o resto fica na segunda, com medir, encaixes e guias
 const BARRA2D = [['Arquivo', 'amb', 'open', 'lote', 'conv', 'eSalvar', 'pub'], ['Selecionar', 'select', 'win'], ['Modificar', 'eMover', 'eCopiar', 'eGirar', 'eEscalar', 'eApagar', 'undo'], ['Desenhar', 'eTexto', 'eNota', 'eLinha', 'ePincel'], ['Visualizar', 'fit', 'find', 'hide', 'iso', 'all', 'comp'], ['', 'more']];
-const BARRA3D = [['Arquivo', 'amb', 'open', 'proj', 'save', 'exp'], ['Selecionar', 'select', 'win', 'find'], ['Medir', 'dist', 'ang', 'area', 'coord', 'clean'], ['Anotar', 'pts', 'rev', 'img', 'gal'], ['Modificar', 'move', 'plan', 'scale', 'cut', 'uncut', 'del', 'undo'], ['Visualizar', 'hide', 'iso', 'all', 'fit', 'std', 'orto', 'xray', 'eco'], ['', 'more']];
+const BARRA3D = [['Arquivo', 'amb', 'open', 'proj', 'save', 'exp'], ['Selecionar', 'select', 'win', 'find'], ['Medir', 'dist', 'ang', 'area', 'coord', 'clean'], ['Anotar', 'pts', 'rev', 'img', 'gal'], ['Modificar', 'move', 'plan', 'scale', 'cut', 'uncut', 'del', 'undo'], ['Visualizar', 'hide', 'iso', 'all', 'fit', 'std', 'orto', 'xray'], ['Desempenho', 'eco'], ['', 'more']];
 const FORA = new Set(D2 ? ['exp', 'move', 'plan', 'scale', 'cut', 'uncut', 'std', 'orto', 'xray', 'eco'] : ['fundo', 'comp', 'pub', 'med']);
 const buildBar = () => { $('#bar').replaceChildren(...[
   [btn('amb', D2 ? T('Ambiente 3D') : T('Ambiente 2D'), D2 ? 'M12 3l8 4.5v9L12 21l-8-4.5v-9z|M4 7.5l8 4.5 8-4.5|M12 12v9' : 'M4 4h16v16H4z|M4 13h7v7|M11 4v5|M15 13h5', () => (D2 ? window.pc.abrir3d([]) : window.pc.lote.abrir([])), D2 ? T('Ir para a janela dos modelos 3D') : T('Ir para a janela dos desenhos 2D: ver, medir, PDF em lote e conversão de DWG')), btn('open', T('Abrir'), 'M3 19V6h6l2 2.5h9V19z|M12 11.5v5|M9.5 14h5', () => pickModels(), T('Abrir um ou vários IFC, STEP, DWG ou NWD (Ctrl+O)')), btn('proj', T('Projeto'), 'M3 19V6h6l2 2.5h9V19z', () => openProject(), T('Abrir projeto salvo')), btn('save', T('Salvar'), 'M4 4h13l3 3v13H4z|M8 4v5h7V4|M7 20v-7h10v7', () => save(), T('Salvar projeto (Ctrl+S)')), btn('exp', T('Exportar'), 'M4 12V4h10l5 5v11H4v-3|M14 4v5h5|M2 14.5h10|M9 11.5l3 3-3 3', () => exportDlg(), T('Juntar os modelos ou converter para IFC, STEP, DWG ou Navisworks'))],
@@ -83,7 +85,7 @@ const buildBar = () => { $('#bar').replaceChildren(...[
   for (const k of ['help', 'about']) { const b = B[k]; b.ariaLabel = b.textContent; b.lastChild.remove(); b.className = 'mini'; } $('#direita').replaceChildren(B.lang, el('span', { className: 'pilha' }, B.help, B.about)); B.lang.classList.add('dd');
   if (D2) { btn('lote', T('PDF em lote'), 'M7 3h8l4 4v11H7z|M15 3v4h4|M5 7v14h11|M10 12h6|M10 15h4', () => d2.ir('pdf'), T('Publicar ou imprimir muitas folhas de uma vez')); btn('conv', T('Converter'), 'M4 8h13l-3-3|M20 16H7l3 3', () => d2.ir('cv'), T('Converter a versão de vários DWG e DXF de uma vez')); for (const [k, ...x] of ed2.comandos()) btn(k, ...x); }
   // Cada grupo leva o nome da categoria embaixo
-  $('#bar').replaceChildren(...(D2 ? BARRA2D : BARRA3D).map(([t, ...g]) => { const e = el('div', { className: 'g', role: 'group', ariaLabel: t ? T(t) : '' }, ...g.map(k => B[k])); if (t) e.dataset.t = T(t); return e; }));
+  $('#bar').replaceChildren(...(D2 ? BARRA2D : BARRA3D).map(([t, ...g]) => { const e = el('div', { className: 'g', role: 'group', ariaLabel: t ? T(t) : '' }, ...g.map(k => B[k])); if (t) e.dataset.t = T(t); if (g[0] === 'eco') B.eco.dataset.eco = ''; return e; }));
   // Pares pequenos, um sobre o outro, para caber tudo em uma linha
   for (const [a, b] of D2 ? [['amb', 'open'], ['lote', 'conv'], ['eSalvar', 'pub'], ['select', 'win'], ['eApagar', 'undo'], ['eMover', 'eCopiar'], ['eGirar', 'eEscalar'], ['eTexto', 'eNota'], ['eLinha', 'ePincel'], ['fit', 'find'], ['hide', 'iso'], ['all', 'comp']] : [['coord', 'clean'], ['img', 'gal'], ['cut', 'uncut'], ['hide', 'iso']]) { const p = el('span', { className: 'pilha par' }); B[a].before(p); p.append(B[a], B[b]); }
 };
@@ -136,13 +138,14 @@ function undo() { const sets = history.pop(); if (!sets) return;
   if (sets.edits) { const ds = new Set(); for (const [k, id, m] of sets.edits) { const d = docs.get(k); if (!d) continue; if (!d.edits) d.edits = new Map(); m.size ? d.edits.set(id, m) : d.edits.delete(id); ds.add(d); } afterEdit([...ds]); return; }
   if (sets.cad) { ed2.volta(sets.cad); return; }
   if (sets.moves) { v.setMoveState(sets.moves); mark(); ed2?.moveu(); paintMover(); paintModels(); sync(); return; }
+  if (sets.tintas) { const m = v.models.get(sets.tintas.id); if (m) { v.setTintas(m, sets.tintas.was); if (sets.tintas.color !== undefined) v.setColor(m, sets.tintas.color); mark(); corV++; paintModels(); drawTree(); } return; }
   if (sets.marks) { v.marks = sets.marks; v.redraw(); mark(); paintPts(); sync(); return; }
   if (sets.notes) { v.notes = sets.notes; v.redraw(); mark(); paintRev(); sync(); return; }
   if (sets.scale) { const { id, scale, off, more } = sets.scale, m = v.models.get(id); if (m) rescale(m, scale, 'origem').then(() => { m.off = off; replace(m); if (more) { v.measures = more.measures; v.marks = more.marks; v.notes = more.notes; paintPts(); paintRev(); setBox(more.box); setPlanes(more.planes); paintMeasures(); } v.fit(false); }, e => toast(errText(e), true)); return; }
   if (sets.cuts) { setBox(sets.cuts.box || boxState()); setPlanes([...sets.cuts.planes, ...planeState()]); v.redraw(); mark(); return; }
   if (sets.measures) { v.measures = [...sets.measures, ...v.measures]; v.redraw(); mark(); paintMeasures(); return; }
   for (const [id, ids] of sets) { const m = v.models.get(id); if (m) v.setDeleted(m, ids, false); } afterErase(); }
-function restore(m) { v.setDeleted(m, [...m.deleted], false); for (let i = history.length - 1; i >= 0; i--) { if (history[i].scale && history[i].scale.id === m.id) { history.splice(i, 1); continue; } if (history[i].marks || history[i].notes || history[i].scale || history[i].cuts || history[i].measures || history[i].moves || history[i].cad || history[i].edits) continue; history[i] = history[i].filter(x => x[0] !== m.id); if (!history[i].length) history.splice(i, 1); } afterErase(); }
+function restore(m) { v.setDeleted(m, [...m.deleted], false); for (let i = history.length - 1; i >= 0; i--) { if (history[i].scale && history[i].scale.id === m.id) { history.splice(i, 1); continue; } if (history[i].tintas || history[i].marks || history[i].notes || history[i].scale || history[i].cuts || history[i].measures || history[i].moves || history[i].cad || history[i].edits) continue; history[i] = history[i].filter(x => x[0] !== m.id); if (!history[i].length) history.splice(i, 1); } afterErase(); }
 function afterErase() { mark(); paintModels(); const q = $('#q').value, open = [...nodeOf.values()].filter(n => n.open && n.id != null).map(n => n.d.id + ':' + n.id); paintTree(open); if (q) { $('#q').value = q; search(); } selected(true); }
 const eraseSel = () => { if (v.selection.size) erase([...v.selection].map(([id, s]) => [v.models.get(id), s])); };
 const delMenu = at => menu(at, [[T('Seleção'), eraseSel, !v.selection.size], [T('Tudo o que está oculto'), () => erase([...v.models.values()].map(m => [m, m.visible ? m.hidden : m.items.keys()]))], [T('O que está fora da caixa de corte'), () => erase([...v.models.values()].map(m => [m, v.outsideBox(m)])), !v.box]]);
@@ -267,18 +270,18 @@ async function loadNow(id, path, opt, before, threads) {
     if (!chunks.length) throw E('o arquivo não tem geometria 3D para mostrar.');
     doc.p = 1; doc.stage = 'montando a geometria'; await before; if (!docs.has(id)) throw E('leitura cancelada.');
     Object.assign(doc, d, { stage: null });
-    if (d.lost && d.lost.length) toast(T('{0}: {1} sólidos não puderam ser lidos e ficaram de fora (handles {2}).', doc.name, N(d.lost.length), d.lost.map(x => x[1]).join(', ')), true);
+    if (d.lost && d.lost.length) toast(T('{0}: {1} sólidos não puderam ser lidos e ficaram de fora (handles {2}).', doc.name, N(d.lost.length), d.lost.map(x => x[1]).join(', ')), 'alerta');
     if (d.known === false && (!opt || opt.novo)) toast(T('{0} não informa a unidade; tratei como milímetros.', doc.name));
-    if (d.cut) toast(T('{0} é grande demais para aparecer inteiro: parte do desenho ficou de fora da tela. O arquivo não muda.', doc.name), true);
+    if (d.cut) toast(T('{0} é grande demais para aparecer inteiro: parte do desenho ficou de fora da tela. O arquivo não muda.', doc.name), 'alerta');
     const m = v.addModel(id, doc.name, chunks, d); diag('aberto', { arq: who, pecas: d.count, triangulos: d.tris, blocos: chunks.length, segundos: Math.round((Date.now() - t0) / 1000), heapMB: heap(), modelos: v.models.size, unidade: d.srcUnit || undefined, versao: d.navVersion || undefined, ruins: d.badParts || undefined });
     chunks.length = 0; if (!opt?.unit && !m.plan) sizeNote(doc, m); if (m.plan) { doc.adj = !D2 && (flat || !!opt?.novo); if (flat) toast(T('"{0}" é um desenho 2D: abri como planta. Ajuste a altura e a escala no cartão dele, em Modelos.', doc.name)); }
     if (nav) navNotes(doc, d, opt);
     if (opt && Number.isFinite(opt.scale) && opt.scale > 0 && opt.scale !== 1) { while (switching) await new Promise(r => setTimeout(r, 50)); switching = true; try { await v.setScale(m, opt.scale, 'origem', (c, i) => Paged.store(c, `${m.id}-e${i}-${++nGeo}`, true)); } finally { switching = false; } }
-    if (opt && !opt.novo) { m.off = opt.off || m.off; m.yup = !!opt.yup; m.rot3 = opt.rot3 || [0, 0, opt.rot || 0]; for (const [e, a] of opt.moves || []) if (m.items.has(e) && Array.isArray(a) && a.length === 16) v.setMove(m, e, new Matrix4().fromArray(a)); if (m.moves.size) v.settle(); if (Array.isArray(opt.edits) && opt.edits.length) { doc.edits = new Map(opt.edits.map(([e, x]) => [e, new Map(x)])); } if (/^#[0-9a-f]{6}$/i.test(opt.color)) v.setColor(m, opt.color); m.visible = opt.visible !== false; m.hidden = new Set((opt.hidden || d.hidden || []).filter(e => m.items.has(e))); m.deleted = new Set((opt.deleted || []).filter(e => m.items.has(e))); v.place(m); if (m.hidden.size || m.deleted.size) v.refreshHidden(m); v.applyMats(); if (D2) { ed2.abriu(doc, opt.cad); ed2.moveu(); } }
+    if (opt && !opt.novo) { m.off = opt.off || m.off; m.yup = !!opt.yup; m.rot3 = opt.rot3 || [0, 0, opt.rot || 0]; for (const [e, a] of opt.moves || []) if (m.items.has(e) && Array.isArray(a) && a.length === 16) v.setMove(m, e, new Matrix4().fromArray(a)); if (m.moves.size) v.settle(); if (Array.isArray(opt.edits) && opt.edits.length) { doc.edits = new Map(opt.edits.map(([e, x]) => [e, new Map(x)])); } if (/^#[0-9a-f]{6}$/i.test(opt.color)) v.setColor(m, opt.color); for (const [h, l] of Object.entries(opt.tintas || {})) if (/^#[0-9a-f]{6}$/i.test(h) && Array.isArray(l)) v.setTintas(m, l.map(e => [e, h])); m.visible = opt.visible !== false; m.hidden = new Set((opt.hidden || d.hidden || []).filter(e => m.items.has(e))); m.deleted = new Set((opt.deleted || []).filter(e => m.items.has(e))); v.place(m); if (m.hidden.size || m.deleted.size) v.refreshHidden(m); v.applyMats(); if (D2) { ed2.abriu(doc, opt.cad); ed2.moveu(); } }
     else {
       if (d.hidden && d.hidden.length) { m.hidden = new Set(d.hidden.filter(e => m.items.has(e))); v.refreshHidden(m); }
       if (m.plan && m.far && !D2) { centerPlan(m); m.far = 0; toast(T('A planta estava longe do modelo e foi centralizada nele.')); }
-      if (m.far && !D2) toast(T('"{0}" abriu a {1} km dos outros modelos. As origens dos arquivos são diferentes: use Posição, na aba Modelos, para alinhar.', doc.name, nf(m.far / 1000, 1)), true);
+      if (m.far && !D2) toast(T('"{0}" abriu a {1} km dos outros modelos. As origens dos arquivos são diferentes: use Posição, na aba Modelos, para alinhar.', doc.name, nf(m.far / 1000, 1)), 'alerta');
       if (D2) ed2.abriu(doc); if (D2) d2.ativa(id, true); else if (v.models.size === 1) v.view(m.plan ? 'cima' : 'iso'); else v.fit(false);
       mark();
     }
@@ -339,16 +342,22 @@ const d2 = !D2 ? null : (() => {
   return { vista, abre, ativa, solta, guarda, abas, menuComp, publica, ir, get atual() { return atual; }, get comp() { return comp; }, monta() { document.addEventListener('voltar2d', () => ir('desenho')); document.body.dataset.tela = 'desenho'; for (const [h, k] of [['#tabsR', 'cortes'], ['#tabsR', 'clash']]) document.querySelector(`${h} [data-k=${k}]`).hidden = true; window.pc.lote.onTela(t => ir(t)); window.pc.lote.inicio().then(c => c.tela && ir(c.tela)); abas(); }, repinta() { ger?._.pinta(); } };
 })();
 const ed2 = !D2 ? null : edicao2d({ v, docs, history, el, svg, T, N, P, toast, menu, mark, errText, applyMove: (...a) => applyMove(...a), eraseSel, barra: B, paintTree: () => paintTree(), aba: () => d2.atual, readBytes, fmtN: x => fmtN(x), medMenu, abre: p => d2.abre(p), unit: () => unit, refresh: () => { selected(true); }, diag });
-const MODES = () => [['auto', T('Automático (conforme a memória livre)')], ['eco', T('Sempre ligado')], ['rapido', T('Desligado')]], ecoMenu = at => menu(at, MODES().map(([k, t]) => [(k === memo() ? '✓ ' : '') + t, () => setMode(k)]));
+const MODES = () => [['auto', T('Automático (conforme a memória livre)')], ['eco', T('Sempre ligado')], ['rapido', T('Desligado')]], ecoMenu = at => { menu(at, MODES().map(([k, t]) => [(k === memo() ? '✓ ' : '') + t, () => setMode(k)])); const m = document.querySelector('.menu'); m.prepend(el('small', { textContent: 'EcoMemory' })); m.append(el('small', { className: 'gpu' + (VIDEO.cpu ? ' ruim' : ''), textContent: T('Placa de vídeo: {0}', VIDEO.nome || '?') + (VIDEO.cpu ? '. ' + T('O desenho está sendo feito pelo processador.') : '. ' + T('Geometria na placa agora: {0} MB.', N(Math.round(v.naPlaca() / 1e6)))) })); };
+// Quem está desenhando: a placa de vídeo ou, na falta dela, o processador
+const VIDEO = (() => { try { const g = v.renderer.getContext(), x = g.getExtension('WEBGL_debug_renderer_info'), s = String(g.getParameter(x ? x.UNMASKED_RENDERER_WEBGL : g.RENDERER) || ''), a = /^ANGLE \([^,]*, (.*?)(?: \(0x[0-9a-f]+\))?(?: Direct3D| OpenGL|, )/i.exec(s); return { nome: (a ? a[1] : s).trim(), cpu: /swiftshader|basic render|llvmpipe|softpipe|warp\b/i.test(s) }; } catch { return { nome: '', cpu: false }; } })();
+// Placa dedicada em máquina com bastante memória: guarda mais geometria na placa e não a solta à toa, para não reler do disco a cada volta da câmera
+if (!VIDEO.cpu && RAM >= 24 && /nvidia|geforce|quadro|rtx|radeon (rx|pro)|firepro|\barc\b/i.test(VIDEO.nome)) { v.budget = Math.min(3e9, RAM * 6.5e7); v.folga = true; }
+diag('video', { placa: VIDEO.nome, processador: VIDEO.cpu, limiteMB: Math.round(v.budget / 1e6) });
+if (VIDEO.cpu && !D2) setTimeout(() => toast(T('O 3D está sendo desenhado pelo processador, e não pela placa de vídeo, por isso fica lento. Atualize o driver da placa de vídeo e abra o programa de novo.'), 'alerta'), 1500);
 v.on.stream = (n, small) => { $('#strm').textContent = n ? T('carregando do disco…') : small ? T('Aproxime para ver as peças menores') : ''; };
 // Muitas peças num espaço minúsculo: quase sempre é a unidade errada
-function sizeNote(doc, m) { const b = v.modelBox(m), L = Math.max(b.max.x - b.min.x, b.max.y - b.min.y, b.max.z - b.min.z); if (m.items.size > 40 && L < .25) toast(T('"{0}" tem só {1} mm no maior lado. Se isso estiver errado, o arquivo foi gravado com a unidade trocada: troque a unidade em Posição ou exporte de novo do original.', doc.name, nf(L * 1000, 1)), true); }
+function sizeNote(doc, m) { const b = v.modelBox(m), L = Math.max(b.max.x - b.min.x, b.max.y - b.min.y, b.max.z - b.min.z); if (m.items.size > 40 && L < .25) toast(T('"{0}" tem só {1} mm no maior lado. Se isso estiver errado, o arquivo foi gravado com a unidade trocada: troque a unidade em Posição ou exporte de novo do original.', doc.name, nf(L * 1000, 1)), 'alerta'); }
 // Avisos e vistas salvas que vieram do Navisworks
 function navNotes(doc, d, opt) {
   doc.unit = opt?.unit || null; if (opt) return;
-  if (!d.unitKnown) toast(T('{0} não informa a unidade; abri como metros. Se o tamanho estiver errado, troque a unidade em Posição.', doc.name), true);
-  if (d.noTree) toast(T('Não consegui ler a estrutura de {0}; as peças aparecem sem nome.', doc.name), true);
-  if (d.badParts) toast(T('{0}: {1} malhas não puderam ser lidas e ficaram de fora.', doc.name, N(d.badParts)), true);
+  if (!d.unitKnown) toast(T('{0} não informa a unidade; abri como metros. Se o tamanho estiver errado, troque a unidade em Posição.', doc.name), 'alerta');
+  if (d.noTree) toast(T('Não consegui ler a estrutura de {0}; as peças aparecem sem nome.', doc.name), 'alerta');
+  if (d.badParts) toast(T('{0}: {1} malhas não puderam ser lidas e ficaram de fora.', doc.name, N(d.badParts)), 'alerta');
   for (const w of d.views || []) views.push({ name: w.name || T('Vista {0}', views.length + 1), cam: { p: w.p, q: w.q, ortho: w.ortho, viewH: w.h }, planes: [], box: null, vis: null });
 }
 // Escala um modelo aberto. Com um modelo só, medidas, pontos e cortes acompanham
@@ -367,7 +376,7 @@ const pesq = pesquisa({ v, docs, el, svg, T, N, P, cls, mark, menu, errText, mos
 const rev = revisao({ v, el, T, toast, menu, trash: f => trash(f), eye: (a, f) => eye(a, f), loc, N, mark, errText, bcf: t => co.bcf(t), makePdf, push: l => history.push(Object.assign([], { notes: l })), repaint: () => { showR('revisao'); sync(); },
   nameOf: h => { const d = docs.get(h.m.id); return ((d?.names && d.names[h.id]) || d?.els[h.id]?.[1] || cls(d?.els[h.id]?.[0] || '')) + (docs.size > 1 ? ' (' + d.name + ')' : ''); }, jpeg: async b => { const u = URL.createObjectURL(new Blob([b])); try { return await flatten(u, [], 'image/jpeg'); } finally { URL.revokeObjectURL(u); } } });
 v.on.newnote = (p, hit) => rev.add(p, hit);
-async function reunit(d, u) { const m = v.models.get(d.id), opt = { off: m.off, rot3: m.rot3, scale: m.scale, yup: m.yup, color: m.color, visible: m.visible, hidden: [...m.hidden], deleted: [...m.deleted], edits: d.edits && [...d.edits].map(([e, x]) => [e, [...x]]), unit: u }; if (v.models.size === 1) { v.measures = []; v.ref = null; } docs.delete(d.id); d.worker.terminate(); v.removeModel(d.id); co.drop(); try { const n = await load(d.path, opt); docs.get(n.id).adj = true; v.fit(false); mark(); } catch { /* o aviso já apareceu */ } paintAll(); }
+async function reunit(d, u) { const m = v.models.get(d.id), opt = { off: m.off, rot3: m.rot3, scale: m.scale, yup: m.yup, color: m.color, tintas: porCor(m), visible: m.visible, hidden: [...m.hidden], deleted: [...m.deleted], edits: d.edits && [...d.edits].map(([e, x]) => [e, [...x]]), unit: u }; if (v.models.size === 1) { v.measures = []; v.ref = null; } docs.delete(d.id); d.worker.terminate(); v.removeModel(d.id); co.drop(); try { const n = await load(d.path, opt); docs.get(n.id).adj = true; docs.get(n.id).tick = d.tick; v.fit(false); mark(); } catch { /* o aviso já apareceu */ } paintAll(); }
 const progress = d => { const r = document.querySelector(`[data-m=${d.id}]`); if (r) { r.querySelector('i').style.width = d.p * 100 + '%'; r.querySelector('.sub').textContent = d.stage ? T(d.stage) : ''; } };
 const eye = (off, fn) => el('button', { className: 'eye' + (off ? ' off' : ''), title: off ? T('Mostrar') : T('Ocultar'), onclick: e => { e.stopPropagation(); fn(); } }, svg(off ? EYE_OFF : EYE));
 
@@ -402,10 +411,10 @@ function paintModels() {
 null));
     }
     if (d.pal) {
-      const set = k => { v.setColor(m, k); mark(); paintModels(); };
+      const set = k => { if (!k && m.tintas.size) v.setTintas(m, [...m.tintas.keys()].map(e => [e, null])); v.setColor(m, k); mark(); corV++; paintModels(); drawTree(); };
       c.append(el('div', { className: 'pal' }, ...CORES.map(([k, c]) => [k, T(c)]).map(([k, t]) => el('button', { className: m.color === k ? 'sel' : '', title: t, ariaLabel: t, style: `background:${k}`, onclick: () => set(k) })),
         el('label', { className: 'line' }, T('Outra cor'), el('input', { type: 'color', value: m.color || '#e07b1f', oninput: e => { v.setColor(m, e.target.value); mark(); }, onchange: e => set(e.target.value) })),
-        el('button', { className: 'line txt', textContent: T('Cores originais'), disabled: !m.color, onclick: () => set(null) })));
+        el('button', { className: 'line txt', textContent: T('Cores originais'), disabled: !m.color && !m.tintas.size, onclick: () => set(null) })));
     }
     box.append(c);
   }
@@ -429,7 +438,7 @@ function close(id) {
 }
 
 /* ---------- árvore e busca ---------- */
-let roots = [], nodeOf = new Map(), hits = null;
+let roots = [], nodeOf = new Map(), hits = null, tickV = 0, corV = 0, noAt = '', iso = null;
 function makeTree(d) {
   const m = v.models.get(d.id);
   const alive = t => (m.items.has(t.id) && !m.deleted.has(t.id) && !m.subst?.has(t.id)) || t.c.some(alive) || (!t.c.length && !m.items.has(t.id));
@@ -455,7 +464,39 @@ function paintTree(open) {
   roots = []; nodeOf = new Map(); hits = null; $('#q').value = '';
   for (const d of docs.values()) if (v.models.has(d.id)) { const r = makeTree(d); if (d.opened) for (const k of d.opened) { const n = nodeOf.get(d.id + ':' + k); if (n) n.open = true; } roots.push(r); }
   if (Array.isArray(open)) for (const k of open) { const n = nodeOf.get(k); if (n) n.open = true; }
-  drawTree();
+  drawTree(); barTick();
+}
+// Marcação para exportar: d.tick guarda as peças marcadas de cada modelo
+const chave = n => n.d.id + ':' + (n.id ?? chave(n.parent).split(':')[1] + '/' + n.label);
+const estado = n => { if (n.tk?.[0] === tickV) return n.tk[1]; const s = n.d.tick, ids = idsOf(n); let x = 0; if (s?.size && ids.length) { const a = s.has(ids[0]); x = ids.every(e => s.has(e) === a) ? (a ? 2 : 0) : 1; } n.tk = [tickV, x]; return x; };
+const tickOf = (d, m) => (d.tick?.size ? [...d.tick].filter(e => m.items.has(e) && !m.deleted.has(e) && !m.subst?.has(e)) : []);
+function tick(list, on) { for (const n of list) { const s = (n.d.tick ||= new Set()); for (const e of idsOf(n)) on ? s.add(e) : s.delete(e); } tickV++; drawTree(); barTick(); }
+const marcados = () => new Map([...docs.values()].map(d => [d.id, v.models.has(d.id) && !v.models.get(d.id).plan ? new Set(tickOf(d, v.models.get(d.id))) : new Set()]).filter(x => x[1].size));
+function barTick() {
+  const b = $('#mk'), M = D2 ? new Map() : marcados(), n = [...M.values()].reduce((s, x) => s + x.size, 0); b.hidden = !n; if (!n) { b.replaceChildren(); return; }
+  b.replaceChildren(el('b', { textContent: P(n, 'elemento marcado', 'elementos marcados') }), el('button', { className: 'lk', textContent: T('Desmarcar tudo'), onclick: () => { for (const d of docs.values()) d.tick = null; tickV++; drawTree(); barTick(); } }), el('button', { className: 'primary', textContent: T('Exportar marcados'), onclick: () => exportDlg() }), el('button', { className: 'line', textContent: T('Isolar'), title: T('Mostrar só os marcados'), onclick: () => isola('*', marcados()) }));
+}
+// Isola e enquadra; o mesmo botão devolve o que estava à vista antes
+const isoOn = k => !!iso && (!k || iso.k === k) && [...v.models.values()].every(m => { const a = iso.now.get(m.id); return a && a[0] === m.hidden && a[1] === m.hidden.size; });
+function isola(k, map) {
+  if (isoOn(k)) { const was = iso.was; iso = null; for (const m of v.models.values()) { const a = was.get(m.id); m.hidden = a.h; m.visible = a.on; v.refreshHidden(m); } v.applyMats(); v.emit('visibility'); mark(); return; }
+  const was = isoOn() ? iso.was : new Map([...v.models.values()].map(m => [m.id, { h: new Set(m.hidden), on: m.visible }])); for (const id of map.keys()) v.models.get(id).visible = true;
+  v.isolate(map); v.applyMats(); iso = { k, was, now: new Map([...v.models.values()].map(m => [m.id, [m.hidden, m.hidden.size]])) }; v.fit(false); mark(); v.emit('visibility');
+}
+const prev3 = previa({ v, host: $('#stage'), el, svg, T, N, medida: x => fmtM(x) });
+const verPrevia = n => { const ids = idsOf(n); if (ids.length) prev3.mostra(chave(n), v.models.get(n.d.id), ids, n.label); };
+// Cor de um galho ou de uma peça
+const corNo = n => { if (n.ck?.[0] === corV) return n.ck[1]; const m = v.models.get(n.d.id), ids = m.tintas.size ? idsOf(n) : [], h = ids.length ? m.tintas.get(ids[0]) || '' : '', x = h && ids.every(e => m.tintas.get(e) === h) ? h : ''; n.ck = [corV, x]; return x; };
+function paleta(at, n) {
+  const m = v.models.get(n.d.id), ids = idsOf(n), atual = n.model ? (m.tintas.size ? '' : m.color) : corNo(n);
+  const set = k => {
+    document.querySelector('.menu')?.remove(); const was = (n.model ? [...m.tintas.keys()] : ids).map(e => [e, m.tintas.get(e) || null]); history.push(Object.assign([], { tintas: { id: m.id, was, color: n.model ? m.color || null : undefined } }));
+    v.setTintas(m, was.map(([e]) => [e, n.model ? null : k])); if (n.model) v.setColor(m, k); corV++; mark(); if (prev3.chave === chave(n)) verPrevia(n); if (v.selection.size) { fromTree = true; v.select(null); if (n.id > 0) props(n.d, n.id); } paintModels(); drawTree();
+  };
+  menu(at, []); const b = document.querySelector('.menu'); b.classList.add('cores'); b.onclick = e => e.stopPropagation();
+  b.append(el('div', { className: 'pal' }, ...CORES.map(([k, t]) => el('button', { className: atual === k ? 'sel' : '', title: T(t), ariaLabel: T(t), style: `background:${k}`, onclick: () => set(k) })),
+    el('label', { className: 'line' }, T('Outra cor'), el('input', { type: 'color', value: atual || '#e07b1f', onchange: e => set(e.target.value) })), el('button', { className: 'line txt', textContent: T('Cor original'), disabled: n.model ? !m.color && !m.tintas.size : !ids.some(e => m.tintas.has(e)), onclick: () => set(null) })));
+  const q = b.getBoundingClientRect(); if (q.bottom > innerHeight - 4) b.style.top = Math.max(4, at.getBoundingClientRect().top - q.height - 4) + 'px';
 }
 // Lista virtual: só cria as linhas visíveis, para aguentar modelos grandes
 const pane = $('#p-arvore'); let flat = [];
@@ -471,11 +512,20 @@ function drawRows(head) {
   const top = Math.max(0, pane.scrollTop - list.offsetTop), a = Math.max(0, Math.floor(top / H) - 5), b = Math.min(flat.length, a + Math.ceil(pane.clientHeight / H) + 12);
   list.replaceChildren(...flat.slice(a, b).map(([n, l], i) => {
     const m = v.models.get(n.d.id), ids = idsOf(n), set = v.selection.get(n.d.id), off = !m.visible || (ids.length > 0 && ids.every(e => m.hidden.has(e)));
-    const r = el('div', { className: 'row' + (n.id != null && set?.has(n.id) ? ' sel' : ''), title: n.kind ? `${n.label} (${n.kind})` : n.label });
+    const r = el('div', { className: 'row' + (n.id != null && set?.has(n.id) ? ' sel' : '') + (noAt && noAt === chave(n) ? ' at' : ''), title: n.kind ? `${n.label} (${n.kind})` : n.label });
     Object.assign(r.style, { position: 'absolute', top: (a + i) * H + 'px', left: 0, right: 0, paddingLeft: l * 13 + 'px' });
     r.append(n.kids.length && !hits ? el('button', { className: 'tw', textContent: n.open ? '▾' : '▸', ariaLabel: n.open ? T('Recolher') : T('Expandir'), onclick: e => { e.stopPropagation(); n.open = !n.open; drawTree(); } }) : el('span', { className: 'tw' }));
+    if (!D2 && !m.plan && ids.length) { const x = estado(n); r.append(el('input', { type: 'checkbox', className: 'mk', checked: x === 2, indeterminate: x === 1, title: T('Marcar para exportar'), ariaLabel: T('Marcar para exportar') + ': ' + n.label, onclick: e => { e.stopPropagation(); tick([n], x !== 2); }, ondblclick: e => e.stopPropagation() })); }
     r.append(eye(off, () => { if (off) m.visible = true; v.setHidden(m, ids, !off); v.applyMats(); mark(); v.emit('visibility'); }), el('span', { className: 't', textContent: n.label }), el('span', { className: 'c', textContent: n.count ? N(n.count) : hits ? n.kind : '' }));
-    r.onclick = e => { fromTree = true; if (ids.length) v.select(n.d.id, ids, e.ctrlKey); if (n.id > 0) props(n.d, n.id); };
+    if (ids.length) {
+      const k = chave(n), on = isoOn(k), cor = m.plan ? '' : corNo(n), ac = (c, t, d, fn) => el('button', { className: 'eye ac' + c, title: t, ariaLabel: t, onclick: e => { e.stopPropagation(); fn(e.currentTarget); }, ondblclick: e => e.stopPropagation() }, svg(d));
+      if (cor) r.append(el('i', { className: 'pt', style: `background:${cor}` }));
+      r.append(ac('', T('Zoom neste item'), 'M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13z|M15.5 15.5L21 21|M10.5 7.5v6|M7.5 10.5h6', () => { noAt = k; fromTree = true; v.select(n.d.id, ids); if (n.id > 0) props(n.d, n.id); v.fit(); }));
+      if (!D2) r.append(ac(on ? ' liga' : '', on ? T('Voltar ao que estava à vista') : T('Isolar este item'), 'M12 7l5 2.8v5L12 17.6 7 14.8v-5z|M3 7V3h4|M17 3h4v4|M21 17v4h-4|M7 21H3v-4', () => { noAt = k; isola(k, new Map([[n.d.id, new Set(ids)]])); }));
+      if (!D2 && !m.plan) r.append(ac(prev3.chave === k ? ' liga' : '', T('Prévia deste item'), 'M3 5h18v14H3z|M12 8l3.500 2v4L12 16l-3.500-2v-4z|M8.500 10l3.500 2 3.500-2|M12 12v4', () => { noAt = k; prev3.chave === k ? prev3.fecha() : verPrevia(n); drawRows(); }));
+      if (!D2 && !m.plan) r.append(ac('', T('Cor deste item'), 'M12 3s6 6.6 6 11a6 6 0 0 1-12 0c0-4.400 6-11 6-11z', at => { noAt = k; paleta(at, n); }));
+    }
+    r.onclick = e => { noAt = chave(n); if (prev3.aberta && ids.length && !m.plan) verPrevia(n); fromTree = true; if (ids.length) v.select(n.d.id, ids, e.ctrlKey); if (n.id > 0) props(n.d, n.id); };
     r.ondblclick = () => { if (ids.length) v.fit(); };
     return r;
   }));
@@ -498,7 +548,7 @@ function search() {
 }
 function drawHits() {
   flat = hits.map(n => [n, 0]); const map = () => { const s = new Map(); for (const n of hits) s.has(n.d.id) ? s.get(n.d.id).add(n.id) : s.set(n.d.id, new Set([n.id])); return s; };
-  drawRows(el('div', { className: 'res' }, el('span', { textContent: hits.length ? P(hits.length, 'encontrado', 'encontrados') : T('Nenhum elemento encontrado. Tente parte do nome ou da classe.') }), ...(hits.length ? [el('button', { className: 'line', textContent: T('Selecionar todos'), onclick: () => v.setSelection(map()) }), el('button', { className: 'line', textContent: T('Isolar'), onclick: () => { v.isolate(map()); v.fit(false); mark(); } })] : [])));
+  drawRows(el('div', { className: 'res' }, el('span', { textContent: hits.length ? P(hits.length, 'encontrado', 'encontrados') : T('Nenhum elemento encontrado. Tente parte do nome ou da classe.') }), ...(hits.length ? [el('button', { className: 'line', textContent: T('Selecionar todos'), onclick: () => v.setSelection(map()) }), el('button', { className: 'line', textContent: T('Isolar'), onclick: () => { v.isolate(map()); v.fit(false); mark(); } }), D2 ? null : el('button', { className: 'line', textContent: T('Marcar todos'), title: T('Marcar para exportar'), onclick: () => tick(hits.filter(n => !v.models.get(n.d.id).plan), true) })] : [])));
 }
 let qt; $('#q').onkeydown = e => { if (e.key === 'Escape') { e.target.value = ''; search(); e.target.blur(); } };
 $('#q').oninput = () => { clearTimeout(qt); qt = setTimeout(search, 180); };
@@ -558,6 +608,7 @@ function addForm(targets, groups = []) {
   return el('div', { className: 'addp' }, el('h3', { textContent: T('Adicionar propriedade') }), el('datalist', { id: 'dlg' }, ...[...new Set(groups)].map(g => el('option', { value: g }))), inp(0, T('Grupo'), 'dlg'), inp(1, T('Nome da propriedade')), inp(2, T('Valor')), el('button', { className: 'primary', textContent: T('Gravar'), onclick: go }));
 }
 function selected(keep) {
+  if (!fromTree) noAt = '';
   pesq.touched();
   let n = 0, one = null; for (const [id, s] of v.selection) { n += s.size; one = [id, [...s][0]]; }
   const box = $('#p-props');
@@ -650,6 +701,7 @@ const setBox = b => { v.box = b ? { min: v.toScene(b.min), max: v.toScene(b.max)
 const planeState = () => v.planes.map(k => ({ n: k.plane.normal.toArray(), p: v.toWorld(k.plane.coplanarPoint(new Vector3())), on: k.on }));
 const setPlanes = l => { v.planes = []; for (const k of l || []) { const i = v.addPlane(new Vector3(...k.n), v.toScene(k.p)); v.planes[i].on = k.on; } v.applyPlanes(); paintPlanes(); };
 // Nas vistas e no projeto cada modelo é identificado pela ordem de abertura
+const porCor = m => { if (!m.tintas.size) return undefined; const o = {}; for (const [e, h] of m.tintas) (o[h] ||= []).push(e); return o; };
 const visState = () => [...v.models.values()].map(m => ({ on: m.visible, hidden: [...m.hidden] }));
 const stamp = () => Object.fromEntries([...v.models.keys()].map(id => { const m = v.models.get(id); return [id, { on: m.visible, hidden: [...m.hidden] }]; }));
 function applyView(w) {
@@ -695,7 +747,7 @@ async function save() {
   if (!v.models.size || loading) return;
   if (D2) d2.guarda(); const order = [...v.models.keys()];
   const data = { app: 'Prosperus View', version: 1, modo: D2 ? '2d' : undefined, ref: v.ref, cam: v.camState(), planes: planeState(), box: boxState(), style: v.style, measures: v.measures.map(({ kind, pts, on, neg, h }) => ({ kind, pts, on, neg, h })), marks: pts.state(), notes: rev.state(),
-    models: visState().map((s, i) => { const m = v.models.get(order[i]); return { path: docs.get(order[i]).path, off: m.off, rot3: m.rot3, scale: m.scale !== 1 ? m.scale : undefined, moves: [...m.moves].map(([e, D]) => [e, D.elements]), edits: docs.get(order[i]).edits?.size ? [...docs.get(order[i]).edits].map(([e, x]) => [e, [...x]]) : undefined, plan: planState(m), d2: D2 ? docs.get(order[i]).st : undefined, yup: m.yup, color: m.color || null, unit: docs.get(order[i]).unit || undefined, visible: s.on, hidden: s.hidden, deleted: [...m.deleted], cad: D2 ? ed2.estado(docs.get(order[i])) : undefined }; }),
+    models: visState().map((s, i) => { const m = v.models.get(order[i]); return { path: docs.get(order[i]).path, off: m.off, rot3: m.rot3, scale: m.scale !== 1 ? m.scale : undefined, moves: [...m.moves].map(([e, D]) => [e, D.elements]), edits: docs.get(order[i]).edits?.size ? [...docs.get(order[i]).edits].map(([e, x]) => [e, [...x]]) : undefined, plan: planState(m), d2: D2 ? docs.get(order[i]).st : undefined, yup: m.yup, color: m.color || null, tintas: porCor(m), unit: docs.get(order[i]).unit || undefined, visible: s.on, hidden: s.hidden, deleted: [...m.deleted], cad: D2 ? ed2.estado(docs.get(order[i])) : undefined }; }),
     views: views.map(w => ({ ...w, vis: w.vis && order.map(id => w.vis[id] || null) })), shots: shots.map(({ name, note, url, shapes }) => ({ name, note, url, shapes })), ...co.state(order) };
   try { const p = await window.pc.saveProject(projectPath, data); if (p) { projectPath = p; mark(false); title(); toast(T('Projeto salvo. Ele aponta para os arquivos originais, que continuam onde estão.')); } }
   catch (e) { toast(T('Não foi possível salvar o projeto nesse local.'), true); }
@@ -722,25 +774,27 @@ async function openProject(path) {
 const stem = n => n.replace(/\.\w+$/, '');
 function exportDlg() {
   if (!v.models.size || loading) return;
-  const all = [...v.models.values()].filter(m => !m.plan); if (!all.length) return; const painted = all.some(m => m.color), d = el('dialog', { className: 'exp' }, el('h2', { textContent: T('Exportar ou converter') })); if (all.length < v.models.size) d.append(el('p', { className: 'note', textContent: T('As plantas 2D são só referência e não entram na exportação.') }));
+  const all = [...v.models.values()].filter(m => !m.plan); if (!all.length) return; const painted = all.some(m => m.color || m.tintas.size), tk = marcados(), d = el('dialog', { className: 'exp' }, el('h2', { textContent: T('Exportar ou converter') })); if (all.length < v.models.size) d.append(el('p', { className: 'note', textContent: T('As plantas 2D são só referência e não entram na exportação.') }));
   const rad = (name, t, on) => { const r = el('input', { type: 'radio', name, checked: on, onchange: () => upd() }); return [r, el('label', {}, r, el('span', { textContent: t }))]; };
   const checks = all.map(m => el('input', { type: 'checkbox', checked: true, onchange: () => upd() })), cor = el('input', { type: 'checkbox', checked: true }), vis = el('input', { type: 'checkbox', onchange: () => upd() });
   const shown = m => m.visible && (!m.hidden.size || [...m.items.keys()].some(e => !v.off(m, e)));
   const [, ifcL] = rad('fmt', T('IFC: mantém propriedades, classes e geometria original'), true), [step, stepL] = rad('fmt', T('STEP: só a geometria, em faces planas, com nomes e cores'), false), [dwg, dwgL] = rad('fmt', T('DWG: malhas 3D para AutoCAD, com camadas e cores'), false), [nwd, nwdL] = rad('fmt', T('NWD: para o Navisworks, com árvore, cores e propriedades'), false), [nwc, nwcL] = rad('fmt', T('NWC: cache do Navisworks, para anexar no Manage ou Simulate'), false);
   const [, oneL] = rad('modo', T('Juntar tudo em um arquivo'), true), [two, twoL] = rad('modo', T('Dois arquivos: modelos IFC em um e STEP ou DWG em outro'), false), [each, eachL] = rad('modo', T('Um arquivo para cada modelo'), false);
   const modes = el('div', { className: 'sep' }, oneL, twoL, eachL), note = el('p', { className: 'note' });
-  const picked = () => all.filter((m, i) => checks[i].checked && (!vis.checked || shown(m))), mixed = l => l.some(m => m.step) && l.some(m => !m.step);
+  const only = el('input', { type: 'checkbox', checked: tk.size > 0, onchange: () => upd() }), kv = new Map(), kept = m => { const k = m.id + ':' + vis.checked; if (!kv.has(k)) kv.set(k, new Set([...(tk.get(m.id) || [])].filter(e => !vis.checked || !m.hidden.has(e)))); return kv.get(k); }, tris = m => (only.checked ? [...kept(m)].reduce((s, e) => s + m.items.get(e).reduce((q, p) => q + p[2], 0), 0) / 3 : docs.get(m.id).tris);
+  const picked = () => all.filter((m, i) => checks[i].checked && (!vis.checked || (only.checked ? m.visible : shown(m))) && (!only.checked || kept(m).size)), mixed = l => l.some(m => m.step) && l.some(m => !m.step);
   const upd = () => {
-    const l = picked(); go.disabled = !l.length; batBox.hidden = !bat.checked; if (bat.checked) levels(l); modes.hidden = l.length < 2 || bat.checked; twoL.hidden = !mixed(l);
-    note.textContent = (step.checked ? T('No STEP, curvas viram faces planas e as propriedades não são levadas. ') + (l.reduce((n, m) => n + docs.get(m.id).tris, 0) > 2e6 ? T('Este conjunto é grande demais para STEP: o arquivo pode ter centenas de MB e outros programas podem não abrir. Prefira IFC ou DWG, que ficam várias vezes menores, ou marque só o necessário. ') : l.reduce((n, m) => n + docs.get(m.id).tris, 0) > 100000 ? T('Este conjunto é muito detalhado: o arquivo pode passar de 50 MB e demorar para abrir em outros programas; marque só o necessário. ') : '') : dwg.checked ? T('No DWG, as peças saem como malhas, não como sólidos editáveis. ') : l.some(m => m.step) ? T('Peças STEP e DWG entram no IFC como elementos genéricos, com faces planas. ') : '') + (vis.checked ? T('Elementos ocultos não saem; os cortados saem inteiros. ') : T('Os modelos saem na posição em que estão na tela, inclusive elementos ocultos ou cortados. ')) + (l.some(m => m.deleted.size) ? T('Os elementos apagados não saem. ') : '') + T('Os originais não são alterados.');
+    all.forEach((m, i) => { checks[i].disabled = only.checked && !tk.has(m.id); }); const l = picked(), T3 = l.reduce((n, m) => n + tris(m), 0); go.disabled = !l.length; batBox.hidden = !bat.checked; if (bat.checked) levels(l); modes.hidden = l.length < 2 || bat.checked; twoL.hidden = !mixed(l);
+    note.textContent = (only.checked ? T('Saem só os elementos marcados na árvore: {0}. ', N(l.reduce((n, m) => n + kept(m).size, 0))) : '') + (step.checked ? T('No STEP, curvas viram faces planas e as propriedades não são levadas. ') + (T3 > 2e6 ? T('Este conjunto é grande demais para STEP: o arquivo pode ter centenas de MB e outros programas podem não abrir. Prefira IFC ou DWG, que ficam várias vezes menores, ou marque só o necessário. ') : T3 > 100000 ? T('Este conjunto é muito detalhado: o arquivo pode passar de 50 MB e demorar para abrir em outros programas; marque só o necessário. ') : '') : dwg.checked ? T('No DWG, as peças saem como malhas, não como sólidos editáveis. ') : l.some(m => m.step) ? T('Peças STEP e DWG entram no IFC como elementos genéricos, com faces planas. ') : '') + (vis.checked ? T('Elementos ocultos não saem; os cortados saem inteiros. ') : only.checked ? T('Saem também os marcados que estão ocultos ou cortados. ') : T('Os modelos saem na posição em que estão na tela, inclusive elementos ocultos ou cortados. ')) + (l.some(m => m.deleted.size) ? T('Os elementos apagados não saem. ') : '') + T('Os originais não são alterados.');
   };
+  if (tk.size) d.append(el('label', {}, only, el('b', { textContent: T('Somente os marcados na árvore') }), el('small', { textContent: N([...tk.values()].reduce((s, x) => s + x.size, 0)) })), el('div', { className: 'sep' }));
   d.append(...all.map((m, i) => el('label', {}, checks[i], el('span', { textContent: m.name }), el('small', { textContent: docs.get(m.id).schema }))), el('div', { className: 'sep' }, ifcL, stepL, dwgL, nwdL, nwcL), modes);
   d.append(el('label', { className: 'sep' }, vis, el('span', { textContent: T('Somente o que está visível') })));
   // Lotes
   const bat = el('input', { type: 'checkbox', onchange: () => upd() }), lim = el('input', { type: 'number', min: 1, max: 4000, step: 1, value: 50, ariaLabel: T('Tamanho máximo de cada arquivo (MB)') }), how = el('select', { ariaLabel: T('Separar') }), batBox = el('div', { className: 'lote' }, el('label', { className: 'fld' }, el('span', { textContent: T('Tamanho máximo de cada arquivo (MB)') }), lim), el('label', { className: 'fld' }, el('span', { textContent: T('Separar') }), how), el('p', { className: 'note', textContent: T('Segue a árvore do projeto original e nunca corta uma peça. Os arquivos saem numa pasta nova, com os nomes 1.1, 1.2, 2.1…, e um índice em CSV diz o que há em cada um.') }));
   d.append(el('label', {}, bat, el('span', { textContent: T('Dividir em lotes') })), batBox); let sig = '';
-  const levels = l => { const s = l.map(m => m.id).join() + vis.checked; if (s === sig) return; sig = s; const was = how.value, R = l.map(m => lotTree(m, vis.checked)), opt = [['0', T('Juntar segmentos vizinhos até o limite')]]; let last = 0; for (let k = 1; k <= 5; k++) { const S = R.flatMap(r => nivel(r, k)); if (S.length === last) continue; last = S.length; if (S.length < 2) continue; if (S.length > 3000) break; opt.push([String(k), T('Um arquivo por segmento: {0} ({1}…)', N(S.length), S.slice(0, 2).map(n => n.name).filter(Boolean).join(', ').slice(0, 50))]); } how.replaceChildren(...opt.map(([k, t]) => el('option', { value: k, textContent: t }))); if (opt.some(o => o[0] === was)) how.value = was; };
-  if (painted) d.append(el('label', {}, cor, el('span', { textContent: T('Levar as cores que escolhi para os modelos') })));
+  const levels = l => { const s = l.map(m => m.id).join() + vis.checked + only.checked; if (s === sig) return; sig = s; const was = how.value, R = l.map(m => lotTree(m, vis.checked, only.checked && kept(m))), opt = [['0', T('Juntar segmentos vizinhos até o limite')]]; let last = 0; for (let k = 1; k <= 5; k++) { const S = R.flatMap(r => nivel(r, k)); if (S.length === last) continue; last = S.length; if (S.length < 2) continue; if (S.length > 3000) break; opt.push([String(k), T('Um arquivo por segmento: {0} ({1}…)', N(S.length), S.slice(0, 2).map(n => n.name).filter(Boolean).join(', ').slice(0, 50))]); } how.replaceChildren(...opt.map(([k, t]) => el('option', { value: k, textContent: t }))); if (opt.some(o => o[0] === was)) how.value = was; };
+  if (painted) d.append(el('label', {}, cor, el('span', { textContent: T('Levar as cores que escolhi') })));
   const bar = el('div', { className: 'bar', hidden: true }, el('i')), msg = el('p', { className: 'err', hidden: true });
   const go = el('button', { className: 'primary', textContent: T('Exportar') }), no = el('button', { className: 'line', textContent: T('Cancelar'), onclick: () => (ctl ? ctl.cancel() : d.close()) }); let ctl = null;
   go.onclick = async () => {
@@ -748,7 +802,7 @@ function exportDlg() {
     if (bat.checked) {
       const mb = Number(lim.value); if (!(mb >= 1)) { go.disabled = false; msg.hidden = false; msg.textContent = T('Digite o tamanho máximo, a partir de 1 MB.'); return; }
       let halt = false, r = null; ctl = { cancel() { halt = true; no.disabled = true; ctl.stop?.(); }, get halt() { return halt; } }; bar.hidden = false; note.textContent = T('Exportando…'); diag('exportar em lotes', { formato: fmt, limiteMB: mb, modelos: list.length });
-      try { r = await exportLots(list, fmt, mb * 1e6, Number(how.value), painted && cor.checked, vis.checked, ctl, (p, n) => { bar.firstChild.style.width = p * 100 + '%'; note.textContent = T('{0} arquivos prontos…', n); }); if (r) { toast(T('{0} arquivos salvos em {1}.', r.files, r.dir) + (r.over ? ' ' + T('{0} deles passam do limite, porque têm uma peça só, que não dá para dividir.', r.over) : '') + ' ' + r.notes.join(' ')); diag('exportado em lotes', { arquivos: r.files, segundos: Math.round((Date.now() - t0) / 1000) }); d.close(); } }
+      try { r = await exportLots(list, fmt, mb * 1e6, Number(how.value), painted && cor.checked, vis.checked, ctl, only.checked && kept, (p, n) => { bar.firstChild.style.width = p * 100 + '%'; note.textContent = T('{0} arquivos prontos…', n); }); if (r) { toast(T('{0} arquivos salvos em {1}.', r.files, r.dir) + (r.over ? ' ' + T('{0} deles passam do limite, porque têm uma peça só, que não dá para dividir.', r.over) : '')); if (r.notes.length) toast(r.notes.join(' '), 'alerta'); diag('exportado em lotes', { arquivos: r.files, segundos: Math.round((Date.now() - t0) / 1000) }); d.close(); } }
       catch (e) { if (!halt) diag('falhou ao exportar', { formato: fmt, msg: errText(e).slice(0, 400), pilha: String(e?.stack || '').slice(0, 700) }); msg.hidden = false; msg.textContent = halt ? T('Exportação interrompida. Os arquivos já prontos ficaram na pasta.') : T('Não foi possível exportar: {0}', errText(e)); }
       ctl = null; no.disabled = false; bar.hidden = true; upd(); return;
     }
@@ -756,11 +810,11 @@ function exportDlg() {
     try {
       const dir = sets.length > 1 ? await window.pc.pickDir() : null;
       if (sets.length === 1 || dir) for (const l of sets) {
-        const name = (l.length === 1 ? stem(l[0].name) + (sets.length === 1 && l[0].name.toLowerCase().endsWith(ext) ? T('-exportado') : '') : l.length === list.length ? T('modelos-juntos') : l[0].step ? T('steps-juntos') : T('ifcs-juntos')) + ext;
-        const r = await exportSet(l, list, name, dir, fmt, painted && cor.checked, vis.checked, p => { bar.hidden = false; no.disabled = true; bar.firstChild.style.width = (saved.length + p) / sets.length * 100 + '%'; });
+        const name = (l.length === 1 ? stem(l[0].name) + (only.checked ? T('-marcados') : sets.length === 1 && l[0].name.toLowerCase().endsWith(ext) ? T('-exportado') : '') : l.length === list.length ? T('modelos-juntos') : l[0].step ? T('steps-juntos') : T('ifcs-juntos')) + ext;
+        const r = await exportSet(l, list, name, dir, fmt, painted && cor.checked, vis.checked, p => { bar.hidden = false; no.disabled = true; bar.firstChild.style.width = (saved.length + p) / sets.length * 100 + '%'; }, only.checked ? { de: kept, max: Infinity, ok: () => true, ctl: {} } : undefined);
         if (!r) break; saved.push(r.path); r.notes.forEach(n => notes.add(n));
       }
-      if (saved.length) { diag('exportado', { formato: fmt, segundos: Math.round((Date.now() - t0) / 1000), heapMB: heap() }); toast((saved.length > 1 ? T('{0} arquivos salvos em {1}.', saved.length, dir) : T('Arquivo salvo em {0}.', saved[0])) + ' ' + [...notes].join(' ')); d.close(); }
+      if (saved.length) { diag('exportado', { formato: fmt, segundos: Math.round((Date.now() - t0) / 1000), heapMB: heap() }); toast((saved.length > 1 ? T('{0} arquivos salvos em {1}.', saved.length, dir) : T('Arquivo salvo em {0}.', saved[0]))); if (notes.size) toast([...notes].join(' '), 'alerta'); d.close(); }
     } catch (e) { diag('falhou ao exportar', { formato: fmt, msg: errText(e).slice(0, 400), pilha: String(e?.stack || '').slice(0, 700), heapMB: heap() }); msg.hidden = false; msg.textContent = T('Não foi possível exportar: {0}', errText(e)) + (saved.length ? T(' Já salvos: {0}.', saved.map(p => p.split(/[\\/]/).pop()).join(', ')) : ''); }
     no.disabled = false; bar.hidden = true; upd();
   };
@@ -768,9 +822,9 @@ function exportDlg() {
   upd(); d.append(note, bar, msg, el('div', { className: 'btns end' }, no, go)); d.onclose = () => d.remove(); document.body.append(d); d.showModal();
 }
 // Árvore do modelo só com o que vai sair, pesada pelos triângulos
-function lotTree(m, seen) { const d = docs.get(m.id), has = e => m.items.has(e) && !m.deleted.has(e) && !(seen && m.hidden.has(e)); return podar(d.tree, has, e => m.items.get(e).reduce((s, p) => s + p[2], 0) / 3, e => (d.names && d.names[e]) || d.els[e]?.[1] || (d.els[e] ? cls(d.els[e][0]) : ''), [...m.items.keys()].filter(has)); }
-async function exportLots(list, fmt, max, level, colors, seen, ctl, progress) {
-  const root = await window.pc.pickDir(); if (!root) return null; const dir = await window.pc.makeDir(root, (list.length === 1 ? stem(list[0].name) : T('modelos')) + ' - ' + T('lotes')), rows = [], notes = new Set(), trees = list.map(m => lotTree(m, seen)), total = trees.reduce((s, t) => s + t.w, 0) || 1; let gone = 0, files = 0, over = 0; progress(0, 0);
+function lotTree(m, seen, so) { const d = docs.get(m.id), has = e => m.items.has(e) && !m.deleted.has(e) && !(so && !so.has(e)) && !(seen && m.hidden.has(e)); return podar(d.tree, has, e => m.items.get(e).reduce((s, p) => s + p[2], 0) / 3, e => (d.names && d.names[e]) || d.els[e]?.[1] || (d.els[e] ? cls(d.els[e][0]) : ''), [...m.items.keys()].filter(has)); }
+async function exportLots(list, fmt, max, level, colors, seen, ctl, de, progress) {
+  const root = await window.pc.pickDir(); if (!root) return null; const dir = await window.pc.makeDir(root, (list.length === 1 ? stem(list[0].name) : T('modelos')) + ' - ' + T('lotes')), rows = [], notes = new Set(), trees = list.map(m => lotTree(m, seen, de && de(m))), total = trees.reduce((s, t) => s + t.w, 0) || 1; let gone = 0, files = 0, over = 0; progress(0, 0);
   for (const [i, m] of list.entries()) {
     const t = trees[i], d = docs.get(m.id); if (!t.w) continue; const segs = level ? nivel(t, level) : nivel(t, 1), ratio = fmt === 'ifc' && !m.step ? 60 : { ifc: 25, step: 110, dwg: 15, nwd: 12, nwc: 12 }[fmt], tag = n => (level && n.length === 1 && n[0].name ? ' ' + n[0].name.replace(/[<>:"/\\|?*\x00-\x1f]/g, '_').trim().slice(0, 60) : '');
     const parent = new Map(); if (level) for (const s of segs) for (const e of pecas([s])) parent.set(e, s);
@@ -790,9 +844,9 @@ async function exportLots(list, fmt, max, level, colors, seen, ctl, progress) {
 // Propriedades de algumas peças, pedidas pelo gravador conforme ele avança
 async function setsFor(d, ids) { const out = {}, nav = isNav(d.path) || d.edits?.size, t = nav ? await co.rowsOf(d, ids) : null; for (const id of ids) out[id] = [...(d.info?.[id]?.length ? [{ name: 'DWG', rows: d.info[id] }] : []), ...(t ? co.groups(t.get(id) || []) : [])]; return out; }
 // group: tudo o que sai junto; dá o mesmo referencial a todos os arquivos, para que encaixem
-// lot: { keep, max, ok, ctl } grava só essas peças e desiste (devolve over) se o arquivo passar de max
+// lot: { keep (ou de: modelo => peças), max, ok, ctl } grava só essas peças e desiste (devolve over) se o arquivo passar de max
 async function exportSet(models, group, name, dir, fmt, colors, seen, progress, lot) {
-  const step = fmt === 'step', faces = fmt !== 'ifc', tabs = async m => { const d = docs.get(m.id); return Object.fromEntries([...(lot ? await co.rowsOf(d, [...lot.keep]) : await co.table(d, p => progress(.3 * p)))].map(([k, r]) => [k, co.groups(r)])); };
+  const step = fmt === 'step', faces = fmt !== 'ifc', fica = m => (lot.de ? lot.de(m) : lot.keep), partes = async (d, ids) => { const o = new Map(); for (let i = 0; i < ids.length; i += 1500) { for (const [k, x] of await co.rowsOf(d, ids.slice(i, i + 1500))) o.set(k, x); progress(.3 * Math.min(1, (i + 1500) / ids.length)); } return o; }, tabs = async m => { const d = docs.get(m.id); return Object.fromEntries([...(lot ? await partes(d, [...fica(m)]) : await co.table(d, p => progress(.3 * p)))].map(([k, r]) => [k, co.groups(r)])); };
   const gi = group.filter(m => !m.step), frame = gi.find(m => m.map) || gi[0] || group[0];
   const ifc = models.filter(m => !m.step), base = ifc.find(m => m.map) || ifc[0] || models[0], order = [base, ...models.filter(m => m !== base)];
   const fams = new Set(ifc.map(m => docs.get(m.id).schema.toUpperCase()).map(s => (s.startsWith('IFC2X') ? 'IFC2X3' : s.startsWith('IFC4X') ? 'IFC4X3' : 'IFC4')));
@@ -802,10 +856,10 @@ async function exportSet(models, group, name, dir, fmt, colors, seen, progress, 
     const list = [], move = [], notes = []; let shift = [0, 0, 0];
     if (step && v.ref.origin.some(x => Math.abs(x) > 10000)) { shift = v.ref.origin.slice(); notes.push(T('O modelo está longe da origem, o que programas de CAD não aceitam bem; no STEP ele foi deslocado em X {0}, Y {1} e Z {2} m.', nf(-shift[0], 0), nf(-shift[1], 0), nf(-shift[2], 0))); }
     for (const m of order) {
-      const d = docs.get(m.id), ids = lot ? [...lot.keep] : [...m.items.keys()], gone = lot ? new Set([...m.items.keys()].filter(e => !lot.keep.has(e))) : seen ? new Set([...m.deleted, ...[...m.hidden].filter(e => faces || !/^IfcSpace$/i.test(d.els[e][0]))]) : m.deleted, l = { name: m.name, T: v.exportT(m, frame), color: colors ? m.color || null : null }, label = id => (d.names && d.names[id]) || d.els[id][1] || cls(d.els[id][0]);
-      if (faces || m.step) Object.assign(l, { id: m.id, sets: !faces && (!!d.info || isNav(d.path) || !!d.edits?.size), origin: m.origin, chunks: m.chunks.flatMap((c, at) => { if (lot) { let any = false; for (let i = 0; i < c.items.length && !any; i += 3) any = lot.keep.has(c.items[i]); if (!any) return []; } return [/^nw/.test(fmt) ? { pos: c.pos, idx: c.idx, col: c.col, items: c.items } : { at, items: c.items, n: c.eco ? c.ni : c.idx.length }]; }), skip: gone, weld: !!d.info, names: Object.fromEntries(ids.map(id => [id, label(id)])),
+      const d = docs.get(m.id), keep = lot && fica(m), tinta = colors && m.tintas.size > 0, ids = lot ? [...keep] : [...m.items.keys()], gone = lot ? new Set([...m.items.keys()].filter(e => !keep.has(e))) : seen ? new Set([...m.deleted, ...[...m.hidden].filter(e => faces || !/^IfcSpace$/i.test(d.els[e][0]))]) : m.deleted, l = { name: m.name, T: v.exportT(m, frame), color: colors && !tinta ? m.color || null : null }, label = id => (d.names && d.names[id]) || d.els[id][1] || cls(d.els[id][0]);
+      if (faces || m.step) Object.assign(l, { id: m.id, sets: !faces && (!!d.info || isNav(d.path) || !!d.edits?.size), origin: m.origin, chunks: m.chunks.flatMap((c, at) => { if (lot) { let any = false; for (let i = 0; i < c.items.length && !any; i += 3) any = keep.has(c.items[i]); if (!any) return []; } return [/^nw/.test(fmt) ? { pos: c.pos, idx: c.idx, col: tinta ? v.pintado(m, c, c.col, c.idx) : c.col, items: c.items } : { at, items: c.items, n: c.eco ? c.ni : c.idx.length }]; }), skip: gone, weld: !!d.info, names: Object.fromEntries(ids.map(id => [id, label(id)])),
         layers: Object.fromEntries(ids.map(id => [id, d.info ? d.els[id][3] : `${stem(m.name)}${m.step ? '' : '_' + d.els[id][0].replace(/^ifc/i, '')}`])) });
-      else { l.bytes = await readBytes(d.path); l.remove = lot ? removedLot(m, lot.keep) : removed(m, gone); l.edits = d.edits ? [...d.edits].filter(([e]) => !gone.has(e)).map(([e, x]) => [e, [...x]]) : []; l.origin = m.origin; l.scale = m.scale; l.move = [...m.moves].filter(([e]) => !gone.has(e)).map(([e, D]) => [e, D.elements.slice()]); move.push(l.bytes.buffer); }
+      else { l.bytes = await readBytes(d.path); if (tinta) { l.color = m.color || null; l.tintas = [...m.tintas].filter(([e]) => !gone.has(e)); } l.remove = lot ? removedLot(m, keep) : removed(m, gone); l.edits = d.edits ? [...d.edits].filter(([e]) => !gone.has(e)).map(([e, x]) => [e, [...x]]) : []; l.origin = m.origin; l.scale = m.scale; l.move = [...m.moves].filter(([e]) => !gone.has(e)).map(([e, D]) => [e, D.elements.slice()]); move.push(l.bytes.buffer); }
       if (/^nw/.test(fmt)) Object.assign(l, { tree: d.tree, els: d.els, tabs: await tabs(m) });
       list.push(l);
     }
@@ -814,13 +868,13 @@ async function exportSet(models, group, name, dir, fmt, colors, seen, progress, 
       w.onerror = e => no(e.message ? new Error(e.message) : E('falha ao montar o arquivo.'));
       w.onmessage = ({ data: m }) => {
         const reply = data => w.postMessage({ t: 'reply', k: m.k, data });
-        if (m.t === 'progress') progress(m.p); else if (m.t === 'chunk') { size += m.c.length; if (lot && size > lot.max) { yes(null); return; } window.pc.ifcChunk(m.c).then(() => reply(), no); } else if (m.t === 'sets') setsFor(docs.get(m.id), m.ids).then(reply, no); else if (m.t === 'geo') { const { pos, idx, col } = v.models.get(m.id).chunks[m.i]; reply({ pos, idx, col }); } else if (m.t === 'done') yes(m.rep); else no(new Error(m.msg));
+        if (m.t === 'progress') progress(m.p); else if (m.t === 'chunk') { size += m.c.length; if (lot && size > lot.max) { yes(null); return; } window.pc.ifcChunk(m.c).then(() => reply(), no); } else if (m.t === 'sets') setsFor(docs.get(m.id), m.ids).then(reply, no); else if (m.t === 'geo') { const M = v.models.get(m.id), c = M.chunks[m.i], { pos, idx, col } = c; reply({ pos, idx, col: colors ? v.pintado(M, c, col, idx) : col }); } else if (m.t === 'done') yes(m.rep); else no(new Error(m.msg));
       };
       w.postMessage({ list, fmt, wasm: new URL('./', location.href).href, shift, fam: fams.size === 1 ? [...fams][0] : 'IFC4', fileName: path.split(/[\\/]/).pop() }, move);
     });
     if (!rep) return { over: true };
     if (lot && !lot.ok(size)) return { redo: true };
-    if (step && rep.surfaces) notes.push(T('{0} corpos saíram como sólidos e {1} como superfícies, porque a malha deles não fecha.', N(rep.solids), N(rep.surfaces)));
+    if (step && rep.surfaces) notes.push(T('Tudo foi exportado: {0} corpos como sólidos e {1} como superfícies, porque já são abertos no arquivo de origem.', N(rep.solids), N(rep.surfaces)));
     if (!/^(ifc|nw[cd])$/.test(fmt) && models.some(m => docs.get(m.id).edits?.size)) notes.push(T('As propriedades editadas só saem em IFC, NWD e NWC.'));
     if (rep.unmoved) notes.push(T('{0} peças movidas voltaram à posição original no IFC, porque estão presas a um grid.', N(rep.unmoved)));
     if (!faces && rep.converted.length) notes.push(T('Convertido de IFC2X3 para IFC4: {0}.', rep.converted.join(', ')));

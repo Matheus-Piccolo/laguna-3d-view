@@ -6,7 +6,7 @@ const num = x => { let s = String(Number(x.toPrecision(13))).toUpperCase(); if (
 const mmN = x => num(Math.round(x * 1e4) / 1e4), un9 = x => num(Math.round(x * 1e9) / 1e9);
 const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
-const TOL = .01, PLANE = .03; // mm
+const TOL = .01, PLANE = .008; // mm; menor que a tolerância declarada no arquivo (0,01)
 
 // Une vértices repetidos e separa em componentes ligados por arestas, com orientação coerente
 export function components(P, I) {
