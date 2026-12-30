@@ -5060,13 +5060,6 @@
   "2D-Plan",
   "Plan 2D"
  ],
- "Planta baixa DWG ou DXF no modelo, e PDF em lote": [
-  "Pianta DWG o DXF nel modello, e PDF in serie",
-  "DWG or DXF floor plan in the model, and batch PDF",
-  "Planta DWG o DXF en el modelo, y PDF por lotes",
-  "DWG- oder DXF-Grundriss im Modell und PDF-Stapeldruck",
-  "Plan DWG ou DXF dans le modèle, et PDF par lot"
- ],
  "Polilinha": [
   "Polilinea",
   "Polyline",
@@ -5668,13 +5661,6 @@
   "Convertir versión",
   "Version konvertieren",
   "Convertir la version"
- ],
- "Converter versão de DWG…": [
-  "Converti versione DWG…",
-  "Convert DWG version…",
-  "Convertir versión de DWG…",
-  "DWG-Version konvertieren…",
-  "Convertir la version d’un DWG…"
  ],
  "Coordenada de um ponto": [
   "Coordinata di un punto",
@@ -6298,13 +6284,6 @@
   "PDF de esta hoja",
   "PDF dieses Blatts",
   "PDF de la feuille"
- ],
- "PDF em lote…": [
-  "PDF in serie…",
-  "Batch PDF…",
-  "PDF por lotes…",
-  "PDF-Stapeldruck…",
-  "PDF par lot…"
  ],
  "PDF gravado em {0}": [
   "PDF salvato in {0}",
