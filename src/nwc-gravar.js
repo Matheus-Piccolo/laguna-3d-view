@@ -90,7 +90,7 @@ export function writeNwc(root, sourceName, progress = () => {}, nwd = false) {
   };
   H.i(1, 0, H.id++, 1); F.i(total); node(root); H.i(1); H.v.setInt32(4, props, true); if (used) flush(pend.slice(0, used));
   const hier = H.end(), fr = F.end(), toc = new W(); toc.i(lens.length, chunks.length, ...[]); for (const x of chunks) toc.i(x); for (const x of lens) toc.i(x); const ct = pack(toc.end()); G.push(ct); const geo = new Uint8Array(G.reduce((s, b) => s + b.length, 0)); let o = 0; for (const b of G) { geo.set(b, o); o += b.length; }
-  const src = new W(); src.l(7).t(sourceName).i(-1).l(Math.floor(Date.now() / 1000)).l(-1).t(SRC).t('Laguna 3D View');
+  const src = new W(); src.l(7).t(sourceName).i(-1).l(Math.floor(Date.now() / 1000)).l(-1).t(SRC).t('Prosperus View');
   const part = new W(); part.obj(32); part.t('').t(nwd ? sourceName.replace(/\.\w+$/, '') + '.nwd' : sourceName).name('File', 'LcOaPartition').i(0, nwd ? 1 : 0, 1); part.obj(31); part.t(null).d(0, ...Array.from({ length: 14 }, (_, i) => (i < 6 ? 1 : 0))).i(2, 0).d(0, 0, 0).i(0).t(SRC).i(448, 3, 1).d(0, 0, 1, 0, 0, 0).i(0).t(null).i(1).t(sourceName).d(0, 0, 0, 1, 1, 0, 0).i(1, 0);
   const pd = pack(P.end()), pt = pack(new W().i(1, pd.length).end()), pp = new Uint8Array(4 + pd.length + pt.length); pp.set(pd, 4); pp.set(pt, 4 + pd.length);
   const sp = new W(); (function grp(a, n) { if (n <= 32) { sp.i(2, n); for (let i = 0; i < n; i++) sp.i(1, a + i); return; } const r = 1 + Math.floor((n - 1) / 7); sp.i(5, 1 + Math.floor((n - 1) / r)); for (let i = 0; i < n; i += r) grp(a + i, Math.min(r, n - i)); })(0, lens.length);

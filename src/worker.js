@@ -1,6 +1,7 @@
 // Lê um IFC em segundo plano: geometria, estrutura e propriedades. Um worker por modelo.
 import * as WebIFC from 'web-ifc';
-import { MAX_VERTS, toLin, newChunk, finish } from './malha.js';
+import { acharEm } from './achar.js';
+import { MAX_VERTS, setEco, toLin, newChunk, finish } from './malha.js';
 
 const api = new WebIFC.IfcAPI();
 let mid = -1, quiet = false;
@@ -227,7 +228,7 @@ self.onmessage = async ({ data: d }) => {
   try {
     if (d.t === 'help') { api.SetWasmPath(d.wasm, true); await api.Init(undefined, true); mid = api.OpenModel(d.bytes, { COORDINATE_TO_ORIGIN: false }); d.bytes = null; post({ t: 'ready' }); return; }
     if (d.t === 'range') { const real = quiet; quiet = true; const g = geometry(d.ids, d.origin); quiet = real; post({ t: 'range', tris: g.tris, ids: [...g.withGeom] }); return; }
-    if (d.t === 'load') {
+    if (d.t === 'load') { setEco(d.eco);
       api.SetWasmPath(d.wasm, true);
       await api.Init(undefined, true);
       const size = d.bytes.length, H = size > 6e6 ? Math.min((d.cores || 1) - 1, 5) : 0, copies = Array.from({ length: H }, () => helper(d.bytes, d.wasm)); // cada ajudante abre o arquivo ao mesmo tempo
@@ -238,6 +239,7 @@ self.onmessage = async ({ data: d }) => {
       post({ t: 'progress', p: 1, stage: 'dados' });
       post({ t: 'done', origin: g.origin, tris: g.tris, count: g.withGeom.size, ...metadata(g.withGeom) });
     } else if (d.t === 'props') { LOC = d.loc || LOC; YN = d.yn || YN; post({ t: 'props', req: d.req, data: props(d.id) }); }
+    else if (d.t === 'find') { LOC = d.loc; YN = d.yn; post({ t: 'props', req: d.req, data: Object.fromEntries(d.ids.map(i => [i, acharEm(d.q, props(i))]).filter(x => x[1].length)) }); }
     else if (d.t === 'table') { LOC = d.loc; YN = d.yn; post({ t: 'props', req: d.req, data: Object.fromEntries(d.ids.map(i => [i, props(i)])) }); }
   } catch (e) {
     post({ t: 'error', req: d.req, msg: String((e && e.message) || e) });

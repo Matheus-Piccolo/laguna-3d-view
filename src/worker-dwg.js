@@ -1,6 +1,7 @@
 // Lê DWG/DXF 3D com o acadrust (WebAssembly). Divide os sólidos entre processos e costura faces soltas em peças.
 import init, { read_cad } from '../dwg/cadwasm.js';
-import { MAX_VERTS, toLin, newChunk, finish } from './malha.js';
+import { acharEm } from './achar.js';
+import { MAX_VERTS, setEco, toLin, newChunk, finish } from './malha.js';
 
 const post = (m, t) => self.postMessage(m, t || []);
 const props = new Map();
@@ -101,8 +102,9 @@ function read(id, name) {
 }
 self.onmessage = async ({ data: d }) => {
   try {
-    if (d.t === 'part') await part(d); else if (d.t === 'load') await load(d);
+    if (d.t === 'part') await part(d); else if (d.t === 'load') { setEco(d.eco); await load(d); }
     else if (d.t === 'props') post({ t: 'props', req: d.req, data: read(d.id, d.name) });
+    else if (d.t === 'find') { post({ t: 'props', req: d.req, data: Object.fromEntries(d.ids.map(i => [i, acharEm(d.q, read(i, d.names[i]))]).filter(x => x[1].length)) }); }
     else if (d.t === 'table') post({ t: 'props', req: d.req, data: Object.fromEntries(d.ids.map(i => [i, read(i, d.names[i])])) });
   } catch (e) { post({ t: 'error', req: d.req, msg: String((e && e.message) || e) }); }
 };

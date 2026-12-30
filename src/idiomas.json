@@ -223,20 +223,6 @@
   "Bild",
   "Image"
  ],
- "Imagem salva.": [
-  "Immagine salvata.",
-  "Image saved.",
-  "Imagen guardada.",
-  "Bild gespeichert.",
-  "Image enregistrée."
- ],
- "Salvar a vista como imagem": [
-  "Salva la vista come immagine",
-  "Save the view as an image",
-  "Guardar la vista como imagen",
-  "Ansicht als Bild speichern",
-  "Enregistrer la vue comme image"
- ],
  "Ajuda": [
   "Aiuto",
   "Help",
@@ -1273,12 +1259,12 @@
   "Das aktuelle Projekt hat ungespeicherte Änderungen. Trotzdem ein anderes öffnen?",
   "Le projet actuel contient des modifications non enregistrées. En ouvrir un autre quand même ?"
  ],
- "Esse arquivo não é um projeto válido do Laguna 3D View.": [
-  "Questo file non è un progetto valido di Laguna 3D View.",
-  "This file is not a valid Laguna 3D View project.",
-  "Este archivo no es un proyecto válido de Laguna 3D View.",
-  "Diese Datei ist kein gültiges Projekt von Laguna 3D View.",
-  "Ce fichier n'est pas un projet Laguna 3D View valide."
+ "Esse arquivo não é um projeto válido do Prosperus View.": [
+  "Questo file non è un progetto valido di Prosperus View.",
+  "This file is not a valid Prosperus View project.",
+  "Este archivo no es un proyecto válido de Prosperus View.",
+  "Diese Datei ist kein gültiges Projekt von Prosperus View.",
+  "Ce fichier n'est pas un projet Prosperus View valide."
  ],
  "Arquivo não encontrado: {0}. Indique onde ele está.": [
   "File non trovato: {0}. Indica dove si trova.",
@@ -2001,12 +1987,12 @@
   "Projekt öffnen",
   "Ouvrir un projet"
  ],
- "Projeto do Laguna 3D View": [
-  "Progetto di Laguna 3D View",
-  "Laguna 3D View project",
-  "Proyecto de Laguna 3D View",
-  "Projekt von Laguna 3D View",
-  "Projet Laguna 3D View"
+ "Projeto do Prosperus View": [
+  "Progetto di Prosperus View",
+  "Prosperus View project",
+  "Proyecto de Prosperus View",
+  "Projekt von Prosperus View",
+  "Projet Prosperus View"
  ],
  "Localizar o arquivo": [
   "Individua il file",
@@ -2042,20 +2028,6 @@
   "vista",
   "ansicht",
   "vue"
- ],
- "Salvar imagem": [
-  "Salva immagine",
-  "Save image",
-  "Guardar imagen",
-  "Bild speichern",
-  "Enregistrer l'image"
- ],
- "Imagem PNG": [
-  "Immagine PNG",
-  "PNG image",
-  "Imagen PNG",
-  "PNG-Bild",
-  "Image PNG"
  ],
  "Escolher a pasta dos arquivos": [
   "Scegli la cartella dei file",
@@ -3051,13 +3023,6 @@
   "ist gleich",
   "est égal à"
  ],
- "D distância, G ângulo, C coordenada, M limpar medidas, V mover peças, X plano de corte, B caixa de corte, H ocultar, I isolar, Delete apagar, Ctrl+Z desfazer, T mostrar tudo, F enquadrar, O ortogonal, E arestas, R raio-X, Esc cancelar": [
-  "D distanza, G angolo, C coordinata, M cancella misure, V sposta pezzi, X piano di taglio, B box di taglio, H nascondi, I isola, Canc elimina, Ctrl+Z annulla, T mostra tutto, F inquadra, O ortogonale, E spigoli, R raggi X, Esc annulla il comando",
-  "D distance, G angle, C coordinate, M clear measurements, V move parts, X section plane, B section box, H hide, I isolate, Delete erase, Ctrl+Z undo, T show all, F fit, O orthographic, E edges, R X-ray, Esc cancel",
-  "D distancia, G ángulo, C coordenada, M limpiar medidas, V mover piezas, X plano de corte, B caja de corte, H ocultar, I aislar, Supr borrar, Ctrl+Z deshacer, T mostrar todo, F encuadrar, O ortogonal, E aristas, R rayos X, Esc cancelar",
-  "D Abstand, G Winkel, C Koordinate, M Maße löschen, V Teile verschieben, X Schnittebene, B Schnittbox, H ausblenden, I isolieren, Entf löschen, Strg+Z rückgängig, T alles zeigen, F einpassen, O orthogonal, E Kanten, R Röntgen, Esc abbrechen",
-  "D distance, G angle, C coordonnée, M effacer les mesures, V déplacer des pièces, X plan de coupe, B boîte de coupe, H masquer, I isoler, Suppr supprimer, Ctrl+Z annuler, T tout afficher, F cadrer, O orthogonale, E arêtes, R rayons X, Échap interrompre"
- ],
  "Visual": [
   "Vista",
   "Style",
@@ -3169,5 +3134,6039 @@
   "Nuevas versiones y avisos de errores:",
   "Neue Versionen und Fehlermeldungen:",
   "Nouvelles versions et signalement d'erreurs :"
+ ],
+ "Relatório salvo em {0}. Confira o conteúdo antes de enviar.": [
+  "Report salvato in {0}. Controlane il contenuto prima di inviarlo.",
+  "Report saved to {0}. Check its contents before you send it.",
+  "Informe guardado en {0}. Revisa el contenido antes de enviarlo.",
+  "Bericht gespeichert unter {0}. Prüfen Sie den Inhalt vor dem Senden.",
+  "Rapport enregistré dans {0}. Vérifiez son contenu avant de l’envoyer."
+ ],
+ "\"{0}\" tem só {1} mm no maior lado. Se isso estiver errado, o arquivo foi gravado com a unidade trocada: troque a unidade em Posição ou exporte de novo do original.": [
+  "\"{0}\" misura solo {1} mm sul lato maggiore. Se non è corretto, il file è stato salvato con l’unità sbagliata: cambia l’unità in Posizione o esporta di nuovo dall’originale.",
+  "\"{0}\" is only {1} mm on its longest side. If that is wrong, the file was saved with the wrong unit: change the unit under Position or export it again from the original.",
+  "\"{0}\" mide solo {1} mm en su lado mayor. Si no es correcto, el archivo se guardó con la unidad equivocada: cambia la unidad en Posición o vuelve a exportarlo desde el original.",
+  "\"{0}\" ist an der längsten Seite nur {1} mm lang. Wenn das falsch ist, wurde die Datei mit der falschen Einheit gespeichert: Ändern Sie die Einheit unter Position oder exportieren Sie sie erneut aus dem Original.",
+  "\"{0}\" ne mesure que {1} mm sur son plus grand côté. Si c’est faux, le fichier a été enregistré avec la mauvaise unité : changez l’unité dans Position ou exportez-le à nouveau depuis l’original."
+ ],
+ "É a unidade em que o arquivo foi gravado, não a das medidas. Só mude se o tamanho do modelo estiver errado.": [
+  "È l’unità in cui è stato salvato il file, non quella delle misure. Cambiala solo se le dimensioni del modello sono sbagliate.",
+  "This is the unit the file was saved in, not the unit for measurements. Change it only if the model size is wrong.",
+  "Es la unidad en la que se guardó el archivo, no la de las medidas. Cámbiala solo si el tamaño del modelo es incorrecto.",
+  "Das ist die Einheit, in der die Datei gespeichert wurde, nicht die der Messungen. Ändern Sie sie nur, wenn die Modellgröße falsch ist.",
+  "C’est l’unité dans laquelle le fichier a été enregistré, pas celle des mesures. Ne la changez que si la taille du modèle est fausse."
+ ],
+ "Modelo muito grande ({0} milhões de triângulos): as arestas ficaram desligadas para economizar memória. Para ligar, use Visual.": [
+  "Modello molto grande ({0} milioni di triangoli): gli spigoli sono disattivati per risparmiare memoria. Per attivarli, usa Vista.",
+  "Very large model ({0} million triangles): edges are off to save memory. To turn them on, use Style.",
+  "Modelo muy grande ({0} millones de triángulos): las aristas están desactivadas para ahorrar memoria. Para activarlas, usa Visual.",
+  "Sehr großes Modell ({0} Millionen Dreiecke): Die Kanten sind ausgeschaltet, um Speicher zu sparen. Einschalten können Sie sie unter Stil.",
+  "Modèle très volumineux ({0} millions de triangles) : les arêtes sont désactivées pour économiser la mémoire. Pour les activer, utilisez Style."
+ ],
+ "Salvar relatório de erro": [
+  "Salva report errori",
+  "Save error report",
+  "Guardar informe de error",
+  "Fehlerbericht speichern",
+  "Enregistrer le rapport d’erreur"
+ ],
+ "Traz só dados técnicos: versão, memória, placa de vídeo, etapas e mensagens de erro. Não leva nomes de arquivos nem dados do projeto, e nada é enviado sozinho.": [
+  "Contiene solo dati tecnici: versione, memoria, scheda video, fasi e messaggi di errore. Non include nomi di file né dati del progetto, e nulla viene inviato da solo.",
+  "It has technical data only: version, memory, graphics card, steps and error messages. It leaves out file names and project data, and nothing is sent on its own.",
+  "Solo incluye datos técnicos: versión, memoria, tarjeta gráfica, etapas y mensajes de error. No incluye nombres de archivos ni datos del proyecto, y nada se envía solo.",
+  "Enthält nur technische Daten: Version, Speicher, Grafikkarte, Schritte und Fehlermeldungen. Dateinamen und Projektdaten sind nicht enthalten, und nichts wird automatisch gesendet.",
+  "Il ne contient que des données techniques : version, mémoire, carte graphique, étapes et messages d’erreur. Pas de noms de fichiers ni de données du projet, et rien n’est envoyé automatiquement."
+ ],
+ "relatorio": [
+  "report",
+  "report",
+  "informe",
+  "bericht",
+  "rapport"
+ ],
+ "Texto": [
+  "Testo",
+  "Text",
+  "Texto",
+  "Text",
+  "Texte"
+ ],
+ "Reabrir o programa": [
+  "Riapri il programma",
+  "Reopen the program",
+  "Volver a abrir el programa",
+  "Programm neu öffnen",
+  "Rouvrir le programme"
+ ],
+ "Faltou memória para continuar.": [
+  "Memoria insufficiente per continuare.",
+  "There was not enough memory to continue.",
+  "No hay memoria suficiente para continuar.",
+  "Der Speicher reicht nicht aus, um fortzufahren.",
+  "Mémoire insuffisante pour continuer."
+ ],
+ "O programa parou de funcionar.": [
+  "Il programma ha smesso di funzionare.",
+  "The program stopped working.",
+  "El programa dejó de funcionar.",
+  "Das Programm funktioniert nicht mehr.",
+  "Le programme a cessé de fonctionner."
+ ],
+ "Os arquivos originais não foram alterados. O relatório traz só dados técnicos, sem nomes de arquivos nem dados do projeto, e fica no seu computador até você enviar.": [
+  "I file originali non sono stati modificati. Il report contiene solo dati tecnici, senza nomi di file né dati del progetto, e resta sul tuo computer finché non lo invii.",
+  "The original files were not changed. The report has technical data only, with no file names or project data, and stays on your computer until you send it.",
+  "Los archivos originales no se han modificado. El informe solo incluye datos técnicos, sin nombres de archivos ni datos del proyecto, y se queda en tu ordenador hasta que lo envíes.",
+  "Die Originaldateien wurden nicht geändert. Der Bericht enthält nur technische Daten, keine Dateinamen oder Projektdaten, und bleibt auf Ihrem Computer, bis Sie ihn senden.",
+  "Les fichiers d’origine n’ont pas été modifiés. Le rapport ne contient que des données techniques, sans noms de fichiers ni données du projet, et reste sur votre ordinateur jusqu’à ce que vous l’envoyiez."
+ ],
+ "Se o modelo for muito grande, feche os outros modelos antes de abrir, ou divida o arquivo em partes.": [
+  "Se il modello è molto grande, chiudi gli altri modelli prima di aprirlo o dividi il file in parti.",
+  "If the model is very large, close the other models before opening it, or split the file into parts.",
+  "Si el modelo es muy grande, cierra los demás modelos antes de abrirlo o divide el archivo en partes.",
+  "Wenn das Modell sehr groß ist, schließen Sie vor dem Öffnen die anderen Modelle oder teilen Sie die Datei auf.",
+  "Si le modèle est très volumineux, fermez les autres modèles avant de l’ouvrir ou divisez le fichier en plusieurs parties."
+ ],
+ "o arquivo passa de 2 GB, o limite para abrir.": [
+  "il file supera i 2 GB, il limite per l’apertura.",
+  "the file is over 2 GB, the limit for opening.",
+  "el archivo supera los 2 GB, el límite para abrir.",
+  "die Datei ist größer als 2 GB, das Limit zum Öffnen.",
+  "le fichier dépasse 2 Go, la limite d’ouverture."
+ ],
+ "o modelo é grande demais para um DWG só. Exporte em partes: isole um trecho e marque \"Somente o que está visível\".": [
+  "il modello è troppo grande per un solo DWG. Esportalo in parti: isola una zona e seleziona \"Solo ciò che è visibile\".",
+  "the model is too large for a single DWG. Export it in parts: isolate an area and tick \"Only what is visible\".",
+  "el modelo es demasiado grande para un solo DWG. Expórtalo por partes: aísla una zona y marca \"Solo lo que está visible\".",
+  "das Modell ist zu groß für eine einzige DWG. Exportieren Sie es in Teilen: Isolieren Sie einen Bereich und wählen Sie \"Nur Sichtbares\".",
+  "le modèle est trop volumineux pour un seul DWG. Exportez-le en plusieurs parties : isolez une zone et cochez \"Seulement ce qui est visible\"."
+ ],
+ "nada para exportar.": [
+  "nulla da esportare.",
+  "nothing to export.",
+  "nada que exportar.",
+  "nichts zu exportieren.",
+  "rien à exporter."
+ ],
+ "Este conjunto é grande demais para STEP: o arquivo pode ter centenas de MB e outros programas podem não abrir. Prefira IFC ou DWG, que ficam várias vezes menores, ou marque só o necessário. ": [
+  "Questo insieme è troppo grande per STEP: il file può avere centinaia di MB e altri programmi potrebbero non aprirlo. Meglio IFC o DWG, che sono molto più leggeri, oppure seleziona solo il necessario. ",
+  "This set is too large for STEP: the file may be hundreds of MB and other programs may not open it. Prefer IFC or DWG, which are several times smaller, or tick only what you need. ",
+  "Este conjunto es demasiado grande para STEP: el archivo puede tener cientos de MB y otros programas pueden no abrirlo. Mejor IFC o DWG, que son varias veces más pequeños, o marca solo lo necesario. ",
+  "Diese Auswahl ist zu groß für STEP: Die Datei kann Hunderte MB haben und andere Programme öffnen sie eventuell nicht. Besser IFC oder DWG, die um ein Vielfaches kleiner sind, oder nur das Nötige wählen. ",
+  "Cet ensemble est trop volumineux pour STEP : le fichier peut faire des centaines de Mo et d'autres programmes pourraient ne pas l'ouvrir. Préférez IFC ou DWG, plusieurs fois plus légers, ou ne cochez que le nécessaire. "
+ ],
+ "Preto": [
+  "Nero",
+  "Black",
+  "Negro",
+  "Schwarz",
+  "Noir"
+ ],
+ "Branco": [
+  "Bianco",
+  "White",
+  "Blanco",
+  "Weiß",
+  "Blanc"
+ ],
+ "Seta": [
+  "Freccia",
+  "Arrow",
+  "Flecha",
+  "Pfeil",
+  "Flèche"
+ ],
+ "Linha": [
+  "Linea",
+  "Line",
+  "Línea",
+  "Linie",
+  "Ligne"
+ ],
+ "Mão livre": [
+  "Mano libera",
+  "Freehand",
+  "Mano alzada",
+  "Freihand",
+  "Main levée"
+ ],
+ "Marca-texto": [
+  "Evidenziatore",
+  "Highlighter",
+  "Resaltador",
+  "Textmarker",
+  "Surligneur"
+ ],
+ "Círculo": [
+  "Cerchio",
+  "Circle",
+  "Círculo",
+  "Kreis",
+  "Cercle"
+ ],
+ "Retângulo": [
+  "Rettangolo",
+  "Rectangle",
+  "Rectángulo",
+  "Rechteck",
+  "Rectangle"
+ ],
+ "Nuvem": [
+  "Nuvola",
+  "Cloud",
+  "Nube",
+  "Wolke",
+  "Nuage"
+ ],
+ "Número": [
+  "Numero",
+  "Number",
+  "Número",
+  "Nummer",
+  "Numéro"
+ ],
+ "Borrar": [
+  "Sfoca",
+  "Blur",
+  "Difuminar",
+  "Verpixeln",
+  "Flouter"
+ ],
+ "Fino": [
+  "Sottile",
+  "Thin",
+  "Fino",
+  "Dünn",
+  "Fin"
+ ],
+ "Médio": [
+  "Medio",
+  "Medium",
+  "Medio",
+  "Mittel",
+  "Moyen"
+ ],
+ "Grosso": [
+  "Spesso",
+  "Thick",
+  "Grueso",
+  "Dick",
+  "Épais"
+ ],
+ "Refazer": [
+  "Ripeti",
+  "Redo",
+  "Rehacer",
+  "Wiederholen",
+  "Rétablir"
+ ],
+ "Anotar imagem": [
+  "Annota immagine",
+  "Annotate image",
+  "Anotar imagen",
+  "Bild kommentieren",
+  "Annoter l’image"
+ ],
+ "Copiar imagem": [
+  "Copia immagine",
+  "Copy image",
+  "Copiar imagen",
+  "Bild kopieren",
+  "Copier l’image"
+ ],
+ "Imagem copiada.": [
+  "Immagine copiata.",
+  "Image copied.",
+  "Imagen copiada.",
+  "Bild kopiert.",
+  "Image copiée."
+ ],
+ "Concluir": [
+  "Fine",
+  "Done",
+  "Listo",
+  "Fertig",
+  "Terminer"
+ ],
+ "Escreva e clique fora para terminar. Enter pula linha.": [
+  "Scrivi e clicca fuori per terminare. Invio va a capo.",
+  "Type, then click outside to finish. Enter starts a new line.",
+  "Escribe y haz clic fuera para terminar. Intro salta de línea.",
+  "Text eingeben und zum Beenden daneben klicken. Enter beginnt eine neue Zeile.",
+  "Écrivez puis cliquez à l’extérieur pour terminer. Entrée va à la ligne."
+ ],
+ "Arraste para mover e use os pontos para esticar.": [
+  "Trascina per spostare e usa i punti per ridimensionare.",
+  "Drag to move and use the dots to resize.",
+  "Arrastra para mover y usa los puntos para estirar.",
+  "Zum Verschieben ziehen, mit den Punkten die Größe ändern.",
+  "Faites glisser pour déplacer et utilisez les points pour redimensionner."
+ ],
+ "Dois cliques para reescrever.": [
+  "Doppio clic per riscrivere.",
+  "Double-click to edit the text.",
+  "Doble clic para reescribir.",
+  "Doppelklick zum Umschreiben.",
+  "Double-cliquez pour réécrire."
+ ],
+ "Clique em uma anotação para editar.": [
+  "Clicca su un’annotazione per modificarla.",
+  "Click an annotation to edit it.",
+  "Haz clic en una anotación para editarla.",
+  "Zum Bearbeiten auf eine Anmerkung klicken.",
+  "Cliquez sur une annotation pour la modifier."
+ ],
+ "Arraste do ponto comentado até onde o texto deve ficar.": [
+  "Trascina dal punto da commentare fino a dove va il testo.",
+  "Drag from the point you are commenting on to where the text should go.",
+  "Arrastra desde el punto comentado hasta donde debe ir el texto.",
+  "Vom kommentierten Punkt bis zur Textposition ziehen.",
+  "Faites glisser du point commenté jusqu’à l’emplacement du texte."
+ ],
+ "Clique na imagem.": [
+  "Clicca sull’immagine.",
+  "Click the image.",
+  "Haz clic en la imagen.",
+  "Auf das Bild klicken.",
+  "Cliquez sur l’image."
+ ],
+ "Arraste sobre a imagem.": [
+  "Trascina sull’immagine.",
+  "Drag on the image.",
+  "Arrastra sobre la imagen.",
+  "Auf dem Bild ziehen.",
+  "Faites glisser sur l’image."
+ ],
+ "Imagem {0}": [
+  "Immagine {0}",
+  "Image {0}",
+  "Imagen {0}",
+  "Bild {0}",
+  "Image {0}"
+ ],
+ "Abrir e editar as anotações": [
+  "Apri e modifica le annotazioni",
+  "Open and edit the annotations",
+  "Abrir y editar las anotaciones",
+  "Anmerkungen öffnen und bearbeiten",
+  "Ouvrir et modifier les annotations"
+ ],
+ "Nome da imagem": [
+  "Nome dell’immagine",
+  "Image name",
+  "Nombre de la imagen",
+  "Bildname",
+  "Nom de l’image"
+ ],
+ "Galeria": [
+  "Galleria",
+  "Gallery",
+  "Galería",
+  "Galerie",
+  "Galerie"
+ ],
+ "Galeria de imagens": [
+  "Galleria di immagini",
+  "Image gallery",
+  "Galería de imágenes",
+  "Bildergalerie",
+  "Galerie d’images"
+ ],
+ "Capturar a vista e anotar sobre a imagem": [
+  "Cattura la vista e annota sull’immagine",
+  "Capture the view and annotate the image",
+  "Capturar la vista y anotar sobre la imagen",
+  "Ansicht aufnehmen und im Bild kommentieren",
+  "Capturer la vue et annoter l’image"
+ ],
+ "Imagens capturadas: editar e exportar todas juntas": [
+  "Immagini catturate: modifica ed esporta tutte insieme",
+  "Captured images: edit and export them all together",
+  "Imágenes capturadas: editar y exportar todas juntas",
+  "Aufgenommene Bilder: bearbeiten und zusammen exportieren",
+  "Images capturées : modifier et exporter toutes ensemble"
+ ],
+ "Descartar": [
+  "Scarta",
+  "Discard",
+  "Descartar",
+  "Verwerfen",
+  "Abandonner"
+ ],
+ "Guardar na galeria": [
+  "Salva nella galleria",
+  "Keep in gallery",
+  "Guardar en la galería",
+  "In Galerie ablegen",
+  "Garder dans la galerie"
+ ],
+ "Imagem guardada na galeria. Quando terminar, abra a Galeria para exportar tudo junto.": [
+  "Immagine salvata nella galleria. Quando hai finito, apri Galleria per esportare tutto insieme.",
+  "Image kept in the gallery. When you finish, open Gallery to export everything together.",
+  "Imagen guardada en la galería. Al terminar, abre Galería para exportar todo junto.",
+  "Bild in der Galerie abgelegt. Zum Schluss Galerie öffnen und alles zusammen exportieren.",
+  "Image gardée dans la galerie. À la fin, ouvrez Galerie pour tout exporter ensemble."
+ ],
+ "Exportando…": [
+  "Esportazione…",
+  "Exporting…",
+  "Exportando…",
+  "Wird exportiert…",
+  "Exportation…"
+ ],
+ "Exportar em um PDF": [
+  "Esporta in un PDF",
+  "Export to one PDF",
+  "Exportar en un PDF",
+  "In ein PDF exportieren",
+  "Exporter en un PDF"
+ ],
+ "Exportar em PNG": [
+  "Esporta in PNG",
+  "Export as PNG",
+  "Exportar en PNG",
+  "Als PNG exportieren",
+  "Exporter en PNG"
+ ],
+ "imagens": [
+  "immagini",
+  "images",
+  "imagenes",
+  "Bilder",
+  "images"
+ ],
+ "{0} imagens salvas em {1}.": [
+  "{0} immagini salvate in {1}.",
+  "{0} images saved to {1}.",
+  "{0} imágenes guardadas en {1}.",
+  "{0} Bilder in {1} gespeichert.",
+  "{0} images enregistrées dans {1}."
+ ],
+ "Incluir na exportação": [
+  "Includi nell’esportazione",
+  "Include in export",
+  "Incluir en la exportación",
+  "In Export aufnehmen",
+  "Inclure dans l’export"
+ ],
+ "Mover para antes": [
+  "Sposta prima",
+  "Move earlier",
+  "Mover antes",
+  "Nach vorn verschieben",
+  "Déplacer avant"
+ ],
+ "Mover para depois": [
+  "Sposta dopo",
+  "Move later",
+  "Mover después",
+  "Nach hinten verschieben",
+  "Déplacer après"
+ ],
+ "Nenhuma imagem ainda. Use Imagem na barra para capturar a vista e anotar.": [
+  "Ancora nessuna immagine. Usa Immagine nella barra per catturare la vista e annotarla.",
+  "No images yet. Use Image on the toolbar to capture the view and annotate it.",
+  "Aún no hay imágenes. Usa Imagen en la barra para capturar la vista y anotarla.",
+  "Noch keine Bilder. Mit Bild in der Leiste die Ansicht aufnehmen und kommentieren.",
+  "Aucune image pour l’instant. Utilisez Image dans la barre pour capturer la vue et l’annoter."
+ ],
+ "As anotações continuam editáveis. Salve o projeto para guardar a galeria.": [
+  "Le annotazioni restano modificabili. Salva il progetto per conservare la galleria.",
+  "Annotations stay editable. Save the project to keep the gallery.",
+  "Las anotaciones siguen siendo editables. Guarda el proyecto para conservar la galería.",
+  "Anmerkungen bleiben bearbeitbar. Projekt speichern, um die Galerie zu behalten.",
+  "Les annotations restent modifiables. Enregistrez le projet pour conserver la galerie."
+ ],
+ "Principais": [
+  "Principali",
+  "Main",
+  "Principales",
+  "Wichtigste",
+  "Principales"
+ ],
+ "Outras propriedades ({0})": [
+  "Altre proprietà ({0})",
+  "Other properties ({0})",
+  "Otras propiedades ({0})",
+  "Weitere Eigenschaften ({0})",
+  "Autres propriétés ({0})"
+ ],
+ "Abrir tudo": [
+  "Apri tutto",
+  "Expand all",
+  "Abrir todo",
+  "Alle öffnen",
+  "Tout ouvrir"
+ ],
+ "Recolher tudo": [
+  "Chiudi tutto",
+  "Collapse all",
+  "Contraer todo",
+  "Alle schließen",
+  "Tout replier"
+ ],
+ "Uso de memória": [
+  "Uso della memoria",
+  "Memory use",
+  "Uso de memoria",
+  "Speichernutzung",
+  "Utilisation mémoire"
+ ],
+ "carregando do disco…": [
+  "caricamento dal disco…",
+  "loading from disk…",
+  "cargando del disco…",
+  "Laden von der Festplatte…",
+  "chargement depuis le disque…"
+ ],
+ "Aproxime para ver as peças menores": [
+  "Avvicinati per vedere i pezzi più piccoli",
+  "Zoom in to see the smaller parts",
+  "Acércate para ver las piezas más pequeñas",
+  "Näher heranzoomen, um kleinere Teile zu sehen",
+  "Zoomez pour voir les petites pièces"
+ ],
+ "não foi possível gravar os arquivos temporários. Verifique o espaço livre no disco.": [
+  "impossibile scrivere i file temporanei. Controlla lo spazio libero su disco.",
+  "could not write the temporary files. Check the free disk space.",
+  "no se pudieron escribir los archivos temporales. Comprueba el espacio libre en el disco.",
+  "temporäre Dateien konnten nicht geschrieben werden. Bitte freien Speicherplatz prüfen.",
+  "impossible d’écrire les fichiers temporaires. Vérifiez l’espace disque libre."
+ ],
+ "No modo econômico as arestas ficam desligadas para poupar memória. Para ligar, use Visual.": [
+  "In modalità risparmio i bordi restano spenti per risparmiare memoria. Per attivarli usa Visuale.",
+  "In economy mode edges stay off to save memory. To turn them on, use Visual.",
+  "En modo económico las aristas quedan apagadas para ahorrar memoria. Para activarlas, usa Visual.",
+  "Im Sparmodus bleiben die Kanten aus, um Speicher zu sparen. Zum Einschalten Ansichtsstil verwenden.",
+  "En mode économe, les arêtes restent désactivées pour économiser la mémoire. Pour les activer, utilisez Visuel."
+ ],
+ "Automático (conforme a memória livre)": [
+  "Automatico (in base alla memoria libera)",
+  "Automatic (based on free memory)",
+  "Automático (según la memoria libre)",
+  "Automatisch (je nach freiem Speicher)",
+  "Automatique (selon la mémoire libre)"
+ ],
+ "Sempre ligado": [
+  "Sempre attivo",
+  "Always on",
+  "Siempre activado",
+  "Immer ein",
+  "Toujours activé"
+ ],
+ "Desligado": [
+  "Disattivato",
+  "Off",
+  "Desactivado",
+  "Aus",
+  "Désactivé"
+ ],
+ "Espere os arquivos terminarem de abrir.": [
+  "Attendi che i file finiscano di aprirsi.",
+  "Wait for the files to finish opening.",
+  "Espera a que terminen de abrirse los archivos.",
+  "Bitte warten, bis die Dateien geöffnet sind.",
+  "Attendez la fin de l’ouverture des fichiers."
+ ],
+ "passando para o modo econômico… {0}%": [
+  "passaggio alla modalità risparmio… {0}%",
+  "switching to economy mode… {0}%",
+  "pasando al modo económico… {0}%",
+  "Wechsel in den Sparmodus… {0}%",
+  "passage en mode économe… {0}%"
+ ],
+ "carregando tudo na memória… {0}%": [
+  "caricamento completo in memoria… {0}%",
+  "loading everything into memory… {0}%",
+  "cargando todo en memoria… {0}%",
+  "alles wird in den Speicher geladen… {0}%",
+  "chargement complet en mémoire… {0}%"
+ ],
+ "Não foi possível trocar o modo de memória: {0}": [
+  "Impossibile cambiare la modalità memoria: {0}",
+  "Could not switch the memory mode: {0}",
+  "No se pudo cambiar el modo de memoria: {0}",
+  "Speichermodus konnte nicht gewechselt werden: {0}",
+  "Impossible de changer le mode mémoire : {0}"
+ ],
+ "A memória do computador ficou baixa: o EcoMemory foi ligado sozinho.": [
+  "La memoria del computer è quasi esaurita: EcoMemory si è attivato da solo.",
+  "The computer is running low on memory: EcoMemory turned itself on.",
+  "La memoria del equipo es baja: EcoMemory se activó solo.",
+  "Der Arbeitsspeicher wird knapp: EcoMemory wurde automatisch eingeschaltet.",
+  "La mémoire de l’ordinateur est faible : EcoMemory s’est activé tout seul."
+ ],
+ "Usa menos memória: a geometria fica no disco e só o que aparece na tela é carregado": [
+  "Usa meno memoria: la geometria resta su disco e si carica solo ciò che appare sullo schermo",
+  "Uses less memory: geometry stays on disk and only what is on screen is loaded",
+  "Usa menos memoria: la geometría queda en el disco y solo se carga lo que aparece en pantalla",
+  "Weniger Speicher: Geometrie bleibt auf der Festplatte, geladen wird nur das Sichtbare",
+  "Moins de mémoire : la géométrie reste sur le disque et seul ce qui est à l’écran est chargé"
+ ],
+ "Limpar cortes": [
+  "Cancella sezioni",
+  "Clear sections",
+  "Limpiar cortes",
+  "Schnitte löschen",
+  "Effacer coupes"
+ ],
+ "Apagar todos os planos e a caixa de corte (L)": [
+  "Elimina tutti i piani e il box di sezione (L)",
+  "Delete all section planes and the section box (L)",
+  "Borrar todos los planos y la caja de corte (L)",
+  "Alle Schnittebenen und die Schnittbox löschen (L)",
+  "Supprimer tous les plans et la boîte de coupe (L)"
+ ],
+ "Mover a câmera": [
+  "Muovere la camera",
+  "Move the camera",
+  "Mover la cámara",
+  "Kamera bewegen",
+  "Déplacer la caméra"
+ ],
+ "setas do teclado (com Shift, mais rápido)": [
+  "frecce della tastiera (con Maiusc, più veloce)",
+  "keyboard arrow keys (hold Shift to go faster)",
+  "flechas del teclado (con Mayús, más rápido)",
+  "Pfeiltasten (mit Umschalt schneller)",
+  "flèches du clavier (plus rapide avec Maj)"
+ ],
+ "Pontos": [
+  "Punti",
+  "Points",
+  "Puntos",
+  "Punkte",
+  "Points"
+ ],
+ "Pontos e piquetes de locação (P)": [
+  "Punti e picchetti di tracciamento (P)",
+  "Survey points and stakes (P)",
+  "Puntos y estacas de replanteo (P)",
+  "Absteckpunkte und Pflöcke (P)",
+  "Points et piquets d’implantation (P)"
+ ],
+ "Pontos e piquetes": [
+  "Punti e picchetti",
+  "Points and stakes",
+  "Puntos y estacas",
+  "Punkte und Pflöcke",
+  "Points et piquets"
+ ],
+ "Criar piquetes": [
+  "Crea picchetti",
+  "Add stakes",
+  "Crear estacas",
+  "Pflöcke setzen",
+  "Créer des piquets"
+ ],
+ "Criar pontos": [
+  "Crea punti",
+  "Add points",
+  "Crear puntos",
+  "Punkte setzen",
+  "Créer des points"
+ ],
+ "Coordenadas": [
+  "Coordinate",
+  "Coordinates",
+  "Coordenadas",
+  "Koordinaten",
+  "Coordonnées"
+ ],
+ "Digitar coordenadas": [
+  "Inserisci coordinate",
+  "Type coordinates",
+  "Escribir coordenadas",
+  "Koordinaten eingeben",
+  "Saisir des coordonnées"
+ ],
+ "Importar": [
+  "Importa",
+  "Import",
+  "Importar",
+  "Importieren",
+  "Importer"
+ ],
+ "Importar lista": [
+  "Importa elenco",
+  "Import list",
+  "Importar lista",
+  "Liste importieren",
+  "Importer une liste"
+ ],
+ "Importar lista de pontos": [
+  "Importa elenco di punti",
+  "Import point list",
+  "Importar lista de puntos",
+  "Punktliste importieren",
+  "Importer une liste de points"
+ ],
+ "Exportar CSV": [
+  "Esporta CSV",
+  "Export CSV",
+  "Exportar CSV",
+  "CSV exportieren",
+  "Exporter en CSV"
+ ],
+ "Exportar DXF": [
+  "Esporta DXF",
+  "Export DXF",
+  "Exportar DXF",
+  "DXF exportieren",
+  "Exporter en DXF"
+ ],
+ "Planilha CSV": [
+  "Foglio CSV",
+  "CSV spreadsheet",
+  "Hoja CSV",
+  "CSV-Tabelle",
+  "Tableur CSV"
+ ],
+ "Desenho DXF": [
+  "Disegno DXF",
+  "DXF drawing",
+  "Dibujo DXF",
+  "DXF-Zeichnung",
+  "Dessin DXF"
+ ],
+ "Apagar todos": [
+  "Elimina tutti",
+  "Delete all",
+  "Borrar todos",
+  "Alle löschen",
+  "Tout supprimer"
+ ],
+ "Marque pontos de locação no modelo. Eles ficam salvos no projeto e saem em CSV ou DXF.": [
+  "Segna i punti di tracciamento sul modello. Restano salvati nel progetto e si esportano in CSV o DXF.",
+  "Mark setting-out points on the model. They are saved in the project and export to CSV or DXF.",
+  "Marca puntos de replanteo en el modelo. Quedan guardados en el proyecto y salen en CSV o DXF.",
+  "Absteckpunkte im Modell markieren. Sie werden im Projekt gespeichert und als CSV oder DXF exportiert.",
+  "Marquez des points d’implantation sur le modèle. Ils sont enregistrés dans le projet et exportables en CSV ou DXF."
+ ],
+ "Ir até o ponto": [
+  "Vai al punto",
+  "Go to point",
+  "Ir al punto",
+  "Zum Punkt",
+  "Aller au point"
+ ],
+ "Piquete": [
+  "Picchetto",
+  "Stake",
+  "Estaca",
+  "Pflock",
+  "Piquet"
+ ],
+ "Piquetes": [
+  "Picchetti",
+  "Stakes",
+  "Estacas",
+  "Pflöcke",
+  "Piquets"
+ ],
+ "piquetes": [
+  "picchetti",
+  "stakes",
+  "estacas",
+  "Pfloecke",
+  "piquets"
+ ],
+ "Ponto": [
+  "Punto",
+  "Point",
+  "Punto",
+  "Punkt",
+  "Point"
+ ],
+ "Altura do piquete ({0})": [
+  "Altezza del picchetto ({0})",
+  "Stake height ({0})",
+  "Altura de la estaca ({0})",
+  "Pflockhöhe ({0})",
+  "Hauteur du piquet ({0})"
+ ],
+ "Altura": [
+  "Altezza",
+  "Height",
+  "Altura",
+  "Höhe",
+  "Hauteur"
+ ],
+ "Criar": [
+  "Crea",
+  "Create",
+  "Crear",
+  "Erstellen",
+  "Créer"
+ ],
+ "Criar como": [
+  "Crea come",
+  "Create as",
+  "Crear como",
+  "Erstellen als",
+  "Créer comme"
+ ],
+ "Do modelo (X, Y, Z)": [
+  "Del modello (X, Y, Z)",
+  "Model (X, Y, Z)",
+  "Del modelo (X, Y, Z)",
+  "Modell (X, Y, Z)",
+  "Du modèle (X, Y, Z)"
+ ],
+ "Georreferenciadas (E, N, cota)": [
+  "Georeferenziate (E, N, quota)",
+  "Georeferenced (E, N, elevation)",
+  "Georreferenciadas (E, N, cota)",
+  "Georeferenziert (E, N, Höhe)",
+  "Géoréférencées (E, N, altitude)"
+ ],
+ "Confira os números digitados.": [
+  "Controlla i numeri inseriti.",
+  "Check the numbers entered.",
+  "Revisa los números escritos.",
+  "Bitte die eingegebenen Zahlen prüfen.",
+  "Vérifiez les nombres saisis."
+ ],
+ "Novo ponto por coordenadas": [
+  "Nuovo punto da coordinate",
+  "New point from coordinates",
+  "Nuevo punto por coordenadas",
+  "Neuer Punkt aus Koordinaten",
+  "Nouveau point par coordonnées"
+ ],
+ "Editar ponto": [
+  "Modifica punto",
+  "Edit point",
+  "Editar punto",
+  "Punkt bearbeiten",
+  "Modifier le point"
+ ],
+ "Não foi possível importar: {0}": [
+  "Impossibile importare: {0}",
+  "Could not import: {0}",
+  "No se pudo importar: {0}",
+  "Import nicht möglich: {0}",
+  "Impossible d’importer : {0}"
+ ],
+ "arquivo grande demais.": [
+  "file troppo grande.",
+  "file too large.",
+  "archivo demasiado grande.",
+  "Datei zu groß.",
+  "fichier trop volumineux."
+ ],
+ "ponto encontrado": [
+  "punto trovato",
+  "point found",
+  "punto encontrado",
+  "Punkt gefunden",
+  "point trouvé"
+ ],
+ "pontos encontrados": [
+  "punti trovati",
+  "points found",
+  "puntos encontrados",
+  "Punkte gefunden",
+  "points trouvés"
+ ],
+ "linha ignorada": [
+  "riga ignorata",
+  "line skipped",
+  "línea ignorada",
+  "Zeile übersprungen",
+  "ligne ignorée"
+ ],
+ "linhas ignoradas": [
+  "righe ignorate",
+  "lines skipped",
+  "líneas ignoradas",
+  "Zeilen übersprungen",
+  "lignes ignorées"
+ ],
+ "ponto importado": [
+  "punto importato",
+  "point imported",
+  "punto importado",
+  "Punkt importiert",
+  "point importé"
+ ],
+ "pontos importados": [
+  "punti importati",
+  "points imported",
+  "puntos importados",
+  "Punkte importiert",
+  "points importés"
+ ],
+ "Nenhum ponto reconhecido nesse arquivo.": [
+  "Nessun punto riconosciuto in questo file.",
+  "No points recognised in this file.",
+  "Ningún punto reconocido en ese archivo.",
+  "Keine Punkte in dieser Datei erkannt.",
+  "Aucun point reconnu dans ce fichier."
+ ],
+ "Atenção: eles ficam muito longe do modelo. Confira a unidade, a ordem e o tipo de coordenada.": [
+  "Attenzione: sono molto lontani dal modello. Controlla unità, ordine e tipo di coordinate.",
+  "Warning: they are very far from the model. Check the unit, the order and the coordinate type.",
+  "Atención: quedan muy lejos del modelo. Revisa la unidad, el orden y el tipo de coordenada.",
+  "Achtung: Sie liegen sehr weit vom Modell entfernt. Einheit, Reihenfolge und Koordinatentyp prüfen.",
+  "Attention : ils sont très loin du modèle. Vérifiez l’unité, l’ordre et le type de coordonnées."
+ ],
+ "Ordem das colunas": [
+  "Ordine delle colonne",
+  "Column order",
+  "Orden de las columnas",
+  "Spaltenreihenfolge",
+  "Ordre des colonnes"
+ ],
+ "X, Y, Z (Este, Norte, cota)": [
+  "X, Y, Z (Est, Nord, quota)",
+  "X, Y, Z (East, North, elevation)",
+  "X, Y, Z (Este, Norte, cota)",
+  "X, Y, Z (Ost, Nord, Höhe)",
+  "X, Y, Z (Est, Nord, altitude)"
+ ],
+ "Y, X, Z (Norte, Este, cota)": [
+  "Y, X, Z (Nord, Est, quota)",
+  "Y, X, Z (North, East, elevation)",
+  "Y, X, Z (Norte, Este, cota)",
+  "Y, X, Z (Nord, Ost, Höhe)",
+  "Y, X, Z (Nord, Est, altitude)"
+ ],
+ "O limite é de {0} pontos.": [
+  "Il limite è di {0} punti.",
+  "The limit is {0} points.",
+  "El límite es de {0} puntos.",
+  "Das Limit liegt bei {0} Punkten.",
+  "La limite est de {0} points."
+ ],
+ "Escala": [
+  "Scala",
+  "Scale",
+  "Escala",
+  "Skalieren",
+  "Échelle"
+ ],
+ "Aumentar ou diminuir o modelo inteiro": [
+  "Ingrandire o ridurre l’intero modello",
+  "Enlarge or shrink the whole model",
+  "Aumentar o reducir todo el modelo",
+  "Das ganze Modell vergrößern oder verkleinern",
+  "Agrandir ou réduire tout le modèle"
+ ],
+ ", escala {0}": [
+  ", scala {0}",
+  ", scale {0}",
+  ", escala {0}",
+  ", Maßstab {0}",
+  ", échelle {0}"
+ ],
+ "espere o processo atual terminar.": [
+  "attendi la fine dell’operazione in corso.",
+  "wait for the current process to finish.",
+  "espera a que termine el proceso actual.",
+  "bitte den laufenden Vorgang abwarten.",
+  "attendez la fin de l’opération en cours."
+ ],
+ "Clique no primeiro ponto da medida conhecida": [
+  "Clicca sul primo punto della misura nota",
+  "Click the first point of the known measurement",
+  "Haz clic en el primer punto de la medida conocida",
+  "Ersten Punkt des bekannten Maßes anklicken",
+  "Cliquez sur le premier point de la mesure connue"
+ ],
+ "Clique onde quer criar o ponto. Esc termina.": [
+  "Clicca dove vuoi creare il punto. Esc termina.",
+  "Click where you want the point. Esc finishes.",
+  "Haz clic donde quieras crear el punto. Esc termina.",
+  "Klicken, wo der Punkt entstehen soll. Esc beendet.",
+  "Cliquez où créer le point. Échap termine."
+ ],
+ "Clique onde quer cravar o piquete. Esc termina.": [
+  "Clicca dove vuoi piantare il picchetto. Esc termina.",
+  "Click where you want to drive the stake. Esc finishes.",
+  "Haz clic donde quieras clavar la estaca. Esc termina.",
+  "Klicken, wo der Pflock stehen soll. Esc beendet.",
+  "Cliquez où planter le piquet. Échap termine."
+ ],
+ "Escalar modelo": [
+  "Scala modello",
+  "Scale model",
+  "Escalar modelo",
+  "Modell skalieren",
+  "Mettre le modèle à l’échelle"
+ ],
+ "Fator": [
+  "Fattore",
+  "Factor",
+  "Factor",
+  "Faktor",
+  "Facteur"
+ ],
+ "Tamanho em {0}": [
+  "Dimensione in {0}",
+  "Size in {0}",
+  "Tamaño en {0}",
+  "Größe in {0}",
+  "Taille en {0}"
+ ],
+ "Medida real": [
+  "Misura reale",
+  "Real measurement",
+  "Medida real",
+  "Tatsächliches Maß",
+  "Mesure réelle"
+ ],
+ "Aplicar": [
+  "Applica",
+  "Apply",
+  "Aplicar",
+  "Anwenden",
+  "Appliquer"
+ ],
+ "Escalando…": [
+  "Ridimensionamento…",
+  "Scaling…",
+  "Escalando…",
+  "Wird skaliert…",
+  "Mise à l’échelle…"
+ ],
+ "\"{0}\" agora tem {1} no maior lado. Ctrl+Z desfaz.": [
+  "\"{0}\" ora misura {1} sul lato maggiore. Ctrl+Z annulla.",
+  "\"{0}\" is now {1} on its longest side. Ctrl+Z undoes it.",
+  "\"{0}\" ahora mide {1} en el lado mayor. Ctrl+Z deshace.",
+  "\"{0}\" misst jetzt {1} an der längsten Seite. Strg+Z macht es rückgängig.",
+  "\"{0}\" mesure maintenant {1} sur son plus grand côté. Ctrl+Z annule."
+ ],
+ "Digite um número maior que zero.": [
+  "Inserisci un numero maggiore di zero.",
+  "Enter a number greater than zero.",
+  "Escribe un número mayor que cero.",
+  "Bitte eine Zahl größer als null eingeben.",
+  "Saisissez un nombre supérieur à zéro."
+ ],
+ "Maior lado: {0} → {1}": [
+  "Lato maggiore: {0} → {1}",
+  "Longest side: {0} → {1}",
+  "Lado mayor: {0} → {1}",
+  "Längste Seite: {0} → {1}",
+  "Plus grand côté : {0} → {1}"
+ ],
+ "Maior lado: {0}": [
+  "Lato maggiore: {0}",
+  "Longest side: {0}",
+  "Lado mayor: {0}",
+  "Längste Seite: {0}",
+  "Plus grand côté : {0}"
+ ],
+ "Ou o tamanho final": [
+  "Oppure la dimensione finale",
+  "Or the final size",
+  "O el tamaño final",
+  "Oder die endgültige Größe",
+  "Ou la taille finale"
+ ],
+ "Ou por uma medida conhecida": [
+  "Oppure da una misura nota",
+  "Or from a known measurement",
+  "O por una medida conocida",
+  "Oder über ein bekanntes Maß",
+  "Ou d’après une mesure connue"
+ ],
+ "Medir dois pontos no modelo": [
+  "Misura due punti sul modello",
+  "Measure two points on the model",
+  "Medir dos puntos en el modelo",
+  "Zwei Punkte im Modell messen",
+  "Mesurer deux points sur le modèle"
+ ],
+ "Medido no modelo: {0}. Digite quanto essa medida deve ter.": [
+  "Misurato sul modello: {0}. Inserisci quanto deve misurare.",
+  "Measured on the model: {0}. Enter what it should be.",
+  "Medido en el modelo: {0}. Escribe cuánto debe medir.",
+  "Im Modell gemessen: {0}. Bitte das Sollmaß eingeben.",
+  "Mesuré sur le modèle : {0}. Saisissez la valeur voulue."
+ ],
+ "O que fica parado": [
+  "Cosa resta fermo",
+  "What stays in place",
+  "Qué queda fijo",
+  "Was an seinem Platz bleibt",
+  "Ce qui reste en place"
+ ],
+ "O centro da base do modelo": [
+  "Il centro della base del modello",
+  "The centre of the model’s base",
+  "El centro de la base del modelo",
+  "Die Mitte der Modellbasis",
+  "Le centre de la base du modèle"
+ ],
+ "A origem do arquivo (melhor para corrigir unidade)": [
+  "L’origine del file (meglio per correggere l’unità)",
+  "The file origin (best for fixing units)",
+  "El origen del archivo (mejor para corregir la unidad)",
+  "Der Ursprung der Datei (besser zum Korrigieren der Einheit)",
+  "L’origine du fichier (préférable pour corriger l’unité)"
+ ],
+ "Voltar ao tamanho original": [
+  "Torna alla dimensione originale",
+  "Back to original size",
+  "Volver al tamaño original",
+  "Zurück zur Originalgröße",
+  "Revenir à la taille d’origine"
+ ],
+ "Cima": [
+  "Alto",
+  "Top",
+  "Arriba",
+  "Oben",
+  "Haut"
+ ],
+ "Baixo": [
+  "Basso",
+  "Bottom",
+  "Abajo",
+  "Unten",
+  "Bas"
+ ],
+ "Dividir em lotes": [
+  "Dividi in lotti",
+  "Split into batches",
+  "Dividir en lotes",
+  "In Teile aufteilen",
+  "Diviser en lots"
+ ],
+ "Tamanho máximo de cada arquivo (MB)": [
+  "Dimensione massima di ogni file (MB)",
+  "Maximum size of each file (MB)",
+  "Tamaño máximo de cada archivo (MB)",
+  "Maximale Größe je Datei (MB)",
+  "Taille maximale de chaque fichier (Mo)"
+ ],
+ "Separar": [
+  "Separa",
+  "Split by",
+  "Separar",
+  "Aufteilung",
+  "Séparer"
+ ],
+ "Segue a árvore do projeto original e nunca corta uma peça. Os arquivos saem numa pasta nova, com os nomes 1.1, 1.2, 2.1…, e um índice em CSV diz o que há em cada um.": [
+  "Segue l’albero del progetto originale e non taglia mai un pezzo. I file escono in una nuova cartella, con i nomi 1.1, 1.2, 2.1…, e un indice CSV dice cosa contiene ognuno.",
+  "Follows the original project tree and never cuts a part. Files go to a new folder, named 1.1, 1.2, 2.1…, and a CSV index lists what each one contains.",
+  "Sigue el árbol del proyecto original y nunca corta una pieza. Los archivos salen en una carpeta nueva, con los nombres 1.1, 1.2, 2.1…, y un índice CSV indica qué hay en cada uno.",
+  "Folgt dem Baum des Originalprojekts und zerschneidet nie ein Teil. Die Dateien landen in einem neuen Ordner mit den Namen 1.1, 1.2, 2.1…, ein CSV-Index nennt den Inhalt.",
+  "Suit l’arborescence du projet d’origine et ne coupe jamais une pièce. Les fichiers vont dans un nouveau dossier, nommés 1.1, 1.2, 2.1…, et un index CSV indique leur contenu."
+ ],
+ "Juntar segmentos vizinhos até o limite": [
+  "Unisci segmenti vicini fino al limite",
+  "Group neighbouring segments up to the limit",
+  "Agrupar segmentos vecinos hasta el límite",
+  "Benachbarte Segmente bis zum Limit zusammenfassen",
+  "Regrouper les segments voisins jusqu’à la limite"
+ ],
+ "Um arquivo por segmento: {0} ({1}…)": [
+  "Un file per segmento: {0} ({1}…)",
+  "One file per segment: {0} ({1}…)",
+  "Un archivo por segmento: {0} ({1}…)",
+  "Eine Datei je Segment: {0} ({1}…)",
+  "Un fichier par segment : {0} ({1}…)"
+ ],
+ "Digite o tamanho máximo, a partir de 1 MB.": [
+  "Inserisci la dimensione massima, da 1 MB in su.",
+  "Enter the maximum size, 1 MB or more.",
+  "Escribe el tamaño máximo, desde 1 MB.",
+  "Bitte die maximale Größe eingeben, ab 1 MB.",
+  "Saisissez la taille maximale, à partir de 1 Mo."
+ ],
+ "{0} arquivos prontos…": [
+  "{0} file pronti…",
+  "{0} files done…",
+  "{0} archivos listos…",
+  "{0} Dateien fertig…",
+  "{0} fichiers prêts…"
+ ],
+ "{0} deles passam do limite, porque têm uma peça só, que não dá para dividir.": [
+  "{0} superano il limite, perché contengono un solo pezzo che non si può dividere.",
+  "{0} of them exceed the limit because they hold a single part, which cannot be split.",
+  "{0} superan el límite, porque tienen una sola pieza que no se puede dividir.",
+  "{0} davon überschreiten das Limit, weil sie nur ein Teil enthalten, das sich nicht teilen lässt.",
+  "{0} dépassent la limite, car ils contiennent une seule pièce, impossible à diviser."
+ ],
+ "Exportação interrompida. Os arquivos já prontos ficaram na pasta.": [
+  "Esportazione interrotta. I file già pronti sono rimasti nella cartella.",
+  "Export stopped. Files already finished were kept in the folder.",
+  "Exportación interrumpida. Los archivos ya listos quedaron en la carpeta.",
+  "Export abgebrochen. Bereits fertige Dateien bleiben im Ordner.",
+  "Exportation interrompue. Les fichiers déjà prêts sont restés dans le dossier."
+ ],
+ "interrompido.": [
+  "interrotto.",
+  "stopped.",
+  "interrumpido.",
+  "abgebrochen.",
+  "interrompu."
+ ],
+ "lotes": [
+  "lotti",
+  "batches",
+  "lotes",
+  "Teile",
+  "lots"
+ ],
+ "indice": [
+  "indice",
+  "index",
+  "indice",
+  "Index",
+  "index"
+ ],
+ "Arquivo": [
+  "File",
+  "File",
+  "Archivo",
+  "Datei",
+  "Fichier"
+ ],
+ "Modelo": [
+  "Modello",
+  "Model",
+  "Modelo",
+  "Modell",
+  "Modèle"
+ ],
+ "Segmentos": [
+  "Segmenti",
+  "Segments",
+  "Segmentos",
+  "Segmente",
+  "Segments"
+ ],
+ "Revisar": [
+  "Revisiona",
+  "Review",
+  "Revisar",
+  "Prüfen",
+  "Réviser"
+ ],
+ "Revisão": [
+  "Revisione",
+  "Review",
+  "Revisión",
+  "Prüfung",
+  "Révision"
+ ],
+ "revisao": [
+  "revisione",
+  "review",
+  "revision",
+  "Pruefung",
+  "revision"
+ ],
+ "Anotar no modelo: comentário, dúvida, alerta… (N)": [
+  "Annota sul modello: commento, dubbio, avviso… (N)",
+  "Annotate the model: comment, question, warning… (N)",
+  "Anotar en el modelo: comentario, duda, alerta… (N)",
+  "Im Modell kommentieren: Kommentar, Frage, Warnung… (N)",
+  "Annoter le modèle : commentaire, question, alerte… (N)"
+ ],
+ "Mais": [
+  "Altro",
+  "More",
+  "Más",
+  "Mehr",
+  "Plus"
+ ],
+ "Outros comandos": [
+  "Altri comandi",
+  "Other commands",
+  "Otros comandos",
+  "Weitere Befehle",
+  "Autres commandes"
+ ],
+ "Dúvida": [
+  "Dubbio",
+  "Question",
+  "Duda",
+  "Frage",
+  "Question"
+ ],
+ "Alerta": [
+  "Avviso",
+  "Warning",
+  "Alerta",
+  "Warnung",
+  "Alerte"
+ ],
+ "Erro": [
+  "Errore",
+  "Error",
+  "Error",
+  "Fehler",
+  "Erreur"
+ ],
+ "Informação": [
+  "Informazione",
+  "Information",
+  "Información",
+  "Information",
+  "Information"
+ ],
+ "Escreva a observação": [
+  "Scrivi l’osservazione",
+  "Write your remark",
+  "Escribe la observación",
+  "Bemerkung eingeben",
+  "Écrivez la remarque"
+ ],
+ "Observação": [
+  "Osservazione",
+  "Remark",
+  "Observación",
+  "Bemerkung",
+  "Remarque"
+ ],
+ "Nova anotação": [
+  "Nuova annotazione",
+  "New annotation",
+  "Nueva anotación",
+  "Neue Anmerkung",
+  "Nouvelle annotation"
+ ],
+ "Anotação {0}": [
+  "Annotazione {0}",
+  "Annotation {0}",
+  "Anotación {0}",
+  "Anmerkung {0}",
+  "Annotation {0}"
+ ],
+ "Resolvida": [
+  "Risolta",
+  "Resolved",
+  "Resuelta",
+  "Erledigt",
+  "Résolue"
+ ],
+ "Aberta": [
+  "Aperta",
+  "Open",
+  "Abierta",
+  "Offen",
+  "Ouverte"
+ ],
+ "O limite é de {0} anotações.": [
+  "Il limite è di {0} annotazioni.",
+  "The limit is {0} annotations.",
+  "El límite es de {0} anotaciones.",
+  "Das Limit liegt bei {0} Anmerkungen.",
+  "La limite est de {0} annotations."
+ ],
+ "Relatório em PDF, com imagens": [
+  "Report PDF, con immagini",
+  "PDF report, with images",
+  "Informe en PDF, con imágenes",
+  "PDF-Bericht mit Bildern",
+  "Rapport PDF, avec images"
+ ],
+ "BCF, para outros programas": [
+  "BCF, per altri programmi",
+  "BCF, for other programs",
+  "BCF, para otros programas",
+  "BCF, für andere Programme",
+  "BCF, pour d’autres logiciels"
+ ],
+ "Mostrar textos na tela": [
+  "Mostra testi sullo schermo",
+  "Show texts on screen",
+  "Mostrar textos en pantalla",
+  "Texte anzeigen",
+  "Afficher les textes à l’écran"
+ ],
+ "Esconder textos da tela": [
+  "Nascondi testi dallo schermo",
+  "Hide texts on screen",
+  "Ocultar textos de la pantalla",
+  "Texte ausblenden",
+  "Masquer les textes à l’écran"
+ ],
+ "Escolha um tipo e clique no modelo para deixar uma observação presa àquele ponto. Elas ficam no projeto e saem em PDF, BCF ou CSV.": [
+  "Scegli un tipo e clicca sul modello per lasciare un’osservazione legata a quel punto. Restano nel progetto e si esportano in PDF, BCF o CSV.",
+  "Pick a type and click the model to leave a remark attached to that point. They stay in the project and export to PDF, BCF or CSV.",
+  "Elige un tipo y haz clic en el modelo para dejar una observación unida a ese punto. Quedan en el proyecto y salen en PDF, BCF o CSV.",
+  "Typ wählen und ins Modell klicken, um eine Bemerkung an diesen Punkt zu heften. Sie bleiben im Projekt und lassen sich als PDF, BCF oder CSV exportieren.",
+  "Choisissez un type et cliquez sur le modèle pour laisser une remarque attachée à ce point. Elles restent dans le projet et s’exportent en PDF, BCF ou CSV."
+ ],
+ "{0} abertas, {1} resolvidas": [
+  "{0} aperte, {1} risolte",
+  "{0} open, {1} resolved",
+  "{0} abiertas, {1} resueltas",
+  "{0} offen, {1} erledigt",
+  "{0} ouvertes, {1} résolues"
+ ],
+ "Esconder as resolvidas": [
+  "Nascondi le risolte",
+  "Hide resolved",
+  "Ocultar las resueltas",
+  "Erledigte ausblenden",
+  "Masquer les résolues"
+ ],
+ "Ir até a anotação": [
+  "Vai all’annotazione",
+  "Go to annotation",
+  "Ir a la anotación",
+  "Zur Anmerkung",
+  "Aller à l’annotation"
+ ],
+ "Clique no ponto do modelo que quer comentar. Esc cancela.": [
+  "Clicca sul punto del modello da commentare. Esc annulla.",
+  "Click the point of the model you want to comment on. Esc cancels.",
+  "Haz clic en el punto del modelo que quieres comentar. Esc cancela.",
+  "Punkt im Modell anklicken, der kommentiert werden soll. Esc bricht ab.",
+  "Cliquez sur le point du modèle à commenter. Échap annule."
+ ],
+ "Data": [
+  "Data",
+  "Date",
+  "Fecha",
+  "Datum",
+  "Date"
+ ],
+ "Elemento": [
+  "Elemento",
+  "Element",
+  "Elemento",
+  "Element",
+  "Élément"
+ ],
+ "Pesquisar": [
+  "Cerca",
+  "Search",
+  "Buscar",
+  "Suchen",
+  "Rechercher"
+ ],
+ "Pesquisar nos metadados e destacar no modelo (Ctrl+F)": [
+  "Cerca nei metadati ed evidenzia nel modello (Ctrl+F)",
+  "Search the metadata and highlight in the model (Ctrl+F)",
+  "Buscar en los metadatos y resaltar en el modelo (Ctrl+F)",
+  "Metadaten durchsuchen und im Modell hervorheben (Strg+F)",
+  "Rechercher dans les métadonnées et mettre en évidence (Ctrl+F)"
+ ],
+ "Pesquisar nos metadados": [
+  "Cerca nei metadati",
+  "Search the metadata",
+  "Buscar en los metadatos",
+  "Metadaten durchsuchen",
+  "Rechercher dans les métadonnées"
+ ],
+ "Só na propriedade (opcional)": [
+  "Solo nella proprietà (facoltativo)",
+  "Only in this property (optional)",
+  "Solo en la propiedad (opcional)",
+  "Nur in dieser Eigenschaft (optional)",
+  "Seulement dans la propriété (facultatif)"
+ ],
+ "Deixar o resto transparente": [
+  "Rendi trasparente il resto",
+  "Make the rest transparent",
+  "Dejar el resto transparente",
+  "Rest transparent machen",
+  "Rendre le reste transparent"
+ ],
+ "Valor exato": [
+  "Valore esatto",
+  "Exact value",
+  "Valor exacto",
+  "Exakter Wert",
+  "Valeur exacte"
+ ],
+ "Procurando… {0} encontrados": [
+  "Ricerca… {0} trovati",
+  "Searching… {0} found",
+  "Buscando… {0} encontrados",
+  "Suche… {0} gefunden",
+  "Recherche… {0} trouvés"
+ ],
+ "Digite parte de um valor: material, código, linha, fabricante…": [
+  "Scrivi parte di un valore: materiale, codice, linea, produttore…",
+  "Type part of a value: material, code, line, manufacturer…",
+  "Escribe parte de un valor: material, código, línea, fabricante…",
+  "Teil eines Wertes eingeben: Material, Code, Leitung, Hersteller…",
+  "Saisissez une partie d’une valeur : matériau, code, ligne, fabricant…"
+ ],
+ "Nada encontrado nos metadados.": [
+  "Nessun risultato nei metadati.",
+  "Nothing found in the metadata.",
+  "Nada encontrado en los metadatos.",
+  "Nichts in den Metadaten gefunden.",
+  "Rien trouvé dans les métadonnées."
+ ],
+ "{0} de {1}": [
+  "{0} di {1}",
+  "{0} of {1}",
+  "{0} de {1}",
+  "{0} von {1}",
+  "{0} sur {1}"
+ ],
+ "Anterior (Shift+Enter)": [
+  "Precedente (Maiusc+Invio)",
+  "Previous (Shift+Enter)",
+  "Anterior (Mayús+Intro)",
+  "Vorheriges (Umschalt+Eingabe)",
+  "Précédent (Maj+Entrée)"
+ ],
+ "Próximo (Enter)": [
+  "Successivo (Invio)",
+  "Next (Enter)",
+  "Siguiente (Intro)",
+  "Nächstes (Eingabe)",
+  "Suivant (Entrée)"
+ ],
+ "Destacar todos": [
+  "Evidenzia tutti",
+  "Highlight all",
+  "Resaltar todos",
+  "Alle hervorheben",
+  "Tout mettre en évidence"
+ ],
+ "Salvar como conjunto": [
+  "Salva come insieme",
+  "Save as set",
+  "Guardar como conjunto",
+  "Als Gruppe speichern",
+  "Enregistrer comme ensemble"
+ ],
+ "Conjunto salvo na aba Conjuntos.": [
+  "Insieme salvato nella scheda Insiemi.",
+  "Set saved in the Sets tab.",
+  "Conjunto guardado en la pestaña Conjuntos.",
+  "Gruppe im Register Gruppen gespeichert.",
+  "Ensemble enregistré dans l’onglet Ensembles."
+ ],
+ "J janela, D distância, G ângulo, C coordenada, M limpar medidas, V mover peças, X plano de corte, B caixa de corte, L limpar cortes, P pontos, N anotar, Ctrl+F pesquisar, H ocultar, I isolar, Delete apagar, Ctrl+Z desfazer, T mostrar tudo, F enquadrar, O ortogonal, E arestas, R raio-X, Esc cancelar": [
+  "J finestra, D distanza, G angolo, C coordinata, M cancella misure, V sposta pezzi, X piano di taglio, B box di taglio, L cancella sezioni, P punti, N annota, Ctrl+F cerca, H nascondi, I isola, Canc elimina, Ctrl+Z annulla, T mostra tutto, F inquadra, O ortogonale, E spigoli, R raggi X, Esc annulla il comando",
+  "J window, D distance, G angle, C coordinate, M clear measurements, V move parts, X section plane, B section box, L clear sections, P points, N annotate, Ctrl+F search, H hide, I isolate, Delete erase, Ctrl+Z undo, T show all, F fit, O orthographic, E edges, R X-ray, Esc cancel",
+  "J ventana, D distancia, G ángulo, C coordenada, M limpiar medidas, V mover piezas, X plano de corte, B caja de corte, L limpiar cortes, P puntos, N anotar, Ctrl+F buscar, H ocultar, I aislar, Supr borrar, Ctrl+Z deshacer, T mostrar todo, F encuadrar, O ortogonal, E aristas, R rayos X, Esc cancelar",
+  "J Fenster, D Abstand, G Winkel, C Koordinate, M Maße löschen, V Teile verschieben, X Schnittebene, B Schnittbox, L Schnitte löschen, P Punkte, N kommentieren, Strg+F suchen, H ausblenden, I isolieren, Entf löschen, Strg+Z rückgängig, T alles zeigen, F einpassen, O orthogonal, E Kanten, R Röntgen, Esc abbrechen",
+  "J fenêtre, D distance, G angle, C coordonnée, M effacer les mesures, V déplacer des pièces, X plan de coupe, B boîte de coupe, L effacer coupes, P points, N annoter, Ctrl+F rechercher, H masquer, I isoler, Suppr supprimer, Ctrl+Z annuler, T tout afficher, F cadrer, O orthogonale, E arêtes, R rayons X, Échap interrompre"
+ ],
+ "Selecionar por janela": [
+  "Selezione a finestra",
+  "Window selection",
+  "Selección por ventana",
+  "Fensterauswahl",
+  "Sélection par fenêtre"
+ ],
+ "Selecionar por janela, como nos CADs (J)": [
+  "Selezione a finestra, come nei CAD (J)",
+  "Window selection, as in CAD (J)",
+  "Selección por ventana, como en los CAD (J)",
+  "Fensterauswahl wie im CAD (J)",
+  "Sélection par fenêtre, comme en CAO (J)"
+ ],
+ "Ctrl + arrastar, ou o botão Janela: para a direita azul, para a esquerda verde": [
+  "Ctrl + trascina, o il pulsante Finestra: verso destra blu, verso sinistra verde",
+  "Ctrl + drag, or the Window button: to the right blue, to the left green",
+  "Ctrl + arrastrar, o el botón Ventana: a la derecha azul, a la izquierda verde",
+  "Strg + Ziehen oder Schaltfläche Fenster: nach rechts blau, nach links grün",
+  "Ctrl + glisser, ou le bouton Fenêtre : vers la droite bleu, vers la gauche vert"
+ ],
+ "Para a direita (azul): só o que está inteiro dentro. Para a esquerda (verde): tudo o que tocar. Ctrl soma, Shift tira, Delete apaga.": [
+  "Verso destra (blu): solo ciò che è tutto dentro. Verso sinistra (verde): tutto ciò che tocca. Ctrl aggiunge, Maiusc toglie, Canc elimina.",
+  "To the right (blue): only what is fully inside. To the left (green): everything it touches. Ctrl adds, Shift removes, Delete erases.",
+  "A la derecha (azul): solo lo que está entero dentro. A la izquierda (verde): todo lo que toque. Ctrl suma, Mayús quita, Supr borra.",
+  "Nach rechts (blau): nur was ganz im Fenster liegt. Nach links (grün): alles, was es berührt. Strg fügt hinzu, Umschalt entfernt, Entf löscht.",
+  "Vers la droite (bleu) : seulement ce qui est entièrement dedans. Vers la gauche (vert) : tout ce qu’elle touche. Ctrl ajoute, Maj retire, Suppr supprime."
+ ],
+ "Norte": [
+  "Nord",
+  "North",
+  "Norte",
+  "Nord",
+  "Nord"
+ ],
+ "Sul": [
+  "Sud",
+  "South",
+  "Sur",
+  "Süd",
+  "Sud"
+ ],
+ "Leste": [
+  "Est",
+  "East",
+  "Este",
+  "Ost",
+  "Est"
+ ],
+ "Oeste": [
+  "Ovest",
+  "West",
+  "Oeste",
+  "West",
+  "Ouest"
+ ],
+ "Nordeste": [
+  "Nord-est",
+  "Northeast",
+  "Noreste",
+  "Nordost",
+  "Nord-est"
+ ],
+ "Sudeste": [
+  "Sud-est",
+  "Southeast",
+  "Sureste",
+  "Südost",
+  "Sud-est"
+ ],
+ "Sudoeste": [
+  "Sud-ovest",
+  "Southwest",
+  "Suroeste",
+  "Südwest",
+  "Sud-ouest"
+ ],
+ "Noroeste": [
+  "Nord-ovest",
+  "Northwest",
+  "Noroeste",
+  "Nordwest",
+  "Nord-ouest"
+ ],
+ "Cubo com eixos X, Y, Z": [
+  "Cubo con assi X, Y, Z",
+  "Cube with X, Y, Z axes",
+  "Cubo con ejes X, Y, Z",
+  "Würfel mit X-, Y-, Z-Achsen",
+  "Cube avec axes X, Y, Z"
+ ],
+ "Cubo com Norte, Sul, Leste, Oeste": [
+  "Cubo con Nord, Sud, Est, Ovest",
+  "Cube with North, South, East, West",
+  "Cubo con Norte, Sur, Este, Oeste",
+  "Würfel mit Nord, Süd, Ost, West",
+  "Cube avec Nord, Sud, Est, Ouest"
+ ],
+ "Trocar o cubo": [
+  "Cambia il cubo",
+  "Switch the cube",
+  "Cambiar el cubo",
+  "Würfel umschalten",
+  "Changer le cube"
+ ],
+ "botão direito no cubo: eixos ou pontos cardeais": [
+  "tasto destro sul cubo: assi o punti cardinali",
+  "right-click the cube: axes or compass points",
+  "botón derecho en el cubo: ejes o puntos cardinales",
+  "Rechtsklick auf den Würfel: Achsen oder Himmelsrichtungen",
+  "clic droit sur le cube : axes ou points cardinaux"
+ ],
+ "\"{0}\" é um desenho 2D: abri como planta. Ajuste a altura e a escala no cartão dele, em Modelos.": [
+  "\"{0}\" è un disegno 2D: aperto come pianta. Regola altezza e scala nella sua scheda, in Modelli.",
+  "\"{0}\" is a 2D drawing: opened as a plan. Adjust its height and scale on its card, under Models.",
+  "\"{0}\" es un dibujo 2D: abierto como planta. Ajusta la altura y la escala en su tarjeta, en Modelos.",
+  "\"{0}\" ist eine 2D-Zeichnung: als Grundriss geöffnet. Höhe und Maßstab auf der Karte unter Modelle anpassen.",
+  "\"{0}\" est un dessin 2D : ouvert comme plan. Réglez la hauteur et l’échelle sur sa carte, dans Modèles."
+ ],
+ "A planta estava longe do modelo e foi centralizada nele.": [
+  "La pianta era lontana dal modello ed è stata centrata su di esso.",
+  "The plan was far from the model and was centred on it.",
+  "La planta estaba lejos del modelo y se centró en él.",
+  "Der Grundriss lag weit vom Modell entfernt und wurde darauf zentriert.",
+  "Le plan était loin du modèle et a été centré dessus."
+ ],
+ "Adicionar desenhos": [
+  "Aggiungi disegni",
+  "Add drawings",
+  "Añadir dibujos",
+  "Zeichnungen hinzufügen",
+  "Ajouter des dessins"
+ ],
+ "Adicione arquivos DWG ou DXF. O programa acha as folhas (layouts) e as molduras desenhadas no modelo.": [
+  "Aggiungi file DWG o DXF. Il programma trova i fogli (layout) e le cornici disegnate nel modello.",
+  "Add DWG or DXF files. The program finds the sheets (layouts) and the frames drawn in the model.",
+  "Añade archivos DWG o DXF. El programa encuentra las hojas (layouts) y los marcos dibujados en el modelo.",
+  "DWG- oder DXF-Dateien hinzufügen. Das Programm findet die Blätter (Layouts) und die im Modell gezeichneten Rahmen.",
+  "Ajoutez des fichiers DWG ou DXF. Le programme trouve les feuilles (présentations) et les cadres dessinés dans le modèle."
+ ],
+ "Altura do plano ({0})": [
+  "Altezza del piano ({0})",
+  "Plane height ({0})",
+  "Altura del plano ({0})",
+  "Höhe der Ebene ({0})",
+  "Hauteur du plan ({0})"
+ ],
+ "Altura por um ponto do modelo": [
+  "Altezza da un punto del modello",
+  "Height from a model point",
+  "Altura por un punto del modelo",
+  "Höhe über einen Modellpunkt",
+  "Hauteur par un point du modèle"
+ ],
+ "Apagar todas as anotações": [
+  "Elimina tutte le annotazioni",
+  "Delete all notes",
+  "Borrar todas las anotaciones",
+  "Alle Anmerkungen löschen",
+  "Supprimer toutes les annotations"
+ ],
+ "Apagar todas as anotações ({0})": [
+  "Elimina tutte le annotazioni ({0})",
+  "Delete all notes ({0})",
+  "Borrar todas las anotaciones ({0})",
+  "Alle Anmerkungen löschen ({0})",
+  "Supprimer toutes les annotations ({0})"
+ ],
+ "Arco": [
+  "Arco",
+  "Arc",
+  "Arco",
+  "Bogen",
+  "Arc"
+ ],
+ "Arquivos": [
+  "File",
+  "Files",
+  "Archivos",
+  "Dateien",
+  "Fichiers"
+ ],
+ "As plantas 2D são só referência e não entram na exportação.": [
+  "Le piante 2D sono solo un riferimento e non entrano nell’esportazione.",
+  "2D plans are reference only and are not exported.",
+  "Las plantas 2D son solo referencia y no entran en la exportación.",
+  "2D-Grundrisse dienen nur als Referenz und werden nicht exportiert.",
+  "Les plans 2D servent seulement de référence et ne sont pas exportés."
+ ],
+ "Centralizar no modelo": [
+  "Centra sul modello",
+  "Centre on the model",
+  "Centrar en el modelo",
+  "Auf das Modell zentrieren",
+  "Centrer sur le modèle"
+ ],
+ "Chamada": [
+  "Direttrice",
+  "Leader",
+  "Directriz",
+  "Führungslinie",
+  "Repère"
+ ],
+ "Clique no ponto do modelo que dá a altura da planta": [
+  "Clicca il punto del modello che dà l’altezza della pianta",
+  "Click the model point that sets the plan height",
+  "Haz clic en el punto del modelo que da la altura de la planta",
+  "Modellpunkt anklicken, der die Höhe des Grundrisses vorgibt",
+  "Cliquez sur le point du modèle qui donne la hauteur du plan"
+ ],
+ "Colocar planta baixa no modelo…": [
+  "Inserisci una pianta nel modello…",
+  "Place a floor plan in the model…",
+  "Colocar una planta en el modelo…",
+  "Grundriss ins Modell einfügen…",
+  "Placer un plan dans le modèle…"
+ ],
+ "Conforme o arquivo": [
+  "Come nel file",
+  "As in the file",
+  "Según el archivo",
+  "Wie in der Datei",
+  "Selon le fichier"
+ ],
+ "Cores": [
+  "Colori",
+  "Colours",
+  "Colores",
+  "Farben",
+  "Couleurs"
+ ],
+ "Descer": [
+  "Sposta giù",
+  "Move down",
+  "Bajar",
+  "Nach unten",
+  "Descendre"
+ ],
+ "Desenhando {0}…": [
+  "Disegno di {0}…",
+  "Drawing {0}…",
+  "Dibujando {0}…",
+  "{0} wird gezeichnet…",
+  "Dessin de {0}…"
+ ],
+ "Desenho inteiro": [
+  "Disegno intero",
+  "Whole drawing",
+  "Dibujo completo",
+  "Ganze Zeichnung",
+  "Dessin entier"
+ ],
+ "Desmarcar todas": [
+  "Deseleziona tutti",
+  "Untick all",
+  "Desmarcar todas",
+  "Alle abwählen",
+  "Tout décocher"
+ ],
+ "Do arquivo": [
+  "Dal file",
+  "From file",
+  "Del archivo",
+  "Aus der Datei",
+  "Du fichier"
+ ],
+ "Elipse": [
+  "Ellisse",
+  "Ellipse",
+  "Elipse",
+  "Ellipse",
+  "Ellipse"
+ ],
+ "Escolher desenhos 2D": [
+  "Scegli disegni 2D",
+  "Choose 2D drawings",
+  "Elegir dibujos 2D",
+  "2D-Zeichnungen wählen",
+  "Choisir des dessins 2D"
+ ],
+ "Folha": [
+  "Foglio",
+  "Sheet",
+  "Hoja",
+  "Blatt",
+  "Feuille"
+ ],
+ "Folha do arquivo": [
+  "Foglio del file",
+  "Sheet from file",
+  "Hoja del archivo",
+  "Blatt der Datei",
+  "Feuille du fichier"
+ ],
+ "Gerar PDF": [
+  "Crea PDF",
+  "Create PDF",
+  "Generar PDF",
+  "PDF erstellen",
+  "Créer le PDF"
+ ],
+ "Hachura": [
+  "Tratteggio",
+  "Hatch",
+  "Sombreado",
+  "Schraffur",
+  "Hachures"
+ ],
+ "Imagens e referências externas não saem no PDF.": [
+  "Immagini e riferimenti esterni non vengono inclusi nel PDF.",
+  "Images and external references are not included in the PDF.",
+  "Las imágenes y referencias externas no salen en el PDF.",
+  "Bilder und externe Referenzen erscheinen nicht im PDF.",
+  "Les images et références externes ne figurent pas dans le PDF."
+ ],
+ "Lendo {0}…": [
+  "Lettura di {0}…",
+  "Reading {0}…",
+  "Leyendo {0}…",
+  "{0} wird gelesen…",
+  "Lecture de {0}…"
+ ],
+ "Marcar todas": [
+  "Seleziona tutti",
+  "Tick all",
+  "Marcar todas",
+  "Alle auswählen",
+  "Tout cocher"
+ ],
+ "Modelo de nome": [
+  "Schema del nome",
+  "Name pattern",
+  "Patrón de nombre",
+  "Namensmuster",
+  "Modèle de nom"
+ ],
+ "Moldura no modelo": [
+  "Cornice nel modello",
+  "Frame in the model",
+  "Marco en el modelo",
+  "Rahmen im Modell",
+  "Cadre dans le modèle"
+ ],
+ "Moldura {0}": [
+  "Cornice {0}",
+  "Frame {0}",
+  "Marco {0}",
+  "Rahmen {0}",
+  "Cadre {0}"
+ ],
+ "Nenhuma folha com desenho.": [
+  "Nessun foglio con disegno.",
+  "No sheets with content.",
+  "Ninguna hoja con dibujo.",
+  "Keine Blätter mit Inhalt.",
+  "Aucune feuille avec du contenu."
+ ],
+ "Nome das folhas": [
+  "Nome dei fogli",
+  "Sheet names",
+  "Nombre de las hojas",
+  "Blattnamen",
+  "Nom des feuilles"
+ ],
+ "Nome desta folha. Apague para voltar ao nome automático.": [
+  "Nome di questo foglio. Cancellalo per tornare al nome automatico.",
+  "Name of this sheet. Clear it to go back to the automatic name.",
+  "Nombre de esta hoja. Bórralo para volver al nombre automático.",
+  "Name dieses Blatts. Leeren, um den automatischen Namen zu verwenden.",
+  "Nom de cette feuille. Effacez-le pour revenir au nom automatique."
+ ],
+ "Opacidade": [
+  "Opacità",
+  "Opacity",
+  "Opacidad",
+  "Deckkraft",
+  "Opacité"
+ ],
+ "Outra": [
+  "Altra",
+  "Other",
+  "Otra",
+  "Andere",
+  "Autre"
+ ],
+ "PDF em lote": [
+  "PDF in serie",
+  "Batch PDF",
+  "PDF por lotes",
+  "PDF-Stapeldruck",
+  "PDF par lot"
+ ],
+ "PDF em lote (DWG, DXF)…": [
+  "PDF in serie (DWG, DXF)…",
+  "Batch PDF (DWG, DXF)…",
+  "PDF por lotes (DWG, DXF)…",
+  "PDF-Stapeldruck (DWG, DXF)…",
+  "PDF par lot (DWG, DXF)…"
+ ],
+ "Papel": [
+  "Carta",
+  "Paper",
+  "Papel",
+  "Papier",
+  "Papier"
+ ],
+ "Planta 2D": [
+  "Pianta 2D",
+  "2D plan",
+  "Planta 2D",
+  "2D-Plan",
+  "Plan 2D"
+ ],
+ "Planta baixa DWG ou DXF no modelo, e PDF em lote": [
+  "Pianta DWG o DXF nel modello, e PDF in serie",
+  "DWG or DXF floor plan in the model, and batch PDF",
+  "Planta DWG o DXF en el modelo, y PDF por lotes",
+  "DWG- oder DXF-Grundriss im Modell und PDF-Stapeldruck",
+  "Plan DWG ou DXF dans le modèle, et PDF par lot"
+ ],
+ "Polilinha": [
+  "Polilinea",
+  "Polyline",
+  "Polilínea",
+  "Polylinie",
+  "Polyligne"
+ ],
+ "Preenchimento": [
+  "Riempimento",
+  "Fill",
+  "Relleno",
+  "Füllung",
+  "Remplissage"
+ ],
+ "Preto e branco": [
+  "Bianco e nero",
+  "Black and white",
+  "Blanco y negro",
+  "Schwarzweiß",
+  "Noir et blanc"
+ ],
+ "Spline": [
+  "Spline",
+  "Spline",
+  "Spline",
+  "Spline",
+  "Spline"
+ ],
+ "Subir": [
+  "Sposta su",
+  "Move up",
+  "Subir",
+  "Nach oben",
+  "Monter"
+ ],
+ "Tons de cinza": [
+  "Scala di grigi",
+  "Greyscale",
+  "Escala de grises",
+  "Graustufen",
+  "Niveaux de gris"
+ ],
+ "Um PDF com todas as folhas": [
+  "Un PDF con tutti i fogli",
+  "One PDF with all sheets",
+  "Un PDF con todas las hojas",
+  "Ein PDF mit allen Blättern",
+  "Un PDF avec toutes les feuilles"
+ ],
+ "Um PDF para cada desenho": [
+  "Un PDF per ogni disegno",
+  "One PDF per drawing",
+  "Un PDF por cada dibujo",
+  "Ein PDF pro Zeichnung",
+  "Un PDF par dessin"
+ ],
+ "Um PDF para cada folha": [
+  "Un PDF per ogni foglio",
+  "One PDF per sheet",
+  "Un PDF por cada hoja",
+  "Ein PDF pro Blatt",
+  "Un PDF par feuille"
+ ],
+ "Unidade do desenho": [
+  "Unità del disegno",
+  "Drawing unit",
+  "Unidad del dibujo",
+  "Zeichnungseinheit",
+  "Unité du dessin"
+ ],
+ "Ver através do modelo": [
+  "Vedi attraverso il modello",
+  "See through the model",
+  "Ver a través del modelo",
+  "Durch das Modell sehen",
+  "Voir à travers le modèle"
+ ],
+ "folha marcada": [
+  "foglio selezionato",
+  "sheet ticked",
+  "hoja marcada",
+  "Blatt ausgewählt",
+  "feuille cochée"
+ ],
+ "folhas": [
+  "fogli",
+  "sheets",
+  "hojas",
+  "Blaetter",
+  "feuilles"
+ ],
+ "folhas marcadas": [
+  "fogli selezionati",
+  "sheets ticked",
+  "hojas marcadas",
+  "Blätter ausgewählt",
+  "feuilles cochées"
+ ],
+ "lendo o desenho 2D": [
+  "lettura del disegno 2D",
+  "reading the 2D drawing",
+  "leyendo el dibujo 2D",
+  "2D-Zeichnung wird gelesen",
+  "lecture du dessin 2D"
+ ],
+ "o desenho está vazio nesse espaço.": [
+  "il disegno è vuoto in questo spazio.",
+  "the drawing is empty in this space.",
+  "el dibujo está vacío en ese espacio.",
+  "die Zeichnung ist in diesem Bereich leer.",
+  "le dessin est vide dans cet espace."
+ ],
+ "{0} anotações apagadas. Ctrl+Z desfaz.": [
+  "{0} annotazioni eliminate. Ctrl+Z annulla.",
+  "{0} notes deleted. Ctrl+Z undoes it.",
+  "{0} anotaciones borradas. Ctrl+Z deshace.",
+  "{0} Anmerkungen gelöscht. Strg+Z macht es rückgängig.",
+  "{0} annotations supprimées. Ctrl+Z annule."
+ ],
+ "{0}: {1} sólidos 3D não saem no PDF, só o desenho 2D.": [
+  "{0}: {1} solidi 3D non vengono inclusi nel PDF, solo il disegno 2D.",
+  "{0}: {1} 3D solids are not in the PDF, only the 2D drawing.",
+  "{0}: {1} sólidos 3D no salen en el PDF, solo el dibujo 2D.",
+  "{0}: {1} 3D-Körper erscheinen nicht im PDF, nur die 2D-Zeichnung.",
+  "{0} : {1} solides 3D ne figurent pas dans le PDF, seulement le dessin 2D."
+ ],
+ "\"{0}\" é um desenho 2D e abriu no ambiente 2D. Para usá-lo como referência aqui, escolha Planta 2D.": [
+  "\"{0}\" è un disegno 2D e si è aperto nell’ambiente 2D. Per usarlo qui come riferimento, scegli Pianta 2D.",
+  "\"{0}\" is a 2D drawing and opened in the 2D workspace. To use it here as a reference, choose 2D plan.",
+  "\"{0}\" es un dibujo 2D y se abrió en el entorno 2D. Para usarlo aquí como referencia, elige Planta 2D.",
+  "\"{0}\" ist eine 2D-Zeichnung und wurde in der 2D-Umgebung geöffnet. Als Referenz hier: 2D-Plan wählen.",
+  "\"{0}\" est un dessin 2D, ouvert dans l’espace 2D. Pour l’utiliser ici comme référence, choisissez Plan 2D."
+ ],
+ "+ Atributo ▾": [
+  "+ Attributo ▾",
+  "+ Attribute ▾",
+  "+ Atributo ▾",
+  "+ Attribut ▾",
+  "+ Attribut ▾"
+ ],
+ "+ Novo campo": [
+  "+ Nuovo campo",
+  "+ New field",
+  "+ Nuevo campo",
+  "+ Neues Feld",
+  "+ Nouveau champ"
+ ],
+ "A folha inteira": [
+  "Il foglio intero",
+  "The whole sheet",
+  "La hoja entera",
+  "Das ganze Blatt",
+  "La feuille entière"
+ ],
+ "A janela parou de funcionar e será reaberta. Os arquivos originais não foram alterados.": [
+  "La finestra si è bloccata e verrà riaperta. I file originali non sono stati modificati.",
+  "The window stopped working and will reopen. The original files were not changed.",
+  "La ventana dejó de funcionar y se abrirá de nuevo. Los archivos originales no se modificaron.",
+  "Das Fenster reagiert nicht mehr und wird neu geöffnet. Die Originaldateien wurden nicht verändert.",
+  "La fenêtre a cessé de fonctionner et va se rouvrir. Les fichiers d’origine n’ont pas été modifiés."
+ ],
+ "A lista parou em 5.000 arquivos.": [
+  "L’elenco si è fermato a 5.000 file.",
+  "The list stopped at 5,000 files.",
+  "La lista se detuvo en 5.000 archivos.",
+  "Die Liste endet bei 5.000 Dateien.",
+  "La liste s’est arrêtée à 5 000 fichiers."
+ ],
+ "A roda do mouse aproxima; arraste para mover.": [
+  "La rotella ingrandisce; trascina per spostare.",
+  "The mouse wheel zooms; drag to move.",
+  "La rueda acerca; arrastra para mover.",
+  "Mausrad zoomt; Ziehen verschiebt.",
+  "La molette zoome ; glissez pour déplacer."
+ ],
+ "Abra seus desenhos": [
+  "Apri i tuoi disegni",
+  "Open your drawings",
+  "Abre tus dibujos",
+  "Zeichnungen öffnen",
+  "Ouvrez vos dessins"
+ ],
+ "Abrir a pasta ao terminar": [
+  "Apri la cartella alla fine",
+  "Open the folder when done",
+  "Abrir la carpeta al terminar",
+  "Ordner am Ende öffnen",
+  "Ouvrir le dossier à la fin"
+ ],
+ "Abrir desenhos": [
+  "Apri disegni",
+  "Open drawings",
+  "Abrir dibujos",
+  "Zeichnungen öffnen",
+  "Ouvrir des dessins"
+ ],
+ "Abrir desenhos (Ctrl+O)": [
+  "Apri disegni (Ctrl+O)",
+  "Open drawings (Ctrl+O)",
+  "Abrir dibujos (Ctrl+O)",
+  "Zeichnungen öffnen (Strg+O)",
+  "Ouvrir des dessins (Ctrl+O)"
+ ],
+ "Abrir lista": [
+  "Apri elenco",
+  "Open list",
+  "Abrir lista",
+  "Liste öffnen",
+  "Ouvrir une liste"
+ ],
+ "Abrir lista…": [
+  "Apri elenco…",
+  "Open list…",
+  "Abrir lista…",
+  "Liste öffnen…",
+  "Ouvrir une liste…"
+ ],
+ "Abrir o desenho para comparar…": [
+  "Apri il disegno da confrontare…",
+  "Open the drawing to compare…",
+  "Abrir el dibujo para comparar…",
+  "Zeichnung zum Vergleichen öffnen…",
+  "Ouvrir le dessin à comparer…"
+ ],
+ "Abrir outro desenho…": [
+  "Apri un altro disegno…",
+  "Open another drawing…",
+  "Abrir otro dibujo…",
+  "Weitere Zeichnung öffnen…",
+  "Ouvrir un autre dessin…"
+ ],
+ "Abrir pasta": [
+  "Apri cartella",
+  "Open folder",
+  "Abrir carpeta",
+  "Ordner öffnen",
+  "Ouvrir le dossier"
+ ],
+ "Adicionar arquivos…": [
+  "Aggiungi file…",
+  "Add files…",
+  "Añadir archivos…",
+  "Dateien hinzufügen…",
+  "Ajouter des fichiers…"
+ ],
+ "Ajustar ao papel": [
+  "Adatta alla carta",
+  "Fit to paper",
+  "Ajustar al papel",
+  "An Papier anpassen",
+  "Ajuster au papier"
+ ],
+ "Ajustes": [
+  "Regolazioni",
+  "Settings",
+  "Ajustes",
+  "Einstellungen",
+  "Réglages"
+ ],
+ "Altura (mm)": [
+  "Altezza (mm)",
+  "Height (mm)",
+  "Altura (mm)",
+  "Höhe (mm)",
+  "Hauteur (mm)"
+ ],
+ "Altura ({0})": [
+  "Altezza ({0})",
+  "Height ({0})",
+  "Altura ({0})",
+  "Höhe ({0})",
+  "Hauteur ({0})"
+ ],
+ "Altura {0}": [
+  "Altezza {0}",
+  "Height {0}",
+  "Altura {0}",
+  "Höhe {0}",
+  "Hauteur {0}"
+ ],
+ "Ambiente 2D": [
+  "Ambiente 2D",
+  "2D workspace",
+  "Entorno 2D",
+  "2D-Umgebung",
+  "Espace 2D"
+ ],
+ "Ambiente 3D": [
+  "Ambiente 3D",
+  "3D workspace",
+  "Entorno 3D",
+  "3D-Umgebung",
+  "Espace 3D"
+ ],
+ "Ampliar": [
+  "Ingrandisci",
+  "Enlarge",
+  "Ampliar",
+  "Vergrößern",
+  "Agrandir"
+ ],
+ "Antes": [
+  "Prima",
+  "Earlier",
+  "Antes",
+  "Nach vorn",
+  "Avant"
+ ],
+ "Antes do nome": [
+  "Prima del nome",
+  "Before the name",
+  "Antes del nombre",
+  "Vor dem Namen",
+  "Avant le nom"
+ ],
+ "Arquivo + folha": [
+  "File + foglio",
+  "File + sheet",
+  "Archivo + hoja",
+  "Datei + Blatt",
+  "Fichier + feuille"
+ ],
+ "Arraste a linha para mudar a ordem": [
+  "Trascina la riga per cambiare l’ordine",
+  "Drag the row to change the order",
+  "Arrastra la fila para cambiar el orden",
+  "Zeile ziehen, um die Reihenfolge zu ändern",
+  "Glissez la ligne pour changer l’ordre"
+ ],
+ "Arraste os blocos para mudar a ordem, ou edite o texto abaixo.": [
+  "Trascina i blocchi per cambiare l’ordine, o modifica il testo qui sotto.",
+  "Drag the blocks to change the order, or edit the text below.",
+  "Arrastra los bloques para cambiar el orden, o edita el texto de abajo.",
+  "Blöcke ziehen, um die Reihenfolge zu ändern, oder den Text unten bearbeiten.",
+  "Glissez les blocs pour changer l’ordre, ou modifiez le texte ci-dessous."
+ ],
+ "Arraste para mudar a ordem": [
+  "Trascina per cambiare l’ordine",
+  "Drag to change the order",
+  "Arrastra para cambiar el orden",
+  "Ziehen, um die Reihenfolge zu ändern",
+  "Glissez pour changer l’ordre"
+ ],
+ "Arraste um retângulo sobre o valor no carimbo. A roda do mouse aproxima; o botão direito move.": [
+  "Trascina un rettangolo sul valore nel cartiglio. La rotella ingrandisce; il tasto destro sposta.",
+  "Drag a rectangle over the value in the title block. The wheel zooms; the right button moves.",
+  "Arrastra un rectángulo sobre el valor en el cajetín. La rueda acerca; el botón derecho mueve.",
+  "Rechteck über den Wert im Schriftfeld ziehen. Mausrad zoomt, rechte Taste verschiebt.",
+  "Tracez un rectangle sur la valeur dans le cartouche. La molette zoome ; le bouton droit déplace."
+ ],
+ "As linhas são paralelas: medi a distância entre elas.": [
+  "Le linee sono parallele: ho misurato la distanza tra loro.",
+  "The lines are parallel: measured the distance between them.",
+  "Las líneas son paralelas: medí la distancia entre ellas.",
+  "Die Linien sind parallel: Abstand gemessen.",
+  "Les lignes sont parallèles : distance mesurée entre elles."
+ ],
+ "As páginas saem na ordem da lista: clique num título para ordenar, ou arraste as linhas. Cada folha vira um marcador com o nome dela.": [
+  "Le pagine seguono l’ordine dell’elenco: clicca un titolo per ordinare o trascina le righe. Ogni foglio diventa un segnalibro con il suo nome.",
+  "Pages follow the list order: click a heading to sort, or drag the rows. Each sheet becomes a bookmark with its name.",
+  "Las páginas salen en el orden de la lista: haz clic en un título para ordenar o arrastra las filas. Cada hoja es un marcador con su nombre.",
+  "Seiten folgen der Listenreihenfolge: Überschrift anklicken zum Sortieren oder Zeilen ziehen. Jedes Blatt wird ein Lesezeichen.",
+  "Les pages suivent l’ordre de la liste : cliquez un titre pour trier ou glissez les lignes. Chaque feuille devient un signet."
+ ],
+ "Assunto": [
+  "Oggetto",
+  "Subject",
+  "Asunto",
+  "Betreff",
+  "Objet"
+ ],
+ "Atributo": [
+  "Attributo",
+  "Attribute",
+  "Atributo",
+  "Attribut",
+  "Attribut"
+ ],
+ "Atualizar": [
+  "Aggiorna",
+  "Refresh",
+  "Actualizar",
+  "Aktualisieren",
+  "Actualiser"
+ ],
+ "Automática": [
+  "Automatico",
+  "Automatic",
+  "Automática",
+  "Automatisch",
+  "Automatique"
+ ],
+ "Automático": [
+  "Automatico",
+  "Automatic",
+  "Automático",
+  "Automatisch",
+  "Automatique"
+ ],
+ "Autor": [
+  "Autore",
+  "Author",
+  "Autor",
+  "Autor",
+  "Auteur"
+ ],
+ "Camadas": [
+  "Layer",
+  "Layers",
+  "Capas",
+  "Layer",
+  "Calques"
+ ],
+ "Carregar CTB…": [
+  "Carica CTB…",
+  "Load CTB…",
+  "Cargar CTB…",
+  "CTB laden…",
+  "Charger un CTB…"
+ ],
+ "Centralizar": [
+  "Centra",
+  "Centre",
+  "Centrar",
+  "Zentrieren",
+  "Centrer"
+ ],
+ "Circunferência {0}": [
+  "Circonferenza {0}",
+  "Circumference {0}",
+  "Circunferencia {0}",
+  "Umfang {0}",
+  "Circonférence {0}"
+ ],
+ "Clique antes numa folha da lista, para marcar a área na prévia.": [
+  "Clicca prima un foglio dell’elenco, per segnare l’area nell’anteprima.",
+  "First click a sheet in the list, to mark the area in the preview.",
+  "Haz clic antes en una hoja de la lista, para marcar el área en la vista previa.",
+  "Zuerst ein Blatt in der Liste anklicken, um den Bereich in der Vorschau zu markieren.",
+  "Cliquez d’abord sur une feuille de la liste, pour marquer la zone dans l’aperçu."
+ ],
+ "Clique na primeira linha e depois na segunda": [
+  "Clicca la prima linea e poi la seconda",
+  "Click the first line, then the second",
+  "Haz clic en la primera línea y luego en la segunda",
+  "Erste und dann zweite Linie anklicken",
+  "Cliquez sur la première ligne puis sur la seconde"
+ ],
+ "Clique no canto seguinte": [
+  "Clicca l’angolo successivo",
+  "Click the next corner",
+  "Haz clic en la esquina siguiente",
+  "Nächste Ecke anklicken",
+  "Cliquez sur le coin suivant"
+ ],
+ "Clique no canto seguinte, ou no primeiro para fechar (Enter ou duplo clique também fecham)": [
+  "Clicca l’angolo successivo, o il primo per chiudere (anche Invio o doppio clic)",
+  "Click the next corner, or the first one to close (Enter or double-click also close)",
+  "Haz clic en la esquina siguiente, o en la primera para cerrar (también Intro o doble clic)",
+  "Nächste Ecke anklicken oder die erste zum Schließen (auch Eingabe oder Doppelklick)",
+  "Cliquez sur le coin suivant, ou sur le premier pour fermer (Entrée ou double-clic aussi)"
+ ],
+ "Clique no contorno de um objeto.": [
+  "Clicca il contorno di un oggetto.",
+  "Click the outline of an object.",
+  "Haz clic en el contorno de un objeto.",
+  "Umriss eines Objekts anklicken.",
+  "Cliquez sur le contour d’un objet."
+ ],
+ "Clique no contorno: fechado dá a área, aberto dá o comprimento": [
+  "Clicca il contorno: chiuso dà l’area, aperto la lunghezza",
+  "Click the outline: closed gives the area, open gives the length",
+  "Haz clic en el contorno: cerrado da el área, abierto la longitud",
+  "Umriss anklicken: geschlossen ergibt die Fläche, offen die Länge",
+  "Cliquez sur le contour : fermé donne la surface, ouvert la longueur"
+ ],
+ "Clique no ponto da peça que serve de referência": [
+  "Clicca il punto di riferimento del pezzo",
+  "Click the reference point of the part",
+  "Haz clic en el punto de referencia de la pieza",
+  "Bezugspunkt des Teils anklicken",
+  "Cliquez sur le point de référence de la pièce"
+ ],
+ "Clique no primeiro canto da área": [
+  "Clicca il primo angolo dell’area",
+  "Click the first corner of the area",
+  "Haz clic en la primera esquina del área",
+  "Erste Ecke der Fläche anklicken",
+  "Cliquez sur le premier coin de la surface"
+ ],
+ "Clique nos pontos seguintes; Enter ou duplo clique termina": [
+  "Clicca i punti successivi; Invio o doppio clic termina",
+  "Click the next points; Enter or double-click finishes",
+  "Haz clic en los puntos siguientes; Intro o doble clic termina",
+  "Weitere Punkte anklicken; Eingabe oder Doppelklick beendet",
+  "Cliquez sur les points suivants ; Entrée ou double-clic termine"
+ ],
+ "Clique num círculo ou arco": [
+  "Clicca un cerchio o un arco",
+  "Click a circle or arc",
+  "Haz clic en un círculo o arco",
+  "Kreis oder Bogen anklicken",
+  "Cliquez sur un cercle ou un arc"
+ ],
+ "Clique num círculo ou num arco.": [
+  "Clicca un cerchio o un arco.",
+  "Click a circle or an arc.",
+  "Haz clic en un círculo o un arco.",
+  "Einen Kreis oder Bogen anklicken.",
+  "Cliquez sur un cercle ou un arc."
+ ],
+ "Clique numa folha para ver a prévia.": [
+  "Clicca un foglio per vedere l’anteprima.",
+  "Click a sheet to see the preview.",
+  "Haz clic en una hoja para ver la vista previa.",
+  "Blatt anklicken, um die Vorschau zu sehen.",
+  "Cliquez sur une feuille pour voir l’aperçu."
+ ],
+ "Clique numa linha.": [
+  "Clicca una linea.",
+  "Click a line.",
+  "Haz clic en una línea.",
+  "Eine Linie anklicken.",
+  "Cliquez sur une ligne."
+ ],
+ "Comentários": [
+  "Commenti",
+  "Comments",
+  "Comentarios",
+  "Kommentare",
+  "Commentaires"
+ ],
+ "Começa em": [
+  "Inizia da",
+  "Starts at",
+  "Empieza en",
+  "Beginnt bei",
+  "Commence à"
+ ],
+ "Como estão": [
+  "Come sono",
+  "As they are",
+  "Como están",
+  "Unverändert",
+  "Telles quelles"
+ ],
+ "Comprimento": [
+  "Lunghezza",
+  "Length",
+  "Longitud",
+  "Länge",
+  "Longueur"
+ ],
+ "Configuração": [
+  "Impostazione",
+  "Setup",
+  "Configuración",
+  "Einrichtung",
+  "Configuration"
+ ],
+ "Configuração {0}": [
+  "Impostazione {0}",
+  "Setup {0}",
+  "Configuración {0}",
+  "Einrichtung {0}",
+  "Configuration {0}"
+ ],
+ "Conversão interrompida. {0} arquivos já estavam prontos.": [
+  "Conversione interrotta. {0} file erano già pronti.",
+  "Conversion stopped. {0} files were already done.",
+  "Conversión interrumpida. {0} archivos ya estaban listos.",
+  "Konvertierung abgebrochen. {0} Dateien waren schon fertig.",
+  "Conversion interrompue. {0} fichiers étaient déjà prêts."
+ ],
+ "Convertendo…": [
+  "Conversione…",
+  "Converting…",
+  "Convirtiendo…",
+  "Konvertierung…",
+  "Conversion…"
+ ],
+ "Converter": [
+  "Converti",
+  "Convert",
+  "Convertir",
+  "Konvertieren",
+  "Convertir"
+ ],
+ "Converter para": [
+  "Converti in",
+  "Convert to",
+  "Convertir a",
+  "Konvertieren in",
+  "Convertir en"
+ ],
+ "Converter versão": [
+  "Converti versione",
+  "Convert version",
+  "Convertir versión",
+  "Version konvertieren",
+  "Convertir la version"
+ ],
+ "Converter versão de DWG…": [
+  "Converti versione DWG…",
+  "Convert DWG version…",
+  "Convertir versión de DWG…",
+  "DWG-Version konvertieren…",
+  "Convertir la version d’un DWG…"
+ ],
+ "Coordenada de um ponto": [
+  "Coordinata di un punto",
+  "Point coordinate",
+  "Coordenada de un punto",
+  "Punktkoordinate",
+  "Coordonnée d’un point"
+ ],
+ "Corrigir erros do arquivo (como o AUDIT)": [
+  "Correggi gli errori del file (come AUDIT)",
+  "Fix file errors (like AUDIT)",
+  "Corregir errores del archivo (como AUDIT)",
+  "Dateifehler beheben (wie AUDIT)",
+  "Corriger les erreurs du fichier (comme AUDIT)"
+ ],
+ "Data do arquivo": [
+  "Data del file",
+  "File date",
+  "Fecha del archivo",
+  "Dateidatum",
+  "Date du fichier"
+ ],
+ "De onde saem os dados": [
+  "Da dove arrivano i dati",
+  "Where the data comes from",
+  "De dónde salen los datos",
+  "Herkunft der Daten",
+  "D’où viennent les données"
+ ],
+ "De onde sai: {0}": [
+  "Da dove arriva: {0}",
+  "Where it comes from: {0}",
+  "De dónde sale: {0}",
+  "Herkunft: {0}",
+  "D’où vient : {0}"
+ ],
+ "De quanto em quanto": [
+  "Passo",
+  "Step",
+  "De cuánto en cuánto",
+  "Schrittweite",
+  "Pas"
+ ],
+ "Definir margens": [
+  "Imposta margini",
+  "Set margins",
+  "Definir márgenes",
+  "Ränder festlegen",
+  "Définir les marges"
+ ],
+ "Depois": [
+  "Dopo",
+  "Later",
+  "Después",
+  "Nach hinten",
+  "Après"
+ ],
+ "Depois do nome": [
+  "Dopo il nome",
+  "After the name",
+  "Después del nombre",
+  "Nach dem Namen",
+  "Après le nom"
+ ],
+ "Desenho": [
+  "Disegno",
+  "Drawing",
+  "Dibujo",
+  "Zeichnung",
+  "Dessin"
+ ],
+ "Desenhos": [
+  "Disegni",
+  "Drawings",
+  "Dibujos",
+  "Zeichnungen",
+  "Dessins"
+ ],
+ "Deslocamento": [
+  "Scostamento",
+  "Offset",
+  "Desplazamiento",
+  "Versatz",
+  "Décalage"
+ ],
+ "Digitado à mão. Apague para voltar ao automático.": [
+  "Scritto a mano. Cancellalo per tornare all’automatico.",
+  "Typed by hand. Clear it to go back to automatic.",
+  "Escrito a mano. Bórralo para volver al automático.",
+  "Von Hand eingegeben. Leeren, um zur Automatik zurückzukehren.",
+  "Saisi à la main. Effacez pour revenir à l’automatique."
+ ],
+ "Digitar": [
+  "Scrivi",
+  "Type it",
+  "Escribir",
+  "Eingeben",
+  "Saisir"
+ ],
+ "Distância contínua": [
+  "Distanza continua",
+  "Continuous distance",
+  "Distancia continua",
+  "Fortlaufende Länge",
+  "Distance continue"
+ ],
+ "Diâmetro": [
+  "Diametro",
+  "Diameter",
+  "Diámetro",
+  "Durchmesser",
+  "Diamètre"
+ ],
+ "Do atributo {0}": [
+  "Dall’attributo {0}",
+  "From attribute {0}",
+  "Del atributo {0}",
+  "Aus Attribut {0}",
+  "De l’attribut {0}"
+ ],
+ "Duplicar": [
+  "Duplica",
+  "Duplicate",
+  "Duplicar",
+  "Duplizieren",
+  "Dupliquer"
+ ],
+ "Dígitos": [
+  "Cifre",
+  "Digits",
+  "Dígitos",
+  "Stellen",
+  "Chiffres"
+ ],
+ "Entrada": [
+  "Ingresso",
+  "Input",
+  "Entrada",
+  "Eingang",
+  "Entrée"
+ ],
+ "Escala fixa": [
+  "Scala fissa",
+  "Fixed scale",
+  "Escala fija",
+  "Fester Maßstab",
+  "Échelle fixe"
+ ],
+ "Escolha a pasta de entrada ou arraste arquivos e pastas para cá.": [
+  "Scegli la cartella di ingresso o trascina qui file e cartelle.",
+  "Choose the input folder or drag files and folders here.",
+  "Elige la carpeta de entrada o arrastra aquí archivos y carpetas.",
+  "Eingangsordner wählen oder Dateien und Ordner hierher ziehen.",
+  "Choisissez le dossier d’entrée ou glissez ici des fichiers et dossiers."
+ ],
+ "Escolher tabela de penas": [
+  "Scegli tabella penne",
+  "Choose plot style table",
+  "Elegir tabla de plumas",
+  "Plotstiltabelle wählen",
+  "Choisir une table de plumes"
+ ],
+ "Escolher…": [
+  "Scegli…",
+  "Choose…",
+  "Elegir…",
+  "Wählen…",
+  "Choisir…"
+ ],
+ "Espessuras": [
+  "Spessori",
+  "Lineweights",
+  "Grosores",
+  "Linienstärken",
+  "Épaisseurs"
+ ],
+ "Esse arquivo não é uma lista válida.": [
+  "Questo file non è un elenco valido.",
+  "That file is not a valid list.",
+  "Ese archivo no es una lista válida.",
+  "Diese Datei ist keine gültige Liste.",
+  "Ce fichier n’est pas une liste valide."
+ ],
+ "Este projeto é de desenhos 2D e foi para o ambiente 2D.": [
+  "Questo progetto è di disegni 2D ed è passato all’ambiente 2D.",
+  "This project holds 2D drawings and went to the 2D workspace.",
+  "Este proyecto es de dibujos 2D y pasó al entorno 2D.",
+  "Dieses Projekt enthält 2D-Zeichnungen und wurde in der 2D-Umgebung geöffnet.",
+  "Ce projet contient des dessins 2D et a été ouvert dans l’espace 2D."
+ ],
+ "Este projeto é de modelos 3D e foi para a outra janela.": [
+  "Questo progetto è di modelli 3D ed è passato all’altra finestra.",
+  "This project holds 3D models and went to the other window.",
+  "Este proyecto es de modelos 3D y pasó a la otra ventana.",
+  "Dieses Projekt enthält 3D-Modelle und wurde im anderen Fenster geöffnet.",
+  "Ce projet contient des modèles 3D et a été ouvert dans l’autre fenêtre."
+ ],
+ "Estes arquivos são de modelos 3D e foram para a outra janela.": [
+  "Questi file sono modelli 3D e sono passati all’altra finestra.",
+  "These files are 3D models and went to the other window.",
+  "Estos archivos son modelos 3D y pasaron a la otra ventana.",
+  "Diese Dateien sind 3D-Modelle und wurden im anderen Fenster geöffnet.",
+  "Ces fichiers sont des modèles 3D et ont été ouverts dans l’autre fenêtre."
+ ],
+ "Exportar a lista em CSV": [
+  "Esporta l’elenco in CSV",
+  "Export the list as CSV",
+  "Exportar la lista en CSV",
+  "Liste als CSV exportieren",
+  "Exporter la liste en CSV"
+ ],
+ "Extensão do desenho": [
+  "Estensione del disegno",
+  "Drawing extents",
+  "Extensión del dibujo",
+  "Zeichnungsgrenzen (Inhalt)",
+  "Étendue du dessin"
+ ],
+ "Fechar uma área": [
+  "Chiudere un’area",
+  "Close an area",
+  "Cerrar un área",
+  "Fläche schließen",
+  "Fermer une surface"
+ ],
+ "Filtrar": [
+  "Filtra",
+  "Filter",
+  "Filtrar",
+  "Filtern",
+  "Filtrer"
+ ],
+ "Folha: as medidas são em milímetros de papel": [
+  "Foglio: le misure sono in millimetri di carta",
+  "Sheet: measurements are in paper millimetres",
+  "Hoja: las medidas son en milímetros de papel",
+  "Blatt: Maße in Papiermillimetern",
+  "Feuille : mesures en millimètres papier"
+ ],
+ "Formato": [
+  "Formato",
+  "Format",
+  "Formato",
+  "Format",
+  "Format"
+ ],
+ "Fundo": [
+  "Sfondo",
+  "Background",
+  "Fondo",
+  "Hintergrund",
+  "Fond"
+ ],
+ "Fundo claro ou escuro": [
+  "Sfondo chiaro o scuro",
+  "Light or dark background",
+  "Fondo claro u oscuro",
+  "Heller oder dunkler Hintergrund",
+  "Fond clair ou sombre"
+ ],
+ "Guardar os dois (-2, -3…)": [
+  "Tieni entrambi (-2, -3…)",
+  "Keep both (-2, -3…)",
+  "Guardar los dos (-2, -3…)",
+  "Beide behalten (-2, -3…)",
+  "Garder les deux (-2, -3…)"
+ ],
+ "Inverter a ordem": [
+  "Inverti l’ordine",
+  "Reverse the order",
+  "Invertir el orden",
+  "Reihenfolge umkehren",
+  "Inverser l’ordre"
+ ],
+ "Ir para a janela dos desenhos 2D: ver, medir, PDF em lote e conversão de DWG": [
+  "Vai alla finestra dei disegni 2D: vedere, misurare, PDF in serie e conversione DWG",
+  "Go to the 2D drawings window: view, measure, batch PDF and DWG conversion",
+  "Ir a la ventana de dibujos 2D: ver, medir, PDF por lotes y conversión de DWG",
+  "Zum Fenster für 2D-Zeichnungen: ansehen, messen, PDF-Stapel und DWG-Konvertierung",
+  "Aller à la fenêtre des dessins 2D : voir, mesurer, PDF par lot et conversion DWG"
+ ],
+ "Ir para a janela dos modelos 3D": [
+  "Vai alla finestra dei modelli 3D",
+  "Go to the 3D models window",
+  "Ir a la ventana de modelos 3D",
+  "Zum Fenster für 3D-Modelle",
+  "Aller à la fenêtre des modèles 3D"
+ ],
+ "J janela, D distância, G ângulo, A área, C coordenada, M limpar medidas, P pontos, N anotar, Ctrl+F pesquisar, H ocultar, I isolar, Delete apagar, Ctrl+Z desfazer, T mostrar tudo, F enquadrar, Esc cancelar": [
+  "J finestra, D distanza, G angolo, A area, C coordinata, M pulisci misure, P punti, N annota, Ctrl+F cerca, H nascondi, I isola, Canc elimina, Ctrl+Z annulla, T mostra tutto, F inquadra, Esc annulla",
+  "J window, D distance, G angle, A area, C coordinate, M clear measurements, P points, N note, Ctrl+F search, H hide, I isolate, Delete erase, Ctrl+Z undo, T show all, F fit, Esc cancel",
+  "J ventana, D distancia, G ángulo, A área, C coordenada, M limpiar medidas, P puntos, N anotar, Ctrl+F buscar, H ocultar, I aislar, Supr borrar, Ctrl+Z deshacer, T mostrar todo, F encuadrar, Esc cancelar",
+  "J Fenster, D Abstand, G Winkel, A Fläche, C Koordinate, M Maße löschen, P Punkte, N Anmerkung, Strg+F suchen, H ausblenden, I isolieren, Entf löschen, Strg+Z rückgängig, T alles zeigen, F einpassen, Esc abbrechen",
+  "J fenêtre, D distance, G angle, A surface, C coordonnée, M effacer les mesures, P points, N annoter, Ctrl+F rechercher, H masquer, I isoler, Suppr supprimer, Ctrl+Z annuler, T tout afficher, F cadrer, Échap annuler"
+ ],
+ "Já existe um campo com esse nome.": [
+  "Esiste già un campo con questo nome.",
+  "There is already a field with that name.",
+  "Ya existe un campo con ese nombre.",
+  "Ein Feld mit diesem Namen gibt es schon.",
+  "Un champ porte déjà ce nom."
+ ],
+ "Largura (mm)": [
+  "Larghezza (mm)",
+  "Width (mm)",
+  "Anchura (mm)",
+  "Breite (mm)",
+  "Largeur (mm)"
+ ],
+ "Lendo os desenhos…": [
+  "Lettura dei disegni…",
+  "Reading the drawings…",
+  "Leyendo los dibujos…",
+  "Zeichnungen werden gelesen…",
+  "Lecture des dessins…"
+ ],
+ "Letras": [
+  "Lettere",
+  "Letter case",
+  "Letras",
+  "Schreibweise",
+  "Casse"
+ ],
+ "Levar o desenho para o PDF em lote": [
+  "Porta il disegno nel PDF in serie",
+  "Send the drawing to batch PDF",
+  "Llevar el dibujo al PDF por lotes",
+  "Zeichnung in den PDF-Stapel übernehmen",
+  "Envoyer le dessin vers le PDF par lot"
+ ],
+ "Limites do desenho": [
+  "Limiti del disegno",
+  "Drawing limits",
+  "Límites del dibujo",
+  "Zeichnungslimiten",
+  "Limites du dessin"
+ ],
+ "Limpar lista": [
+  "Svuota elenco",
+  "Clear list",
+  "Vaciar lista",
+  "Liste leeren",
+  "Vider la liste"
+ ],
+ "Lista ▾": [
+  "Elenco ▾",
+  "List ▾",
+  "Lista ▾",
+  "Liste ▾",
+  "Liste ▾"
+ ],
+ "Listar": [
+  "Elenca",
+  "List",
+  "Listar",
+  "Anzeigen",
+  "Lister"
+ ],
+ "Localizar": [
+  "Trova",
+  "Find",
+  "Buscar",
+  "Suchen",
+  "Rechercher"
+ ],
+ "MAIÚSCULAS": [
+  "MAIUSCOLE",
+  "UPPERCASE",
+  "MAYÚSCULAS",
+  "GROSSBUCHSTABEN",
+  "MAJUSCULES"
+ ],
+ "Manter as subpastas da entrada": [
+  "Mantieni le sottocartelle di ingresso",
+  "Keep the input subfolders",
+  "Mantener las subcarpetas de entrada",
+  "Unterordner des Eingangs beibehalten",
+  "Garder les sous-dossiers d’entrée"
+ ],
+ "Marcar de novo…": [
+  "Segna di nuovo…",
+  "Mark again…",
+  "Marcar de nuevo…",
+  "Neu markieren…",
+  "Marquer à nouveau…"
+ ],
+ "Margens": [
+  "Margini",
+  "Margins",
+  "Márgenes",
+  "Ränder",
+  "Marges"
+ ],
+ "Medidas, anotações e vistas serão perdidas. Os arquivos originais não são alterados.": [
+  "Misure, annotazioni e viste andranno perse. I file originali non vengono modificati.",
+  "Measurements, notes and views will be lost. The original files are not changed.",
+  "Se perderán medidas, anotaciones y vistas. Los archivos originales no se modifican.",
+  "Maße, Anmerkungen und Ansichten gehen verloren. Die Originaldateien bleiben unverändert.",
+  "Mesures, annotations et vues seront perdues. Les fichiers d’origine ne sont pas modifiés."
+ ],
+ "Medir": [
+  "Misura",
+  "Measure",
+  "Medir",
+  "Messen",
+  "Mesurer"
+ ],
+ "Medir área e perímetro (A)": [
+  "Misura area e perimetro (A)",
+  "Measure area and perimeter (A)",
+  "Medir área y perímetro (A)",
+  "Fläche und Umfang messen (A)",
+  "Mesurer surface et périmètre (A)"
+ ],
+ "Medição rápida": [
+  "Misura rapida",
+  "Quick measure",
+  "Medición rápida",
+  "Schnellmessung",
+  "Mesure rapide"
+ ],
+ "Meus campos": [
+  "I miei campi",
+  "My fields",
+  "Mis campos",
+  "Eigene Felder",
+  "Mes champs"
+ ],
+ "Molduras no modelo": [
+  "Cornici nel modello",
+  "Frames in the model",
+  "Marcos en el modelo",
+  "Rahmen im Modell",
+  "Cadres dans le modèle"
+ ],
+ "Mover a vista": [
+  "Sposta la vista",
+  "Move the view",
+  "Mover la vista",
+  "Ansicht verschieben",
+  "Déplacer la vue"
+ ],
+ "Mover para o fim": [
+  "Sposta alla fine",
+  "Move to the end",
+  "Mover al final",
+  "Ans Ende",
+  "Déplacer à la fin"
+ ],
+ "Mover para o início": [
+  "Sposta all’inizio",
+  "Move to the start",
+  "Mover al inicio",
+  "An den Anfang",
+  "Déplacer au début"
+ ],
+ "Multiplicar espessuras por": [
+  "Moltiplica spessori per",
+  "Multiply lineweights by",
+  "Multiplicar grosores por",
+  "Linienstärken mal",
+  "Multiplier les épaisseurs par"
+ ],
+ "Nada encontrado.": [
+  "Nessun risultato.",
+  "Nothing found.",
+  "Nada encontrado.",
+  "Nichts gefunden.",
+  "Rien trouvé."
+ ],
+ "Nenhum texto nessa área.": [
+  "Nessun testo in quest’area.",
+  "No text in that area.",
+  "Ningún texto en esa área.",
+  "Kein Text in diesem Bereich.",
+  "Aucun texte dans cette zone."
+ ],
+ "Nenhuma folha desse tipo nos arquivos lidos.": [
+  "Nessun foglio di questo tipo nei file letti.",
+  "No sheets of that kind in the files read.",
+  "Ninguna hoja de ese tipo en los archivos leídos.",
+  "Keine Blätter dieser Art in den gelesenen Dateien.",
+  "Aucune feuille de ce type dans les fichiers lus."
+ ],
+ "Nenhuma: cores do desenho": [
+  "Nessuna: colori del disegno",
+  "None: drawing colours",
+  "Ninguna: colores del dibujo",
+  "Keine: Farben der Zeichnung",
+  "Aucune : couleurs du dessin"
+ ],
+ "Nome de saída": [
+  "Nome di uscita",
+  "Output name",
+  "Nombre de salida",
+  "Ausgabename",
+  "Nom de sortie"
+ ],
+ "Nome do PDF único": [
+  "Nome del PDF unico",
+  "Name of the single PDF",
+  "Nombre del PDF único",
+  "Name der Gesamt-PDF",
+  "Nom du PDF unique"
+ ],
+ "Nome do campo (ex.: Cliente, Fase, Disciplina)": [
+  "Nome del campo (es.: Cliente, Fase, Disciplina)",
+  "Field name (e.g. Client, Phase, Discipline)",
+  "Nombre del campo (ej.: Cliente, Fase, Disciplina)",
+  "Feldname (z. B. Kunde, Phase, Gewerk)",
+  "Nom du champ (ex. : Client, Phase, Discipline)"
+ ],
+ "Nome repetido: os arquivos seguintes ganham -2, -3…": [
+  "Nome ripetuto: i file successivi diventano -2, -3…",
+  "Repeated name: later files get -2, -3…",
+  "Nombre repetido: los siguientes llevan -2, -3…",
+  "Doppelter Name: weitere Dateien erhalten -2, -3…",
+  "Nom répété : les fichiers suivants reçoivent -2, -3…"
+ ],
+ "Nomes": [
+  "Nomi",
+  "Names",
+  "Nombres",
+  "Namen",
+  "Noms"
+ ],
+ "Nova": [
+  "Nuova",
+  "New",
+  "Nueva",
+  "Neu",
+  "Nouvelle"
+ ],
+ "Nº da folha": [
+  "N. foglio",
+  "Sheet no.",
+  "N.º de hoja",
+  "Blattnr.",
+  "N° de feuille"
+ ],
+ "Não há DWG ou DXF nessa pasta.": [
+  "Non ci sono DWG o DXF in questa cartella.",
+  "There are no DWG or DXF files in that folder.",
+  "No hay DWG ni DXF en esa carpeta.",
+  "In diesem Ordner gibt es keine DWG oder DXF.",
+  "Aucun DWG ou DXF dans ce dossier."
+ ],
+ "Número da revisão": [
+  "Numero di revisione",
+  "Revision number",
+  "Número de revisión",
+  "Revisionsnummer",
+  "Numéro de révision"
+ ],
+ "O nº da folha é uma sequência que segue a lista. Para ordenar pelo número do carimbo, troque a origem dele em Nomes.": [
+  "Il n. foglio è una sequenza che segue l’elenco. Per ordinare con il numero del cartiglio, cambia la sua origine in Nomi.",
+  "The sheet number is a sequence that follows the list. To sort by the title block number, change its source under Names.",
+  "El n.º de hoja es una secuencia que sigue la lista. Para ordenar por el número del cajetín, cambia su origen en Nombres.",
+  "Die Blattnummer folgt der Liste. Zum Sortieren nach der Nummer im Schriftfeld die Herkunft unter Namen ändern.",
+  "Le n° de feuille suit la liste. Pour trier par le numéro du cartouche, changez son origine dans Noms."
+ ],
+ "O que estiver entre [colchetes] some quando o dado está vazio.": [
+  "Ciò che è tra [parentesi quadre] sparisce quando il dato è vuoto.",
+  "Anything in [brackets] disappears when the value is empty.",
+  "Lo que esté entre [corchetes] desaparece cuando el dato está vacío.",
+  "Text in [Klammern] entfällt, wenn der Wert leer ist.",
+  "Ce qui est entre [crochets] disparaît quand la donnée est vide."
+ ],
+ "O que imprimir": [
+  "Cosa stampare",
+  "What to plot",
+  "Qué imprimir",
+  "Plotbereich",
+  "Zone à tracer"
+ ],
+ "Ordem manual": [
+  "Ordine manuale",
+  "Manual order",
+  "Orden manual",
+  "Manuelle Reihenfolge",
+  "Ordre manuel"
+ ],
+ "Ordenar por": [
+  "Ordina per",
+  "Sort by",
+  "Ordenar por",
+  "Sortieren nach",
+  "Trier par"
+ ],
+ "Orientação": [
+  "Orientamento",
+  "Orientation",
+  "Orientación",
+  "Ausrichtung",
+  "Orientation"
+ ],
+ "Os desenhos abertos aparecem aqui e nas abas em cima. As folhas de cada um ficam embaixo.": [
+  "I disegni aperti compaiono qui e nelle schede in alto. I fogli di ciascuno sono in basso.",
+  "Open drawings appear here and in the tabs above. The sheets of each one are at the bottom.",
+  "Los dibujos abiertos aparecen aquí y en las pestañas de arriba. Las hojas de cada uno están abajo.",
+  "Offene Zeichnungen erscheinen hier und in den Registern oben. Ihre Blätter stehen unten.",
+  "Les dessins ouverts apparaissent ici et dans les onglets du haut. Les feuilles de chacun sont en bas."
+ ],
+ "Os encaixes aparecem como quadrado (extremo), triângulo (meio), X (cruzamento), círculo com cruz (centro) e círculo (sobre a linha).": [
+  "Gli agganci appaiono come quadrato (estremo), triangolo (medio), X (intersezione), cerchio con croce (centro) e cerchio (sulla linea).",
+  "Snaps appear as a square (endpoint), triangle (midpoint), X (intersection), circle with cross (centre) and circle (on the line).",
+  "Las referencias aparecen como cuadrado (extremo), triángulo (medio), X (cruce), círculo con cruz (centro) y círculo (sobre la línea).",
+  "Fangpunkte: Quadrat (Endpunkt), Dreieck (Mitte), X (Schnittpunkt), Kreis mit Kreuz (Zentrum) und Kreis (auf der Linie).",
+  "Accrochages : carré (extrémité), triangle (milieu), X (intersection), cercle avec croix (centre) et cercle (sur la ligne)."
+ ],
+ "Os originais nunca são alterados. Cada arquivo gravado é relido e comparado com o original; diferenças aparecem na lista. Recursos que não existem na versão antiga podem ser simplificados.": [
+  "Gli originali non vengono mai modificati. Ogni file salvato viene riletto e confrontato con l’originale; le differenze appaiono nell’elenco. Funzioni assenti nella versione vecchia possono essere semplificate.",
+  "The originals are never changed. Each saved file is read back and compared with the original; differences appear in the list. Features missing from the older version may be simplified.",
+  "Los originales nunca se modifican. Cada archivo grabado se vuelve a leer y se compara con el original; las diferencias aparecen en la lista. Lo que no exista en la versión antigua puede simplificarse.",
+  "Die Originale werden nie verändert. Jede gespeicherte Datei wird erneut gelesen und mit dem Original verglichen; Abweichungen stehen in der Liste. In älteren Versionen Fehlendes kann vereinfacht werden.",
+  "Les originaux ne sont jamais modifiés. Chaque fichier enregistré est relu et comparé à l’original ; les écarts figurent dans la liste. Ce qui n’existe pas dans l’ancienne version peut être simplifié."
+ ],
+ "PDF desta folha": [
+  "PDF del foglio",
+  "PDF of this sheet",
+  "PDF de esta hoja",
+  "PDF dieses Blatts",
+  "PDF de la feuille"
+ ],
+ "PDF em lote…": [
+  "PDF in serie…",
+  "Batch PDF…",
+  "PDF por lotes…",
+  "PDF-Stapeldruck…",
+  "PDF par lot…"
+ ],
+ "PDF gravado em {0}": [
+  "PDF salvato in {0}",
+  "PDF saved to {0}",
+  "PDF guardado en {0}",
+  "PDF gespeichert in {0}",
+  "PDF enregistré dans {0}"
+ ],
+ "PDFs gravados em {0}": [
+  "PDF salvati in {0}",
+  "PDFs saved to {0}",
+  "PDF guardados en {0}",
+  "PDFs gespeichert in {0}",
+  "PDF enregistrés dans {0}"
+ ],
+ "Padrão do nome": [
+  "Schema del nome",
+  "Name pattern",
+  "Patrón del nombre",
+  "Namensmuster",
+  "Modèle du nom"
+ ],
+ "Paisagem": [
+  "Orizzontale",
+  "Landscape",
+  "Horizontal",
+  "Querformat",
+  "Paysage"
+ ],
+ "Palavras-chave": [
+  "Parole chiave",
+  "Keywords",
+  "Palabras clave",
+  "Stichwörter",
+  "Mots-clés"
+ ],
+ "Parar": [
+  "Ferma",
+  "Stop",
+  "Parar",
+  "Stopp",
+  "Arrêter"
+ ],
+ "Passe o mouse para ver as distâncias livres; clique para guardar": [
+  "Passa il mouse per vedere le distanze libere; clicca per salvarle",
+  "Move the mouse to see clear distances; click to keep them",
+  "Pasa el ratón para ver las distancias libres; haz clic para guardarlas",
+  "Maus bewegen, um lichte Abstände zu sehen; Klick speichert sie",
+  "Passez la souris pour voir les distances libres ; cliquez pour les garder"
+ ],
+ "Pasta com os desenhos": [
+  "Cartella con i disegni",
+  "Folder with the drawings",
+  "Carpeta con los dibujos",
+  "Ordner mit den Zeichnungen",
+  "Dossier des dessins"
+ ],
+ "Pasta de saída": [
+  "Cartella di uscita",
+  "Output folder",
+  "Carpeta de salida",
+  "Ausgabeordner",
+  "Dossier de sortie"
+ ],
+ "Penas e cores": [
+  "Penne e colori",
+  "Pens and colours",
+  "Plumas y colores",
+  "Stifte und Farben",
+  "Plumes et couleurs"
+ ],
+ "Personalizado": [
+  "Personalizzato",
+  "Custom",
+  "Personalizado",
+  "Benutzerdefiniert",
+  "Personnalisé"
+ ],
+ "Perímetro {0}": [
+  "Perimetro {0}",
+  "Perimeter {0}",
+  "Perímetro {0}",
+  "Umfang {0}",
+  "Périmètre {0}"
+ ],
+ "Preto e branco (monochrome)": [
+  "Bianco e nero (monochrome)",
+  "Black and white (monochrome)",
+  "Blanco y negro (monochrome)",
+  "Schwarzweiß (monochrome)",
+  "Noir et blanc (monochrome)"
+ ],
+ "Procurar no carimbo": [
+  "Cerca nel cartiglio",
+  "Look in the title block",
+  "Buscar en el cajetín",
+  "Im Schriftfeld suchen",
+  "Chercher dans le cartouche"
+ ],
+ "Projeto + revisão + folha": [
+  "Progetto + revisione + foglio",
+  "Project + revision + sheet",
+  "Proyecto + revisión + hoja",
+  "Projekt + Revision + Blatt",
+  "Projet + révision + feuille"
+ ],
+ "Publicando…": [
+  "Pubblicazione…",
+  "Publishing…",
+  "Publicando…",
+  "Veröffentlichung…",
+  "Publication…"
+ ],
+ "Publicar PDF": [
+  "Pubblica PDF",
+  "Publish PDF",
+  "Publicar PDF",
+  "PDF ausgeben",
+  "Publier en PDF"
+ ],
+ "Publicação interrompida. {0} arquivos já estavam prontos.": [
+  "Pubblicazione interrotta. {0} file erano già pronti.",
+  "Publishing stopped. {0} files were already done.",
+  "Publicación interrumpida. {0} archivos ya estaban listos.",
+  "Ausgabe abgebrochen. {0} Dateien waren schon fertig.",
+  "Publication interrompue. {0} fichiers étaient déjà prêts."
+ ],
+ "Pular": [
+  "Salta",
+  "Skip",
+  "Omitir",
+  "Überspringen",
+  "Ignorer"
+ ],
+ "Página": [
+  "Pagina",
+  "Page",
+  "Página",
+  "Seite",
+  "Page"
+ ],
+ "Pôr no nome": [
+  "Inserisci nel nome",
+  "Add to the name",
+  "Poner en el nombre",
+  "In den Namen einfügen",
+  "Ajouter au nom"
+ ],
+ "Raio": [
+  "Raggio",
+  "Radius",
+  "Radio",
+  "Radius",
+  "Rayon"
+ ],
+ "Raio e diâmetro": [
+  "Raggio e diametro",
+  "Radius and diameter",
+  "Radio y diámetro",
+  "Radius und Durchmesser",
+  "Rayon et diamètre"
+ ],
+ "Recomeçar a cada arquivo": [
+  "Ricomincia a ogni file",
+  "Restart for each file",
+  "Reiniciar en cada archivo",
+  "Bei jeder Datei neu beginnen",
+  "Recommencer à chaque fichier"
+ ],
+ "Retrato": [
+  "Verticale",
+  "Portrait",
+  "Vertical",
+  "Hochformat",
+  "Portrait"
+ ],
+ "Rev.": [
+  "Rev.",
+  "Rev.",
+  "Rev.",
+  "Rev.",
+  "Rév."
+ ],
+ "Salvar lista": [
+  "Salva elenco",
+  "Save list",
+  "Guardar lista",
+  "Liste speichern",
+  "Enregistrer la liste"
+ ],
+ "Salvar lista…": [
+  "Salva elenco…",
+  "Save list…",
+  "Guardar lista…",
+  "Liste speichern…",
+  "Enregistrer la liste…"
+ ],
+ "Saída": [
+  "Uscita",
+  "Output",
+  "Salida",
+  "Ausgabe",
+  "Sortie"
+ ],
+ "Se o arquivo já existir": [
+  "Se il file esiste già",
+  "If the file already exists",
+  "Si el archivo ya existe",
+  "Wenn die Datei schon existiert",
+  "Si le fichier existe déjà"
+ ],
+ "Sequência": [
+  "Sequenza",
+  "Sequence",
+  "Secuencia",
+  "Fortlaufend",
+  "Séquence"
+ ],
+ "Sobrepor dois desenhos para ver o que mudou": [
+  "Sovrapponi due disegni per vedere cosa è cambiato",
+  "Overlay two drawings to see what changed",
+  "Superponer dos dibujos para ver qué cambió",
+  "Zwei Zeichnungen überlagern, um Änderungen zu sehen",
+  "Superposer deux dessins pour voir ce qui a changé"
+ ],
+ "Subpastas": [
+  "Sottocartelle",
+  "Subfolders",
+  "Subcarpetas",
+  "Unterordner",
+  "Sous-dossiers"
+ ],
+ "Substituir": [
+  "Sostituisci",
+  "Replace",
+  "Reemplazar",
+  "Ersetzen",
+  "Remplacer"
+ ],
+ "Subtrair uma área": [
+  "Sottrai un’area",
+  "Subtract an area",
+  "Restar un área",
+  "Fläche abziehen",
+  "Soustraire une surface"
+ ],
+ "Só a folha": [
+  "Solo il foglio",
+  "Sheet only",
+  "Solo la hoja",
+  "Nur das Blatt",
+  "Feuille seulement"
+ ],
+ "Só as folhas (layouts)": [
+  "Solo i fogli (layout)",
+  "Only the sheets (layouts)",
+  "Solo las hojas (layouts)",
+  "Nur Blätter (Layouts)",
+  "Seulement les feuilles (présentations)"
+ ],
+ "Só nas selecionadas": [
+  "Solo nei selezionati",
+  "Selected only",
+  "Solo en las seleccionadas",
+  "Nur ausgewählte",
+  "Sélection seulement"
+ ],
+ "Só o modelo": [
+  "Solo il modello",
+  "Only the model",
+  "Solo el modelo",
+  "Nur das Modell",
+  "Seulement le modèle"
+ ],
+ "Tabela de penas": [
+  "Tabella penne",
+  "Plot style table",
+  "Tabla de plumas",
+  "Plotstiltabelle",
+  "Table de plumes"
+ ],
+ "Tamanho": [
+  "Dimensione",
+  "Size",
+  "Tamaño",
+  "Größe",
+  "Taille"
+ ],
+ "Tirar da lista": [
+  "Togli dall’elenco",
+  "Remove from list",
+  "Quitar de la lista",
+  "Aus Liste entfernen",
+  "Retirer de la liste"
+ ],
+ "Todas as medições: rápida, contínua, raio, ângulo, área, volume": [
+  "Tutte le misure: rapida, continua, raggio, angolo, area, volume",
+  "All measurements: quick, continuous, radius, angle, area, volume",
+  "Todas las mediciones: rápida, continua, radio, ángulo, área, volumen",
+  "Alle Messungen: schnell, fortlaufend, Radius, Winkel, Fläche, Volumen",
+  "Toutes les mesures : rapide, continue, rayon, angle, surface, volume"
+ ],
+ "Todas finas": [
+  "Tutte sottili",
+  "All thin",
+  "Todas finas",
+  "Alle dünn",
+  "Toutes fines"
+ ],
+ "Tons de cinza (grayscale)": [
+  "Scala di grigi (grayscale)",
+  "Greyscale (grayscale)",
+  "Escala de grises (grayscale)",
+  "Graustufen (grayscale)",
+  "Niveaux de gris (grayscale)"
+ ],
+ "Total": [
+  "Totale",
+  "Total",
+  "Total",
+  "Gesamt",
+  "Total"
+ ],
+ "Total das áreas: {0}": [
+  "Totale delle aree: {0}",
+  "Total area: {0}",
+  "Total de las áreas: {0}",
+  "Gesamtfläche: {0}",
+  "Total des surfaces : {0}"
+ ],
+ "Trocar por": [
+  "Sostituisci con",
+  "Replace with",
+  "Cambiar por",
+  "Ersetzen durch",
+  "Remplacer par"
+ ],
+ "Tudo": [
+  "Tutto",
+  "Everything",
+  "Todo",
+  "Alles",
+  "Tout"
+ ],
+ "Título": [
+  "Titolo",
+  "Title",
+  "Título",
+  "Titel",
+  "Titre"
+ ],
+ "Usa o papel, a escala, a área, as margens e as penas gravados em cada folha do DWG. Crie uma configuração para mudar só o que quiser; o que ficar em \"Do arquivo\" continua como está.": [
+  "Usa la carta, la scala, l’area, i margini e le penne salvati in ogni foglio del DWG. Crea un’impostazione per cambiare solo ciò che vuoi; ciò che resta su \"Dal file\" non cambia.",
+  "Uses the paper, scale, area, margins and pens saved in each DWG sheet. Create a setup to change only what you want; whatever stays on \"From file\" is left as is.",
+  "Usa el papel, la escala, el área, los márgenes y las plumas guardados en cada hoja del DWG. Crea una configuración para cambiar solo lo que quieras; lo que quede en \"Del archivo\" sigue igual.",
+  "Verwendet Papier, Maßstab, Bereich, Ränder und Stifte aus jedem DWG-Blatt. Mit einer eigenen Einrichtung nur das Gewünschte ändern; \"Aus der Datei\" bleibt unverändert.",
+  "Utilise le papier, l’échelle, la zone, les marges et les plumes de chaque feuille du DWG. Créez une configuration pour ne changer que ce que vous voulez ; ce qui reste sur \"Du fichier\" ne change pas."
+ ],
+ "Usar as do desenho": [
+  "Usa quelli del disegno",
+  "Use the drawing’s",
+  "Usar los del dibujo",
+  "Aus der Zeichnung",
+  "Celles du dessin"
+ ],
+ "Usar em todas": [
+  "Usa in tutti",
+  "Use for all",
+  "Usar en todas",
+  "Für alle verwenden",
+  "Utiliser partout"
+ ],
+ "Usar esta área": [
+  "Usa quest’area",
+  "Use this area",
+  "Usar esta área",
+  "Diesen Bereich verwenden",
+  "Utiliser cette zone"
+ ],
+ "Usar nas selecionadas ({0})": [
+  "Usa nei selezionati ({0})",
+  "Use for selected ({0})",
+  "Usar en las seleccionadas ({0})",
+  "Für ausgewählte ({0})",
+  "Utiliser pour la sélection ({0})"
+ ],
+ "Usar transparência": [
+  "Usa trasparenza",
+  "Use transparency",
+  "Usar transparencia",
+  "Transparenz verwenden",
+  "Utiliser la transparence"
+ ],
+ "Use Distância, Ângulo, Área ou Coordenada na barra e clique nos pontos.": [
+  "Usa Distanza, Angolo, Area o Coordinata nella barra e clicca i punti.",
+  "Use Distance, Angle, Area or Coordinate on the bar and click the points.",
+  "Usa Distancia, Ángulo, Área o Coordenada en la barra y haz clic en los puntos.",
+  "Abstand, Winkel, Fläche oder Koordinate in der Leiste wählen und Punkte anklicken.",
+  "Utilisez Distance, Angle, Surface ou Coordonnée dans la barre et cliquez sur les points."
+ ],
+ "Valor lido: {0}": [
+  "Valore letto: {0}",
+  "Value read: {0}",
+  "Valor leído: {0}",
+  "Gelesener Wert: {0}",
+  "Valeur lue : {0}"
+ ],
+ "Vermelho: só em {0}. Verde: só em {1}. Escuro: igual nos dois.": [
+  "Rosso: solo in {0}. Verde: solo in {1}. Scuro: uguale in entrambi.",
+  "Red: only in {0}. Green: only in {1}. Dark: same in both.",
+  "Rojo: solo en {0}. Verde: solo en {1}. Oscuro: igual en los dos.",
+  "Rot: nur in {0}. Grün: nur in {1}. Dunkel: in beiden gleich.",
+  "Rouge : seulement dans {0}. Vert : seulement dans {1}. Foncé : identique."
+ ],
+ "Versão": [
+  "Versione",
+  "Version",
+  "Versión",
+  "Version",
+  "Version"
+ ],
+ "Versão atual": [
+  "Versione attuale",
+  "Current version",
+  "Versión actual",
+  "Aktuelle Version",
+  "Version actuelle"
+ ],
+ "Volume": [
+  "Volume",
+  "Volume",
+  "Volumen",
+  "Volumen",
+  "Volume"
+ ],
+ "Volume {0}": [
+  "Volume {0}",
+  "Volume {0}",
+  "Volumen {0}",
+  "Volumen {0}",
+  "Volume {0}"
+ ],
+ "arquivo convertido em {0}": [
+  "file convertito in {0}",
+  "file converted to {0}",
+  "archivo convertido en {0}",
+  "Datei konvertiert in {0}",
+  "fichier converti dans {0}"
+ ],
+ "arquivo fora da lista.": [
+  "file fuori dall’elenco.",
+  "file not in the list.",
+  "archivo fuera de la lista.",
+  "Datei nicht in der Liste.",
+  "fichier hors de la liste."
+ ],
+ "arquivo não abriu": [
+  "file non aperto",
+  "file did not open",
+  "archivo no se abrió",
+  "Datei nicht geöffnet",
+  "fichier non ouvert"
+ ],
+ "arquivos convertidos em {0}": [
+  "file convertiti in {0}",
+  "files converted to {0}",
+  "archivos convertidos en {0}",
+  "Dateien konvertiert in {0}",
+  "fichiers convertis dans {0}"
+ ],
+ "arquivos não abriram": [
+  "file non aperti",
+  "files did not open",
+  "archivos no se abrieron",
+  "Dateien nicht geöffnet",
+  "fichiers non ouverts"
+ ],
+ "arrastar com qualquer botão, ou as setas do teclado": [
+  "trascina con qualsiasi tasto, o le frecce della tastiera",
+  "drag with any button, or the arrow keys",
+  "arrastrar con cualquier botón, o las flechas del teclado",
+  "mit beliebiger Taste ziehen oder Pfeiltasten",
+  "glisser avec n’importe quel bouton, ou les flèches"
+ ],
+ "atenção": [
+  "attenzione",
+  "check",
+  "atención",
+  "prüfen",
+  "attention"
+ ],
+ "clicar no primeiro ponto, Enter ou duplo clique": [
+  "clicca il primo punto, Invio o doppio clic",
+  "click the first point, Enter or double-click",
+  "clic en el primer punto, Intro o doble clic",
+  "ersten Punkt anklicken, Eingabe oder Doppelklick",
+  "cliquer sur le premier point, Entrée ou double-clic"
+ ],
+ "com erro": [
+  "con errore",
+  "with errors",
+  "con error",
+  "mit Fehler",
+  "en erreur"
+ ],
+ "conferido: {0} itens iguais ao original": [
+  "verificato: {0} elementi uguali all’originale",
+  "checked: {0} items match the original",
+  "verificado: {0} elementos iguales al original",
+  "geprüft: {0} Elemente wie im Original",
+  "vérifié : {0} éléments identiques à l’original"
+ ],
+ "dados internos de outros programas ficaram de fora ({0})": [
+  "dati interni di altri programmi esclusi ({0})",
+  "internal data of other programs left out ({0})",
+  "datos internos de otros programas quedaron fuera ({0})",
+  "interne Daten anderer Programme ausgelassen ({0})",
+  "données internes d’autres logiciels écartées ({0})"
+ ],
+ "desenho grande demais: parte ficou de fora": [
+  "disegno troppo grande: una parte è rimasta fuori",
+  "drawing too large: part was left out",
+  "dibujo demasiado grande: una parte quedó fuera",
+  "Zeichnung zu groß: ein Teil fehlt",
+  "dessin trop grand : une partie manque"
+ ],
+ "escolha a pasta de saída.": [
+  "scegli la cartella di uscita.",
+  "choose the output folder.",
+  "elige la carpeta de salida.",
+  "Ausgabeordner wählen.",
+  "choisissez le dossier de sortie."
+ ],
+ "estilos de cota": [
+  "stili di quota",
+  "dimension styles",
+  "estilos de cota",
+  "Bemaßungsstile",
+  "styles de cote"
+ ],
+ "estilos de texto": [
+  "stili di testo",
+  "text styles",
+  "estilos de texto",
+  "Textstile",
+  "styles de texte"
+ ],
+ "folha com erro": [
+  "foglio con errore",
+  "sheet with errors",
+  "hoja con error",
+  "Blatt mit Fehler",
+  "feuille en erreur"
+ ],
+ "folhas com erro": [
+  "fogli con errore",
+  "sheets with errors",
+  "hojas con error",
+  "Blätter mit Fehler",
+  "feuilles en erreur"
+ ],
+ "já existia e foi pulado": [
+  "esisteva già ed è stato saltato",
+  "already existed and was skipped",
+  "ya existía y se omitió",
+  "existierte bereits und wurde übersprungen",
+  "existait déjà et a été ignoré"
+ ],
+ "já existiam e foram pulados": [
+  "esistevano già e sono stati saltati",
+  "already existed and were skipped",
+  "ya existían y se omitieron",
+  "existierten bereits und wurden übersprungen",
+  "existaient déjà et ont été ignorés"
+ ],
+ "minúsculas": [
+  "minuscole",
+  "lowercase",
+  "minúsculas",
+  "kleinbuchstaben",
+  "minuscules"
+ ],
+ "mm no desenho": [
+  "mm nel disegno",
+  "mm in the drawing",
+  "mm en el dibujo",
+  "mm in der Zeichnung",
+  "mm dans le dessin"
+ ],
+ "mm no papel": [
+  "mm sulla carta",
+  "mm on paper",
+  "mm en el papel",
+  "mm auf Papier",
+  "mm sur papier"
+ ],
+ "mudou na conversão: {0}": [
+  "cambiato nella conversione: {0}",
+  "changed in conversion: {0}",
+  "cambió en la conversión: {0}",
+  "bei der Konvertierung geändert: {0}",
+  "modifié à la conversion : {0}"
+ ],
+ "nenhuma pasta escolhida": [
+  "nessuna cartella scelta",
+  "no folder chosen",
+  "ninguna carpeta elegida",
+  "kein Ordner gewählt",
+  "aucun dossier choisi"
+ ],
+ "nome inválido.": [
+  "nome non valido.",
+  "invalid name.",
+  "nombre no válido.",
+  "ungültiger Name.",
+  "nom non valide."
+ ],
+ "não encontrada": [
+  "non trovata",
+  "not found",
+  "no encontrada",
+  "nicht gefunden",
+  "introuvable"
+ ],
+ "não está nestes arquivos": [
+  "non è in questi file",
+  "not in these files",
+  "no está en estos archivos",
+  "nicht in diesen Dateien",
+  "absent de ces fichiers"
+ ],
+ "objetos de outros programas (Civil, Architecture…)": [
+  "oggetti di altri programmi (Civil, Architecture…)",
+  "objects from other programs (Civil, Architecture…)",
+  "objetos de otros programas (Civil, Architecture…)",
+  "Objekte anderer Programme (Civil, Architecture…)",
+  "objets d’autres logiciels (Civil, Architecture…)"
+ ],
+ "objetos de outros programas que não cabem nessa versão: {0}": [
+  "oggetti di altri programmi non ammessi in questa versione: {0}",
+  "objects from other programs that do not fit this version: {0}",
+  "objetos de otros programas que no caben en esta versión: {0}",
+  "Objekte anderer Programme, die nicht in diese Version passen: {0}",
+  "objets d’autres logiciels impossibles dans cette version : {0}"
+ ],
+ "tabela de penas {0} não encontrada": [
+  "tabella penne {0} non trovata",
+  "plot style table {0} not found",
+  "tabla de plumas {0} no encontrada",
+  "Plotstiltabelle {0} nicht gefunden",
+  "table de plumes {0} introuvable"
+ ],
+ "tabelas STB não são aceitas, só CTB.": [
+  "le tabelle STB non sono accettate, solo CTB.",
+  "STB tables are not supported, only CTB.",
+  "las tablas STB no se aceptan, solo CTB.",
+  "STB-Tabellen werden nicht unterstützt, nur CTB.",
+  "les tables STB ne sont pas acceptées, seulement CTB."
+ ],
+ "teve diferenças, veja a lista": [
+  "ha differenze, vedi l’elenco",
+  "had differences, see the list",
+  "tuvo diferencias, mira la lista",
+  "mit Abweichungen, siehe Liste",
+  "a des écarts, voir la liste"
+ ],
+ "tipos de linha": [
+  "tipi di linea",
+  "linetypes",
+  "tipos de línea",
+  "Linientypen",
+  "types de ligne"
+ ],
+ "tiveram diferenças, veja a lista": [
+  "hanno differenze, vedi l’elenco",
+  "had differences, see the list",
+  "tuvieron diferencias, mira la lista",
+  "mit Abweichungen, siehe Liste",
+  "ont des écarts, voir la liste"
+ ],
+ "usar isto se não achar": [
+  "usa questo se non lo trova",
+  "use this if not found",
+  "usar esto si no se encuentra",
+  "dies verwenden, falls nicht gefunden",
+  "utiliser ceci si introuvable"
+ ],
+ "valor para todas": [
+  "valore per tutti",
+  "value for all",
+  "valor para todas",
+  "Wert für alle",
+  "valeur pour toutes"
+ ],
+ "{0} (cópia)": [
+  "{0} (copia)",
+  "{0} (copy)",
+  "{0} (copia)",
+  "{0} (Kopie)",
+  "{0} (copie)"
+ ],
+ "{0} arquivos da lista não foram encontrados.": [
+  "{0} file dell’elenco non sono stati trovati.",
+  "{0} files from the list were not found.",
+  "{0} archivos de la lista no se encontraron.",
+  "{0} Dateien der Liste wurden nicht gefunden.",
+  "{0} fichiers de la liste sont introuvables."
+ ],
+ "{0} correções": [
+  "{0} correzioni",
+  "{0} fixes",
+  "{0} correcciones",
+  "{0} Korrekturen",
+  "{0} corrections"
+ ],
+ "{0} de {1} arquivos marcados": [
+  "{0} di {1} file selezionati",
+  "{0} of {1} files ticked",
+  "{0} de {1} archivos marcados",
+  "{0} von {1} Dateien ausgewählt",
+  "{0} sur {1} fichiers cochés"
+ ],
+ "{0} de {1} folhas marcadas, {2} arquivos": [
+  "{0} di {1} fogli selezionati, {2} file",
+  "{0} of {1} sheets ticked, {2} files",
+  "{0} de {1} hojas marcadas, {2} archivos",
+  "{0} von {1} Blättern ausgewählt, {2} Dateien",
+  "{0} sur {1} feuilles cochées, {2} fichiers"
+ ],
+ "{0} imagens não encontradas": [
+  "{0} immagini non trovate",
+  "{0} images not found",
+  "{0} imágenes no encontradas",
+  "{0} Bilder nicht gefunden",
+  "{0} images introuvables"
+ ],
+ "{0} referências externas não encontradas": [
+  "{0} riferimenti esterni non trovati",
+  "{0} external references not found",
+  "{0} referencias externas no encontradas",
+  "{0} externe Referenzen nicht gefunden",
+  "{0} références externes introuvables"
+ ],
+ "{0} sólidos 3D ficaram de fora": [
+  "{0} solidi 3D esclusi",
+  "{0} 3D solids left out",
+  "{0} sólidos 3D quedaron fuera",
+  "{0} 3D-Körper ausgelassen",
+  "{0} solides 3D écartés"
+ ],
+ "{0} trechos": [
+  "{0} tratti",
+  "{0} segments",
+  "{0} tramos",
+  "{0} Abschnitte",
+  "{0} segments"
+ ],
+ "Área": [
+  "Area",
+  "Area",
+  "Área",
+  "Fläche",
+  "Surface"
+ ],
+ "Área do carimbo…": [
+  "Area del cartiglio…",
+  "Title block area…",
+  "Área del cajetín…",
+  "Bereich im Schriftfeld…",
+  "Zone du cartouche…"
+ ],
+ "Área do círculo {0}": [
+  "Area del cerchio {0}",
+  "Circle area {0}",
+  "Área del círculo {0}",
+  "Kreisfläche {0}",
+  "Surface du cercle {0}"
+ ],
+ "Área e escala": [
+  "Area e scala",
+  "Area and scale",
+  "Área y escala",
+  "Bereich und Maßstab",
+  "Zone et échelle"
+ ],
+ "Área ou comprimento de um objeto": [
+  "Area o lunghezza di un oggetto",
+  "Area or length of an object",
+  "Área o longitud de un objeto",
+  "Fläche oder Länge eines Objekts",
+  "Surface ou longueur d’un objet"
+ ],
+ "Área por pontos": [
+  "Area per punti",
+  "Area by points",
+  "Área por puntos",
+  "Fläche über Punkte",
+  "Surface par points"
+ ],
+ "Ângulo com o eixo X: {0}°": [
+  "Angolo con l’asse X: {0}°",
+  "Angle to X axis: {0}°",
+  "Ángulo con el eje X: {0}°",
+  "Winkel zur X-Achse: {0}°",
+  "Angle avec l’axe X : {0}°"
+ ],
+ "Ângulo entre duas linhas": [
+  "Angolo tra due linee",
+  "Angle between two lines",
+  "Ángulo entre dos líneas",
+  "Winkel zwischen zwei Linien",
+  "Angle entre deux lignes"
+ ],
+ "Ângulo por três pontos": [
+  "Angolo per tre punti",
+  "Angle by three points",
+  "Ángulo por tres puntos",
+  "Winkel über drei Punkte",
+  "Angle par trois points"
+ ],
+ "erro": [
+  "errore",
+  "error",
+  "error",
+  "Fehler",
+  "erreur"
+ ],
+ "fazendo": [
+  "in corso",
+  "working",
+  "en curso",
+  "in Arbeit",
+  "en cours"
+ ],
+ "pronto": [
+  "pronto",
+  "done",
+  "listo",
+  "fertig",
+  "prêt"
+ ],
+ "pulado": [
+  "saltato",
+  "skipped",
+  "omitido",
+  "übersprungen",
+  "ignoré"
+ ],
+ "blocos": [
+  "blocchi",
+  "blocks",
+  "bloques",
+  "Blöcke",
+  "blocs"
+ ],
+ "camadas": [
+  "layer",
+  "layers",
+  "capas",
+  "Layer",
+  "calques"
+ ],
+ "desenho": [
+  "disegno",
+  "drawing",
+  "dibujo",
+  "Zeichnung",
+  "dessin"
+ ],
+ "desenhos": [
+  "disegni",
+  "drawings",
+  "dibujos",
+  "Zeichnungen",
+  "dessins"
+ ],
+ "A camada {0} está desligada: a nota só aparece quando ela for ligada.": [
+  "Il layer {0} è spento: la nota appare solo quando viene acceso.",
+  "Layer {0} is off: the note only shows once it is turned on.",
+  "La capa {0} está apagada: la nota solo aparece al encenderla.",
+  "Layer {0} ist aus: Die Notiz erscheint erst, wenn er eingeschaltet wird.",
+  "Le calque {0} est désactivé : la note n’apparaît qu’une fois activé."
+ ],
+ "A mesma do original": [
+  "Quella dell’originale",
+  "Same as the original",
+  "La misma del original",
+  "Wie das Original",
+  "Celle de l’original"
+ ],
+ "Abra um desenho para ver as camadas dele.": [
+  "Apri un disegno per vederne i layer.",
+  "Open a drawing to see its layers.",
+  "Abre un dibujo para ver sus capas.",
+  "Zeichnung öffnen, um ihre Layer zu sehen.",
+  "Ouvrez un dessin pour voir ses calques."
+ ],
+ "Adicionar": [
+  "Aggiungi",
+  "Add",
+  "Añadir",
+  "Hinzufügen",
+  "Ajouter"
+ ],
+ "Adicionar nota": [
+  "Aggiungi nota",
+  "Add note",
+  "Añadir nota",
+  "Notiz hinzufügen",
+  "Ajouter une note"
+ ],
+ "Adicionar nota no desenho": [
+  "Aggiungi una nota nel disegno",
+  "Add a note to the drawing",
+  "Añadir una nota al dibujo",
+  "Notiz in die Zeichnung einfügen",
+  "Ajouter une note au dessin"
+ ],
+ "Altura do texto ({0})": [
+  "Altezza del testo ({0})",
+  "Text height ({0})",
+  "Altura del texto ({0})",
+  "Texthöhe ({0})",
+  "Hauteur du texte ({0})"
+ ],
+ "Apagar os objetos selecionados (Delete)": [
+  "Elimina gli oggetti selezionati (Canc)",
+  "Erase the selected objects (Delete)",
+  "Borrar los objetos seleccionados (Supr)",
+  "Ausgewählte Objekte löschen (Entf)",
+  "Supprimer les objets sélectionnés (Suppr)"
+ ],
+ "Aumentar ou reduzir os objetos selecionados": [
+  "Ingrandisci o riduci gli oggetti selezionati",
+  "Enlarge or reduce the selected objects",
+  "Ampliar o reducir los objetos seleccionados",
+  "Ausgewählte Objekte vergrößern oder verkleinern",
+  "Agrandir ou réduire les objets sélectionnés"
+ ],
+ "Cada clique faz mais uma cópia. Esc termina.": [
+  "Ogni clic crea un’altra copia. Esc termina.",
+  "Each click makes another copy. Esc finishes.",
+  "Cada clic hace otra copia. Esc termina.",
+  "Jeder Klick erzeugt eine weitere Kopie. Esc beendet.",
+  "Chaque clic crée une copie de plus. Échap termine."
+ ],
+ "Centro": [
+  "Centro",
+  "Centre",
+  "Centro",
+  "Zentrum",
+  "Centre"
+ ],
+ "Centro geométrico": [
+  "Centro geometrico",
+  "Geometric centre",
+  "Centro geométrico",
+  "Geometrisches Zentrum",
+  "Centre géométrique"
+ ],
+ "Clique em dois pontos de medida conhecida e digite a medida nova": [
+  "Clicca due punti di misura nota e scrivi la nuova misura",
+  "Click two points of known length and type the new one",
+  "Haz clic en dos puntos de medida conocida y escribe la nueva",
+  "Zwei Punkte mit bekanntem Maß anklicken und neues Maß eingeben",
+  "Cliquez deux points de mesure connue et saisissez la nouvelle"
+ ],
+ "Clique no objeto de onde copiar as propriedades": [
+  "Clicca l’oggetto da cui copiare le proprietà",
+  "Click the object to copy properties from",
+  "Haz clic en el objeto del que copiar las propiedades",
+  "Objekt anklicken, dessen Eigenschaften kopiert werden",
+  "Cliquez sur l’objet dont copier les propriétés"
+ ],
+ "Clique no ponto base, que fica parado": [
+  "Clicca il punto base, che resta fermo",
+  "Click the base point, which stays in place",
+  "Haz clic en el punto base, que queda fijo",
+  "Basispunkt anklicken, er bleibt fest",
+  "Cliquez sur le point de base, qui reste fixe"
+ ],
+ "Clique no ponto para onde a seta aponta": [
+  "Clicca il punto indicato dalla freccia",
+  "Click where the arrow points",
+  "Haz clic en el punto al que apunta la flecha",
+  "Punkt anklicken, auf den der Pfeil zeigt",
+  "Cliquez sur le point visé par la flèche"
+ ],
+ "Clique no ponto seguinte, ou digite a distância": [
+  "Clicca il punto successivo, o scrivi la distanza",
+  "Click the next point, or type the distance",
+  "Haz clic en el punto siguiente, o escribe la distancia",
+  "Nächsten Punkt anklicken oder Abstand eingeben",
+  "Cliquez sur le point suivant, ou saisissez la distance"
+ ],
+ "Clique no ponto seguinte; Enter termina, clicar no primeiro ponto fecha": [
+  "Clicca il punto successivo; Invio termina, il primo punto chiude",
+  "Click the next point; Enter finishes, clicking the first point closes",
+  "Haz clic en el punto siguiente; Intro termina, el primer punto cierra",
+  "Nächsten Punkt anklicken; Eingabe beendet, erster Punkt schließt",
+  "Cliquez sur le point suivant ; Entrée termine, le premier point ferme"
+ ],
+ "Clique no primeiro ponto da linha": [
+  "Clicca il primo punto della linea",
+  "Click the first point of the line",
+  "Haz clic en el primer punto de la línea",
+  "Ersten Punkt der Linie anklicken",
+  "Cliquez sur le premier point de la ligne"
+ ],
+ "Clique no segundo ponto da medida conhecida": [
+  "Clicca il secondo punto della misura nota",
+  "Click the second point of the known length",
+  "Haz clic en el segundo punto de la medida conocida",
+  "Zweiten Punkt des bekannten Maßes anklicken",
+  "Cliquez sur le second point de la mesure connue"
+ ],
+ "Clique nos objetos do desenho (Ctrl soma) ou use Janela.": [
+  "Clicca gli oggetti del disegno (Ctrl aggiunge) o usa Finestra.",
+  "Click objects in the drawing (Ctrl adds) or use Window.",
+  "Haz clic en los objetos del dibujo (Ctrl suma) o usa Ventana.",
+  "Objekte anklicken (Strg fügt hinzu) oder Fenster verwenden.",
+  "Cliquez sur les objets (Ctrl ajoute) ou utilisez Fenêtre."
+ ],
+ "Clique nos objetos que vão receber as propriedades. Esc termina.": [
+  "Clicca gli oggetti che ricevono le proprietà. Esc termina.",
+  "Click the objects that receive the properties. Esc finishes.",
+  "Haz clic en los objetos que reciben las propiedades. Esc termina.",
+  "Zielobjekte anklicken. Esc beendet.",
+  "Cliquez sur les objets qui reçoivent les propriétés. Échap termine."
+ ],
+ "Clique onde colar": [
+  "Clicca dove incollare",
+  "Click where to paste",
+  "Haz clic donde pegar",
+  "Einfügepunkt anklicken",
+  "Cliquez où coller"
+ ],
+ "Clique onde fica o texto": [
+  "Clicca dove va il testo",
+  "Click where the text goes",
+  "Haz clic donde va el texto",
+  "Textposition anklicken",
+  "Cliquez où placer le texte"
+ ],
+ "Clique onde o texto deve começar": [
+  "Clicca dove deve iniziare il testo",
+  "Click where the text should start",
+  "Haz clic donde debe empezar el texto",
+  "Textanfang anklicken",
+  "Cliquez où le texte doit commencer"
+ ],
+ "Com o primeiro ponto marcado, digite a distância para andar na direção do ponteiro.": [
+  "Con il primo punto fissato, scrivi la distanza per muoverti nella direzione del puntatore.",
+  "With the first point set, type a distance to move in the pointer’s direction.",
+  "Con el primer punto marcado, escribe la distancia para mover en la dirección del puntero.",
+  "Nach dem ersten Punkt Abstand eingeben, um in Zeigerrichtung zu verschieben.",
+  "Une fois le premier point placé, saisissez la distance dans la direction du pointeur."
+ ],
+ "Como está no arquivo": [
+  "Com’è nel file",
+  "As in the file",
+  "Como está en el archivo",
+  "Wie in der Datei",
+  "Comme dans le fichier"
+ ],
+ "Congelar": [
+  "Congela",
+  "Freeze",
+  "Inutilizar",
+  "Frieren",
+  "Geler"
+ ],
+ "Copiar": [
+  "Copia",
+  "Copy",
+  "Copiar",
+  "Kopieren",
+  "Copier"
+ ],
+ "Copiar as propriedades de um objeto para outros": [
+  "Copia le proprietà di un oggetto su altri",
+  "Copy one object’s properties to others",
+  "Copiar las propiedades de un objeto a otros",
+  "Eigenschaften eines Objekts auf andere übertragen",
+  "Copier les propriétés d’un objet vers d’autres"
+ ],
+ "Copiar os objetos selecionados para um ou mais lugares; Ctrl+C e Ctrl+V levam a outro desenho": [
+  "Copia gli oggetti selezionati in uno o più punti; Ctrl+C e Ctrl+V li portano in un altro disegno",
+  "Copy the selected objects to one or more places; Ctrl+C and Ctrl+V take them to another drawing",
+  "Copiar los objetos seleccionados a uno o más lugares; Ctrl+C y Ctrl+V los llevan a otro dibujo",
+  "Ausgewählte Objekte an eine oder mehrere Stellen kopieren; Strg+C und Strg+V in andere Zeichnung",
+  "Copier les objets sélectionnés à un ou plusieurs endroits ; Ctrl+C et Ctrl+V vers un autre dessin"
+ ],
+ "Cor da camada": [
+  "Colore del layer",
+  "Layer colour",
+  "Color de la capa",
+  "Layerfarbe",
+  "Couleur du calque"
+ ],
+ "Corrigir o texto ou os campos do carimbo (duplo clique no objeto)": [
+  "Correggi il testo o i campi del cartiglio (doppio clic sull’oggetto)",
+  "Correct the text or title block fields (double-click the object)",
+  "Corregir el texto o los campos del cajetín (doble clic en el objeto)",
+  "Text oder Schriftfelddaten korrigieren (Doppelklick auf das Objekt)",
+  "Corriger le texte ou les champs du cartouche (double-clic sur l’objet)"
+ ],
+ "Corrigir texto": [
+  "Correggi testo",
+  "Correct text",
+  "Corregir texto",
+  "Text korrigieren",
+  "Corriger le texte"
+ ],
+ "Corrigir textos do bloco": [
+  "Correggi i testi del blocco",
+  "Correct block texts",
+  "Corregir textos del bloque",
+  "Blocktexte korrigieren",
+  "Corriger les textes du bloc"
+ ],
+ "Criar camada": [
+  "Crea layer",
+  "Create layer",
+  "Crear capa",
+  "Layer erstellen",
+  "Créer un calque"
+ ],
+ "Deixe vazio para mostrar a medida real. Use <> no lugar da medida para somar texto a ela.": [
+  "Lascia vuoto per mostrare la misura reale. Usa <> al posto della misura per aggiungervi testo.",
+  "Leave empty to show the real measurement. Use <> in place of the measurement to add text to it.",
+  "Déjalo vacío para mostrar la medida real. Usa <> en lugar de la medida para añadirle texto.",
+  "Leer lassen für das echte Maß. <> steht für das Maß, wenn Text ergänzt wird.",
+  "Laissez vide pour afficher la mesure réelle. Utilisez <> à la place de la mesure pour y ajouter du texte."
+ ],
+ "Descongelar": [
+  "Scongela",
+  "Thaw",
+  "Reutilizar",
+  "Tauen",
+  "Dégeler"
+ ],
+ "Desenhar linha": [
+  "Disegna linea",
+  "Draw line",
+  "Dibujar línea",
+  "Linie zeichnen",
+  "Tracer une ligne"
+ ],
+ "Desligar": [
+  "Spegni",
+  "Turn off",
+  "Apagar capa",
+  "Ausschalten",
+  "Désactiver"
+ ],
+ "Desligar todas as camadas menos a do objeto selecionado": [
+  "Spegni tutti i layer tranne quello dell’oggetto selezionato",
+  "Turn off every layer except the selected object’s",
+  "Apagar todas las capas menos la del objeto seleccionado",
+  "Alle Layer außer dem des ausgewählten Objekts ausschalten",
+  "Désactiver tous les calques sauf celui de l’objet sélectionné"
+ ],
+ "Destravar": [
+  "Sblocca",
+  "Unlock",
+  "Desbloquear",
+  "Entsperren",
+  "Déverrouiller"
+ ],
+ "Distância na direção do ponteiro": [
+  "Distanza nella direzione del puntatore",
+  "Distance in the pointer’s direction",
+  "Distancia en la dirección del puntero",
+  "Abstand in Zeigerrichtung",
+  "Distance dans la direction du pointeur"
+ ],
+ "Do objeto:": [
+  "Dell’oggetto:",
+  "Object’s layer:",
+  "Del objeto:",
+  "Vom Objekt:",
+  "De l’objet :"
+ ],
+ "Encaixe de objetos": [
+  "Snap a oggetto",
+  "Object snap",
+  "Referencia a objetos",
+  "Objektfang",
+  "Accrochage aux objets"
+ ],
+ "Encaixes desligados: o clique vale onde estiver o ponteiro.": [
+  "Snap disattivati: il clic vale dov’è il puntatore.",
+  "Snaps off: the click counts wherever the pointer is.",
+  "Referencias desactivadas: el clic vale donde esté el puntero.",
+  "Objektfang aus: Der Klick gilt an der Zeigerposition.",
+  "Accrochages désactivés : le clic vaut là où est le pointeur."
+ ],
+ "Encaixes ligados.": [
+  "Snap attivati.",
+  "Snaps on.",
+  "Referencias activadas.",
+  "Objektfang ein.",
+  "Accrochages activés."
+ ],
+ "Escalar": [
+  "Scala",
+  "Scale",
+  "Escalar",
+  "Skalieren",
+  "Mettre à l’échelle"
+ ],
+ "Escolher ponto base": [
+  "Scegli punto base",
+  "Choose base point",
+  "Elegir punto base",
+  "Basispunkt wählen",
+  "Choisir le point de base"
+ ],
+ "Esse objeto está em camada travada.": [
+  "Questo oggetto è su un layer bloccato.",
+  "That object is on a locked layer.",
+  "Ese objeto está en una capa bloqueada.",
+  "Dieses Objekt liegt auf einem gesperrten Layer.",
+  "Cet objet est sur un calque verrouillé."
+ ],
+ "Estado \"{0}\" salvo.": [
+  "Stato \"{0}\" salvato.",
+  "State \"{0}\" saved.",
+  "Estado \"{0}\" guardado.",
+  "Status \"{0}\" gespeichert.",
+  "État \"{0}\" enregistré."
+ ],
+ "Estados": [
+  "Stati",
+  "States",
+  "Estados",
+  "Status",
+  "États"
+ ],
+ "Este bloco não tem textos para corrigir.": [
+  "Questo blocco non ha testi da correggere.",
+  "This block has no texts to correct.",
+  "Este bloque no tiene textos que corregir.",
+  "Dieser Block hat keine korrigierbaren Texte.",
+  "Ce bloc n’a pas de texte à corriger."
+ ],
+ "Extensão": [
+  "Estensione",
+  "Extension",
+  "Extensión",
+  "Verlängerung",
+  "Extension"
+ ],
+ "Extremidade": [
+  "Punto finale",
+  "Endpoint",
+  "Punto final",
+  "Endpunkt",
+  "Extrémité"
+ ],
+ "Fator (2 dobra, 0,5 reduz à metade)": [
+  "Fattore (2 raddoppia, 0,5 dimezza)",
+  "Factor (2 doubles, 0.5 halves)",
+  "Factor (2 duplica, 0,5 reduce a la mitad)",
+  "Faktor (2 verdoppelt, 0,5 halbiert)",
+  "Facteur (2 double, 0,5 divise par deux)"
+ ],
+ "Filtrar camadas": [
+  "Filtra layer",
+  "Filter layers",
+  "Filtrar capas",
+  "Layer filtern",
+  "Filtrer les calques"
+ ],
+ "Girar os objetos selecionados": [
+  "Ruota gli oggetti selezionati",
+  "Rotate the selected objects",
+  "Girar los objetos seleccionados",
+  "Ausgewählte Objekte drehen",
+  "Faire pivoter les objets sélectionnés"
+ ],
+ "Gravando e conferindo…": [
+  "Salvataggio e verifica…",
+  "Saving and checking…",
+  "Guardando y verificando…",
+  "Speichern und prüfen…",
+  "Enregistrement et vérification…"
+ ],
+ "Guias": [
+  "Guide",
+  "Guides",
+  "Guías",
+  "Hilfen",
+  "Guides"
+ ],
+ "Houve diferenças na releitura: {0}.": [
+  "Differenze nella rilettura: {0}.",
+  "Differences found on re-reading: {0}.",
+  "Hubo diferencias al releer: {0}.",
+  "Abweichungen beim erneuten Lesen: {0}.",
+  "Écarts à la relecture : {0}."
+ ],
+ "Há textos ou objetos editados nessa cópia. Salve o DWG de origem antes de colar em outro desenho.": [
+  "Nella copia ci sono testi o oggetti modificati. Salva il DWG di origine prima di incollare in un altro disegno.",
+  "This copy holds edited texts or objects. Save the source DWG before pasting into another drawing.",
+  "En esta copia hay textos u objetos editados. Guarda el DWG de origen antes de pegar en otro dibujo.",
+  "Die Kopie enthält bearbeitete Texte oder Objekte. Quell-DWG speichern, bevor in eine andere Zeichnung eingefügt wird.",
+  "Cette copie contient des textes ou objets modifiés. Enregistrez le DWG source avant de coller dans un autre dessin."
+ ],
+ "Informe um número maior que zero.": [
+  "Inserisci un numero maggiore di zero.",
+  "Enter a number greater than zero.",
+  "Introduce un número mayor que cero.",
+  "Zahl größer als null eingeben.",
+  "Saisissez un nombre supérieur à zéro."
+ ],
+ "Interseção": [
+  "Intersezione",
+  "Intersection",
+  "Intersección",
+  "Schnittpunkt",
+  "Intersection"
+ ],
+ "Interseção estendida": [
+  "Intersezione estesa",
+  "Extended intersection",
+  "Intersección extendida",
+  "Erweiterter Schnittpunkt",
+  "Intersection prolongée"
+ ],
+ "Isolar esta camada": [
+  "Isola questo layer",
+  "Isolate this layer",
+  "Aislar esta capa",
+  "Diesen Layer isolieren",
+  "Isoler ce calque"
+ ],
+ "Já existe uma camada com esse nome.": [
+  "Esiste già un layer con questo nome.",
+  "There is already a layer with that name.",
+  "Ya existe una capa con ese nombre.",
+  "Ein Layer mit diesem Namen existiert schon.",
+  "Un calque porte déjà ce nom."
+ ],
+ "Ligar": [
+  "Accendi",
+  "Turn on",
+  "Encender",
+  "Einschalten",
+  "Activer"
+ ],
+ "Ligar ou desligar os encaixes (F3)": [
+  "Attiva o disattiva gli snap (F3)",
+  "Turn snaps on or off (F3)",
+  "Activar o desactivar las referencias (F3)",
+  "Objektfang ein- oder ausschalten (F3)",
+  "Activer ou désactiver les accrochages (F3)"
+ ],
+ "Ligar todas": [
+  "Accendi tutti",
+  "Turn all on",
+  "Encender todas",
+  "Alle einschalten",
+  "Tout activer"
+ ],
+ "Mais próximo": [
+  "Più vicino",
+  "Nearest",
+  "Más cercano",
+  "Nächster",
+  "Proche"
+ ],
+ "Medida atual: {0} {1}": [
+  "Misura attuale: {0} {1}",
+  "Current length: {0} {1}",
+  "Medida actual: {0} {1}",
+  "Aktuelles Maß: {0} {1}",
+  "Mesure actuelle : {0} {1}"
+ ],
+ "Mover os objetos selecionados (V)": [
+  "Sposta gli oggetti selezionati (V)",
+  "Move the selected objects (V)",
+  "Mover los objetos seleccionados (V)",
+  "Ausgewählte Objekte verschieben (V)",
+  "Déplacer les objets sélectionnés (V)"
+ ],
+ "Nenhuma edição feita ainda: a cópia sai igual ao original.": [
+  "Nessuna modifica fatta: la copia sarà uguale all’originale.",
+  "No edits yet: the copy will match the original.",
+  "Aún no hay ediciones: la copia saldrá igual al original.",
+  "Noch keine Änderungen: Die Kopie entspricht dem Original.",
+  "Aucune modification : la copie sera identique à l’original."
+ ],
+ "Nome da nova camada": [
+  "Nome del nuovo layer",
+  "Name of the new layer",
+  "Nombre de la nueva capa",
+  "Name des neuen Layers",
+  "Nom du nouveau calque"
+ ],
+ "Nome do estado": [
+  "Nome dello stato",
+  "State name",
+  "Nombre del estado",
+  "Name des Status",
+  "Nom de l’état"
+ ],
+ "Nota": [
+  "Nota",
+  "Note",
+  "Nota",
+  "Notiz",
+  "Note"
+ ],
+ "Nova medida ({0})": [
+  "Nuova misura ({0})",
+  "New length ({0})",
+  "Nueva medida ({0})",
+  "Neues Maß ({0})",
+  "Nouvelle mesure ({0})"
+ ],
+ "Não sai na impressão": [
+  "Non viene stampato",
+  "Not plotted",
+  "No se imprime",
+  "Wird nicht geplottet",
+  "Non imprimé"
+ ],
+ "O PDF usa o arquivo como está no disco, só com as camadas que você desligou. Para levar as outras edições, salve o DWG antes.": [
+  "Il PDF usa il file com’è sul disco, solo con i layer che hai spento. Per includere le altre modifiche, salva prima il DWG.",
+  "The PDF uses the file as it is on disk, only with the layers you turned off. To include the other edits, save the DWG first.",
+  "El PDF usa el archivo como está en el disco, solo con las capas que apagaste. Para incluir las otras ediciones, guarda antes el DWG.",
+  "Die PDF verwendet die Datei auf der Festplatte, nur mit den ausgeschalteten Layern. Für andere Änderungen zuerst die DWG speichern.",
+  "Le PDF utilise le fichier tel qu’il est sur le disque, avec seulement les calques désactivés. Pour inclure les autres modifications, enregistrez d’abord le DWG."
+ ],
+ "O original não muda: as edições vão para o arquivo novo, que é relido para conferência. Medidas e comentários ficam no projeto, não no DWG.": [
+  "L’originale non cambia: le modifiche vanno nel nuovo file, riletto per verifica. Misure e commenti restano nel progetto, non nel DWG.",
+  "The original does not change: edits go to the new file, which is read back to check it. Measurements and comments stay in the project, not in the DWG.",
+  "El original no cambia: las ediciones van al archivo nuevo, que se relee para verificarlo. Medidas y comentarios quedan en el proyecto, no en el DWG.",
+  "Das Original bleibt unverändert: Änderungen kommen in die neue Datei, die zur Prüfung erneut gelesen wird. Maße und Kommentare bleiben im Projekt.",
+  "L’original ne change pas : les modifications vont dans le nouveau fichier, relu pour vérification. Mesures et commentaires restent dans le projet."
+ ],
+ "O que aparece na folha por uma janela do modelo se edita na aba Modelo.": [
+  "Ciò che appare nel foglio da una finestra del modello si modifica nella scheda Modello.",
+  "What the sheet shows through a model viewport is edited on the Model tab.",
+  "Lo que la hoja muestra por una ventana del modelo se edita en la pestaña Modelo.",
+  "Was ein Ansichtsfenster des Modells zeigt, wird im Register Modell bearbeitet.",
+  "Ce que la feuille montre par une fenêtre de l’objet se modifie dans l’onglet Modèle."
+ ],
+ "OK": [
+  "OK",
+  "OK",
+  "OK",
+  "OK",
+  "OK"
+ ],
+ "Objetos": [
+  "Oggetti",
+  "Objects",
+  "Objetos",
+  "Objekte",
+  "Objets"
+ ],
+ "Objetos novos ou editados só podem ser colados na mesma folha até salvar o DWG.": [
+  "Gli oggetti nuovi o modificati si possono incollare solo nello stesso foglio finché non salvi il DWG.",
+  "New or edited objects can only be pasted on the same sheet until the DWG is saved.",
+  "Los objetos nuevos o editados solo pueden pegarse en la misma hoja hasta guardar el DWG.",
+  "Neue oder bearbeitete Objekte können vor dem Speichern nur im selben Blatt eingefügt werden.",
+  "Les objets nouveaux ou modifiés ne se collent que sur la même feuille tant que le DWG n’est pas enregistré."
+ ],
+ "Orto": [
+  "Orto",
+  "Ortho",
+  "Orto",
+  "Ortho",
+  "Ortho"
+ ],
+ "Orto: só na horizontal e na vertical, 90° (F8)": [
+  "Orto: solo orizzontale e verticale, 90° (F8)",
+  "Ortho: horizontal and vertical only, 90° (F8)",
+  "Orto: solo horizontal y vertical, 90° (F8)",
+  "Ortho: nur horizontal und vertikal, 90° (F8)",
+  "Ortho : horizontal et vertical seulement, 90° (F8)"
+ ],
+ "Os códigos com barra e chaves são a formatação do texto (fonte, cor, altura). Mude só as palavras.": [
+  "I codici con barra e graffe sono la formattazione del testo (font, colore, altezza). Cambia solo le parole.",
+  "Codes with backslashes and braces are the text formatting (font, colour, height). Change only the words.",
+  "Los códigos con barra y llaves son el formato del texto (fuente, color, altura). Cambia solo las palabras.",
+  "Codes mit Backslash und Klammern sind die Textformatierung. Nur die Wörter ändern.",
+  "Les codes avec barre et accolades sont la mise en forme du texte. Ne changez que les mots."
+ ],
+ "Paralela": [
+  "Parallelo",
+  "Parallel",
+  "Paralela",
+  "Parallel",
+  "Parallèle"
+ ],
+ "Perpendicular": [
+  "Perpendicolare",
+  "Perpendicular",
+  "Perpendicular",
+  "Lot",
+  "Perpendiculaire"
+ ],
+ "Pincel": [
+  "Pennello",
+  "Match",
+  "Pincel",
+  "Pinsel",
+  "Pinceau"
+ ],
+ "Polar: prende nos ângulos escolhidos (F10)": [
+  "Polare: aggancia agli angoli scelti (F10)",
+  "Polar: locks to the chosen angles (F10)",
+  "Polar: se ajusta a los ángulos elegidos (F10)",
+  "Polar: rastet bei gewählten Winkeln ein (F10)",
+  "Polaire : accroche aux angles choisis (F10)"
+ ],
+ "Ponto (nó)": [
+  "Punto (nodo)",
+  "Node",
+  "Punto (nodo)",
+  "Punkt",
+  "Nodal"
+ ],
+ "Ponto base escolhido.": [
+  "Punto base scelto.",
+  "Base point set.",
+  "Punto base elegido.",
+  "Basispunkt gewählt.",
+  "Point de base choisi."
+ ],
+ "Ponto base: centro da seleção.": [
+  "Punto base: centro della selezione.",
+  "Base point: centre of the selection.",
+  "Punto base: centro de la selección.",
+  "Basispunkt: Mitte der Auswahl.",
+  "Point de base : centre de la sélection."
+ ],
+ "Ponto de inserção": [
+  "Punto di inserimento",
+  "Insertion point",
+  "Punto de inserción",
+  "Einfügepunkt",
+  "Point d’insertion"
+ ],
+ "Ponto médio": [
+  "Punto medio",
+  "Midpoint",
+  "Punto medio",
+  "Mittelpunkt",
+  "Milieu"
+ ],
+ "Por referência": [
+  "Per riferimento",
+  "By reference",
+  "Por referencia",
+  "Per Referenz",
+  "Par référence"
+ ],
+ "Propriedades copiadas, com o estilo.": [
+  "Proprietà copiate, con lo stile.",
+  "Properties copied, including the style.",
+  "Propiedades copiadas, con el estilo.",
+  "Eigenschaften samt Stil übertragen.",
+  "Propriétés copiées, style compris."
+ ],
+ "Propriedades copiadas. A aparência do bloco se atualiza no arquivo salvo.": [
+  "Proprietà copiate. L’aspetto del blocco si aggiorna nel file salvato.",
+  "Properties copied. The block’s look updates in the saved file.",
+  "Propiedades copiadas. El aspecto del bloque se actualiza en el archivo guardado.",
+  "Eigenschaften übertragen. Die Blockdarstellung wird in der gespeicherten Datei aktualisiert.",
+  "Propriétés copiées. L’aspect du bloc se met à jour dans le fichier enregistré."
+ ],
+ "Propriedades copiadas: camada, cor, tipo de linha e espessura.": [
+  "Proprietà copiate: layer, colore, tipo di linea e spessore.",
+  "Properties copied: layer, colour, linetype and lineweight.",
+  "Propiedades copiadas: capa, color, tipo de línea y grosor.",
+  "Übertragen: Layer, Farbe, Linientyp und Linienstärke.",
+  "Propriétés copiées : calque, couleur, type de ligne et épaisseur."
+ ],
+ "Pôr a seleção nesta camada": [
+  "Metti la selezione su questo layer",
+  "Put the selection on this layer",
+  "Poner la selección en esta capa",
+  "Auswahl auf diesen Layer legen",
+  "Placer la sélection sur ce calque"
+ ],
+ "Quadrante": [
+  "Quadrante",
+  "Quadrant",
+  "Cuadrante",
+  "Quadrant",
+  "Quadrant"
+ ],
+ "Rápida": [
+  "Rapida",
+  "Quick",
+  "Rápida",
+  "Schnell",
+  "Rapide"
+ ],
+ "Sai na impressão": [
+  "Viene stampato",
+  "Plotted",
+  "Se imprime",
+  "Wird geplottet",
+  "Imprimé"
+ ],
+ "Salvar DWG": [
+  "Salva DWG",
+  "Save DWG",
+  "Guardar DWG",
+  "DWG speichern",
+  "Enregistrer DWG"
+ ],
+ "Salvar DWG com as edições": [
+  "Salva DWG con le modifiche",
+  "Save DWG with the edits",
+  "Guardar DWG con las ediciones",
+  "DWG mit Änderungen speichern",
+  "Enregistrer le DWG avec les modifications"
+ ],
+ "Salvar as edições em outro DWG ou DXF; o original não muda": [
+  "Salva le modifiche in un altro DWG o DXF; l’originale non cambia",
+  "Save the edits to another DWG or DXF; the original does not change",
+  "Guardar las ediciones en otro DWG o DXF; el original no cambia",
+  "Änderungen in andere DWG oder DXF speichern; das Original bleibt unverändert",
+  "Enregistrer dans un autre DWG ou DXF ; l’original ne change pas"
+ ],
+ "Salvar como…": [
+  "Salva con nome…",
+  "Save as…",
+  "Guardar como…",
+  "Speichern unter…",
+  "Enregistrer sous…"
+ ],
+ "Salvar e trazer de volta conjuntos de camadas ligadas, cores e travas": [
+  "Salva e richiama insiemi di layer accesi, colori e blocchi",
+  "Save and restore sets of visible layers, colours and locks",
+  "Guardar y recuperar conjuntos de capas encendidas, colores y bloqueos",
+  "Layerzustände mit Sichtbarkeit, Farben und Sperren speichern und abrufen",
+  "Enregistrer et rappeler des états de calques, couleurs et verrous"
+ ],
+ "Salvar estado atual…": [
+  "Salva stato attuale…",
+  "Save current state…",
+  "Guardar estado actual…",
+  "Aktuellen Status speichern…",
+  "Enregistrer l’état actuel…"
+ ],
+ "Salvo em {0}.": [
+  "Salvato in {0}.",
+  "Saved to {0}.",
+  "Guardado en {0}.",
+  "Gespeichert in {0}.",
+  "Enregistré dans {0}."
+ ],
+ "Selecionar os objetos": [
+  "Seleziona gli oggetti",
+  "Select the objects",
+  "Seleccionar los objetos",
+  "Objekte auswählen",
+  "Sélectionner les objets"
+ ],
+ "Selecione os objetos primeiro.": [
+  "Seleziona prima gli oggetti.",
+  "Select the objects first.",
+  "Selecciona primero los objetos.",
+  "Zuerst Objekte auswählen.",
+  "Sélectionnez d’abord les objets."
+ ],
+ "Selecione um só texto ou bloco para corrigir.": [
+  "Seleziona un solo testo o blocco da correggere.",
+  "Select a single text or block to correct.",
+  "Selecciona un solo texto o bloque para corregir.",
+  "Nur einen Text oder Block zum Korrigieren auswählen.",
+  "Sélectionnez un seul texte ou bloc à corriger."
+ ],
+ "Só texto": [
+  "Solo testo",
+  "Text only",
+  "Solo texto",
+  "Nur Text",
+  "Texte seul"
+ ],
+ "Tabela": [
+  "Tabella",
+  "Table",
+  "Tabla",
+  "Tabelle",
+  "Tableau"
+ ],
+ "Tangente": [
+  "Tangente",
+  "Tangent",
+  "Tangente",
+  "Tangente",
+  "Tangente"
+ ],
+ "Texto com seta": [
+  "Testo con freccia",
+  "Text with arrow",
+  "Texto con flecha",
+  "Text mit Pfeil",
+  "Texte avec flèche"
+ ],
+ "Texto da cota": [
+  "Testo della quota",
+  "Dimension text",
+  "Texto de la cota",
+  "Maßtext",
+  "Texte de la cote"
+ ],
+ "Texto da nota": [
+  "Testo della nota",
+  "Note text",
+  "Texto de la nota",
+  "Notiztext",
+  "Texte de la note"
+ ],
+ "Travar": [
+  "Blocca",
+  "Lock",
+  "Bloquear",
+  "Sperren",
+  "Verrouiller"
+ ],
+ "Travar: aparece, mas não pode ser selecionada nem editada": [
+  "Blocca: visibile, ma non selezionabile né modificabile",
+  "Lock: visible, but cannot be selected or edited",
+  "Bloquear: visible, pero no se puede seleccionar ni editar",
+  "Sperren: sichtbar, aber nicht wählbar oder änderbar",
+  "Verrouiller : visible, mais ni sélectionnable ni modifiable"
+ ],
+ "Usar para objetos novos": [
+  "Usa per i nuovi oggetti",
+  "Use for new objects",
+  "Usar para objetos nuevos",
+  "Für neue Objekte verwenden",
+  "Utiliser pour les nouveaux objets"
+ ],
+ "camada alterada": [
+  "layer modificato",
+  "layer changed",
+  "capa modificada",
+  "Layer geändert",
+  "calque modifié"
+ ],
+ "camadas alteradas": [
+  "layer modificati",
+  "layers changed",
+  "capas modificadas",
+  "Layer geändert",
+  "calques modifiés"
+ ],
+ "editado": [
+  "modificato",
+  "edited",
+  "editado",
+  "bearbeitet",
+  "modifié"
+ ],
+ "escolha outro nome: o original não é alterado.": [
+  "scegli un altro nome: l’originale non viene modificato.",
+  "choose another name: the original is never changed.",
+  "elige otro nombre: el original no se modifica.",
+  "anderen Namen wählen: Das Original wird nicht verändert.",
+  "choisissez un autre nom : l’original n’est pas modifié."
+ ],
+ "folha não encontrada.": [
+  "foglio non trovato.",
+  "sheet not found.",
+  "hoja no encontrada.",
+  "Blatt nicht gefunden.",
+  "feuille introuvable."
+ ],
+ "novo": [
+  "nuovo",
+  "new",
+  "nuevo",
+  "neu",
+  "nouveau"
+ ],
+ "não foi possível refazer essa parte do desenho.": [
+  "impossibile ricostruire questa parte del disegno.",
+  "could not rebuild that part of the drawing.",
+  "no se pudo rehacer esa parte del dibujo.",
+  "dieser Teil der Zeichnung konnte nicht neu aufgebaut werden.",
+  "impossible de refaire cette partie du dessin."
+ ],
+ "objeto": [
+  "oggetto",
+  "object",
+  "objeto",
+  "Objekt",
+  "objet"
+ ],
+ "objetos": [
+  "oggetti",
+  "objects",
+  "objetos",
+  "Objekte",
+  "objets"
+ ],
+ "objeto apagado": [
+  "oggetto eliminato",
+  "object erased",
+  "objeto borrado",
+  "Objekt gelöscht",
+  "objet supprimé"
+ ],
+ "objetos apagados": [
+  "oggetti eliminati",
+  "objects erased",
+  "objetos borrados",
+  "Objekte gelöscht",
+  "objets supprimés"
+ ],
+ "objeto movido, girado ou escalado": [
+  "oggetto spostato, ruotato o scalato",
+  "object moved, rotated or scaled",
+  "objeto movido, girado o escalado",
+  "Objekt verschoben, gedreht oder skaliert",
+  "objet déplacé, pivoté ou mis à l’échelle"
+ ],
+ "objetos movidos, girados ou escalados": [
+  "oggetti spostati, ruotati o scalati",
+  "objects moved, rotated or scaled",
+  "objetos movidos, girados o escalados",
+  "Objekte verschoben, gedreht oder skaliert",
+  "objets déplacés, pivotés ou mis à l’échelle"
+ ],
+ "objeto novo": [
+  "oggetto nuovo",
+  "new object",
+  "objeto nuevo",
+  "neues Objekt",
+  "nouvel objet"
+ ],
+ "objetos novos": [
+  "oggetti nuovi",
+  "new objects",
+  "objetos nuevos",
+  "neue Objekte",
+  "nouveaux objets"
+ ],
+ "texto ou propriedade alterada": [
+  "testo o proprietà modificata",
+  "text or property changed",
+  "texto o propiedad modificada",
+  "Text oder Eigenschaft geändert",
+  "texte ou propriété modifié"
+ ],
+ "textos ou propriedades alterados": [
+  "testi o proprietà modificati",
+  "texts or properties changed",
+  "textos o propiedades modificados",
+  "Texte oder Eigenschaften geändert",
+  "textes ou propriétés modifiés"
+ ],
+ "{0} copiados. Ctrl+V cola, neste ou em outro desenho aberto.": [
+  "{0} copiati. Ctrl+V incolla, in questo o in un altro disegno aperto.",
+  "{0} copied. Ctrl+V pastes, in this or another open drawing.",
+  "{0} copiados. Ctrl+V pega, en este o en otro dibujo abierto.",
+  "{0} kopiert. Strg+V fügt ein, hier oder in einer anderen offenen Zeichnung.",
+  "{0} copiés. Ctrl+V colle, dans ce dessin ou un autre ouvert."
+ ],
+ "{0} edições não puderam ser aplicadas.": [
+  "{0} modifiche non applicate.",
+  "{0} edits could not be applied.",
+  "{0} ediciones no se pudieron aplicar.",
+  "{0} Änderungen konnten nicht angewendet werden.",
+  "{0} modifications n’ont pas pu être appliquées."
+ ],
+ "{0} objetos apagados só em parte ficam inteiros no arquivo.": [
+  "{0} oggetti eliminati solo in parte restano interi nel file.",
+  "{0} partly erased objects stay whole in the file.",
+  "{0} objetos borrados solo en parte quedan enteros en el archivo.",
+  "{0} nur teilweise gelöschte Objekte bleiben in der Datei ganz.",
+  "{0} objets supprimés en partie restent entiers dans le fichier."
+ ],
+ "{0} objetos em camadas travadas ficaram de fora.": [
+  "{0} oggetti su layer bloccati esclusi.",
+  "{0} objects on locked layers were left out.",
+  "{0} objetos en capas bloqueadas quedaron fuera.",
+  "{0} Objekte auf gesperrten Layern ausgelassen.",
+  "{0} objets sur calques verrouillés exclus."
+ ],
+ "{0} objetos não puderam ser copiados: o tipo deles não passa de um desenho para outro.": [
+  "{0} oggetti non copiati: il loro tipo non passa da un disegno all’altro.",
+  "{0} objects could not be copied: their type cannot go from one drawing to another.",
+  "{0} objetos no se pudieron copiar: su tipo no pasa de un dibujo a otro.",
+  "{0} Objekte nicht kopierbar: Typ nicht zwischen Zeichnungen übertragbar.",
+  "{0} objets non copiés : leur type ne passe pas d’un dessin à l’autre."
+ ],
+ "Ângulo (graus)": [
+  "Angolo (gradi)",
+  "Angle (degrees)",
+  "Ángulo (grados)",
+  "Winkel (Grad)",
+  "Angle (degrés)"
+ ],
+ "Ângulos do polar": [
+  "Angoli polari",
+  "Polar angles",
+  "Ángulos polares",
+  "Polarwinkel",
+  "Angles polaires"
+ ],
+ "V mover, Ctrl+C e Ctrl+V copiar e colar, F3 encaixes, F8 orto, F10 polar, duplo clique num texto para corrigir": [
+  "V sposta, Ctrl+C e Ctrl+V copia e incolla, F3 snap, F8 orto, F10 polare, doppio clic su un testo per correggerlo",
+  "V move, Ctrl+C and Ctrl+V copy and paste, F3 snaps, F8 ortho, F10 polar, double-click a text to correct it",
+  "V mover, Ctrl+C y Ctrl+V copiar y pegar, F3 referencias, F8 orto, F10 polar, doble clic en un texto para corregirlo",
+  "V verschieben, Strg+C und Strg+V kopieren und einfügen, F3 Fang, F8 Ortho, F10 Polar, Doppelklick auf Text zum Korrigieren",
+  "V déplacer, Ctrl+C et Ctrl+V copier-coller, F3 accrochages, F8 ortho, F10 polaire, double-clic sur un texte pour le corriger"
+ ],
+ "este DWG só tem sólidos 3D. Abra-o no Ambiente 3D.": [
+  "questo DWG contiene solo solidi 3D. Aprilo nell’Ambiente 3D.",
+  "this DWG only holds 3D solids. Open it in the 3D workspace.",
+  "este DWG solo tiene sólidos 3D. Ábrelo en el Entorno 3D.",
+  "diese DWG enthält nur 3D-Körper. In der 3D-Umgebung öffnen.",
+  "ce DWG ne contient que des solides 3D. Ouvrez-le dans l’Espace 3D."
+ ],
+ "{0} é grande demais para aparecer inteiro: parte do desenho ficou de fora da tela. O arquivo não muda.": [
+  "{0} è troppo grande per apparire intero: una parte del disegno non è visualizzata. Il file non cambia.",
+  "{0} is too large to show in full: part of the drawing is not displayed. The file does not change.",
+  "{0} es demasiado grande para mostrarse entero: una parte del dibujo no aparece. El archivo no cambia.",
+  "{0} ist zu groß für die vollständige Anzeige: Ein Teil fehlt auf dem Bildschirm. Die Datei bleibt unverändert.",
+  "{0} est trop grand pour s’afficher en entier : une partie du dessin n’apparaît pas. Le fichier ne change pas."
+ ],
+ "confira o papel": [
+  "controlla il formato",
+  "check the paper size",
+  "revisa el papel",
+  "Papierformat prüfen",
+  "vérifiez le format"
+ ],
+ "os textos desta folha viraram linhas: não dá para ler a legenda": [
+  "i testi di questo foglio sono diventati linee: il cartiglio non è leggibile",
+  "this sheet’s texts became lines: the title block cannot be read",
+  "los textos de esta hoja son líneas: no se puede leer el cajetín",
+  "Texte dieses Blatts sind Linien: Schriftfeld nicht lesbar",
+  "les textes de cette feuille sont devenus des lignes : cartouche illisible"
+ ],
+ "Mais de um papel serve para esta moldura. Clique para escolher; vale para todas as linhas selecionadas.": [
+  "Più formati vanno bene per questa cornice. Clicca per scegliere; vale per tutte le righe selezionate.",
+  "More than one paper size fits this frame. Click to choose; applies to all selected rows.",
+  "Más de un papel sirve para este marco. Haz clic para elegir; vale para todas las filas seleccionadas.",
+  "Mehrere Formate passen zu diesem Rahmen. Zum Wählen klicken; gilt für alle ausgewählten Zeilen.",
+  "Plusieurs formats conviennent à ce cadre. Cliquez pour choisir ; vaut pour toutes les lignes sélectionnées."
+ ],
+ "Papel e escala reconhecidos pela moldura e pela legenda. Clique para trocar.": [
+  "Formato e scala riconosciuti da cornice e cartiglio. Clicca per cambiare.",
+  "Paper and scale recognised from the frame and title block. Click to change.",
+  "Papel y escala reconocidos por el marco y el cajetín. Haz clic para cambiar.",
+  "Papier und Maßstab aus Rahmen und Schriftfeld erkannt. Zum Ändern klicken.",
+  "Format et échelle reconnus d’après le cadre et le cartouche. Cliquez pour changer."
+ ],
+ "Formatos": [
+  "Formati",
+  "Sizes",
+  "Formatos",
+  "Formate",
+  "Formats"
+ ],
+ "Todos (B, ANSI, ARCH)": [
+  "Tutti (B, ANSI, ARCH)",
+  "All (B, ANSI, ARCH)",
+  "Todos (B, ANSI, ARCH)",
+  "Alle (B, ANSI, ARCH)",
+  "Tous (B, ANSI, ARCH)"
+ ],
+ "Folhas a reconhecer nas molduras do modelo": [
+  "Fogli da riconoscere nelle cornici del modello",
+  "Sheets to recognise in model frames",
+  "Hojas a reconocer en los marcos del modelo",
+  "In Modellrahmen zu erkennende Blätter",
+  "Feuilles à reconnaître dans les cadres du modèle"
+ ],
+ "Anotar": [
+  "Annota",
+  "Annotate",
+  "Anotar",
+  "Beschriften",
+  "Annoter"
+ ],
+ "Própria desta folha": [
+  "Propria di questo foglio",
+  "This sheet’s own",
+  "Propia de esta hoja",
+  "Eigene dieses Blatts",
+  "Propre à cette feuille"
+ ],
+ "Própria": [
+  "Propria",
+  "Own",
+  "Propia",
+  "Eigene",
+  "Propre"
+ ],
+ "Configuração de página": [
+  "Impostazione di pagina",
+  "Page setup",
+  "Configuración de página",
+  "Seiteneinrichtung",
+  "Mise en page"
+ ],
+ "Adicionar…": [
+  "Aggiungi…",
+  "Add…",
+  "Añadir…",
+  "Hinzufügen…",
+  "Ajouter…"
+ ],
+ "Nome da configuração": [
+  "Nome dell’impostazione",
+  "Setup name",
+  "Nombre de la configuración",
+  "Name der Einrichtung",
+  "Nom de la configuration"
+ ],
+ "Impressora ou plotter": [
+  "Stampante o plotter",
+  "Printer or plotter",
+  "Impresora o plóter",
+  "Drucker oder Plotter",
+  "Imprimante ou traceur"
+ ],
+ "PDF (arquivo)": [
+  "PDF (file)",
+  "PDF (file)",
+  "PDF (archivo)",
+  "PDF (Datei)",
+  "PDF (fichier)"
+ ],
+ "padrão do Windows": [
+  "predefinita di Windows",
+  "Windows default",
+  "predeterminada de Windows",
+  "Windows-Standard",
+  "par défaut de Windows"
+ ],
+ "Grava um PDF na pasta de saída.": [
+  "Salva un PDF nella cartella di uscita.",
+  "Saves a PDF in the output folder.",
+  "Guarda un PDF en la carpeta de salida.",
+  "Speichert eine PDF im Ausgabeordner.",
+  "Enregistre un PDF dans le dossier de sortie."
+ ],
+ "A folha vai direto para a impressora quando você publicar. Confira se ela aceita o papel escolhido.": [
+  "Il foglio va direttamente alla stampante quando pubblichi. Controlla che accetti il formato scelto.",
+  "The sheet goes straight to the printer when you publish. Check that it supports the chosen paper.",
+  "La hoja va directa a la impresora al publicar. Comprueba que acepte el papel elegido.",
+  "Das Blatt geht beim Ausgeben direkt an den Drucker. Prüfen, ob er das gewählte Papier unterstützt.",
+  "La feuille part directement à l’imprimante à la publication. Vérifiez qu’elle accepte le format choisi."
+ ],
+ "Número de cópias": [
+  "Numero di copie",
+  "Number of copies",
+  "Número de copias",
+  "Anzahl Kopien",
+  "Nombre de copies"
+ ],
+ "Formato da folha": [
+  "Formato del foglio",
+  "Sheet size",
+  "Formato de la hoja",
+  "Blattformat",
+  "Format de la feuille"
+ ],
+ "Automático: o que foi reconhecido em cada folha ({0})": [
+  "Automatico: quello riconosciuto in ogni foglio ({0})",
+  "Automatic: what was recognised in each sheet ({0})",
+  "Automático: el reconocido en cada hoja ({0})",
+  "Automatisch: das in jedem Blatt erkannte ({0})",
+  "Automatique : celui reconnu dans chaque feuille ({0})"
+ ],
+ "Escolher aqui": [
+  "Scegli qui",
+  "Choose here",
+  "Elegir aquí",
+  "Hier wählen",
+  "Choisir ici"
+ ],
+ "Área de plotagem": [
+  "Area di stampa",
+  "Plot area",
+  "Área de trazado",
+  "Plotbereich",
+  "Zone de tracé"
+ ],
+ "Do arquivo ou da moldura": [
+  "Dal file o dalla cornice",
+  "From file or frame",
+  "Del archivo o del marco",
+  "Aus Datei oder Rahmen",
+  "Du fichier ou du cadre"
+ ],
+ "O que está na tela": [
+  "Ciò che è sullo schermo",
+  "What is on screen (Display)",
+  "Lo que está en pantalla",
+  "Bildschirmansicht",
+  "Ce qui est à l’écran"
+ ],
+ "Janela marcada": [
+  "Finestra segnata",
+  "Marked window",
+  "Ventana marcada",
+  "Markiertes Fenster",
+  "Fenêtre marquée"
+ ],
+ "Escala de plotagem": [
+  "Scala di stampa",
+  "Plot scale",
+  "Escala de trazado",
+  "Plotmaßstab",
+  "Échelle de tracé"
+ ],
+ "Personalizada": [
+  "Personalizzata",
+  "Custom",
+  "Personalizada",
+  "Benutzerdefiniert",
+  "Personnalisée"
+ ],
+ "Espessuras acompanham a escala": [
+  "Gli spessori seguono la scala",
+  "Scale lineweights",
+  "Los grosores siguen la escala",
+  "Linienstärken skalieren",
+  "Mettre à l’échelle les épaisseurs"
+ ],
+ "Posição no papel": [
+  "Posizione sulla carta",
+  "Position on paper",
+  "Posición en el papel",
+  "Position auf dem Papier",
+  "Position sur le papier"
+ ],
+ "Orientação do desenho": [
+  "Orientamento del disegno",
+  "Drawing orientation",
+  "Orientación del dibujo",
+  "Zeichnungsausrichtung",
+  "Orientation du dessin"
+ ],
+ "De cabeça para baixo": [
+  "Capovolto",
+  "Upside-down",
+  "Boca abajo",
+  "Auf dem Kopf",
+  "À l’envers"
+ ],
+ "Tabela de penas (CTB)": [
+  "Tabella penne (CTB)",
+  "Plot style table (CTB)",
+  "Tabla de plumas (CTB)",
+  "Plotstiltabelle (CTB)",
+  "Table de plumes (CTB)"
+ ],
+ "Prévia": [
+  "Anteprima",
+  "Preview",
+  "Vista previa",
+  "Vorschau",
+  "Aperçu"
+ ],
+ "Opções de plotagem": [
+  "Opzioni di stampa",
+  "Plot options",
+  "Opciones de trazado",
+  "Plotoptionen",
+  "Options de tracé"
+ ],
+ "Usar tabela de penas": [
+  "Usa tabella penne",
+  "Plot with plot styles",
+  "Usar tabla de plumas",
+  "Mit Plotstilen plotten",
+  "Utiliser la table de plumes"
+ ],
+ "Carimbo de plotagem no rodapé": [
+  "Timbro di stampa a piè di pagina",
+  "Plot stamp at the bottom",
+  "Sello de trazado al pie",
+  "Plotstempel am unteren Rand",
+  "Tampon de tracé en bas de page"
+ ],
+ "Aceita os mesmos dados do nome: {arquivo}, {folha}, {projeto}, {rev}, {data}, {escala}, {papel}.": [
+  "Accetta gli stessi dati del nome: {arquivo}, {folha}, {projeto}, {rev}, {data}, {escala}, {papel}.",
+  "Accepts the same fields as the name: {arquivo}, {folha}, {projeto}, {rev}, {data}, {escala}, {papel}.",
+  "Acepta los mismos datos del nombre: {arquivo}, {folha}, {projeto}, {rev}, {data}, {escala}, {papel}.",
+  "Gleiche Felder wie im Namen: {arquivo}, {folha}, {projeto}, {rev}, {data}, {escala}, {papel}.",
+  "Accepte les mêmes champs que le nom : {arquivo}, {folha}, {projeto}, {rev}, {data}, {escala}, {papel}."
+ ],
+ "folha configurada": [
+  "foglio impostato",
+  "sheet set up",
+  "hoja configurada",
+  "Blatt eingerichtet",
+  "feuille configurée"
+ ],
+ "folhas configuradas": [
+  "fogli impostati",
+  "sheets set up",
+  "hojas configuradas",
+  "Blätter eingerichtet",
+  "feuilles configurées"
+ ],
+ "Plotagem": [
+  "Stampa",
+  "Plot",
+  "Trazado",
+  "Plotten",
+  "Tracé"
+ ],
+ "Plotagem…": [
+  "Stampa…",
+  "Plot…",
+  "Trazado…",
+  "Plotten…",
+  "Tracé…"
+ ],
+ "Copiar para outras folhas…": [
+  "Copia su altri fogli…",
+  "Copy to other sheets…",
+  "Copiar a otras hojas…",
+  "Auf andere Blätter kopieren…",
+  "Copier vers d’autres feuilles…"
+ ],
+ "Aplicar a todas": [
+  "Applica a tutti",
+  "Apply to all",
+  "Aplicar a todas",
+  "Auf alle anwenden",
+  "Appliquer à toutes"
+ ],
+ "OK, nas {0} selecionadas": [
+  "OK, nei {0} selezionati",
+  "OK, for the {0} selected",
+  "OK, en las {0} seleccionadas",
+  "OK, für die {0} ausgewählten",
+  "OK, pour les {0} sélectionnées"
+ ],
+ "Copiar configuração de plotagem": [
+  "Copia impostazione di stampa",
+  "Copy plot setup",
+  "Copiar configuración de trazado",
+  "Ploteinrichtung kopieren",
+  "Copier la configuration de tracé"
+ ],
+ "De: {0}": [
+  "Da: {0}",
+  "From: {0}",
+  "De: {0}",
+  "Von: {0}",
+  "De : {0}"
+ ],
+ "Para": [
+  "Verso",
+  "To",
+  "Para",
+  "Nach",
+  "Vers"
+ ],
+ "Todas as folhas da lista ({0})": [
+  "Tutti i fogli dell’elenco ({0})",
+  "All sheets in the list ({0})",
+  "Todas las hojas de la lista ({0})",
+  "Alle Blätter der Liste ({0})",
+  "Toutes les feuilles de la liste ({0})"
+ ],
+ "As folhas selecionadas ({0})": [
+  "I fogli selezionati ({0})",
+  "The selected sheets ({0})",
+  "Las hojas seleccionadas ({0})",
+  "Die ausgewählten Blätter ({0})",
+  "Les feuilles sélectionnées ({0})"
+ ],
+ "As outras folhas do mesmo arquivo ({0})": [
+  "Gli altri fogli dello stesso file ({0})",
+  "The other sheets of the same file ({0})",
+  "Las otras hojas del mismo archivo ({0})",
+  "Die anderen Blätter derselben Datei ({0})",
+  "Les autres feuilles du même fichier ({0})"
+ ],
+ "Igual ao desta folha: {0}": [
+  "Uguale a questo foglio: {0}",
+  "Same as this sheet: {0}",
+  "Igual al de esta hoja: {0}",
+  "Wie dieses Blatt: {0}",
+  "Identique à cette feuille : {0}"
+ ],
+ "Marcar a janela de plotagem": [
+  "Segna la finestra di stampa",
+  "Mark the plot window",
+  "Marcar la ventana de trazado",
+  "Plotfenster markieren",
+  "Marquer la fenêtre de tracé"
+ ],
+ "Arraste um retângulo sobre o que deve ser plotado. A roda do mouse aproxima; o botão direito move.": [
+  "Trascina un rettangolo su ciò che va stampato. La rotella ingrandisce; il tasto destro sposta.",
+  "Drag a rectangle over what should be plotted. The wheel zooms; the right button moves.",
+  "Arrastra un rectángulo sobre lo que se debe trazar. La rueda acerca; el botón derecho mueve.",
+  "Rechteck über den zu plottenden Bereich ziehen. Mausrad zoomt, rechte Taste verschiebt.",
+  "Tracez un rectangle sur la zone à tracer. La molette zoome ; le bouton droit déplace."
+ ],
+ "Configuração copiada para {0}.": [
+  "Impostazione copiata su {0}.",
+  "Setup copied to {0}.",
+  "Configuración copiada a {0}.",
+  "Einrichtung auf {0} kopiert.",
+  "Configuration copiée vers {0}."
+ ],
+ "Selecione uma folha da lista.": [
+  "Seleziona un foglio dell’elenco.",
+  "Select a sheet in the list.",
+  "Selecciona una hoja de la lista.",
+  "Ein Blatt der Liste auswählen.",
+  "Sélectionnez une feuille de la liste."
+ ],
+ "Selecione a folha que já está configurada.": [
+  "Seleziona il foglio già impostato.",
+  "Select the sheet that is already set up.",
+  "Selecciona la hoja ya configurada.",
+  "Das bereits eingerichtete Blatt auswählen.",
+  "Sélectionnez la feuille déjà configurée."
+ ],
+ "Configurar plotagem desta folha": [
+  "Imposta la stampa di questo foglio",
+  "Set up plotting for this sheet",
+  "Configurar el trazado de esta hoja",
+  "Plotten dieses Blatts einrichten",
+  "Configurer le tracé de cette feuille"
+ ],
+ "Impressora, papel, área, escala, penas e opções das folhas selecionadas": [
+  "Stampante, carta, area, scala, penne e opzioni dei fogli selezionati",
+  "Printer, paper, area, scale, pens and options of the selected sheets",
+  "Impresora, papel, área, escala, plumas y opciones de las hojas seleccionadas",
+  "Drucker, Papier, Bereich, Maßstab, Stifte und Optionen der ausgewählten Blätter",
+  "Imprimante, papier, zone, échelle, plumes et options des feuilles sélectionnées"
+ ],
+ "Copiar configuração…": [
+  "Copia impostazione…",
+  "Copy setup…",
+  "Copiar configuración…",
+  "Einrichtung kopieren…",
+  "Copier la configuration…"
+ ],
+ "Levar a configuração da folha atual para as outras da lista": [
+  "Porta l’impostazione del foglio attuale sugli altri dell’elenco",
+  "Take the current sheet’s setup to the others in the list",
+  "Llevar la configuración de la hoja actual a las demás de la lista",
+  "Einrichtung des aktuellen Blatts auf die anderen der Liste übertragen",
+  "Reporter la configuration de la feuille actuelle sur les autres de la liste"
+ ],
+ "Esta folha": [
+  "Questo foglio",
+  "This sheet",
+  "Esta hoja",
+  "Dieses Blatt",
+  "Cette feuille"
+ ],
+ "automático": [
+  "automatico",
+  "automatic",
+  "automático",
+  "automatisch",
+  "automatique"
+ ],
+ "A moldura": [
+  "La cornice",
+  "The frame",
+  "El marco",
+  "Der Rahmen",
+  "Le cadre"
+ ],
+ "Penas": [
+  "Penne",
+  "Pens",
+  "Plumas",
+  "Stifte",
+  "Plumes"
+ ],
+ "Folhas sem configuração própria": [
+  "Fogli senza impostazione propria",
+  "Sheets without their own setup",
+  "Hojas sin configuración propia",
+  "Blätter ohne eigene Einrichtung",
+  "Feuilles sans configuration propre"
+ ],
+ "Usar": [
+  "Usa",
+  "Use",
+  "Usar",
+  "Verwenden",
+  "Utiliser"
+ ],
+ "\"Do arquivo\" usa o papel, a escala, a área e as penas gravados em cada folha do DWG, ou o que foi reconhecido na moldura.": [
+  "\"Dal file\" usa carta, scala, area e penne salvati in ogni foglio del DWG, o ciò che è stato riconosciuto nella cornice.",
+  "\"From file\" uses the paper, scale, area and pens saved in each DWG sheet, or what was recognised in the frame.",
+  "\"Del archivo\" usa el papel, la escala, el área y las plumas guardados en cada hoja del DWG, o lo reconocido en el marco.",
+  "\"Aus der Datei\" verwendet Papier, Maßstab, Bereich und Stifte aus jedem DWG-Blatt oder das im Rahmen Erkannte.",
+  "\"Du fichier\" utilise le papier, l’échelle, la zone et les plumes de chaque feuille du DWG, ou ce qui a été reconnu dans le cadre."
+ ],
+ "Imprimir agora?": [
+  "Stampare adesso?",
+  "Print now?",
+  "¿Imprimir ahora?",
+  "Jetzt drucken?",
+  "Imprimer maintenant ?"
+ ],
+ "Imprimir": [
+  "Stampa",
+  "Print",
+  "Imprimir",
+  "Drucken",
+  "Imprimer"
+ ],
+ "Publicar e imprimir": [
+  "Pubblica e stampa",
+  "Publish and print",
+  "Publicar e imprimir",
+  "Ausgeben und drucken",
+  "Publier et imprimer"
+ ],
+ "cópia no total": [
+  "copia in totale",
+  "copy in total",
+  "copia en total",
+  "Kopie insgesamt",
+  "copie au total"
+ ],
+ "cópias no total": [
+  "copie in totale",
+  "copies in total",
+  "copias en total",
+  "Kopien insgesamt",
+  "copies au total"
+ ],
+ "folha": [
+  "foglio",
+  "sheet",
+  "hoja",
+  "Blatt",
+  "feuille"
+ ],
+ "folha enviada para a impressora": [
+  "foglio inviato alla stampante",
+  "sheet sent to the printer",
+  "hoja enviada a la impresora",
+  "Blatt an den Drucker gesendet",
+  "feuille envoyée à l’imprimante"
+ ],
+ "folhas enviadas para a impressora": [
+  "fogli inviati alla stampante",
+  "sheets sent to the printer",
+  "hojas enviadas a la impresora",
+  "Blätter an den Drucker gesendet",
+  "feuilles envoyées à l’imprimante"
+ ],
+ "enviada para {0}": [
+  "inviato a {0}",
+  "sent to {0}",
+  "enviada a {0}",
+  "gesendet an {0}",
+  "envoyée à {0}"
+ ],
+ "impressora não encontrada.": [
+  "stampante non trovata.",
+  "printer not found.",
+  "impresora no encontrada.",
+  "Drucker nicht gefunden.",
+  "imprimante introuvable."
+ ],
+ "a impressora não respondeu.": [
+  "la stampante non ha risposto.",
+  "the printer did not respond.",
+  "la impresora no respondió.",
+  "der Drucker antwortet nicht.",
+  "l’imprimante n’a pas répondu."
+ ],
+ "a impressora recusou a folha.": [
+  "la stampante ha rifiutato il foglio.",
+  "the printer rejected the sheet.",
+  "la impresora rechazó la hoja.",
+  "der Drucker hat das Blatt abgelehnt.",
+  "l’imprimante a refusé la feuille."
+ ],
+ "Automático: cada folha fica com o formato e a escala reconhecidos nela": [
+  "Automatico: ogni foglio mantiene il formato e la scala riconosciuti",
+  "Automatic: each sheet keeps the size and scale recognised in it",
+  "Automático: cada hoja conserva el formato y la escala reconocidos",
+  "Automatisch: Jedes Blatt behält sein erkanntes Format und seinen Maßstab",
+  "Automatique : chaque feuille garde le format et l’échelle reconnus"
+ ],
+ "Formato e escala": [
+  "Formato e scala",
+  "Size and scale",
+  "Formato y escala",
+  "Format und Maßstab",
+  "Format et échelle"
+ ],
+ "Arraste para ajustar a largura. Clique duplo volta ao tamanho padrão.": [
+  "Trascina per regolare la larghezza. Il doppio clic ripristina quella predefinita.",
+  "Drag to adjust the width. Double-click restores the default.",
+  "Arrastra para ajustar el ancho. Doble clic vuelve al predeterminado.",
+  "Ziehen, um die Breite anzupassen. Doppelklick stellt den Standard wieder her.",
+  "Faites glisser pour régler la largeur. Un double-clic rétablit la valeur par défaut."
+ ],
+ "Arraste para ajustar a largura. Clique duplo ajusta ao texto.": [
+  "Trascina per regolare la larghezza. Il doppio clic la adatta al testo.",
+  "Drag to adjust the width. Double-click fits it to the text.",
+  "Arrastra para ajustar el ancho. Doble clic la ajusta al texto.",
+  "Ziehen, um die Breite anzupassen. Doppelklick passt sie an den Text an.",
+  "Faites glisser pour régler la largeur. Un double-clic l’ajuste au texte."
+ ],
+ "Padrão": [
+  "Predefinita",
+  "Default",
+  "Predeterminada",
+  "Standard",
+  "Par défaut"
+ ],
+ "Padrão salvo.": [
+  "Predefinita salvata.",
+  "Default saved.",
+  "Predeterminada guardada.",
+  "Standard gespeichert.",
+  "Valeur par défaut enregistrée."
+ ],
+ "Salvar como padrão": [
+  "Salva come predefinita",
+  "Save as default",
+  "Guardar como predeterminada",
+  "Als Standard speichern",
+  "Enregistrer par défaut"
+ ],
+ "As folhas sem configuração própria, desta lista e das próximas, saem assim": [
+  "I fogli senza impostazione propria, di questo elenco e dei prossimi, escono così",
+  "Sheets without their own setup, in this list and the next ones, come out like this",
+  "Las hojas sin configuración propia, de esta lista y las siguientes, salen así",
+  "Blätter ohne eigene Einrichtung werden in dieser und künftigen Listen so ausgegeben",
+  "Les feuilles sans configuration propre, de cette liste et des suivantes, sortent ainsi"
+ ],
+ "Arraste para baixo para preencher; o número continua a sequência e Ctrl repete igual. Clique duplo preenche até o fim.": [
+  "Trascina in basso per compilare; il numero continua la sequenza e Ctrl ripete uguale. Il doppio clic compila fino alla fine.",
+  "Drag down to fill; the number continues the sequence and Ctrl repeats it as is. Double-click fills to the end.",
+  "Arrastra hacia abajo para rellenar; el número sigue la secuencia y Ctrl lo repite igual. Doble clic rellena hasta el final.",
+  "Zum Ausfüllen nach unten ziehen; die Nummer läuft weiter, Strg wiederholt sie. Doppelklick füllt bis zum Ende.",
+  "Faites glisser vers le bas pour remplir ; le numéro continue la série et Ctrl le répète. Un double-clic remplit jusqu’à la fin."
+ ],
+ "Arraste para copiar para as outras linhas. Clique duplo copia até o fim.": [
+  "Trascina per copiare nelle altre righe. Il doppio clic copia fino alla fine.",
+  "Drag to copy to the other rows. Double-click copies to the end.",
+  "Arrastra para copiar a las otras filas. Doble clic copia hasta el final.",
+  "Ziehen, um in andere Zeilen zu kopieren. Doppelklick kopiert bis zum Ende.",
+  "Faites glisser pour copier vers les autres lignes. Un double-clic copie jusqu’à la fin."
+ ],
+ "{0} preenchidas. Ctrl+Z desfaz.": [
+  "{0} compilate. Ctrl+Z annulla.",
+  "{0} filled. Ctrl+Z undoes it.",
+  "{0} rellenadas. Ctrl+Z deshace.",
+  "{0} ausgefüllt. Strg+Z macht es rückgängig.",
+  "{0} remplies. Ctrl+Z annule."
+ ],
+ "linha": [
+  "riga",
+  "row",
+  "fila",
+  "Zeile",
+  "ligne"
+ ],
+ "linhas": [
+  "righe",
+  "rows",
+  "filas",
+  "Zeilen",
+  "lignes"
+ ],
+ "Escolha arquivos DWG ou DXF, ou arraste-os para esta janela. Para publicar em PDF ou converter muitos de uma vez, use os botões na barra.": [
+  "Scegli file DWG o DXF, o trascinali in questa finestra. Per pubblicare in PDF o convertirne molti insieme, usa i pulsanti nella barra.",
+  "Choose DWG or DXF files, or drag them into this window. To publish to PDF or convert many at once, use the buttons on the toolbar.",
+  "Elige archivos DWG o DXF, o arrástralos a esta ventana. Para publicar en PDF o convertir muchos a la vez, usa los botones de la barra.",
+  "DWG- oder DXF-Dateien wählen oder in dieses Fenster ziehen. Für PDF-Ausgabe oder Umwandlung vieler Dateien die Schaltflächen in der Leiste verwenden.",
+  "Choisissez des fichiers DWG ou DXF, ou faites-les glisser dans cette fenêtre. Pour publier en PDF ou en convertir plusieurs à la fois, utilisez les boutons de la barre."
+ ],
+ "Voltar ao desenho": [
+  "Torna al disegno",
+  "Back to the drawing",
+  "Volver al dibujo",
+  "Zurück zur Zeichnung",
+  "Retour au dessin"
+ ],
+ "Publicar ou imprimir muitas folhas de uma vez": [
+  "Pubblica o stampa molti fogli insieme",
+  "Publish or print many sheets at once",
+  "Publicar o imprimir muchas hojas a la vez",
+  "Viele Blätter auf einmal ausgeben oder drucken",
+  "Publier ou imprimer plusieurs feuilles à la fois"
+ ],
+ "Converter a versão de vários DWG e DXF de uma vez": [
+  "Converti la versione di più DWG e DXF insieme",
+  "Convert the version of several DWG and DXF files at once",
+  "Convertir la versión de varios DWG y DXF a la vez",
+  "Version mehrerer DWG und DXF auf einmal umwandeln",
+  "Convertir la version de plusieurs DWG et DXF à la fois"
+ ],
+ "Fontes dos textos": [
+  "Font dei testi",
+  "Text fonts",
+  "Fuentes de los textos",
+  "Schriften der Texte",
+  "Polices des textes"
+ ],
+ "Estes desenhos pedem fontes que não estão neste computador:": [
+  "Questi disegni richiedono font che non sono in questo computer:",
+  "These drawings ask for fonts that are not on this computer:",
+  "Estos dibujos piden fuentes que no están en este equipo:",
+  "Diese Zeichnungen benötigen Schriften, die auf diesem Computer fehlen:",
+  "Ces dessins demandent des polices absentes de cet ordinateur :"
+ ],
+ "trocada por {0}": [
+  "sostituito da {0}",
+  "replaced by {0}",
+  "sustituida por {0}",
+  "ersetzt durch {0}",
+  "remplacée par {0}"
+ ],
+ "sem substituta": [
+  "senza sostituto",
+  "no substitute",
+  "sin sustituta",
+  "kein Ersatz",
+  "sans substitut"
+ ],
+ "Todas as fontes foram encontradas.": [
+  "Tutti i font sono stati trovati.",
+  "All fonts were found.",
+  "Se encontraron todas las fuentes.",
+  "Alle Schriften wurden gefunden.",
+  "Toutes les polices ont été trouvées."
+ ],
+ "As fontes que faltarem aparecem aqui.": [
+  "I font mancanti compaiono qui.",
+  "Missing fonts are listed here.",
+  "Las fuentes que falten aparecen aquí.",
+  "Fehlende Schriften erscheinen hier.",
+  "Les polices manquantes apparaissent ici."
+ ],
+ "fonte não encontrada: {0}": [
+  "font non trovato: {0}",
+  "font not found: {0}",
+  "fuente no encontrada: {0}",
+  "Schrift nicht gefunden: {0}",
+  "police introuvable : {0}"
+ ],
+ "Origem": [
+  "Origine",
+  "Source",
+  "Origen",
+  "Quelle",
+  "Source"
+ ],
+ "Model inteiro": [
+  "Model intero",
+  "Whole Model",
+  "Model completo",
+  "Ganzes Model",
+  "Model entier"
+ ],
+ "{0} desenhos não têm essa origem ou ela já está na lista.": [
+  "{0} disegni non hanno questa origine o è già nell’elenco.",
+  "{0} drawings do not have this source or it is already in the list.",
+  "{0} dibujos no tienen ese origen o ya está en la lista.",
+  "{0} Zeichnungen haben diese Quelle nicht oder sie steht schon in der Liste.",
+  "{0} dessins n’ont pas cette source ou elle est déjà dans la liste."
+ ],
+ "Carregar…": [
+  "Carica…",
+  "Load…",
+  "Cargar…",
+  "Laden…",
+  "Charger…"
+ ],
+ "Exportar…": [
+  "Esporta…",
+  "Export…",
+  "Exportar…",
+  "Exportieren…",
+  "Exporter…"
+ ],
+ "Guardar estes ajustes com um nome, para usar em qualquer folha": [
+  "Salva queste impostazioni con un nome, per usarle in qualsiasi foglio",
+  "Save these settings under a name, to use on any sheet",
+  "Guardar estos ajustes con un nombre, para usarlos en cualquier hoja",
+  "Diese Einstellungen unter einem Namen speichern, für jedes Blatt",
+  "Enregistrer ces réglages sous un nom, pour toute feuille"
+ ],
+ "Gravar as mudanças na configuração escolhida; vale para todas as folhas que a usam": [
+  "Salva le modifiche nell’impostazione scelta; vale per tutti i fogli che la usano",
+  "Save the changes to the chosen setup; applies to every sheet that uses it",
+  "Guardar los cambios en la configuración elegida; vale para todas las hojas que la usan",
+  "Änderungen in der gewählten Einrichtung speichern; gilt für alle Blätter, die sie verwenden",
+  "Enregistrer les changements dans la configuration choisie ; vaut pour toutes les feuilles qui l’utilisent"
+ ],
+ "Trazer configurações de um arquivo": [
+  "Importa impostazioni da un file",
+  "Bring in setups from a file",
+  "Traer configuraciones de un archivo",
+  "Einrichtungen aus einer Datei laden",
+  "Importer des configurations depuis un fichier"
+ ],
+ "Gravar as suas configurações em um arquivo, para outro computador ou colega": [
+  "Salva le tue impostazioni in un file, per un altro computer o collega",
+  "Save your setups to a file, for another computer or colleague",
+  "Guardar tus configuraciones en un archivo, para otro equipo o compañero",
+  "Einrichtungen in eine Datei speichern, für einen anderen Computer oder Kollegen",
+  "Enregistrer vos configurations dans un fichier, pour un autre ordinateur ou collègue"
+ ],
+ "Configuração salva.": [
+  "Impostazione salvata.",
+  "Setup saved.",
+  "Configuración guardada.",
+  "Einrichtung gespeichert.",
+  "Configuration enregistrée."
+ ],
+ "Esse arquivo não tem configurações de plotagem.": [
+  "Questo file non contiene impostazioni di stampa.",
+  "This file has no plot setups.",
+  "Ese archivo no tiene configuraciones de trazado.",
+  "Diese Datei enthält keine Ploteinrichtungen.",
+  "Ce fichier ne contient pas de configurations de tracé."
+ ],
+ "Configurações carregadas. Escolha na lista.": [
+  "Impostazioni caricate. Scegli dall’elenco.",
+  "Setups loaded. Choose from the list.",
+  "Configuraciones cargadas. Elige en la lista.",
+  "Einrichtungen geladen. Bitte in der Liste wählen.",
+  "Configurations chargées. Choisissez dans la liste."
+ ],
+ "Salvar configurações de plotagem": [
+  "Salva impostazioni di stampa",
+  "Save plot setups",
+  "Guardar configuraciones de trazado",
+  "Ploteinrichtungen speichern",
+  "Enregistrer les configurations de tracé"
+ ],
+ "Carregar configurações de plotagem": [
+  "Carica impostazioni di stampa",
+  "Load plot setups",
+  "Cargar configuraciones de trazado",
+  "Ploteinrichtungen laden",
+  "Charger des configurations de tracé"
+ ],
+ "Configurações de plotagem": [
+  "Impostazioni di stampa",
+  "Plot setups",
+  "Configuraciones de trazado",
+  "Ploteinrichtungen",
+  "Configurations de tracé"
+ ],
+ "plotagem": [
+  "stampa",
+  "plot",
+  "trazado",
+  "plot",
+  "trace"
+ ],
+ "Preto, com os cinzas do desenho": [
+  "Nero, con i grigi del disegno",
+  "Black, keeping the drawing’s greys",
+  "Negro, con los grises del dibujo",
+  "Schwarz, mit den Grautönen der Zeichnung",
+  "Noir, avec les gris du dessin"
+ ],
+ "Fontes": [
+  "Font",
+  "Fonts",
+  "Fuentes",
+  "Schriften",
+  "Polices"
+ ],
+ "Abrir pasta de fontes": [
+  "Apri cartella dei font",
+  "Open fonts folder",
+  "Abrir carpeta de fuentes",
+  "Schriftenordner öffnen",
+  "Ouvrir le dossier des polices"
+ ],
+ "Trocar pasta…": [
+  "Cambia cartella…",
+  "Change folder…",
+  "Cambiar carpeta…",
+  "Ordner ändern…",
+  "Changer de dossier…"
+ ],
+ "Escolher a pasta de fontes": [
+  "Scegli la cartella dei font",
+  "Choose the fonts folder",
+  "Elegir la carpeta de fuentes",
+  "Schriftenordner wählen",
+  "Choisir le dossier des polices"
+ ],
+ "Coloque os arquivos SHX, TTF ou OTF nessa pasta. O programa usa as suas fontes no lugar das trocadas assim que você voltar para esta janela.": [
+  "Metti i file SHX, TTF o OTF in quella cartella. Il programma usa i tuoi font al posto di quelli sostituiti appena torni a questa finestra.",
+  "Put SHX, TTF or OTF files in that folder. The program uses your fonts instead of the replacements as soon as you return to this window.",
+  "Coloca los archivos SHX, TTF u OTF en esa carpeta. El programa usa tus fuentes en lugar de las sustitutas en cuanto vuelvas a esta ventana.",
+  "SHX-, TTF- oder OTF-Dateien in diesen Ordner legen. Das Programm verwendet sie statt des Ersatzes, sobald Sie zu diesem Fenster zurückkehren.",
+  "Placez les fichiers SHX, TTF ou OTF dans ce dossier. Le programme utilise vos polices à la place des substituts dès que vous revenez à cette fenêtre."
+ ],
+ "Fontes atualizadas. Na tela de desenho, reabra o arquivo para ver a mudança.": [
+  "Font aggiornati. Nella schermata del disegno, riapri il file per vedere la modifica.",
+  "Fonts updated. In the drawing view, reopen the file to see the change.",
+  "Fuentes actualizadas. En la pantalla de dibujo, vuelve a abrir el archivo para ver el cambio.",
+  "Schriften aktualisiert. In der Zeichnungsansicht die Datei neu öffnen, um die Änderung zu sehen.",
+  "Polices mises à jour. Dans la vue du dessin, rouvrez le fichier pour voir le changement."
+ ],
+ "Fontes ▾": [
+  "Font ▾",
+  "Fonts ▾",
+  "Fuentes ▾",
+  "Schriften ▾",
+  "Polices ▾"
+ ],
+ "Ver as fontes que faltam": [
+  "Vedi i font mancanti",
+  "See missing fonts",
+  "Ver las fuentes que faltan",
+  "Fehlende Schriften anzeigen",
+  "Voir les polices manquantes"
+ ],
+ "Usar as suas fontes SHX, TTF e OTF nos desenhos": [
+  "Usa i tuoi font SHX, TTF e OTF nei disegni",
+  "Use your own SHX, TTF and OTF fonts in the drawings",
+  "Usar tus fuentes SHX, TTF y OTF en los dibujos",
+  "Eigene SHX-, TTF- und OTF-Schriften in Zeichnungen verwenden",
+  "Utiliser vos polices SHX, TTF et OTF dans les dessins"
+ ],
+ "Modificar": [
+  "Modifica",
+  "Modify",
+  "Modificar",
+  "Ändern",
+  "Modifier"
+ ],
+ "Visualizar": [
+  "Visualizza",
+  "View",
+  "Visualizar",
+  "Ansicht",
+  "Afficher"
+ ],
+ "Desenhar": [
+  "Disegna",
+  "Draw",
+  "Dibujar",
+  "Zeichnen",
+  "Dessiner"
  ]
 }

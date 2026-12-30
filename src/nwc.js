@@ -4,9 +4,35 @@ const te = new TextDecoder('utf-8');
 const pad4 = n => (n + 3) & ~3;
 export class Bad extends Error {}
 
+/* ---------- textos e propriedades guardados uma vez só ---------- */
+// Um NWD repete os mesmos nomes milhões de vezes. Cada texto diferente é guardado uma vez, e as propriedades ficam em
+// colunas numéricas, fora da área de objetos do JavaScript, que o Chromium limita a 4 GB por processo.
+class Texts {
+  constructor() { this.list = []; this.len = 0; this.tab = new Uint32Array(1 << 12); this.hash = new Uint32Array(1 << 11); this.at = new Map(); }
+  get(b, s, n) { // texto UTF-8 em b[s, s+n)
+    let h = 2166136261 ^ n; for (let i = s; i < s + n; i++) h = Math.imul(h ^ b[i], 16777619); h = (h ^ h >>> 15) >>> 0; let m = this.tab.length - 1, k = h & m;
+    for (let q; (q = this.tab[k]); k = (k + 1) & m) if (this.hash[q - 1] === h && this.same(this.list[q - 1], b, s, n)) return this.list[q - 1];
+    const t = te.decode(b.subarray(s, s + n)); if (this.len === this.hash.length) { const x = new Uint32Array(this.len * 2); x.set(this.hash); this.hash = x; } this.list.push(t); this.hash[this.len++] = h; this.tab[k] = this.len;
+    if (this.len * 2 > this.tab.length) { this.tab = new Uint32Array(this.tab.length * 2); m = this.tab.length - 1; for (let i = 0; i < this.len; i++) { k = this.hash[i] & m; while (this.tab[k]) k = (k + 1) & m; this.tab[k] = i + 1; } }
+    return t;
+  }
+  same(t, b, s, n) { if (t.length === n) { for (let i = 0; i < n; i++) if (t.charCodeAt(i) !== b[s + i]) return false; return true; } if (t.length > n) return false; return te.decode(b.subarray(s, s + n)) === t; }
+}
+class Column { constructor(T) { this.a = new T(4096); this.n = 0; } push(x) { if (this.n === this.a.length) { const b = new this.a.constructor(this.n * 2); b.set(this.a); this.a = b; } this.a[this.n++] = x; } }
+class Props {
+  constructor() { this.ids = new Map(); this.vals = []; this.key = new Column(Uint32Array); this.cls = new Column(Uint32Array); this.type = new Column(Uint8Array); this.val = new Column(Float64Array); }
+  id(v) { let i = this.ids.get(v); if (i === undefined) { this.ids.set(v, (i = this.vals.length)); this.vals.push(v); } return i; }
+  add(k, t, v, c) { this.key.push(this.id(k)); this.cls.push(this.id(c)); if (v === null || v === undefined) { this.type.push(t | 128); this.val.push(0); } else if (typeof v === 'number') { this.type.push(t); this.val.push(v); } else { this.type.push(t | 64); let i; if (typeof v === 'string') i = this.id(v); else { i = this.vals.length; this.vals.push(v); } this.val.push(i); } }
+  row(i) { const t = this.type.a[i], v = this.val.a[i]; return [this.vals[this.key.a[i]], t & 63, t & 128 ? null : t & 64 ? this.vals[v] : v, this.vals[this.cls.a[i]]]; }
+}
+export class Tab { // uma aba de propriedades; as linhas são montadas só quando alguém pede
+  constructor(store, n, i, from, len) { this.store = store; this.n = n; this.i = i; this.from = from; this.len = len; }
+  get p() { const o = new Array(this.len); for (let i = 0; i < this.len; i++) o[i] = this.store.row(this.from + i); return o; }
+}
+
 /* ---------- leitor de objetos serializados ---------- */
 class Reader {
-  constructor(data, seg, pos = 0, first = 100) { this.b = data; this.v = new DataView(data.buffer, data.byteOffset, data.byteLength); this.seg = seg; this.pos = pos; this.first = first; this.cls = []; this.body = []; this.depth = 0; }
+  constructor(data, seg, pos = 0, first = 100, texts = null) { this.texts = texts; this.b = data; this.v = new DataView(data.buffer, data.byteOffset, data.byteLength); this.seg = seg; this.pos = pos; this.first = first; this.cls = []; this.body = []; this.depth = 0; }
   get next() { return this.first + this.cls.length; }
   fail(m) { return new Bad(`${this.seg} @${this.pos}: ${m}`); }
   save() { return [this.pos, this.cls.length, this.depth]; }
@@ -20,6 +46,7 @@ class Reader {
   skipPad(n) { if (n < 0 || pad4(n) > this.b.length - this.pos) throw this.fail('comprimento inválido'); for (let i = this.pos + n, e = this.pos + pad4(n); i < e; i++) if (this.b[i]) throw this.fail('preenchimento'); this.pos += pad4(n); }
   str() {
     const n = this.i32(); if (n === -1) return null; const s = this.pos; this.skipPad(n);
+    if (this.texts) return this.texts.get(this.b, s, n);
     if (n < 40) { let o = ''; for (let i = s; i < s + n; i++) { const c = this.b[i]; if (c > 127) return te.decode(this.b.subarray(s, s + n)); o += String.fromCharCode(c); } return o; }
     return te.decode(this.b.subarray(s, s + n));
   }
@@ -116,7 +143,7 @@ function partitionUnit(d) {
 const TOP = [53, 32], TOP0 = [22, 53, 32], ATTR = [86, 31, 40, 41, 39, 79, 200, 66, 97], ROOTC = [86, 79, 66, 70, 76, 92, 97, 98, 180], KNOWN = [53, 22, 32, 52, 86, 31, 40, 41, 39, 79, 200, 185], ASSET = [182, 185], LIGHT = [27, 28, 29];
 const DROP = { drop: 1 };
 class Tree {
-  constructor(r, guids, props, shared) { this.r = r; this.guids = guids; this.props = props; this.shared = shared; this.read = c => this.body(c); this.units = []; this.cont = 'tail'; }
+  constructor(r, guids, props, shared, store = new Props(), names = new Map()) { this.store = store; this.names = names; this.r = r; this.guids = guids; this.props = props; this.shared = shared; this.read = c => this.body(c); this.units = []; this.cont = 'tail'; }
   stream() {
     const r = this.r; let k = 0; const flat = r.words(100) && r.peek(4) > 0 && r.peek(8) === 101 && r.peek(12) === 32 && !this.props?.length;
     if (!flat) { k = r.count(4); this.left = []; for (let i = 0; i < k; i++) this.left.push(r.count(0)); }
@@ -125,15 +152,15 @@ class Tree {
   }
   take() { // atributos guardados fora da árvore, na mesma ordem dos espaços nulos
     while (this.si < this.k && this.taken === this.left[this.si]) { this.si++; this.taken = 0; this.cur = null; }
-    if (this.si >= this.k || !this.props?.[this.si]) throw this.r.fail('propriedade sem origem');
-    if (!this.cur) this.cur = new Tree(new Reader(this.props[this.si], 'propriedades'), 0, null, null);
+    if (this.si >= this.k || !(this.cur || this.props?.[this.si])) throw this.r.fail('propriedade sem origem');
+    if (!this.cur) { this.cur = new Tree(new Reader(this.props[this.si], 'propriedades', 0, 100, this.r.texts), 0, null, null, this.store, this.names); this.props[this.si] = null; }
     this.taken++; return this.cur.r.ptr(ROOTC, this.cur.read, false);
   }
   body(c) {
     const r = this.r;
     switch (c) {
       case 53: case 22: case 32: return this.node(c);
-      case 52: return { d: r.str(), i: r.str() };
+      case 52: { const d = r.str(), i = r.str(); let m = this.names.get(d); if (!m) this.names.set(d, (m = new Map())); let o = m.get(i); if (!o) m.set(i, (o = { d, i })); return o; }
       case 86: return this.tab();
       case 31: { const m = { mat: r.str() || '' }; if (r.isPtr(52)) { this.user(); r.i32(); r.doubles(14); } else r.doubles(15); return m; }
       case 40: case 41: case 39: { const n = r.str(); if (n === null && r.isPtr(52)) this.user(); else r.i32(); r.i32(); r.doubles(c === 40 ? 3 : c === 41 ? 7 : 12); if (c === 39) r.i32(); return DROP; }
@@ -157,9 +184,9 @@ class Tree {
   }
   user() { return this.r.ptr([52], this.read, false); }
   tab() {
-    const r = this.r, n = r.str(), u = this.user(); r.i32(); const k = r.count(12), p = new Array(k);
-    for (let i = 0; i < k; i++) { const key = this.user(), t = r.i32(); p[i] = [key.d || '', t, this.value(t), key.i]; }
-    return { n: n ?? u.d ?? '', i: u.i, p };
+    const r = this.r, n = r.str(), u = this.user(); r.i32(); const k = r.count(12), S = this.store, from = S.key.n;
+    for (let i = 0; i < k; i++) { const key = this.user(), t = r.i32(); S.add(key.d || '', t, this.value(t), key.i); }
+    return new Tab(S, n ?? u.d ?? '', u.i, from, k);
   }
   value(t) {
     const r = this.r;
@@ -178,7 +205,7 @@ class Tree {
     const r = this.r, pid = r.next - 1; if (c === 32) r.skipStr();
     const name = r.str(), u = r.ptr([52], this.read, c === 53 && !!name), hid = (r.i32() & 1) !== 0, x = r.i32(), n = r.count(4); if (x < 0 || x > this.guids) throw r.fail('índice de elemento');
     let tabs = null, mat;
-    for (let i = 0; i < n; i++) { const a = r.ptr(ATTR, this.read) || this.take(); if (a.p) (tabs ||= []).push(a); else if (a.mat !== undefined) mat ??= a.mat; }
+    for (let i = 0; i < n; i++) { const a = r.ptr(ATTR, this.read) || this.take(); if (a instanceof Tab || a.p) (tabs ||= []).push(a); else if (a.mat !== undefined) mat ??= a.mat; }
     const kids = c === 53 ? this.nodes([22, 53]) : c === 32 ? this.nodes(TOP0) : null; if (c === 32) this.trailer(pid);
     return { c, name: name || '', type: u?.d || '', cls: u?.i || '', hid, x, tabs, mat, kids };
   }
@@ -345,13 +372,17 @@ function geometry(seg, version, canCompact, onProgress) {
   const { out, toc, v, n } = seg, N = v.getInt32(0, true), base = 8 + n * 4, lens = []; if (N < 0 || base + N * 4 > toc.length) throw new Bad('tabela de geometria'); for (let i = 0; i < N; i++) lens.push(v.getInt32(base + i * 4, true));
   let ci = 0, co = 0; const take = l => { while (co === out[ci]?.length) { out[ci++] = null; co = 0; } if (!out[ci]) throw new Bad('geometria'); if (l <= out[ci].length - co) { const s = out[ci].subarray(co, co + l); co += l; return s; } const o = new Uint8Array(l); let d = 0; while (d < l) { if (co === out[ci]?.length) { out[ci++] = null; co = 0; continue; } if (!out[ci]) throw new Bad('geometria'); const k = Math.min(l - d, out[ci].length - co); o.set(out[ci].subarray(co, co + k), d); d += k; co += k; } return o; };
   // Quatro variantes do formato: usa a que funcionou por último e só tenta as outras quando falha
-  let modes = [[16, false, false], [8, false, false], ...(canCompact ? [[16, true, false]] : []), [16, false, true]]; const recs = new Array(N); let bad = 0, why = '';
-  for (let i = 0; i < N; i++) {
-    if (lens[i] <= 0) throw new Bad('tabela de geometria'); const b = take(lens[i]); let ok = false, e0;
-    for (const m of modes) { try { recs[i] = record(b, ...m, version ?? 1e9); ok = true; if (m !== modes[0]) modes = [m, ...modes.filter(x => x !== m)]; break; } catch (e) { if (!(e instanceof Bad) && !(e instanceof RangeError)) throw e; e0 ||= e; } }
-    if (!ok) { recs[i] = null; bad++; why ||= `${i}: ${e0.message}`; } if (i % 2000 === 0) onProgress(i / N);
+  let modes = [[16, false, false], [8, false, false], ...(canCompact ? [[16, true, false]] : []), [16, false, true]]; const raws = new Array(N), g = { n: N, bad: 0, why: '', kind, get, free };
+  for (let i = 0; i < N; i++) { if (lens[i] <= 0) throw new Bad('tabela de geometria'); raws[i] = take(lens[i]); if (i % 2000 === 0) onProgress(i / N); }
+  // As malhas ficam compactadas e são abertas uma a uma, na hora de montar a cena
+  function kind(i) { const b = raws[i]; return b && b.length >= 8 ? b[4] | b[5] << 8 | b[6] << 16 | b[7] << 24 : 0; }
+  function get(i) {
+    const b = raws[i]; if (!b) return null; let e0;
+    for (const m of modes) { try { const o = record(b, ...m, version ?? 1e9); if (m !== modes[0]) modes = [m, ...modes.filter(x => x !== m)]; return o; } catch (e) { if (!(e instanceof Bad) && !(e instanceof RangeError)) throw e; e0 ||= e; } }
+    raws[i] = null; g.bad++; g.why ||= `${i}: ${e0.message}`; return null;
   }
-  if (N && bad === N) throw new Bad('geometria: ' + why); return { recs, bad, why };
+  function free() { raws.length = 0; }
+  return g;
 }
 
 /* ---------- vistas salvas ---------- */
@@ -372,7 +403,7 @@ export async function readNwc(b, inflate, onProgress = () => {}) {
   const sd = await plain(one('LcOpNwdSharedNodes') || one('LcOpSharedNodes')), shared = sd && new Shared(sd), gs = await plain(one('LcOpGuidStore'));
   const guids = gs && gs.length >= 8 ? new DataView(gs.buffer, gs.byteOffset).getInt32(4, true) : 0; onProgress(.05);
   let top = null, treeError = null, units = [];
-  if (eh) try { const props = ep ? (await chunked(b, ep, inflate)).out : null, t = new Tree(new Reader(await plain(eh), 'árvore'), guids, props, shared); top = t.stream(); units = t.units; } catch (e) { if (!(e instanceof Bad) && !(e instanceof RangeError)) throw e; treeError = e.message; top = null; }
+  if (eh) try { const props = ep ? (await chunked(b, ep, inflate)).out : null, t = new Tree(new Reader(await plain(eh), 'árvore', 0, 100, new Texts()), guids, props, shared); top = t.stream(); units = t.units; } catch (e) { if (!(e instanceof Bad) && !(e instanceof RangeError)) throw e; treeError = e.message; top = null; }
   onProgress(.25); const fd = await plain(ef); let frags; try { frags = fragments(fd, shared, dir.version ?? 1e9, false); } catch (e) { if (!(e instanceof Bad)) throw e; try { frags = fragments(fd, shared, dir.version ?? 1e9, true); } catch { throw e; } }
   onProgress(.35); const geo = geometry(await chunked(b, eg, inflate, p => onProgress(.35 + .25 * p)), dir.version, !eh, p => onProgress(.6 + .2 * p));
   const parts = dir.entries.filter(e => e.key === 'LcOpNwdPartition'); let unit = null; if (parts.length === 1) try { unit = partitionUnit(await plain(parts[0])); } catch { /* sem unidade declarada */ }
@@ -380,6 +411,6 @@ export async function readNwc(b, inflate, onProgress = () => {}) {
   const views = [], KN = /Geometry|Fragments|Hierarchy|GuidStore|SharedNodes|PartitionProps|Shad|FileInfo|Partition/;
   for (const e of dir.entries) if (e.flags === 1 && e.len > 60 && e.len < 8e6 && !KN.test(e.key)) try { const d = await plain(e), v = new DataView(d.buffer, d.byteOffset, d.byteLength); for (let i = 0; i <= Math.min(d.length - 100, 512); i += 4) if (v.getInt32(i, true) === 517) { views.push(...viewpoints(d)); break; } } catch { /* vistas são opcionais */ }
   const over = await plain(one('LcOpShadOverridesElement')).catch(() => null), hidden = []; if (over && over.length >= 4) { const v = new DataView(over.buffer, over.byteOffset, over.byteLength), n = v.getInt32(0, true); if (n >= 0 && 4 + n * 8 <= over.length) for (let i = 0; i < n; i++) if (v.getInt32(8 + i * 8, true) === 0x101) hidden.push(v.getInt32(4 + i * 8, true)); }
-  return { top, treeError, frags, recs: geo.recs, bad: geo.bad, why: geo.why, unit, units, views, hidden, version: dir.version, entries: dir.entries.map(e => e.key), warn };
+  return { top, treeError, frags, geo, unit, units, views, hidden, version: dir.version, entries: dir.entries.map(e => e.key), warn };
 }
 export const _t = { record, Bad };

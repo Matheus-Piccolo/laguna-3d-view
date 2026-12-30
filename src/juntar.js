@@ -62,6 +62,8 @@ const scaleNums = (s, k) => s.replace(/[-+]?\d+\.?\d*(?:E[-+]?\d+)?/gi, x => num
 /* ---------- unidades ---------- */
 const PREF = { EXA: 1e18, PETA: 1e15, TERA: 1e12, GIGA: 1e9, MEGA: 1e6, KILO: 1e3, HECTO: 100, DECA: 10, DECI: .1, CENTI: .01, MILLI: .001, MICRO: 1e-6, NANO: 1e-9 };
 const DIM = { LENGTHUNIT: 1, AREAUNIT: 2, VOLUMEUNIT: 3 };
+// Modelo escalado: os números do arquivo passam a valer numa unidade maior ou menor
+const resize = (U, s) => { if (s === 1) return U; const n = new Map(U); for (const [t, d] of Object.entries(DIM)) n.set(t, { id: null, text: '', ...U.get(t), v: (U.get(t)?.v ?? 1) * s ** d }); return n; };
 function units(f) {
   const u = new Map(), p = f.get(f.all('IFCPROJECT')[0]);
   const ua = p && f.get(refs(p.a[8] || '')[0]); if (!ua) return u;
@@ -171,7 +173,7 @@ export function merge(list, { fileName = 'juntos.ifc', date = new Date(), onProg
   const put = s => { buf.push(s); size += s.length; if (size > 4e6) flush(); };
   const out = (id, t, a) => { put(`#${id}=${t}(${a});\n`); rep.entities++; };
   const q = s => "'" + [...s].map(c => { const n = c.codePointAt(0); return c === "'" ? "''" : c === '\\' ? '\\\\' : n < 127 && n > 31 ? c : n < 65536 ? `\\X2\\${n.toString(16).toUpperCase().padStart(4, '0')}\\X0\\` : ''; }).join('') + "'";
-  put(`ISO-10303-21;\nHEADER;\nFILE_DESCRIPTION(('ViewDefinition [CoordinationView]'),'2;1');\nFILE_NAME(${q(fileName)},'${date.toISOString().slice(0, 19)}',(''),(''),'Laguna 3D View','Laguna 3D View','');\nFILE_SCHEMA(('${schema}'));\nENDSEC;\nDATA;\n`);
+  put(`ISO-10303-21;\nHEADER;\nFILE_DESCRIPTION(('ViewDefinition [CoordinationView]'),'2;1');\nFILE_NAME(${q(fileName)},'${date.toISOString().slice(0, 19)}',(''),(''),'Prosperus View','Prosperus View','');\nFILE_SCHEMA(('${schema}'));\nENDSEC;\nDATA;\n`);
 
   const base = files[0], U0 = units(base), baseProj = base.all('IFCPROJECT')[0];
   if (!baseProj) throw new Error(['"{0}" não tem um IfcProject.', base.name].join('\u0001'));
@@ -179,12 +181,12 @@ export function merge(list, { fileName = 'juntos.ifc', date = new Date(), onProg
   const total = files.reduce((s, f) => s + f.ids.length, 0); let done = 0, off = 0, ctxs = '', projLine = null;
 
   files.forEach((f, fi) => {
-    const { T, color } = list[fi], U = fi ? units(f) : U0, up = f.fam !== target;
+    const { T, color, scale = 1 } = list[fi], U = resize(fi ? units(f) : U0, scale), up = f.fam !== target;
     const k = { L: ratio(U, 'LENGTHUNIT'), A: ratio(U, 'AREAUNIT'), V: ratio(U, 'VOLUMEUNIT'), P: ratio(U, 'PLANEANGLEUNIT') };
     const scaled = k.L !== 1 || k.A !== 1 || k.V !== 1 || k.P !== 1;
     // Unidades que mudam de significado no arquivo final: a propriedade passa a apontar para a unidade de origem
-    const expl = new Map(); if (fi) for (const [t, u] of U) if (U0.get(t)?.text !== u.text && (!(t in DIM || t === 'PLANEANGLEUNIT') || ratio(U, t) !== 1)) expl.set(t, u.id);
-    if (fi && scaled) rep.units.push(f.name); if (up) rep.converted.push(f.name);
+    const expl = new Map(); if (fi) for (const [t, u] of U) if (u.id && U0.get(t)?.text !== u.text && (!(t in DIM || t === 'PLANEANGLEUNIT') || ratio(U, t) !== 1)) expl.set(t, u.id);
+    if (fi && scaled && scale === 1) rep.units.push(f.name); if (up) rep.converted.push(f.name);
     const projects = new Set(f.all('IFCPROJECT')), o = off;
     const map = r => (fi && projects.has(r) ? baseProj : r + o);
     let next = f.max + 1;
@@ -228,7 +230,7 @@ export function merge(list, { fileName = 'juntos.ifc', date = new Date(), onProg
     const turn = v => [0, 3, 6].map(i => R[i] * v[0] + R[i + 1] * v[1] + R[i + 2] * v[2]), txt = v => `(${v.map(num).join(',')})`;
     const axes = rel => {
       const e = get(refs(rel)[0]); if (!e || !/^IFCAXIS2PLACEMENT[23]D$/.test(e.t)) return null;
-      const d3 = e.t.endsWith('3D'), ks = fi ? k.L : 1, loc = turn(vec(e.a[0], [0, 0, 0]).map(x => x * ks)).map((x, i) => x + T.t[i] / m0), z = turn(d3 ? vec(e.a[1], [0, 0, 1]) : [0, 0, 1]), x = turn(vec(e.a[d3 ? 2 : 1], [1, 0, 0]));
+      const d3 = e.t.endsWith('3D'), ks = k.L, loc = turn(vec(e.a[0], [0, 0, 0]).map(x => x * ks)).map((x, i) => x + T.t[i] / m0), z = turn(d3 ? vec(e.a[1], [0, 0, 1]) : [0, 0, 1]), x = turn(vec(e.a[d3 ? 2 : 1], [1, 0, 0]));
       const a = [next++, next++, next++, next++].map(n => n + o);
       out(a[0], 'IFCCARTESIANPOINT', txt(loc)); out(a[1], 'IFCDIRECTION', txt(z)); out(a[2], 'IFCDIRECTION', txt(x)); out(a[3], 'IFCAXIS2PLACEMENT3D', `#${a[0]},#${a[1]},#${a[2]}`);
       return a[3];
@@ -236,7 +238,7 @@ export function merge(list, { fileName = 'juntos.ifc', date = new Date(), onProg
     // Peças movidas uma a uma: cada uma ganha uma posição própria e absoluta; as aberturas (furos) vão junto com ela
     const placed = new Map();
     if (list[fi].move && list[fi].move.length) {
-      const mu = fi ? U.get('LENGTHUNIT')?.v ?? 1 : m0, O = list[fi].origin, cache = new Map(), mul = (A, B) => { const C = new Array(16).fill(0); for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) for (let q = 0; q < 4; q++) C[r * 4 + c] += A[r * 4 + q] * B[q * 4 + c]; return C; }, I16 = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1];
+      const mu = U.get('LENGTHUNIT')?.v ?? 1, O = list[fi].origin, cache = new Map(), mul = (A, B) => { const C = new Array(16).fill(0); for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) for (let q = 0; q < 4; q++) C[r * 4 + c] += A[r * 4 + q] * B[q * 4 + c]; return C; }, I16 = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1];
       const unitV = v => { const l = Math.hypot(...v) || 1; return v.map(x => x / l); }, cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
       const local = id => { const e = id && f.get(id); if (!e || !/^IFCAXIS2PLACEMENT[23]D$/.test(e.t)) return I16; const d3 = e.t.endsWith('3D'), rv = (ref, d) => { const h = refs(ref || '')[0] && f.get(refs(ref)[0]); if (!h) return d; const v = h.a[0].replace(/[()]/g, '').split(',').map(Number); while (v.length < 3) v.push(0); return v; }, p = rv(e.a[0], [0, 0, 0]), z = unitV(d3 ? rv(e.a[1], [0, 0, 1]) : [0, 0, 1]); let x = rv(e.a[d3 ? 2 : 1], [1, 0, 0]); const d = x[0] * z[0] + x[1] * z[1] + x[2] * z[2]; x = unitV(x.map((k, i) => k - d * z[i])); const y = cross(z, x); return [x[0], y[0], z[0], p[0], x[1], y[1], z[1], p[1], x[2], y[2], z[2], p[2], 0, 0, 0, 1]; };
       const world = (id, dep = 0) => { if (!id) return I16; if (cache.has(id)) return cache.get(id); const e = f.get(id); if (!e || e.t !== 'IFCLOCALPLACEMENT' || dep > 60) return null; const up0 = world(refs(e.a[0])[0], dep + 1), W = up0 && mul(up0, local(refs(e.a[1])[0])); cache.set(id, W); return W; };
@@ -295,7 +297,7 @@ export function merge(list, { fileName = 'juntos.ifc', date = new Date(), onProg
         if (Q && expl.has(Q)) { open(); if (e.a[2] === '$') e.a[2] = '#' + expl.get(Q); }
         if (P) { open(); const mu = measUnit(e.a.slice(2, P[1]).join(',')); if (mu && expl.has(mu) && e.a[P[1]] === '$') e.a[P[1]] = '#' + expl.get(mu); }
       }
-      if (scaled && fi && !SKIPUNIT.test(t)) {
+      if (scaled && !SKIPUNIT.test(t) && !DROPGEO.has(t)) {
         if (def) for (let j = 0; j < def.length; j++) { const kd = def[j].kind; if (kd in k && k[kd] !== 1) { open(); if (e.a[j]) e.a[j] = scaleNums(e.a[j], k[kd]); } }
         const inline = /IFC(POSITIVE|NONNEGATIVE)?(LENGTH|PLANEANGLE|AREA|VOLUME)MEASURE\s*\(([^)]*)\)/gi, raw = e ? null : f.raw(i);
         if (e ? e.a.some(v => /MEASURE\s*\(/i.test(v)) : /MEASURE\s*\(/i.test(raw)) { open(); e.a = e.a.map(v => outside(v, s => s.replace(inline, (m, _p, w, n) => m.replace(n, scaleNums(n, k[w[0].toUpperCase()]))))); }
@@ -317,47 +319,3 @@ export function merge(list, { fileName = 'juntos.ifc', date = new Date(), onProg
 }
 
 /** Transforma peças de um STEP (malhas em metros) em um IFC simples, para entrar na junção. */
-export function stepToIfc(name, parts, fam) {
-  const q = s => "'" + [...s].map(c => { const n = c.codePointAt(0); return c === "'" ? "''" : c === '\\' ? '\\\\' : n < 127 && n > 31 ? c : n < 65536 ? `\\X2\\${n.toString(16).toUpperCase().padStart(4, '0')}\\X0\\` : ''; }).join('') + "'";
-  const chunks = [], old = fam === 'IFC2X3'; let id = 0, buf = [];
-  const w = (t, a) => { buf.push(`#${++id}=${t}(${a});\n`); if (buf.length > 20000) { chunks.push(enc(buf.join(''))); buf = []; } return '#' + id; };
-  const g = () => `'${newGuid()}'`;
-  buf.push(`ISO-10303-21;\nHEADER;\nFILE_SCHEMA(('${{ IFC2X3: 'IFC2X3', IFC4: 'IFC4', IFC4X3: 'IFC4X3_ADD2' }[fam]}'));\nENDSEC;\nDATA;\n`);
-  let oh = '$';
-  if (old) {
-    const pe = w('IFCPERSON', "$,'','',$,$,$,$,$"), or = w('IFCORGANIZATION', "$,'Laguna 3D View',$,$,$"), po = w('IFCPERSONANDORGANIZATION', `${pe},${or},$`), ap = w('IFCAPPLICATION', `${or},'1',${q('Laguna 3D View: ' + name)},${q('Laguna3DView-' + name)}`);
-    oh = w('IFCOWNERHISTORY', `${po},${ap},$,.ADDED.,$,$,$,${Math.floor(Date.now() / 1000)}`);
-  }
-  const p0 = w('IFCCARTESIANPOINT', '(0.,0.,0.)'), ax = w('IFCAXIS2PLACEMENT3D', `${p0},$,$`), pl = w('IFCLOCALPLACEMENT', `$,${ax}`);
-  const ctx = w('IFCGEOMETRICREPRESENTATIONCONTEXT', `$,'Model',3,1.E-05,${ax},$`), us = [['LENGTHUNIT', 'METRE'], ['AREAUNIT', 'SQUARE_METRE'], ['VOLUMEUNIT', 'CUBIC_METRE'], ['PLANEANGLEUNIT', 'RADIAN']].map(([a, b]) => w('IFCSIUNIT', `*,.${a}.,$,.${b}.`)), ua = w('IFCUNITASSIGNMENT', `(${us})`);
-  const pr = w('IFCPROJECT', `${g()},${oh},${q(name)},$,$,$,$,(${ctx}),${ua}`), bl = w('IFCBUILDING', `${g()},${oh},${q(name)},$,$,${pl},$,$,.ELEMENT.,$,$,$`);
-  w('IFCRELAGGREGATES', `${g()},${oh},$,$,${pr},(${bl})`);
-  const styles = new Map(), els = [], n6 = x => num(Math.round(x * 1e7) / 1e7);
-  for (const p of parts) {
-    const seen = new Map(), pts = [], at = [];
-    for (let i = 0; i < p.pos.length; i += 3) { const t = `(${n6(p.pos[i])},${n6(p.pos[i + 1])},${n6(p.pos[i + 2])})`; let k = seen.get(t); if (k === undefined) { k = pts.length; pts.push(t); seen.set(t, k); } at.push(k); }
-    const tri = []; for (let i = 0; i < p.idx.length; i += 3) { const [a, b, c] = [at[p.idx[i]], at[p.idx[i + 1]], at[p.idx[i + 2]]]; if (a !== b && b !== c && a !== c) tri.push([a, b, c]); }
-    if (!tri.length) continue;
-    let item;
-    if (old) {
-      const v = pts.map(t => w('IFCCARTESIANPOINT', t));
-      const fs = tri.map(t => w('IFCFACE', `(${w('IFCFACEOUTERBOUND', `${w('IFCPOLYLOOP', `(${t.map(k => v[k])})`)},.T.`)})`));
-      item = w('IFCFACEBASEDSURFACEMODEL', `(${w('IFCCONNECTEDFACESET', `(${fs})`)})`);
-    } else item = w('IFCTRIANGULATEDFACESET', `${w('IFCCARTESIANPOINTLIST3D', `(${pts})` + (fam === 'IFC4X3' ? ',$' : ''))},$,$,(${tri.map(t => `(${t.map(k => k + 1)})`)}),$`);
-    let st = styles.get(p.color);
-    if (!st) {
-      const c = w('IFCCOLOURRGB', '$,' + [1, 3, 5].map(i => num(parseInt(p.color.slice(i, i + 2), 16) / 255)));
-      st = w('IFCSURFACESTYLE', `$,.BOTH.,(${w('IFCSURFACESTYLERENDERING', `${c},${old ? '$' : '0.'},$,$,$,$,$,$,.NOTDEFINED.`)})`); if (old) st = w('IFCPRESENTATIONSTYLEASSIGNMENT', `(${st})`); styles.set(p.color, st);
-    }
-    w('IFCSTYLEDITEM', `${item},(${st}),$`);
-    const rep = w('IFCPRODUCTDEFINITIONSHAPE', `$,$,(${w('IFCSHAPEREPRESENTATION', `${ctx},'Body','${old ? 'SurfaceModel' : 'Tessellation'}',(${item})`)})`);
-    const el = w('IFCBUILDINGELEMENTPROXY', `${g()},${oh},${q(p.name)},$,$,${w('IFCLOCALPLACEMENT', `${pl},${ax}`)},${rep},$,$`); els.push(el);
-    // camada, bloco e atributos do DWG
-    for (const s of p.sets || []) { const l = s.rows.filter(([k, v]) => k && v).map(([k, v]) => w('IFCPROPERTYSINGLEVALUE', `${q(k)},$,IFCTEXT(${q(v)}),$`)); if (l.length) w('IFCRELDEFINESBYPROPERTIES', `${g()},${oh},$,$,(${el}),${w('IFCPROPERTYSET', `${g()},${oh},${q(s.name)},$,(${l})`)}`); }
-    if (p.props && p.props.length) { const seen = new Set(), l = p.props.filter(([k, v]) => k && v && !seen.has(k) && seen.add(k)).map(([k, v]) => w('IFCPROPERTYSINGLEVALUE', `${q(k)},$,IFCTEXT(${q(v)}),$`)); if (l.length) w('IFCRELDEFINESBYPROPERTIES', `${g()},${oh},$,$,(${el}),${w('IFCPROPERTYSET', `${g()},${oh},'DWG',$,(${l})`)}`); }
-  }
-  if (els.length) w('IFCRELCONTAINEDINSPATIALSTRUCTURE', `${g()},${oh},$,$,(${els}),${bl}`);
-  buf.push('ENDSEC;\nEND-ISO-10303-21;\n'); chunks.push(enc(buf.join('')));
-  const out = new Uint8Array(chunks.reduce((s, c) => s + c.length, 0)); let o = 0; for (const c of chunks) { out.set(c, o); o += c.length; }
-  return out;
-}

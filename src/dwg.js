@@ -1,32 +1,23 @@
-// Prepara as malhas (as mesmas do STEP) para gravar em DWG: milímetros, uma malha por peça e cor
+// Prepara as malhas (as mesmas do STEP) para gravar em DWG: milímetros, uma malha por peça e cor; peças repetidas viram blocos
 import init, { write_dwg } from '../dwg/cadwasm.js';
-const hex = x => Math.round(255 * (x <= .0031308 ? x * 12.92 : 1.055 * x ** (1 / 2.4) - .055)).toString(16).padStart(2, '0');
+import { group, bodiesOf, need, Repeats } from './pecas.js';
 export async function writeDwg(models, wasm, onProgress = () => {}) {
   await init({ module_or_path: wasm + 'cadwasm.wasm' });
-  const meta = [], total = models.reduce((s, m) => s + m.chunks.reduce((a, c) => a + c.idx.length, 0), 0), idx = new Uint32Array(total); let pos = new Float64Array(3e5), np = 0, ni = 0, last = 0;
-  for (const m of models) {
-    const by = new Map(), R = m.T.R, O = m.origin, S = m.T.t;
-    for (const ch of m.chunks) for (let i = 0; i < ch.items.length; i += 3) { if (m.skip && m.skip.has(ch.items[i])) continue; const a = by.get(ch.items[i]), p = [ch, ch.items[i + 1], ch.items[i + 2]]; a ? a.push(p) : by.set(ch.items[i], [p]); }
-    for (const [e, parts] of by) {
-      const cols = new Map(); for (const p of parts) { const k = p[0].idx[p[1]] * 4, c = m.color || '#' + [0, 1, 2].map(b => hex(p[0].col[k + b] / 255)).join(''); cols.has(c) ? cols.get(c).push(p) : cols.set(c, [p]); }
-      for (const [c, list] of cols) {
-        const v0 = np / 3, i0 = ni, weld = new Map();
-        for (const [ch, s, n] of list) {
-          const at = new Map();
-          for (let i = s; i < s + n; i += 3) {
-            const t = [0, 1, 2].map(j => {
-              const k = ch.idx[i + j]; let q = at.get(k); if (q !== undefined) return q;
-              const x = ch.pos[k * 3] + O[0], y = ch.pos[k * 3 + 1] + O[1], z = ch.pos[k * 3 + 2] + O[2];
-              const w = [0, 3, 6].map((r, j) => (R[r] * x + R[r + 1] * y + R[r + 2] * z + S[j]) * 1000), h = w.map(a => Math.round(a * 50)).join();
-              q = weld.get(h); if (q === undefined) { if (np + 3 > pos.length) { const b = new Float64Array(pos.length * 2); b.set(pos); pos = b; } q = np / 3 - v0; pos.set(w, np); np += 3; weld.set(h, q); } at.set(k, q); return q;
-            });
-            if (t[0] !== t[1] && t[1] !== t[2] && t[0] !== t[2]) { idx.set(t, ni); ni += 3; }
-          }
-        }
-        if (ni > i0) meta.push({ n: m.names[e] || '', l: m.layers[e] || m.name.replace(/\.\w+$/, ''), c, v: [v0, np / 3 - v0], i: [i0, ni - i0] });
-      }
-      if (ni - last > 60000) { last = ni; onProgress(.7 * ni / total); }
-    }
+  const items = [], ins = [], groups = models.map(group), R = await Repeats.scan(models, p => onProgress(.1 * p)), total = groups.reduce((s, by) => s + by.size, 0); let pos = new Float64Array(3e5), idx = new Uint32Array(3e5), np = 0, ni = 0, done = 0, blocks = 0;
+  const grow = (a, n) => { if (n <= a.length) return a; const b = new a.constructor(Math.max(n, Math.ceil(a.length * 1.6))); b.set(a); return b; };
+  const put = (b, c, x) => { // solda vértices a 0,02 mm
+    const v0 = np / 3, i0 = ni, weld = new Map(), at = new Uint32Array(b.P.length / 3); pos = grow(pos, np + b.P.length); idx = grow(idx, ni + b.I.length);
+    for (let i = 0; i < at.length; i++) { const p = [b.P[i * 3] - c[0], b.P[i * 3 + 1] - c[1], b.P[i * 3 + 2] - c[2]], h = p.map(a => Math.round(a * 50)).join(); let q = weld.get(h); if (q === undefined) { q = np / 3 - v0; pos.set(p, np); np += 3; weld.set(h, q); } at[i] = q; }
+    for (let i = 0; i < b.I.length; i += 3) { const x = at[b.I[i]], y = at[b.I[i + 1]], z = at[b.I[i + 2]]; if (x !== y && y !== z && x !== z) { idx[ni++] = x; idx[ni++] = y; idx[ni++] = z; } }
+    if (ni > i0) items.push({ ...x, c: b.col, v: [v0, np / 3 - v0], i: [i0, ni - i0] }); return ni > i0;
+  };
+  for (const [mi, m] of models.entries()) for (const [e, parts] of groups[mi]) {
+    await need(parts); const n = m.names[e] || '', l = m.layers[e] || m.name.replace(/\.\w+$/, ''), bodies = bodiesOf(m, parts), again = R.maybe(mi, e); let hit = again ? R.find(bodies) : null;
+    if (again && !hit) { const b = ++blocks, c = [0, 1, 2].map(j => Math.round(bodies[0].P[j])), k = R.add(bodies, { b, c }); if (bodies.map(x => put(x, c, { b, n: '', l: '0' })).some(Boolean)) hit = [k || { b, c }, [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0]]; }
+    else if (!again) for (const b of bodies) put(b, [0, 0, 0], { n, l });
+    if (hit) { const [k, D] = hit, t = [0, 1, 2].map(r => D[r * 3] * k.c[0] + D[r * 3 + 1] * k.c[1] + D[r * 3 + 2] * k.c[2] + D[9 + r]); ins.push({ b: k.b, n, l, c: bodies[0].col, m: [...D.slice(0, 9), ...t] }); }
+    if (++done % 500 === 0) onProgress(.1 + .6 * done / total);
   }
-  const out = write_dwg(JSON.stringify(meta), pos.subarray(0, np), idx.subarray(0, ni)); onProgress(1); return { chunks: [out], rep: { parts: meta.length } };
+  let out; try { out = write_dwg(JSON.stringify({ items, ins }), pos.subarray(0, np), idx.subarray(0, ni)); } catch (e) { if (/unreachable|memory|alloc|bounds/i.test(String(e))) throw new Error('o modelo é grande demais para um DWG só. Exporte em partes: isole um trecho e marque "Somente o que está visível".'); throw e; }
+  onProgress(1); return { chunks: [out], rep: { parts: items.length + ins.length } };
 }

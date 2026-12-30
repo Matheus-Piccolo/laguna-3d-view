@@ -1,7 +1,7 @@
 // Arestas de um bloco: as reais (cantos e bordas) sempre aparecem; as de superfícies curvas só quando viram contorno na tela
 self.onmessage = ({ data: { k, pos, idx, items } }) => {
   try {
-    const P = [], NA = [], NB = [], out = []; let max = 0; for (let i = 0; i < items.length; i += 3) max = Math.max(max, items[i + 2]);
+    const out = []; let P = new Float32Array(1 << 16), NA = new Int8Array(87384), NB = new Int8Array(87384), np = 0; const room = () => { if ((np + 2) * 3 <= P.length) return; const g = (a, n) => { const b = new a.constructor(n); b.set(a); return b; }; P = g(P, P.length * 2); NA = g(NA, NA.length * 2); NB = g(NB, NB.length * 2); }; let max = 0; for (let i = 0; i < items.length; i += 3) max = Math.max(max, items[i + 2]);
     let cap = 16; while (cap < max * 2) cap *= 2; const slot = new Int32Array(cap), used = new Int32Array(max), id = new Int32Array(max), rep = new Int32Array(max);
     let ec = 16; while (ec < max * 2) ec *= 2; const eslot = new Int32Array(ec), eu = new Int32Array(max), ea = new Int32Array(max), eb = new Int32Array(max), ef = new Int32Array(max), eg = new Int32Array(max), N = new Float32Array(max), thin = new Int8Array(max);
     for (let it = 0; it < items.length; it += 3) {
@@ -19,13 +19,13 @@ self.onmessage = ({ data: { k, pos, idx, items } }) => {
       }
       // Triângulo muito fino não tem direção confiável: herda a da face vizinha pelo lado comprido
       for (let pass = 0; pass < 3; pass++) for (let e = 0; e < ne; e++) if (eg[e] >= 0) for (const [t, o] of [[ef[e], eg[e]], [eg[e], ef[e]]]) { const j = thin[t]; if (j < 0 || thin[o] >= 0) continue; const p = id[t + j], q = id[t + (j + 1) % 3]; if ((p === ea[e] && q === eb[e]) || (q === ea[e] && p === eb[e])) { N[t] = N[o]; N[t + 1] = N[o + 1]; N[t + 2] = N[o + 2]; thin[t] = -1; } }
-      const from = P.length / 3;
+      const from = np;
       for (let e = 0; e < ne; e++) {
         const f = ef[e], g = eg[e]; let hard = g < 0, d = 1; if (g >= 0) { d = N[f] * N[g] + N[f + 1] * N[g + 1] + N[f + 2] * N[g + 2]; if (Math.abs(d) > .99995) continue; hard = Math.abs(d) < .87; }
-        for (const v of [ea[e], eb[e]]) { const r = rep[v]; P.push(pos[r], pos[r + 1], pos[r + 2]); if (hard) { NA.push(0, 0, 0, 0); NB.push(0, 0, 0, 0); } else { const s = d < 0 ? -1 : 1; NA.push(N[f] * 127, N[f + 1] * 127, N[f + 2] * 127, 0); NB.push(N[g] * 127 * s, N[g + 1] * 127 * s, N[g + 2] * 127 * s, 0); } }
+        room(); for (const v of [ea[e], eb[e]]) { const r = rep[v], u = np * 3, w = np++ * 4; P[u] = pos[r]; P[u + 1] = pos[r + 1]; P[u + 2] = pos[r + 2]; if (!hard) { const s = d < 0 ? -1 : 1; for (let k = 0; k < 3; k++) { NA[w + k] = N[f + k] * 127; NB[w + k] = N[g + k] * 127 * s; } } }
       }
-      out.push(items[it], from, P.length / 3 - from); for (let i = 0; i < nv; i++) slot[used[i]] = 0; for (let i = 0; i < ne; i++) eslot[eu[i]] = 0;
+      out.push(items[it], from, np - from); for (let i = 0; i < nv; i++) slot[used[i]] = 0; for (let i = 0; i < ne; i++) eslot[eu[i]] = 0;
     }
-    const m = { k, p: Float32Array.from(P), a: Int8Array.from(NA), b: Int8Array.from(NB), items: Uint32Array.from(out) }; self.postMessage(m, [m.p.buffer, m.a.buffer, m.b.buffer, m.items.buffer]);
+    const m = { k, p: P.slice(0, np * 3), a: NA.slice(0, np * 4), b: NB.slice(0, np * 4), items: Uint32Array.from(out) }; self.postMessage(m, [m.p.buffer, m.a.buffer, m.b.buffer, m.items.buffer]);
   } catch (e) { self.postMessage({ k, error: String((e && e.message) || e) }); }
 };

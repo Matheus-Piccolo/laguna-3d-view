@@ -1,7 +1,8 @@
 // Lê um STEP com o OpenCASCADE (occt-import-js) e entrega no mesmo formato do leitor de IFC
 import occt from 'occt-import-js';
 import { plan } from './step-partes.js';
-import { MAX_VERTS, toLin, newChunk, finish } from './malha.js';
+import { acharEm } from './achar.js';
+import { MAX_VERTS, setEco, toLin, newChunk, finish } from './malha.js';
 
 const post = (m, t) => self.postMessage(m, t || []);
 const text = s => String(s || '').replace(/\\X2\\([0-9A-F]+)\\X0\\/gi, (_, h) => h.match(/.{4}/g).map(x => String.fromCharCode(parseInt(x, 16))).join('')).replace(/\\X\\([0-9A-F]{2})/gi, (_, h) => String.fromCharCode(parseInt(h, 16)));
@@ -78,7 +79,7 @@ const props = (id, name) => { const b = info.get(id); return [{ sys: true, name:
 self.onmessage = async ({ data: d }) => {
   try {
     if (d.t === 'part') await part(d);
-    else if (d.t === 'load') {
+    else if (d.t === 'load') { setEco(d.eco);
       const cores = Math.max(1, d.cores || 1), big = d.bytes.length > 5e6, stage = big ? 'lendo o STEP, pode levar mais de um minuto' : 'lendo o STEP'; post({ t: 'progress', p: .04, stage }); let r = null;
       if (!d.whole) try { const p = plan(d.bytes, cores); if (p && (p.inst > p.jobs.length || p.jobs.length > 1)) r = await parallel(p, d.wasm, cores, stage); } catch (e) { console.warn('STEP por partes:', e); }
       if (r) { post({ t: 'progress', p: .92, stage: 'montando a geometria' }); build(r, r.unit); return; }
@@ -87,6 +88,7 @@ self.onmessage = async ({ data: d }) => {
       if (!r.success) throw new Error('o conteúdo não é de um arquivo {0} válido.\u0001STEP');
       post({ t: 'progress', p: .9, stage: 'montando a geometria' }); build(r, 1);
     } else if (d.t === 'props') post({ t: 'props', req: d.req, data: props(d.id, d.name) });
+    else if (d.t === 'find') { post({ t: 'props', req: d.req, data: Object.fromEntries(d.ids.map(i => [i, acharEm(d.q, props(i, d.names[i]))]).filter(x => x[1].length)) }); }
     else if (d.t === 'table') post({ t: 'props', req: d.req, data: Object.fromEntries(d.ids.map(i => [i, props(i, d.names[i])])) });
   } catch (e) { post({ t: 'error', req: d.req, msg: String((e && e.message) || e) }); }
 };

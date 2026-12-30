@@ -1,10 +1,24 @@
+import { divisoria } from './divisoria.js';
 import { unzipSync } from 'fflate';
-import { Matrix4, Vector3 } from 'three';
-import { Viewer, fmtM, fmtN, unit } from './viewer.js';
+import { Matrix4, Vector3, Box3 } from 'three';
+import { Viewer, fmtM, fmtN, fmtA, fmtV, unit } from './viewer.js';
 import { coordenar } from './coordenar.js';
+import { annotate, flatten, thumb } from './anotar.js';
+import { makePdf } from './pdf.js';
+import { Paged } from './disco.js';
+import { escala } from './escala.js';
+import { pontos } from './pontos.js';
+import { revisao } from './revisao.js';
+import { pesquisa } from './pesquisa.js';
+import { gerente } from './gerente.js';
+import { edicao2d } from './edicao2d.js';
+import { podar, nivel, pecas, lotes } from './lotes.js';
+import { strToU8 } from 'fflate';
 import { LANGS, lang, loc, setLang, T, N, P, E, errText, missing } from './idioma.js';
 
 const $ = s => document.querySelector(s);
+// O mesmo programa serve aos dois ambientes: modelos 3D e desenhos 2D, cada um na sua janela
+const D2 = new URLSearchParams(location.search).get('modo') === '2d'; if (D2) document.body.dataset.modo = '2d'; const NOME = D2 ? 'Prosperus View 2D' : 'Prosperus View';
 const el = (tag, props = {}, ...kids) => {
   const n = document.createElement(tag);
   for (const [k, v] of Object.entries(props)) k in n ? (n[k] = v) : n.setAttribute(k, v);
@@ -15,13 +29,13 @@ const nf = (n, d = 3) => n.toLocaleString(loc(), { minimumFractionDigits: d, max
 const EYE = 'M2 12s4-6.5 10-6.5S22 12 22 12s-4 6.5-10 6.5S2 12 2 12z|M12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z', EYE_OFF = EYE + '|M4 3l16 18';
 const PT = { Wall: 'Parede', WallStandardCase: 'Parede', Slab: 'Laje', Beam: 'Viga', Column: 'Pilar', Door: 'Porta', Window: 'Janela', Roof: 'Cobertura', Stair: 'Escada', StairFlight: 'Lance de escada', Ramp: 'Rampa', RampFlight: 'Lance de rampa', Railing: 'Guarda-corpo', Covering: 'Revestimento', CurtainWall: 'Fachada cortina', Plate: 'Placa', Member: 'Perfil', Footing: 'Fundação', Pile: 'Estaca', FurnishingElement: 'Mobiliário', Furniture: 'Mobiliário', BuildingElementProxy: 'Elemento genérico', FlowSegment: 'Trecho de rede', FlowFitting: 'Conexão', FlowTerminal: 'Terminal', FlowController: 'Controle de rede', PipeSegment: 'Tubo', PipeFitting: 'Conexão de tubo', DuctSegment: 'Duto', DuctFitting: 'Conexão de duto', CableCarrierSegment: 'Eletrocalha', ReinforcingBar: 'Armadura', Site: 'Terreno', Building: 'Edificação', BuildingStorey: 'Pavimento', Project: 'Projeto', Space: 'Ambiente', ElementAssembly: 'Conjunto', SanitaryTerminal: 'Louça sanitária', LightFixture: 'Luminária' };
 const LOW = Object.fromEntries(Object.entries(PT).map(([k, v]) => ['ifc' + k.toLowerCase(), v]));
-const OWN = new Set(['Peça', 'Conjunto', 'Bloco', 'Camada', 'Sólido', 'Malha']);
+const OWN = new Set(['Linha', 'Polilinha', 'Arco', 'Círculo', 'Elipse', 'Spline', 'Texto', 'Cota', 'Hachura', 'Preenchimento', 'Chamada', 'Ponto', 'Peça', 'Conjunto', 'Bloco', 'Camada', 'Sólido', 'Malha']);
 const cls = t => { const p = LOW[t.toLowerCase()]; return p || OWN.has(t) ? T(p || t) : t.replace(/^ifc/i, ''); };
 
-const v = new Viewer($('#view'));
+const v = new Viewer($('#view')); if (D2) { v.flat = true; v.setOrtho(true); let esc = false; try { esc = localStorage.getItem('fundo') === 'escuro'; } catch { /* fundo claro */ } v.setDark(esc); }
 const history = []; // apagamentos, para desfazer
 const docs = new Map(); // dados de cada modelo, fora a parte 3D
-let seq = 0, projectPath = null, views = [], loading = 0, dirty = false;
+let seq = 0, projectPath = null, views = [], shots = [], loading = 0, dirty = false;
 window.__v = v; window.__docs = docs;
 
 try { const u = localStorage.getItem('unidade'); if (['m', 'cm', 'mm', 'pol', 'frac'].includes(u)) unit.k = u; } catch { /* sem preferência salva */ }
@@ -29,7 +43,16 @@ function setUnit(k) { unit.k = k; try { localStorage.setItem('unidade', k); } ca
 const unitBox = () => el('div', { className: 'seg', role: 'group', ariaLabel: T('Unidade das medidas') }, ...[['mm', 'mm', T('Milímetros')], ['cm', 'cm', T('Centímetros')], ['m', 'm', T('Metros')], ['pol', nf(.75, 2) + '"', T('Polegadas decimais')], ['frac', '3/4"', T('Polegadas em fração, até 1/16')]].map(([k, t, tip]) => el('button', { textContent: t, title: tip, className: unit.k === k ? 'on' : '', onclick: () => setUnit(k) })));
 const paintUnits = () => $('#unit').replaceChildren(unitBox());
 const mark = (d = true) => { if (d !== dirty) { dirty = d; window.pc.dirty(d); } title(); };
-const title = () => { document.title = (dirty ? '• ' : '') + (projectPath ? projectPath.split(/[\\/]/).pop() + ' – ' : '') + 'Laguna 3D View'; };
+const title = () => { document.title = (dirty ? '• ' : '') + (projectPath ? projectPath.split(/[\\/]/).pop() + ' – ' : '') + NOME; };
+// Registro técnico: só etapas, tamanhos e mensagens de erro. Nomes de arquivos viram "arquivo 1", e nada sai do computador sozinho
+const diag = (what, x = {}) => { try { window.pc.diag(what, JSON.parse(clean1(JSON.stringify(x)))); } catch { /* o registro nunca atrapalha o uso */ } };
+const known = new Map(); // nome -> apelido
+function alias(path) { const n = path.split(/[\\/]/).pop(); if (!known.has(n)) known.set(n, `arquivo ${known.size + 1} ${(/\.\w+$/.exec(n) || [''])[0].toLowerCase()}`.trim()); return known.get(n); }
+const clean1 = s => { for (const [n, a] of [...known].sort((x, y) => y[0].length - x[0].length)) { s = s.split(JSON.stringify(n).slice(1, -1)).join(a); const b = n.replace(/\.\w+$/, ''); if (b.length > 3) s = s.split(JSON.stringify(b).slice(1, -1)).join(a); } return s; };
+const heap = () => (performance.memory ? Math.round(performance.memory.usedJSHeapSize / 1e6) : 0);
+window.addEventListener('error', e => diag('erro', { msg: e.message, onde: `${(e.filename || '').split('/').pop()}:${e.lineno}:${e.colno}`, pilha: String(e.error?.stack || '').slice(0, 900) }));
+window.addEventListener('unhandledrejection', e => diag('erro', { msg: String(e.reason?.message || e.reason).slice(0, 400), pilha: String(e.reason?.stack || '').slice(0, 900) }));
+async function saveLog() { const p = await window.pc.saveLog(); if (p) toast(T('Relatório salvo em {0}. Confira o conteúdo antes de enviar.', p)); }
 function toast(msg, bad = false) {
   const t = el('div', { className: 'toast' + (bad ? ' bad' : '') }, el('span', { textContent: msg }));
   t.append(el('button', { textContent: '×', ariaLabel: T('Fechar'), onclick: () => t.remove() }));
@@ -40,33 +63,67 @@ function toast(msg, bad = false) {
 const B = {};
 const btn = (id, label, icon, fn, tip = label) => (B[id] = el('button', { title: tip, onclick: fn }, svg(icon), label));
 const tool = t => v.setTool(v.tool === t ? 'select' : t);
-const buildBar = () => $('#bar').replaceChildren(...[
-  [btn('open', T('Abrir'), 'M3 19V6h6l2 2.5h9V19z|M12 11.5v5|M9.5 14h5', () => pickModels(), T('Abrir um ou vários IFC, STEP, DWG ou NWD (Ctrl+O)')), btn('proj', T('Projeto'), 'M3 19V6h6l2 2.5h9V19z', () => openProject(), T('Abrir projeto salvo')), btn('save', T('Salvar'), 'M4 4h13l3 3v13H4z|M8 4v5h7V4|M7 20v-7h10v7', () => save(), T('Salvar projeto (Ctrl+S)')), btn('exp', T('Exportar'), 'M4 12V4h10l5 5v11H4v-3|M14 4v5h5|M2 14.5h10|M9 11.5l3 3-3 3', () => exportDlg(), T('Juntar os modelos ou converter para IFC, STEP, DWG ou Navisworks'))],
-  [btn('select', T('Selecionar'), 'M5 3l14 8-6 1.8L10 19z', () => v.setTool('select'), T('Selecionar (Esc)')), btn('dist', T('Distância'), 'M2.5 16.5l14-14 5 5-14 14z|M7 12l2.5 2.5|M10.5 8.5L12 10|M14 5l2.5 2.5', () => tool('dist'), T('Medir distância (D)')), btn('ang', T('Ângulo'), 'M20 19H4L15 5|M12 19a8 8 0 0 0-3-6.3', () => tool('ang'), T('Medir ângulo (G)')), btn('coord', T('Coordenada'), 'M12 3v18|M3 12h18|M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z', () => tool('coord'), T('Ler X/Y/Z de um ponto (C)')), btn('clean', T('Limpar medidas'), 'M2.5 14.5l9-9 4 4-9 9z|M6 11l1.6 1.6|M9 8l1.6 1.6|M16 15l5 5|M21 15l-5 5', () => cleanMeasures(), T('Apagar todas as medidas da tela (M)')), btn('move', T('Mover'), 'M12 3v18|M3 12h18|M12 3l-2.5 2.5|M12 3l2.5 2.5|M12 21l-2.5-2.5|M12 21l2.5-2.5|M3 12l2.5-2.5|M3 12l2.5 2.5|M21 12l-2.5-2.5|M21 12l-2.5 2.5', () => tool('mover'), T('Mover ou girar só as peças selecionadas (V)')), btn('cut', T('Cortar'), 'M3 8l9-4 9 4-9 4z|M3 16l9 4 9-4|M2 12h20', e => cutMenu(e.currentTarget), T('Plano de corte (X) ou caixa de corte (B)'))],
+const SEMBARRA = D2 ? ['med', 'dist', 'ang', 'area', 'del'] : [], RODAPE = D2 ? ['fundo'] : [];
+// 2D: na primeira linha o que se usa toda hora; o resto fica na segunda, com medir, encaixes e guias
+const BARRA2D = [['Arquivo', 'amb', 'open', 'lote', 'conv', 'eSalvar', 'pub'], ['Selecionar', 'select', 'win'], ['Modificar', 'eMover', 'eCopiar', 'eGirar', 'eEscalar', 'eApagar', 'undo'], ['Desenhar', 'eTexto', 'eNota', 'eLinha', 'ePincel'], ['Visualizar', 'fit', 'find', 'hide', 'iso', 'all', 'comp'], ['', 'more']];
+const BARRA3D = [['Arquivo', 'amb', 'open', 'proj', 'save', 'exp'], ['Selecionar', 'select', 'win', 'find'], ['Medir', 'dist', 'ang', 'area', 'coord', 'clean'], ['Anotar', 'pts', 'rev', 'img', 'gal'], ['Modificar', 'move', 'plan', 'scale', 'cut', 'uncut', 'del', 'undo'], ['Visualizar', 'hide', 'iso', 'all', 'fit', 'std', 'orto', 'xray', 'eco'], ['', 'more']];
+const FORA = new Set(D2 ? ['exp', 'move', 'plan', 'scale', 'cut', 'uncut', 'std', 'orto', 'xray', 'eco'] : ['fundo', 'comp', 'pub', 'med']);
+const buildBar = () => { $('#bar').replaceChildren(...[
+  [btn('amb', D2 ? T('Ambiente 3D') : T('Ambiente 2D'), D2 ? 'M12 3l8 4.5v9L12 21l-8-4.5v-9z|M4 7.5l8 4.5 8-4.5|M12 12v9' : 'M4 4h16v16H4z|M4 13h7v7|M11 4v5|M15 13h5', () => (D2 ? window.pc.abrir3d([]) : window.pc.lote.abrir([])), D2 ? T('Ir para a janela dos modelos 3D') : T('Ir para a janela dos desenhos 2D: ver, medir, PDF em lote e conversão de DWG')), btn('open', T('Abrir'), 'M3 19V6h6l2 2.5h9V19z|M12 11.5v5|M9.5 14h5', () => pickModels(), T('Abrir um ou vários IFC, STEP, DWG ou NWD (Ctrl+O)')), btn('proj', T('Projeto'), 'M3 19V6h6l2 2.5h9V19z', () => openProject(), T('Abrir projeto salvo')), btn('save', T('Salvar'), 'M4 4h13l3 3v13H4z|M8 4v5h7V4|M7 20v-7h10v7', () => save(), T('Salvar projeto (Ctrl+S)')), btn('exp', T('Exportar'), 'M4 12V4h10l5 5v11H4v-3|M14 4v5h5|M2 14.5h10|M9 11.5l3 3-3 3', () => exportDlg(), T('Juntar os modelos ou converter para IFC, STEP, DWG ou Navisworks'))],
+  [btn('select', T('Selecionar'), 'M5 3l14 8-6 1.8L10 19z', () => v.setTool('select'), T('Selecionar (Esc)')), btn('win', T('Janela'), 'M4 4h2M9 4h2M14 4h2M4 4v2M4 9v2M4 14v2M4 17h5M17 4v3|M11 10l9 4-4 1.3L14.5 19z', () => tool('janela'), T('Selecionar por janela, como nos CADs (J)')), btn('find', T('Pesquisar'), 'M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13z|M15.5 15.5L21 21', () => pesq.toggle(), T('Pesquisar nos metadados e destacar no modelo (Ctrl+F)')), btn('med', T('Medir'), 'M3 17L17 3l4 4L7 21z|M7 13l2 2|M10 10l3 3|M13 7l2 2', e => medMenu(e.currentTarget), T('Todas as medições: rápida, contínua, raio, ângulo, área, volume')), btn('dist', T('Distância'), 'M2.5 16.5l14-14 5 5-14 14z|M7 12l2.5 2.5|M10.5 8.5L12 10|M14 5l2.5 2.5', () => tool('dist'), T('Medir distância (D)')), btn('ang', T('Ângulo'), 'M20 19H4L15 5|M12 19a8 8 0 0 0-3-6.3', () => tool('ang'), T('Medir ângulo (G)')), btn('area', T('Área'), 'M4 18L7 5l12 3 1 11z|M9 13h6', () => tool('area'), T('Medir área e perímetro (A)')), btn('coord', T('Coordenada'), 'M12 3v18|M3 12h18|M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z', () => tool('coord'), T('Ler X/Y/Z de um ponto (C)')), btn('pts', T('Pontos'), 'M7 21V4|M7 4l10 3.5L7 11|M3.5 21h7|M17 14v6|M14 17h6', e => pts.bar(e.currentTarget), T('Pontos e piquetes de locação (P)')), btn('rev', T('Revisar'), 'M4 4h16v11h-8l-4.5 4.5V15H4z|M12 6.8v3.4|M12 12.2v.2', e => rev.bar(e.currentTarget), T('Anotar no modelo: comentário, dúvida, alerta… (N)')), btn('clean', T('Limpar medidas'), 'M2.5 14.5l9-9 4 4-9 9z|M6 11l1.6 1.6|M9 8l1.6 1.6|M16 15l5 5|M21 15l-5 5', () => cleanMeasures(), T('Apagar todas as medidas da tela (M)')), btn('move', T('Mover'), 'M12 3v18|M3 12h18|M12 3l-2.5 2.5|M12 3l2.5 2.5|M12 21l-2.5-2.5|M12 21l2.5-2.5|M3 12l2.5-2.5|M3 12l2.5 2.5|M21 12l-2.5-2.5|M21 12l-2.5 2.5', () => tool('mover'), T('Mover ou girar só as peças selecionadas (V)')), btn('plan', T('Planta 2D'), 'M4 4h16v16H4z|M4 13h7v7|M11 4v5|M15 13h5', e => planMenu(e.currentTarget), T('Planta baixa DWG ou DXF no modelo, e PDF em lote')), btn('scale', T('Escala'), 'M4 13h7v7H4z|M4 9V4h16v16h-5|M12 12l5-5|M13 7h4v4', e => scaleBar(e.currentTarget), T('Aumentar ou diminuir o modelo inteiro')), btn('cut', T('Cortar'), 'M3 8l9-4 9 4-9 4z|M3 16l9 4 9-4|M2 12h20', e => cutMenu(e.currentTarget), T('Plano de corte (X) ou caixa de corte (B)')), btn('uncut', T('Limpar cortes'), 'M3 7l8-3.5L19 7l-8 3.5z|M3 13l8 3.5 2-.9|M15 14l6 6|M21 14l-6 6', () => cleanCuts(), T('Apagar todos os planos e a caixa de corte (L)'))],
   [btn('hide', T('Ocultar'), EYE_OFF, () => hideSel(), T('Ocultar seleção (H)')), btn('iso', T('Isolar'), 'M12 7l5 2.8v5L12 17.6 7 14.8v-5z|M3 7V3h4|M17 3h4v4|M21 17v4h-4|M7 21H3v-4', () => { v.isolate(); mark(); }, T('Mostrar só a seleção (I)')), btn('del', T('Apagar'), 'M4 7h16|M9 7V4h6v3|M6 7l1 13h10l1-13|M10 11v5|M14 11v5', e => delMenu(e.currentTarget), T('Apagar elementos antes de exportar (Delete)')), btn('undo', T('Desfazer'), 'M9 14L4 9l5-5|M4 9h10a6 6 0 0 1 0 12h-3', () => undo(), T('Desfazer a última ação de apagar (Ctrl+Z)')), btn('all', T('Mostrar tudo'), EYE, () => { v.showAll(); mark(); }, T('Mostrar tudo (T)'))],
   [btn('fit', T('Enquadrar'), 'M3 8V3h5|M16 3h5v5|M21 16v5h-5|M8 21H3v-5', () => v.fit(), T('Enquadrar a seleção ou tudo (F)')), btn('std', T('Vistas'), 'M12 3l8 4.5v9L12 21l-8-4.5v-9z|M4 7.5l8 4.5 8-4.5|M12 12v9', e => viewMenu(e.currentTarget)), btn('orto', T('Ortogonal'), 'M4 8h11v12H4z|M4 8l5-4h11l-5 4|M20 4v12l-5 4', () => { v.setOrtho(!v.ortho); sync(); }, T('Alternar perspectiva e ortogonal (O)')), btn('xray', T('Visual'), 'M12 3l8 4.5v9L12 21l-8-4.5v-9z|M4 7.5l8 4.5 8-4.5|M12 12v9|M8 5.3l8 4.5v4', e => styleMenu(e.currentTarget), T('Sombreado, arestas ou raio-X (E, R)'))],
-  [btn('img', T('Imagem'), 'M3 6h4l2-2h6l2 2h4v13H3z|M12 9a4 4 0 1 0 0 8 4 4 0 0 0 0-8z', async () => { const p = await window.pc.saveImage(await v.image()); if (p) toast(T('Imagem salva.')); }, T('Salvar a vista como imagem')), btn('help', T('Ajuda'), 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z|M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.7|M12 16.8v.2', () => help()), btn('lang', T('Idioma'), 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z|M3 12h18|M12 3c3 3 3.5 6 3.5 9s-.5 6-3.5 9|M12 3c-3 3-3.5 6-3.5 9s.5 6 3.5 9', e => langMenu(e.currentTarget)), btn('about', T('Sobre'), 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z|M12 11v5.5|M12 7.5v.2', () => about(), T('Sobre este programa'))],
+  [btn('fundo', T('Fundo'), 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z|M12 3v18|M12 8l6 6|M12 4l8 8|M12 13l4 5', () => { v.setDark(!v.dark); try { localStorage.setItem('fundo', v.dark ? 'escuro' : 'claro'); } catch { /* vale só agora */ } sync(); }, T('Fundo claro ou escuro')), btn('comp', T('Comparar'), 'M3 5h11v11H3z|M10 9h11v11H10z', e => d2.menuComp(e.currentTarget), T('Sobrepor dois desenhos para ver o que mudou')), btn('pub', T('PDF desta folha'), 'M5 3h9l5 5v13H5z|M14 3v5h5|M9 13h6|M9 17h6', () => d2.publica(), T('Levar o desenho para o PDF em lote'))],
+  [btn('img', T('Imagem'), 'M3 6h4l2-2h6l2 2h4v13H3z|M12 9a4 4 0 1 0 0 8 4 4 0 0 0 0-8z', () => capture(), T('Capturar a vista e anotar sobre a imagem')), btn('gal', T('Galeria'), 'M3 7h14v12H3z|M7 7V4h14v11h-4|M3 16l4-4 3 3 2-2 5 5', () => gallery(), T('Imagens capturadas: editar e exportar todas juntas')), btn('eco', 'EcoMemory', 'M7 7h10v10H7z|M10 3v4|M14 3v4|M10 17v4|M14 17v4|M3 10h4|M3 14h4|M17 10h4|M17 14h4|M10 14c0-2.6 1.4-4 4-4 0 2.6-1.4 4-4 4z', e => ecoMenu(e.currentTarget), T('Usa menos memória: a geometria fica no disco e só o que aparece na tela é carregado'))],
+  [btn('more', T('Mais'), 'M5 12h.1|M12 12h.1|M19 12h.1', e => moreMenu(e.currentTarget), T('Outros comandos'))],
 ].map(g => el('div', { className: 'g' }, ...g)));
+  [btn('help', T('Ajuda'), 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z|M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.7|M12 16.8v.2', () => help()), btn('lang', T('Idioma'), 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z|M3 12h18|M12 3c3 3 3.5 6 3.5 9s-.5 6-3.5 9|M12 3c-3 3-3.5 6-3.5 9s.5 6 3.5 9', e => langMenu(e.currentTarget)), btn('about', T('Sobre'), 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z|M12 11v5.5|M12 7.5v.2', () => about(), T('Sobre este programa'))];
+  for (const k of [...FORA, ...SEMBARRA]) B[k].remove(); $('#cantos').replaceChildren(...RODAPE.map(k => { const b = B[k]; b.ariaLabel = b.textContent; [...b.childNodes].forEach(n => n.nodeType === 3 && n.remove()); return b; }));
+  // Canto direito: idioma no tamanho dos outros; ajuda e sobre pequenos, um sobre o outro
+  for (const k of ['help', 'about']) { const b = B[k]; b.ariaLabel = b.textContent; b.lastChild.remove(); b.className = 'mini'; } $('#direita').replaceChildren(B.lang, el('span', { className: 'pilha' }, B.help, B.about)); B.lang.classList.add('dd');
+  if (D2) { btn('lote', T('PDF em lote'), 'M7 3h8l4 4v11H7z|M15 3v4h4|M5 7v14h11|M10 12h6|M10 15h4', () => d2.ir('pdf'), T('Publicar ou imprimir muitas folhas de uma vez')); btn('conv', T('Converter'), 'M4 8h13l-3-3|M20 16H7l3 3', () => d2.ir('cv'), T('Converter a versão de vários DWG e DXF de uma vez')); for (const [k, ...x] of ed2.comandos()) btn(k, ...x); }
+  // Cada grupo leva o nome da categoria embaixo
+  $('#bar').replaceChildren(...(D2 ? BARRA2D : BARRA3D).map(([t, ...g]) => { const e = el('div', { className: 'g', role: 'group', ariaLabel: t ? T(t) : '' }, ...g.map(k => B[k])); if (t) e.dataset.t = T(t); return e; }));
+  // Pares pequenos, um sobre o outro, para caber tudo em uma linha
+  for (const [a, b] of D2 ? [['amb', 'open'], ['lote', 'conv'], ['eSalvar', 'pub'], ['select', 'win'], ['eApagar', 'undo'], ['eMover', 'eCopiar'], ['eGirar', 'eEscalar'], ['eTexto', 'eNota'], ['eLinha', 'ePincel'], ['fit', 'find'], ['hide', 'iso'], ['all', 'comp']] : [['coord', 'clean'], ['img', 'gal'], ['cut', 'uncut'], ['hide', 'iso']]) { const p = el('span', { className: 'pilha par' }); B[a].before(p); p.append(B[a], B[b]); }
+};
+// Tudo em uma linha: o que não couber vai para o menu "Mais"
+const EXTRA = D2 ? ['comp', 'iso', 'hide', 'all', 'eEscalar', 'eGirar', 'find', 'eLinha', 'ePincel', 'pub', 'eNota'] : ['orto', 'coord', 'ang', 'undo', 'iso', 'hide', 'all', 'proj', 'scale', 'pts', 'std', 'eco', 'gal', 'uncut', 'clean', 'img']; let tucked = [], barW = 0; for (let i = EXTRA.length; i--;) if (FORA.has(EXTRA[i]) || SEMBARRA.includes(EXTRA[i])) EXTRA.splice(i, 1);
+function fitBar() {
+  const bar = $('#bar'), one = () => { const t = [...bar.children].filter(g => !g.hidden).map(g => g.offsetTop); return t.every(y => y === t[0]); }, gs = [...bar.children], tidy = () => { bar.querySelectorAll('.par').forEach(p => { p.hidden = [...p.children].every(b => b.hidden); }); gs.forEach(g => { g.hidden = [...g.children].every(b => b.hidden); }); };
+  for (const k of EXTRA) B[k].hidden = false; B.more.hidden = true; tucked = []; tidy(); for (const k of EXTRA) { if (one()) break; B.more.hidden = false; B[k].hidden = true; tucked.push(k); tidy(); }
+  for (const k of ['pts', 'rev', 'cut', 'del', 'std', 'xray', 'eco', 'more', ...(D2 ? ['eNota'] : [])]) B[k].classList.add('dd'); syncMore();
+}
+const syncMore = () => B.more?.classList.toggle('on', tucked.some(k => B[k].classList.contains('on') && k !== 'eco'));
+function moreMenu(at) { const l = tucked.slice().sort((a, b) => Object.keys(B).indexOf(a) - Object.keys(B).indexOf(b)); menu(at, l.map(k => [B[k].textContent, () => B[k].onclick({ currentTarget: at }), B[k].disabled])); [...document.querySelectorAll('.menu button')].forEach((b, i) => { b.prepend(B[l[i]].querySelector('svg').cloneNode(true)); b.classList.toggle('sel', B[l[i]].classList.contains('on')); }); }
+{ const o = new ResizeObserver(() => { const w = $('#topo').clientWidth + ',' + $('#fita').offsetWidth + ',' + $('#direita').offsetWidth; if (w !== barW) { barW = w; fitBar(); } }); for (const k of ['#topo', '#fita', '#direita']) o.observe($(k)); }
 function sync() {
   const has = v.models.size > 0, sel = v.selection.size > 0;
-  B.undo.disabled = !history.length; B.clean.disabled = !v.measures.length && !v.draft.length; for (const k of ['save', 'exp', 'del', 'select', 'dist', 'ang', 'coord', 'cut', 'move', 'all', 'fit', 'std', 'orto', 'xray', 'img']) B[k].disabled = !has;
-  B.hide.disabled = B.iso.disabled = !sel; B.proj.disabled = B.open.disabled = loading > 0;
-  for (const [k, t] of [['select', 'select'], ['dist', 'dist'], ['ang', 'ang'], ['coord', 'coord'], ['cut', 'corte'], ['move', 'mover']]) B[k].classList.toggle('on', has && v.tool === t);
-  B.orto.classList.toggle('on', v.ortho); B.xray.classList.toggle('on', v.style !== 'sombra');
+  B.find.disabled = !has; B.find.classList.toggle('on', pesq.isOpen()); B.pts.disabled = B.scale.disabled = B.rev.disabled = !has; B.rev.classList.toggle('on', has && v.tool === 'revisar'); B.scale.classList.toggle('on', has && v.tool === 'escala'); B.pts.classList.toggle('on', has && /^(ponto|piquete)$/.test(v.tool)); B.undo.disabled = !history.length; B.clean.disabled = !v.measures.length && !v.draft.length; B.uncut.disabled = !v.planes.length && !v.box; for (const k of ['save', 'exp', 'del', 'select', 'win', 'area', 'dist', 'ang', 'coord', 'cut', 'move', 'all', 'fit', 'std', 'orto', 'xray', 'img']) B[k].disabled = !has;
+  B.fundo.classList.toggle('on', !!v.dark); B.med.disabled = !has; B.med.classList.toggle('on', /^(rapida|poli|raio|linhas|objeto|menos|volume)$/.test(v.tool)); B.comp.disabled = !has; B.pub.disabled = !has; B.comp.classList.toggle('on', !!d2?.comp); d2?.abas(); ed2?.camadas(); B.plan.disabled = loading > 0; B.exp.disabled = ![...v.models.values()].some(m => !m.plan);
+  B.hide.disabled = B.iso.disabled = !sel; ed2?.fita(); syncMore(); B.proj.disabled = B.open.disabled = loading > 0;
+  for (const [k, t] of [['select', 'select'], ['win', 'janela'], ['dist', 'dist'], ['ang', 'ang'], ['area', 'area'], ['coord', 'coord'], ['cut', 'corte'], ['move', 'mover']]) B[k].classList.toggle('on', has && v.tool === t);
+  B.eco.classList.toggle('on', v.models.size ? [...v.models.values()].some(m => m.eco) : memo() === 'eco'); B.orto.classList.toggle('on', v.ortho); B.xray.classList.toggle('on', seen() !== 'sombra');
   $('#empty').hidden = has || loading > 0;
   let n = 0, k = 0, x = 0; for (const m of v.models.values()) { n += m.items.size - m.deleted.size; for (const e of m.hidden) if (!m.deleted.has(e)) k++; x += m.deleted.size; }
-  $('#st').textContent = has ? [P(v.models.size, 'modelo', 'modelos'), P(n, 'elemento', 'elementos'), k && P(k, 'oculto', 'ocultos'), x && P(x, 'apagado', 'apagados')].filter(Boolean).join(', ') : '';
+  $('#st').textContent = has ? [(D2 ? P(v.models.size, 'desenho', 'desenhos') : P(v.models.size, 'modelo', 'modelos')), P(n, 'elemento', 'elementos'), k && P(k, 'oculto', 'ocultos'), x && P(x, 'apagado', 'apagados')].filter(Boolean).join(', ') : '';
 }
 const cutMenu = at => menu(at, [[T('Caixa em todo o modelo'), () => newBox(false)], [T('Caixa na seleção'), () => newBox(true), !v.selection.size], [T('Plano pela face'), () => { showR('cortes'); tool('corte'); }], [T('Plano horizontal'), () => addCut([0, 0, -1])], [T('Plano em X'), () => addCut([-1, 0, 0])], [T('Plano em Y'), () => addCut([0, -1, 0])]]);
-const viewMenu = at => menu(at, [['cima', T('De cima (planta)')], ['frente', T('Frente')], ['tras', T('Trás')], ['esquerda', T('Esquerda')], ['direita', T('Direita')], ['baixo', T('De baixo')], ['iso', T('Isométrica')]].map(([k, t]) => [t, () => v.view(k)]));
+const setCompass = on => { v.compass = on; try { localStorage.setItem('cubo', on ? 'norte' : 'eixos'); } catch { /* vale só para esta sessão */ } v.redraw(); };
+try { v.compass = localStorage.getItem('cubo') === 'norte'; } catch { /* começa com os eixos */ }
+const cubeItems = () => [[(v.compass ? '' : '✓ ') + T('Cubo com eixos X, Y, Z'), () => setCompass(false)], [(v.compass ? '✓ ' : '') + T('Cubo com Norte, Sul, Leste, Oeste'), () => setCompass(true)]];
+v.on.cubemenu = (x, y) => menu({ getBoundingClientRect: () => ({ left: x, right: x, bottom: Math.min(y, innerHeight - 90) }) }, cubeItems());
+const viewMenu = at => menu(at, [...[['cima', T('De cima (planta)')], ['frente', T('Frente')], ['tras', T('Trás')], ['esquerda', T('Esquerda')], ['direita', T('Direita')], ['baixo', T('De baixo')], ['iso', T('Isométrica')]].map(([k, t]) => [t, () => v.view(k)]), ...cubeItems()]);
 const STYLES = () => [['sombra', T('Sombreado')], ['arestas', T('Sombreado com arestas')], ['visiveis', T('Arestas visíveis')], ['ocultas', T('Arestas visíveis e ocultas')], ['raiox', T('Raio-X')]];
-function setStyle(k) { v.setStyle(k); sync(); }
-const styleMenu = at => menu(at, STYLES().map(([k, t]) => [(k === v.style ? '✓ ' : '') + t, () => setStyle(k)]));
+function setStyle(k) { v.wantLines = true; v.setStyle(k); sync(); }
+// O que está mesmo na tela: em modelo enorme as arestas podem estar desligadas
+const seen = () => (v.lined && v.models.size && !v.okLines() ? 'sombra' : v.style);
+const styleMenu = at => menu(at, STYLES().map(([k, t]) => [(k === seen() ? '✓ ' : '') + t, () => setStyle(k)]));
 function menu(at, list, right) {
   document.querySelector('.menu')?.remove(); const r = at.getBoundingClientRect(), m = el('div', { className: 'menu' });
   if (right) m.style.right = innerWidth - r.right + 'px'; else m.style.left = r.left + 'px'; m.style.top = r.bottom + 4 + 'px';
   for (const [t, fn, dis] of list) m.append(el('button', { textContent: t, disabled: !!dis, onclick: fn }));
-  document.body.append(m); setTimeout(() => addEventListener('click', () => m.remove(), { once: true }));
+  document.body.append(m); const q = m.getBoundingClientRect(); if (q.bottom > innerHeight - 4) m.style.top = Math.max(4, r.top - q.height - 4) + 'px'; if (q.right > innerWidth - 4) { m.style.right = 'auto'; m.style.left = Math.max(4, innerWidth - q.width - 6) + 'px'; } setTimeout(() => addEventListener('click', () => m.remove(), { once: true }));
 }
 /* ---------- apagar ---------- */
 const SPACE = /^Ifc(Project|Site|Building|BuildingStorey|Space|SpatialZone|Facility.*|Bridge.*|Road.*|Railway.*)$/i;
@@ -77,14 +134,21 @@ function erase(sets) {
 }
 function undo() { const sets = history.pop(); if (!sets) return;
   if (sets.edits) { const ds = new Set(); for (const [k, id, m] of sets.edits) { const d = docs.get(k); if (!d) continue; if (!d.edits) d.edits = new Map(); m.size ? d.edits.set(id, m) : d.edits.delete(id); ds.add(d); } afterEdit([...ds]); return; }
-  if (sets.moves) { v.setMoveState(sets.moves); mark(); paintMover(); paintModels(); sync(); return; }
+  if (sets.cad) { ed2.volta(sets.cad); return; }
+  if (sets.moves) { v.setMoveState(sets.moves); mark(); ed2?.moveu(); paintMover(); paintModels(); sync(); return; }
+  if (sets.marks) { v.marks = sets.marks; v.redraw(); mark(); paintPts(); sync(); return; }
+  if (sets.notes) { v.notes = sets.notes; v.redraw(); mark(); paintRev(); sync(); return; }
+  if (sets.scale) { const { id, scale, off, more } = sets.scale, m = v.models.get(id); if (m) rescale(m, scale, 'origem').then(() => { m.off = off; replace(m); if (more) { v.measures = more.measures; v.marks = more.marks; v.notes = more.notes; paintPts(); paintRev(); setBox(more.box); setPlanes(more.planes); paintMeasures(); } v.fit(false); }, e => toast(errText(e), true)); return; }
+  if (sets.cuts) { setBox(sets.cuts.box || boxState()); setPlanes([...sets.cuts.planes, ...planeState()]); v.redraw(); mark(); return; }
   if (sets.measures) { v.measures = [...sets.measures, ...v.measures]; v.redraw(); mark(); paintMeasures(); return; }
   for (const [id, ids] of sets) { const m = v.models.get(id); if (m) v.setDeleted(m, ids, false); } afterErase(); }
-function restore(m) { v.setDeleted(m, [...m.deleted], false); for (let i = history.length - 1; i >= 0; i--) { if (history[i].measures || history[i].moves || history[i].edits) continue; history[i] = history[i].filter(x => x[0] !== m.id); if (!history[i].length) history.splice(i, 1); } afterErase(); }
+function restore(m) { v.setDeleted(m, [...m.deleted], false); for (let i = history.length - 1; i >= 0; i--) { if (history[i].scale && history[i].scale.id === m.id) { history.splice(i, 1); continue; } if (history[i].marks || history[i].notes || history[i].scale || history[i].cuts || history[i].measures || history[i].moves || history[i].cad || history[i].edits) continue; history[i] = history[i].filter(x => x[0] !== m.id); if (!history[i].length) history.splice(i, 1); } afterErase(); }
 function afterErase() { mark(); paintModels(); const q = $('#q').value, open = [...nodeOf.values()].filter(n => n.open && n.id != null).map(n => n.d.id + ':' + n.id); paintTree(open); if (q) { $('#q').value = q; search(); } selected(true); }
 const eraseSel = () => { if (v.selection.size) erase([...v.selection].map(([id, s]) => [v.models.get(id), s])); };
 const delMenu = at => menu(at, [[T('Seleção'), eraseSel, !v.selection.size], [T('Tudo o que está oculto'), () => erase([...v.models.values()].map(m => [m, m.visible ? m.hidden : m.items.keys()]))], [T('O que está fora da caixa de corte'), () => erase([...v.models.values()].map(m => [m, v.outsideBox(m)])), !v.box]]);
 // Elementos sem geometria própria (conjuntos) saem junto quando todas as suas partes foram apagadas
+// Num lote de IFC saem também os elementos sem geometria que pertencem a outros galhos
+function removedLot(m, keep) { const d = docs.get(m.id), out = []; const go = (t, inside) => { inside ||= keep.has(t.id); const all = t.c.map(k => go(k, inside)), dead = !inside && all.every(Boolean); if (t.id > 0 && !SPACE.test(d.els[t.id]?.[0] || '') && (dead || (m.items.has(t.id) && !keep.has(t.id)))) out.push(t.id); return dead; }; go(d.tree, false); const has = new Set(out); for (const e of m.items.keys()) if (!keep.has(e) && !has.has(e)) out.push(e); return out; }
 function removed(m, gone = m.deleted) {
   const d = docs.get(m.id), out = [...gone]; if (m.step || !out.length) return out;
   const go = t => { const all = t.c.map(go), own = m.items.has(t.id), dead = own ? gone.has(t.id) : t.c.length > 0 && all.every(Boolean); if (dead && !own && t.id > 0 && !SPACE.test(d.els[t.id][0])) out.push(t.id); return dead; }; go(d.tree); return out;
@@ -92,6 +156,7 @@ function removed(m, gone = m.deleted) {
 const family = n => n.replace(/ \[\d+\]$/, '').replace(/ \(\d+\)$/, '').replace(/:\d+$/, '');
 // Área da peça: distingue corpos sem nome próprio, que só o formato identifica
 function shape(m, id) {
+  if (m.eco) return m.items.get(id).reduce((s, [c, , k, i]) => [s[0] + k, s[1] + c.info[i * 7 + 6]], [0, 0]);
   let a = 0, n = 0; for (const [c, st, k] of m.items.get(id)) { n += k; for (let i = st; i < st + k; i += 3) { const [p, q, r] = [0, 1, 2].map(j => c.idx[i + j] * 3), u = [0, 1, 2].map(j => c.pos[q + j] - c.pos[p + j]), w = [0, 1, 2].map(j => c.pos[r + j] - c.pos[p + j]); a += Math.hypot(u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]) / 2; } }
   return [n, a];
 }
@@ -108,42 +173,46 @@ function same(d, id) {
 }
 
 async function about() {
-  const d = el('dialog', { className: 'about' }, el('h2', { textContent: 'Laguna 3D View' }), el('p', { className: 'note', textContent: T('Versão {0}', await window.pc.version()) }), el('p', { textContent: T('Visualizador, medidor, conversor e verificador de interferências para modelos IFC, STEP, DWG e NWD. Funciona offline e sem login.') }),
+  const d = el('dialog', { className: 'about' }, el('h2', { textContent: NOME }), el('p', { className: 'note', textContent: T('Versão {0}', await window.pc.version()) }), el('p', { textContent: T('Visualizador, medidor, conversor e verificador de interferências para modelos IFC, STEP, DWG e NWD. Funciona offline e sem login.') }),
     el('p', { className: 'by', textContent: T('Feito por Matheus Gonçalves Piccolo com Claude Code') }),
     el('p', {}, 'LinkedIn: ', el('a', { href: 'https://it.linkedin.com/in/matheus-goncalves-piccolo-48473a252', textContent: 'matheus-goncalves-piccolo', title: 'https://it.linkedin.com/in/matheus-goncalves-piccolo-48473a252', onclick: e => { e.preventDefault(); window.pc.link('linkedin'); } })),
-    el('p', {}, T('Novas versões e avisos de erro:'), ' ', el('a', { href: 'https://github.com/Matheus-Piccolo/laguna-3d-view', textContent: 'github.com/Matheus-Piccolo/laguna-3d-view', title: 'https://github.com/Matheus-Piccolo/laguna-3d-view', onclick: e => { e.preventDefault(); window.pc.link('github'); } })),
+    el('p', {}, T('Novas versões e avisos de erro:'), ' ', el('a', { href: 'https://github.com/Matheus-Piccolo/prosperus-view', textContent: 'github.com/Matheus-Piccolo/prosperus-view', title: 'https://github.com/Matheus-Piccolo/prosperus-view', onclick: e => { e.preventDefault(); window.pc.link('github'); } })),
+    el('p', { className: 'rel' }, el('button', { className: 'line', textContent: T('Salvar relatório de erro'), onclick: () => saveLog() }), el('span', { className: 'note', textContent: T('Traz só dados técnicos: versão, memória, placa de vídeo, etapas e mensagens de erro. Não leva nomes de arquivos nem dados do projeto, e nada é enviado sozinho.') })),
     el('p', { className: 'note', textContent: T('Componentes de código aberto: web-ifc (MPL 2.0), OpenCASCADE e occt-import-js (LGPL 2.1), acadrust (MPL 2.0), NwcIO, three.js, three-mesh-bvh, fflate e Electron (MIT). Sem vínculo com a Autodesk.') }), el('button', { className: 'primary', textContent: T('Fechar'), onclick: () => d.close() }));
   d.onclose = () => d.remove(); document.body.append(d); d.showModal();
 }
 const langMenu = at => menu(at, Object.entries(LANGS).map(([k, [n]]) => [(k === lang() ? '✓ ' : '') + n, () => changeLang(k)]));
 function changeLang(k) { setLang(k); try { localStorage.setItem('idioma', k); } catch { /* vale só para esta sessão */ } co.retitle(); paintStatic(); paintAll(); hint(); v.redraw(); }
 function paintStatic() {
-  document.documentElement.lang = loc(); window.pc.lang(lang()); buildBar();
-  document.querySelectorAll('.tabs button').forEach(b => { b.textContent = T(b.dataset.t); });
+  document.documentElement.lang = loc(); window.pc.lang(lang()); buildBar(); shotsN();
+  document.querySelectorAll('main > .divi').forEach(d => { d.title = d.ariaLabel = T('Arraste para ajustar a largura. Clique duplo volta ao tamanho padrão.'); });
+  document.querySelectorAll('#tabsL button,#tabsR button').forEach(b => { b.textContent = T(D2 ? { Modelos: 'Desenhos', Árvore: 'Objetos', 'Vistas salvas': 'Vistas' }[b.dataset.t] || b.dataset.t : b.dataset.t); }); if (D2) d2.repinta();
   $('#q').placeholder = T('Buscar nome, classe, marca ou GlobalId'); $('#q').ariaLabel = $('#q').placeholder; $('#stage').dataset.drop = T('Solte os arquivos para abrir');
-  $('#empty h1').textContent = T('Abra seus modelos'); $('#empty p').textContent = T('Escolha um ou vários arquivos IFC, STEP, DWG, NWD ou NWC, ou arraste-os para esta janela. Eles ficam no seu computador.'); $('#open0').textContent = T('Abrir modelos');
+  $('#empty h1').textContent = D2 ? T('Abra seus desenhos') : T('Abra seus modelos'); $('#empty p').textContent = D2 ? T('Escolha arquivos DWG ou DXF, ou arraste-os para esta janela. Para publicar em PDF ou converter muitos de uma vez, use os botões na barra.') : T('Escolha um ou vários arquivos IFC, STEP, DWG, NWD ou NWC, ou arraste-os para esta janela. Eles ficam no seu computador.'); $('#open0').textContent = D2 ? T('Abrir desenhos') : T('Abrir modelos');
 }
 async function help() {
   const d = el('dialog', {}, el('h2', { textContent: T('Ajuda') }));
-  const rows = [[T('Girar'), T('arrastar com o botão esquerdo')], [T('Deslocar a vista'), T('arrastar com o botão direito ou o do meio')], [T('Aproximar'), T('roda do mouse')], [T('Somar à seleção'), T('Ctrl + clique')], [T('Enquadrar elemento'), T('duplo clique')], [T('Atalhos'), T('D distância, G ângulo, C coordenada, M limpar medidas, V mover peças, X plano de corte, B caixa de corte, H ocultar, I isolar, Delete apagar, Ctrl+Z desfazer, T mostrar tudo, F enquadrar, O ortogonal, E arestas, R raio-X, Esc cancelar')]];
+  const rows = D2 ? [[T('Mover a vista'), T('arrastar com qualquer botão, ou as setas do teclado')], [T('Aproximar'), T('roda do mouse')], [T('Somar à seleção'), T('Ctrl + clique')], [T('Selecionar por janela'), T('Ctrl + arrastar, ou o botão Janela: para a direita azul, para a esquerda verde')], [T('Fechar uma área'), T('clicar no primeiro ponto, Enter ou duplo clique')], [T('Atalhos'), T('J janela, D distância, G ângulo, A área, C coordenada, M limpar medidas, P pontos, N anotar, Ctrl+F pesquisar, H ocultar, I isolar, Delete apagar, Ctrl+Z desfazer, T mostrar tudo, F enquadrar, Esc cancelar')], [T('Editar'), T('V mover, Ctrl+C e Ctrl+V copiar e colar, F3 encaixes, F8 orto, F10 polar, duplo clique num texto para corrigir')]] : [[T('Girar'), T('arrastar com o botão esquerdo')], [T('Deslocar a vista'), T('arrastar com o botão direito ou o do meio')], [T('Mover a câmera'), T('setas do teclado (com Shift, mais rápido)')], [T('Aproximar'), T('roda do mouse')], [T('Somar à seleção'), T('Ctrl + clique')], [T('Selecionar por janela'), T('Ctrl + arrastar, ou o botão Janela: para a direita azul, para a esquerda verde')], [T('Enquadrar elemento'), T('duplo clique')], [T('Trocar o cubo'), T('botão direito no cubo: eixos ou pontos cardeais')], [T('Atalhos'), T('J janela, D distância, G ângulo, C coordenada, M limpar medidas, V mover peças, X plano de corte, B caixa de corte, L limpar cortes, P pontos, N anotar, Ctrl+F pesquisar, H ocultar, I isolar, Delete apagar, Ctrl+Z desfazer, T mostrar tudo, F enquadrar, O ortogonal, E arestas, R raio-X, Esc cancelar')]];
   d.append(el('table', {}, ...rows.map(([a, b]) => el('tr', {}, el('td', { textContent: a }), el('td', { textContent: b })))));
-  d.append(el('p', { className: 'note', textContent: T('Os encaixes aparecem como quadrado (canto), triângulo (meio) e círculo (aresta).') }), el('button', { className: 'primary', textContent: T('Fechar'), onclick: () => d.close() }));
+  d.append(el('p', { className: 'note', textContent: D2 ? T('Os encaixes aparecem como quadrado (extremo), triângulo (meio), X (cruzamento), círculo com cruz (centro) e círculo (sobre a linha).') : T('Os encaixes aparecem como quadrado (canto), triângulo (meio) e círculo (aresta).') }), el('button', { className: 'primary', textContent: T('Fechar'), onclick: () => d.close() }));
   d.onclose = () => d.remove(); document.body.append(d); d.showModal();
 }
 const tabs = (host, list) => {
-  const show = k => { for (const [id] of list) { $('#p-' + id).hidden = id !== k; host.querySelector(`[data-k=${id}]`).classList.toggle('on', id === k); } if (host.id === 'tabsL') { $('.search').hidden = k !== 'arvore'; if (k === 'arvore') reveal(); } };
+  const show = k => { for (const [id] of list) { $('#p-' + id).hidden = id !== k; host.querySelector(`[data-k=${id}]`).classList.toggle('on', id === k); } if (host.id === 'tabsL') { $('.search').hidden = k !== 'arvore'; if (k === 'arvore') reveal(); if (k === 'camadas') ed2.camadas(); } };
   for (const [id, t] of list) { const b = el('button', { onclick: () => show(id) }); b.dataset.k = id; b.dataset.t = t; host.append(b); }
   return show;
 };
-const showL = tabs($('#tabsL'), [['modelos', 'Modelos'], ['arvore', 'Árvore'], ['vistas', 'Vistas salvas'], ['conjuntos', 'Conjuntos']]);
-const showR0 = tabs($('#tabsR'), [['props', 'Propriedades'], ['medidas', 'Medidas'], ['cortes', 'Cortes'], ['clash', 'Interferências']]);
-const showR = k => { showR0(k); if (k === 'cortes') paintPlanes(); };
+$('#left').after(divisoria($('#left'), 'esq', 1)); $('#right').before(divisoria($('#right'), 'dir', -1));
+const showL = tabs($('#tabsL'), [['modelos', 'Modelos'], ...(D2 ? [['camadas', 'Camadas']] : []), ['arvore', 'Árvore'], ['vistas', 'Vistas salvas'], ['conjuntos', 'Conjuntos']]);
+const showR0 = tabs($('#tabsR'), [['props', 'Propriedades'], ['medidas', 'Medidas'], ['cortes', 'Cortes'], ['pontos', 'Pontos'], ['revisao', 'Revisão'], ['clash', 'Interferências']]);
+const showR = k => { showR0(k); if (k === 'cortes') paintPlanes(); if (k === 'pontos') paintPts(); if (k === 'revisao') paintRev(); };
 const trash = fn => el('button', { textContent: '×', title: T('Excluir'), ariaLabel: T('Excluir'), onclick: fn });
 const co = (window.__co = coordenar({ v, docs, el, $, cls, mark, toast, menu, trash, showR, applyView: w => applyView(w), getViews: { list: () => views, stamp: () => ({ cam: v.camState(), planes: planeState(), box: boxState(), vis: stamp(), style: v.style }) } }));
 
 /* ---------- carregar ---------- */
-async function pickModels() { if (loading) return; const f = await window.pc.pick('models'); if (f.length) await openFiles(f); }
+async function pickModels() { if (loading) return; const f = await window.pc.pick(D2 ? 'desenhos' : 'models'); if (f.length) await openFiles(f); }
 async function openFiles(files) {
+  if (D2) { d2.ir('desenho'); const proj2 = files.find(f => /\.vifc$/i.test(f)); if (proj2) return openProject(proj2); const l = files.filter(f => /\.(dwg|dxf)$/i.test(f)), o = files.filter(f => !l.includes(f)); if (o.length) { toast(T('Estes arquivos são de modelos 3D e foram para a outra janela.')); window.pc.abrir3d(o); } for (const f of l) await d2.abre(f); return; }
   const proj = files.find(f => /\.vifc$/i.test(f)); if (proj) return openProject(proj);
   const nwf = files.filter(f => /\.nwf$/i.test(f)); if (nwf.length) { toast(T('Um NWF só guarda ligações para outros arquivos. No Navisworks, salve como NWD e abra o NWD aqui.'), true); files = files.filter(f => !nwf.includes(f)); }
   const ok = files.filter(f => /\.(ifc|ifczip|stp|step|dwg|dxf|nwd|nwc)$/i.test(f));
@@ -153,7 +222,7 @@ async function openFiles(files) {
 // Vários arquivos ao mesmo tempo: cada um lê no seu processo, mas entram na cena na ordem em que foram pedidos
 const [NCPU, RAM] = window.__maquina || window.pc.machine, SLOTS = Math.max(1, Math.min(4, NCPU - 1, Math.floor(RAM / 4))), waiting = []; let busy = 0, turn = Promise.resolve();
 function load(path, opt) {
-  const id = 'm' + ++seq; docs.set(id, { id, path, name: path.split(/[\\/]/).pop(), p: 0, stage: 'na fila', reqs: new Map() }); loading++; paintModels(); sync();
+  const id = 'm' + ++seq; docs.set(id, { id, path, name: path.split(/[\\/]/).pop() + (D2 && opt?.plan && opt.plan.space !== 'Model' ? ' – ' + opt.plan.space : ''), p: 0, stage: 'na fila', reqs: new Map() }); loading++; paintModels(); sync();
   const before = turn; let free; turn = new Promise(r => (free = r)); return new Promise((ok, no) => { waiting.push({ run: threads => loadNow(id, path, opt, before, threads), ok, no, free }); setTimeout(pump); });
 }
 function pump() {
@@ -170,40 +239,111 @@ async function readBytes(path) {
   if (!f) throw E('não há arquivo .ifc dentro do .ifczip.'); return f;
 }
 async function loadNow(id, path, opt, before, threads) {
-  const doc = docs.get(id); doc.stage = 'lendo o arquivo'; paintModels();
+  const doc = docs.get(id), t0 = Date.now(), who = alias(path); let etapa = ''; doc.stage = 'lendo o arquivo'; paintModels(); diag('abrir', { arq: who, processos: threads });
   try {
-    const step = isStep(path), nav = isNav(path), dwg = isDwg(path), dxf = /dxf$/i.test(path), bytes = await readBytes(path);
+    const step = isStep(path), nav = isNav(path), dwg = isDwg(path), dxf = /dxf$/i.test(path), bytes = await readBytes(path); diag('lido', { arq: who, MB: Math.round(bytes.length / 1e5) / 10 });
     if (nav ? new TextDecoder('latin1').decode(bytes.subarray(0, 10)) !== '#LcUStream' : dwg ? !dxf && !/^AC1\d/.test(new TextDecoder('latin1').decode(bytes.subarray(0, 6))) : !new TextDecoder('latin1').decode(bytes.subarray(0, 2048)).includes('ISO-10303-21')) throw E('o conteúdo não é de um arquivo {0} válido.', nav ? 'NWD' : dwg ? 'DWG' : step ? 'STEP' : 'IFC');
-    const chunks = [], w = (doc.worker = new Worker(nav ? 'worker-nwc.js' : dwg ? 'worker-dwg.js' : step ? 'worker-step.js' : 'worker.js'));
-    const d = await new Promise((ok, no) => {
+    const mode = memo(), fine = mode === 'eco' || (mode === 'auto' && bytes.length > (nav ? 3e7 : dwg ? 5e7 : 1.2e8)), room = (await window.pc.ram())[0] * .5; let eco = mode === 'eco', disk = Promise.resolve(), bad = null, sum = 0;
+    const early = [], save = async m => { try { if (!bad) chunks.push(await Paged.store(m, `${id}-${++nGeo}`)); } catch (e) { bad = e; } };
+    const chunks = []; let w = (doc.worker = new Worker(opt?.plan ? 'worker-planta.js' : nav ? 'worker-nwc.js' : dwg ? 'worker-dwg.js' : step ? 'worker-step.js' : 'worker.js'));
+    const read = bytes => new Promise((ok, no) => {
       w.onerror = e => no(e.message ? new Error(e.message) : E('falha ao ler o arquivo.'));
       w.onmessage = ({ data: m }) => {
-        if (m.t === 'progress') { doc.p = m.p; doc.stage = m.stage === 'dados' ? 'lendo propriedades' : m.stage || 'montando a geometria'; progress(doc); }
-        else if (m.t === 'chunk') chunks.push(m); else if (m.t === 'done') ok(m); else if (m.t === 'error') no(new Error(m.msg));
+        if (m.t === 'progress') { doc.p = m.p; doc.stage = m.stage === 'dados' ? 'lendo propriedades' : m.stage || 'montando a geometria'; progress(doc); const k = doc.stage + ' ' + Math.floor(m.p * 10) * 10 + '%'; if (k !== etapa) { etapa = k; diag('etapa', { arq: who, etapa: k, blocos: chunks.length, heapMB: heap() }); } }
+        else if (m.t === 'precisa') (async () => { let r = {}; try { const [fonts, , refs] = await Promise.all([m.fonts.length ? window.pc.fonts(m.fonts, path).then(x => x.fontes) : {}, 0, m.xrefs.length || m.images.length ? window.pc.lote.listar([path], false).then(() => window.pc.lote.refs(path, m.xrefs, m.images)) : {}]); r = { fonts, ...refs }; doc.semX = m.xrefs.filter(x => !refs.xrefs?.[x]).length; } catch { /* abre sem elas */ } w.postMessage({ t: 'res', ...r }); })();
+        else if (m.t === 'chunk') {
+          // Soma o que o modelo inteiro ocuparia; se passar da folga do computador, o resto e o que já chegou vão para o disco
+          sum += heavy(m); if (mode === 'auto' && !eco && sum * FACTOR > room) { eco = true; for (const c of early.splice(0)) disk = disk.then(() => save(c)); diag('memória não basta', { arq: who, livreMB: Math.round(room / 5e5) }); }
+          if (eco) disk = disk.then(() => save(m)); else early.push(m);
+        } else if (m.t === 'done') disk.then(() => { chunks.push(...early.splice(0)); diag(eco ? 'modo econômico' : 'modo completo', { arq: who, geometriaMB: Math.round(sum / 1e6) }); return bad; }).then(() => (bad ? no(E('não foi possível gravar os arquivos temporários. Verifique o espaço livre no disco.')) : ok(m))); else if (m.t === 'error') no(new Error(m.msg));
       };
-      w.postMessage({ t: 'load', bytes, dxf, cores: threads, kind: nav && path.slice(-3).toUpperCase(), unit: opt?.unit || null, parts: window.__parts, wasm: new URL('./', location.href).href }, [bytes.buffer]);
+      w.postMessage({ t: 'load', eco: fine && Math.round(Math.min(220000, Math.max(50000, bytes.length / (nav ? 1000 : 4000)))), bytes, dxf, cores: threads, kind: nav && path.slice(-3).toUpperCase(), unit: opt?.unit || null, space: opt?.plan?.space, res: D2, parts: window.__parts, wasm: new URL('./', location.href).href }, [bytes.buffer]);
     });
+    // DWG só com desenho 2D: abre como planta em vez de recusar
+    let flat = false; const d = await read(bytes).catch(async e => { if (!dwg || opt?.plan || !/não tem geometria 3D/.test(e?.message)) throw e; if (!opt) { window.pc.lote.abrir([path]); throw new Error('__2d'); } flat = true; w.terminate(); w = doc.worker = new Worker('worker-planta.js'); return read(await readBytes(path)); });
+    if (opt?.plan) d.plan = { ...d.plan, alpha: opt.plan.alpha ?? 1, top: !!opt.plan.top };
     w.onmessage = ({ data: m }) => { const r = doc.reqs.get(m.req); if (r) { doc.reqs.delete(m.req); r(m.t === 'props' ? m.data : null); } };
+    doc.find = (ids, q) => new Promise((ok, no) => { const my = ++nFind; doc.reqs.set(my, x => (x ? ok(x) : no(E('falha ao ler o arquivo.')))); w.postMessage({ t: 'find', req: my, ids, q, names: {}, loc: loc(), yn: [T('Sim'), T('Não')] }); });
     if (!chunks.length) throw E('o arquivo não tem geometria 3D para mostrar.');
     doc.p = 1; doc.stage = 'montando a geometria'; await before; if (!docs.has(id)) throw E('leitura cancelada.');
     Object.assign(doc, d, { stage: null });
     if (d.lost && d.lost.length) toast(T('{0}: {1} sólidos não puderam ser lidos e ficaram de fora (handles {2}).', doc.name, N(d.lost.length), d.lost.map(x => x[1]).join(', ')), true);
-    if (d.known === false && !opt) toast(T('{0} não informa a unidade; tratei como milímetros.', doc.name));
-    const m = v.addModel(id, doc.name, chunks, d);
+    if (d.known === false && (!opt || opt.novo)) toast(T('{0} não informa a unidade; tratei como milímetros.', doc.name));
+    if (d.cut) toast(T('{0} é grande demais para aparecer inteiro: parte do desenho ficou de fora da tela. O arquivo não muda.', doc.name), true);
+    const m = v.addModel(id, doc.name, chunks, d); diag('aberto', { arq: who, pecas: d.count, triangulos: d.tris, blocos: chunks.length, segundos: Math.round((Date.now() - t0) / 1000), heapMB: heap(), modelos: v.models.size, unidade: d.srcUnit || undefined, versao: d.navVersion || undefined, ruins: d.badParts || undefined });
+    chunks.length = 0; if (!opt?.unit && !m.plan) sizeNote(doc, m); if (m.plan) { doc.adj = !D2 && (flat || !!opt?.novo); if (flat) toast(T('"{0}" é um desenho 2D: abri como planta. Ajuste a altura e a escala no cartão dele, em Modelos.', doc.name)); }
     if (nav) navNotes(doc, d, opt);
-    if (opt) { m.off = opt.off || m.off; m.yup = !!opt.yup; m.rot3 = opt.rot3 || [0, 0, opt.rot || 0]; for (const [e, a] of opt.moves || []) if (m.items.has(e) && Array.isArray(a) && a.length === 16) v.setMove(m, e, new Matrix4().fromArray(a)); if (m.moves.size) v.settle(); if (Array.isArray(opt.edits) && opt.edits.length) { doc.edits = new Map(opt.edits.map(([e, x]) => [e, new Map(x)])); } if (/^#[0-9a-f]{6}$/i.test(opt.color)) v.setColor(m, opt.color); m.visible = opt.visible !== false; m.hidden = new Set((opt.hidden || d.hidden || []).filter(e => m.items.has(e))); m.deleted = new Set((opt.deleted || []).filter(e => m.items.has(e))); v.place(m); if (m.hidden.size || m.deleted.size) v.refreshHidden(m); v.applyMats(); }
+    if (opt && Number.isFinite(opt.scale) && opt.scale > 0 && opt.scale !== 1) { while (switching) await new Promise(r => setTimeout(r, 50)); switching = true; try { await v.setScale(m, opt.scale, 'origem', (c, i) => Paged.store(c, `${m.id}-e${i}-${++nGeo}`, true)); } finally { switching = false; } }
+    if (opt && !opt.novo) { m.off = opt.off || m.off; m.yup = !!opt.yup; m.rot3 = opt.rot3 || [0, 0, opt.rot || 0]; for (const [e, a] of opt.moves || []) if (m.items.has(e) && Array.isArray(a) && a.length === 16) v.setMove(m, e, new Matrix4().fromArray(a)); if (m.moves.size) v.settle(); if (Array.isArray(opt.edits) && opt.edits.length) { doc.edits = new Map(opt.edits.map(([e, x]) => [e, new Map(x)])); } if (/^#[0-9a-f]{6}$/i.test(opt.color)) v.setColor(m, opt.color); m.visible = opt.visible !== false; m.hidden = new Set((opt.hidden || d.hidden || []).filter(e => m.items.has(e))); m.deleted = new Set((opt.deleted || []).filter(e => m.items.has(e))); v.place(m); if (m.hidden.size || m.deleted.size) v.refreshHidden(m); v.applyMats(); if (D2) { ed2.abriu(doc, opt.cad); ed2.moveu(); } }
     else {
       if (d.hidden && d.hidden.length) { m.hidden = new Set(d.hidden.filter(e => m.items.has(e))); v.refreshHidden(m); }
-      if (m.far) toast(T('"{0}" abriu a {1} km dos outros modelos. As origens dos arquivos são diferentes: use Posição, na aba Modelos, para alinhar.', doc.name, nf(m.far / 1000, 1)), true);
-      if (v.models.size === 1) v.view('iso'); else v.fit(false);
+      if (m.plan && m.far && !D2) { centerPlan(m); m.far = 0; toast(T('A planta estava longe do modelo e foi centralizada nele.')); }
+      if (m.far && !D2) toast(T('"{0}" abriu a {1} km dos outros modelos. As origens dos arquivos são diferentes: use Posição, na aba Modelos, para alinhar.', doc.name, nf(m.far / 1000, 1)), true);
+      if (D2) ed2.abriu(doc); if (D2) d2.ativa(id, true); else if (v.models.size === 1) v.view(m.plan ? 'cima' : 'iso'); else v.fit(false);
       mark();
     }
     return m;
   } catch (e) {
-    doc.worker?.terminate(); docs.delete(id); const s = errText(e);
+    doc.worker?.terminate(); docs.delete(id); window.pc.geoDrop(id); if (e?.message === '__2d') { toast(T('"{0}" é um desenho 2D e abriu no ambiente 2D. Para usá-lo como referência aqui, escolha Planta 2D.', doc.name)); throw e; } const s = errText(e); diag('falhou ao abrir', { arq: who, etapa, msg: s.slice(0, 400), pilha: String(e?.stack || '').slice(0, 700), heapMB: heap() });
     toast(T('Não foi possível abrir "{0}": {1}', doc.name, /memory|alloc|bounds/i.test(s) ? T('faltou memória ou o arquivo está danificado.') : s), true); throw e;
-  } finally { loading--; if (docs.get(id)?.edits) { const was = dirty; afterEdit([docs.get(id)], true); mark(was); } co.paintSets(); co.paintClash(); paintModels(); paintTree(); paintPlanes(); paintViews(); sync(); }
+  } finally { loading--; if (docs.get(id)?.edits) { const was = dirty; afterEdit([docs.get(id)], true); mark(was); } co.paintSets(); co.paintClash(); paintModels(); paintTree(); paintPlanes(); paintViews(); sync(); if (!loading) pesq.changed(); }
 }
+// Uso de memória. auto: carrega tudo quando cabe na memória livre e passa para o econômico quando não cabe; eco: sempre; rapido: nunca
+const memo = () => { try { return localStorage.getItem('memoria') || 'auto'; } catch { return 'auto'; } }, FACTOR = 2.5; // na memória, na placa de vídeo e no índice de seleção
+v.budget = Math.min(1e9, Math.max(3.5e8, RAM * 5e7)); let nFind = 5e6, nGeo = 0, switching = false;
+const heavy = c => (c.pos?.byteLength || 0) + (c.nrm?.byteLength || 0) + (c.col?.byteLength || 0) + (c.idx?.byteLength || 0);
+async function setMode(k) { try { localStorage.setItem('memoria', k); } catch { /* vale só agora */ } sync(); paintModels(); if (k === 'auto') await watch(true); else await switchAll(k === 'eco'); }
+async function switchAll(eco, only) {
+  if (switching || loading) { if (loading) toast(T('Espere os arquivos terminarem de abrir.')); return; } switching = true; const l = only || [...v.models.values()].filter(m => !!m.eco !== eco && !m.plan);
+  try { for (const m of l) { await v.convert(m, eco, (c, i) => Paged.store(c, `${m.id}-t${i}-${++nGeo}`, true), p => { $('#strm').textContent = T(eco ? 'passando para o modo econômico… {0}%' : 'carregando tudo na memória… {0}%', Math.round(p * 100)); }); if (!eco) window.pc.geoDrop(m.id); } if (l.length) diag(eco ? 'passou para econômico' : 'passou para rápido', { modelos: l.length }); }
+  catch (e) { toast(T('Não foi possível trocar o modo de memória: {0}', errText(e)), true); } finally { switching = false; $('#strm').textContent = ''; v.said = null; sync(); paintModels(); v.redraw(); }
+}
+// Só no automático: vigia a memória livre do computador enquanto há modelos inteiros carregados
+async function watch(now) {
+  if (memo() !== 'auto' || switching || loading || !v.models.size) return; const [free, total] = await window.pc.ram(), size = m => m.chunks.reduce((s, c) => s + (c.eco ? 0 : heavy(c)), 0), big = [...v.models.values()].filter(m => !m.eco && !m.plan && size(m) * FACTOR > 2e8).sort((a, b) => size(b) - size(a));
+  if (big.length && free < Math.max(1e9, total * .08)) { await switchAll(true, now ? big : [big[0]]); toast(T('A memória do computador ficou baixa: o EcoMemory foi ligado sozinho.')); }
+}
+setInterval(watch, 12000);
+// Planta: centro dela no centro da base dos modelos 3D
+function centerPlan(m) { const b = new Box3(); for (const o of v.models.values()) if (o !== m && !o.plan) b.union(v.modelBox(o)); if (b.isEmpty()) return; const c = b.getCenter(new Vector3()), a = v.modelBox(m), p = a.getCenter(new Vector3()); m.off = [m.off[0] + c.x - p.x, m.off[1] + c.y - p.y, m.off[2] + b.min.z - a.min.z]; v.place(m); }
+async function addPlan(files, space) { if (loading) return; files ||= await window.pc.pick('planta'); for (const f of files) await load(f, { novo: true, plan: { space: space || 'Model' } }).catch(() => {}); if (files.length) showL('modelos'); }
+// Medições do ambiente 2D
+const MED = [['rapida', 'Medição rápida'], ['dist', 'Distância'], ['poli', 'Distância contínua'], ['raio', 'Raio e diâmetro'], ['ang', 'Ângulo por três pontos'], ['linhas', 'Ângulo entre duas linhas'], ['area', 'Área por pontos'], ['objeto', 'Área ou comprimento de um objeto'], ['menos', 'Subtrair uma área'], ['volume', 'Volume'], ['coord', 'Coordenada de um ponto']];
+const medMenu = at => menu(at, MED.map(([k, t]) => [(v.tool === k ? '✓ ' : '') + T(t), () => tool(k)]));
+v.on.naoserve = t => toast(T(t)); v.on.altura = m => { const i = el('input', { type: 'number', step: 'any', min: 0, value: +(1 * unit.f).toFixed(3) }), d = el('dialog', {}, el('h2', { textContent: T('Volume') }), el('label', { className: 'fld' }, el('span', { textContent: T('Altura ({0})', unit.name) }), i), el('div', { className: 'btns end' }, el('button', { type: 'button', className: 'line', textContent: T('Cancelar'), onclick: () => d.close() }), el('button', { type: 'button', className: 'primary', textContent: T('Aplicar'), onclick: () => { const h = Number(i.value); if (h > 0) m.h = h / unit.f; mark(); v.redraw(); paintMeasures(); d.close(); } }))); d.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); d.querySelector('.primary').click(); } }; d.onclose = () => d.remove(); document.body.append(d); d.showModal(); i.select(); };
+const planMenu = at => menu(at, [[T('Colocar planta baixa no modelo…'), () => addPlan()], [T('PDF em lote…'), () => window.pc.lote.abrir([], 'pdf')], [T('Converter versão de DWG…'), () => window.pc.lote.abrir([], 'cv')]]);
+let levelFor = null; v.on.level = p => { const m = v.models.get(levelFor); if (!m) return; m.off = [m.off[0], m.off[1], m.off[2] + p.z - v.modelBox(m).min.z]; replace(m); };
+const planState = m => (m.plan ? { space: m.plan.space, alpha: m.plan.alpha, top: m.plan.top } : undefined);
+/* ---------- ambiente 2D: um desenho por vez, com abas de arquivos em cima e de folhas embaixo ---------- */
+const d2 = !D2 ? null : (() => {
+  let atual = null, tela = 'desenho', comp = null, ger = null; const irmaos = p => [...docs.values()].filter(d => d.path === p), m = id => v.models.get(id), base = p => p.split(/[\\/]/).pop();
+  const guarda = () => { const d = docs.get(atual); if (d && m(atual)) { d.st = { measures: v.measures.map(({ kind, pts, on, neg, h }) => ({ kind, pts, on, neg, h })), marks: pts.state(), notes: rev.state(), cam: v.camState() }; d.hist = history.slice(); } };
+  function mostra() { for (const x of v.models.values()) x.visible = comp ? comp.includes(x.id) : x.id === atual; v.applyMats(); }
+  function ativa(id, novo) { if (comp && !comp.includes(id)) fimComp(); if (id === atual && !novo) { mostra(); return; } if (id !== atual) { guarda(); history.length = 0; const d = docs.get(id), s = d?.st; atual = id; v.setTool('select'); v.selection.clear(); v.setSelection(new Map()); v.measures = s?.measures || []; pts.restore(s?.marks || []); rev.restore(s?.notes || []); (d?.hist || []).forEach(h => history.push(h)); mostra(); if (s?.cam) v.setCam(s.cam); else v.view('cima'); } else { mostra(); v.view('cima'); } paintAll(); }
+  const solta = id => { if (comp?.includes(id)) fimComp(); if (id !== atual) return; atual = null; const p = docs.get(id)?.path, o = [...v.models.keys()].filter(k => k !== id), x = o.find(k => docs.get(k).path === p) || o.at(-1); v.measures = []; v.marks = []; v.notes = []; history.length = 0; if (x) setTimeout(() => m(x) && ativa(x)); };
+  async function abre(path, space = 'Model') { const e = [...docs.values()].find(d => d.path === path && m(d.id) && m(d.id).plan.space === space); if (e) { ativa(e.id); return; } await load(path, { novo: true, plan: { space } }).catch(() => {}); }
+  function abas() {
+    const a = $('#abas2d'), f = $('#folhas2d'), d = docs.get(atual), paths = [...new Set([...docs.values()].map(x => x.path))]; a.replaceChildren(...paths.map(p => el('span', { className: 'aba' + (d?.path === p ? ' on' : ''), title: p }, el('button', { type: 'button', textContent: base(p), onclick: () => { const l = irmaos(p).filter(x => m(x.id)); if (l.length) ativa((l.find(x => x.id === ultimo.get(p)) || l[0]).id); } }), el('button', { type: 'button', className: 'x', textContent: '×', title: T('Fechar'), ariaLabel: T('Fechar'), onclick: () => irmaos(p).forEach(x => close(x.id)) }))), el('button', { type: 'button', className: 'mais', textContent: '+', title: T('Abrir desenhos (Ctrl+O)'), ariaLabel: T('Abrir'), onclick: () => pickModels() })); if (d) ultimo.set(d.path, d.id);
+    const pl = m(atual)?.plan; f.replaceChildren(...(pl ? pl.spaces.map(s => el('button', { type: 'button', className: s === pl.space ? 'on' : '', textContent: s === 'Model' ? T('Modelo') : s, disabled: loading > 0, onclick: () => abre(d.path, s) })) : []), ...(pl?.paper ? [el('small', { textContent: T('Folha: as medidas são em milímetros de papel') })] : [])); f.hidden = !pl; a.hidden = !paths.length;
+  } const ultimo = new Map();
+  // Comparar revisões: vermelho só no primeiro, verde só no segundo; o que é igual fica escuro
+  function fimComp() { if (!comp) return; const c = comp; comp = null; for (const id of c) if (m(id)) { const x = m(id); x.plan.mult = false; v.setColor(x, x.corAntes || null); } mostra(); let e = false; try { e = localStorage.getItem('fundo') === 'escuro'; } catch { /* claro */ } v.setDark(e); $('#hint').hidden = true; sync(); }
+  function compara(id) { fimComp(); if (!m(id) || !m(atual)) return; comp = [atual, id]; [['#ff5a4d', atual], ['#21c25a', id]].forEach(([c, k]) => { const x = m(k); x.corAntes = x.color; x.plan.mult = true; v.setColor(x, c); }); v.setDark(false); mostra(); v.fit(false); $('#hint').hidden = false; $('#hint').textContent = T('Vermelho: só em {0}. Verde: só em {1}. Escuro: igual nos dois.', docs.get(atual).name, docs.get(id).name); sync(); }
+  const menuComp = at => { if (comp) { fimComp(); return; } const l = [...v.models.values()].filter(x => x.id !== atual); menu(at, [...l.map(x => [x.name, () => compara(x.id)]), [l.length ? T('Abrir outro desenho…') : T('Abrir o desenho para comparar…'), async () => { const a = atual, [p] = await window.pc.pick('desenhos'); if (!p) return; await abre(p); const b = atual; if (b && b !== a) { ativa(a); compara(b); } }]]); };
+  async function ir(t, files) {
+    tela = t; document.body.dataset.tela = t; if (t === 'desenho') { ger?.close(); $('#lote').hidden = true; v.resize(); return; }
+    ger ||= (window.__ger = gerente({ vista: (p, esp, kind) => d2.vista(p, esp, kind), root: $('#lote'), el, svg, T, N, P, toast, errText, loc, menu, diag })); await ger.open(t, files);
+  }
+  const publica = async () => { const d = docs.get(atual); if (!d) return; if (ed2.tem(d.path)) toast(T('O PDF usa o arquivo como está no disco, só com as camadas que você desligou. Para levar as outras edições, salve o DWG antes.'));  const pl = m(atual).plan; await ir('pdf', [d.path]); const G = ger._; const quero = r => r.file.path === d.path && (pl.space === 'Model' ? r.kind !== 'layout' : r.name === pl.space); G.S.incluir = pl.space === 'Model' ? 'tudo' : G.S.incluir; G.refaz(); if (G.rows.some(quero)) G.rows.forEach(r => { if (r.file.path === d.path) r.sem = ed2.desligadas(d.path); r.on = quero(r) && !(r.kind === 'modelo' && G.rows.some(x => x.file === r.file && x.kind === 'moldura')); }); G.mudou(); };
+  // Região do desenho que está na tela, para plotar o que se vê
+  const vista = (path, space, kind) => { const d = [...docs.values()].find(x => x.path === path && (kind === 'layout' ? x.plan?.space === space : x.plan?.space === 'Model')), m = d && v.models.get(d.id); if (!m || d.id !== atual) return null; const h = v.viewH / 2, w = h * v.w / v.h, c = v.cam.position, k = d.plan.k * m.scale, f = (x, y) => { const q = new Vector3(x, y, 0).applyMatrix4(m.inv); return [(q.x + d.origin[0] * m.scale) / k, (q.y + d.origin[1] * m.scale) / k]; }; return [...f(c.x - w, c.y - h), ...f(c.x + w, c.y + h)]; };
+  return { vista, abre, ativa, solta, guarda, abas, menuComp, publica, ir, get atual() { return atual; }, get comp() { return comp; }, monta() { document.addEventListener('voltar2d', () => ir('desenho')); document.body.dataset.tela = 'desenho'; for (const [h, k] of [['#tabsR', 'cortes'], ['#tabsR', 'clash']]) document.querySelector(`${h} [data-k=${k}]`).hidden = true; window.pc.lote.onTela(t => ir(t)); window.pc.lote.inicio().then(c => c.tela && ir(c.tela)); abas(); }, repinta() { ger?._.pinta(); } };
+})();
+const ed2 = !D2 ? null : edicao2d({ v, docs, history, el, svg, T, N, P, toast, menu, mark, errText, applyMove: (...a) => applyMove(...a), eraseSel, barra: B, paintTree: () => paintTree(), aba: () => d2.atual, readBytes, fmtN: x => fmtN(x), medMenu, abre: p => d2.abre(p), unit: () => unit, refresh: () => { selected(true); }, diag });
+const MODES = () => [['auto', T('Automático (conforme a memória livre)')], ['eco', T('Sempre ligado')], ['rapido', T('Desligado')]], ecoMenu = at => menu(at, MODES().map(([k, t]) => [(k === memo() ? '✓ ' : '') + t, () => setMode(k)]));
+v.on.stream = (n, small) => { $('#strm').textContent = n ? T('carregando do disco…') : small ? T('Aproxime para ver as peças menores') : ''; };
+// Muitas peças num espaço minúsculo: quase sempre é a unidade errada
+function sizeNote(doc, m) { const b = v.modelBox(m), L = Math.max(b.max.x - b.min.x, b.max.y - b.min.y, b.max.z - b.min.z); if (m.items.size > 40 && L < .25) toast(T('"{0}" tem só {1} mm no maior lado. Se isso estiver errado, o arquivo foi gravado com a unidade trocada: troque a unidade em Posição ou exporte de novo do original.', doc.name, nf(L * 1000, 1)), true); }
 // Avisos e vistas salvas que vieram do Navisworks
 function navNotes(doc, d, opt) {
   doc.unit = opt?.unit || null; if (opt) return;
@@ -212,7 +352,23 @@ function navNotes(doc, d, opt) {
   if (d.badParts) toast(T('{0}: {1} malhas não puderam ser lidas e ficaram de fora.', doc.name, N(d.badParts)), true);
   for (const w of d.views || []) views.push({ name: w.name || T('Vista {0}', views.length + 1), cam: { p: w.p, q: w.q, ortho: w.ortho, viewH: w.h }, planes: [], box: null, vis: null });
 }
-async function reunit(d, u) { const m = v.models.get(d.id), opt = { off: m.off, rot3: m.rot3, yup: m.yup, color: m.color, visible: m.visible, hidden: [...m.hidden], deleted: [...m.deleted], edits: d.edits && [...d.edits].map(([e, x]) => [e, [...x]]), unit: u }; if (v.models.size === 1) { v.measures = []; v.ref = null; } docs.delete(d.id); d.worker.terminate(); v.removeModel(d.id); co.drop(); try { const n = await load(d.path, opt); docs.get(n.id).adj = true; v.fit(false); mark(); } catch { /* o aviso já apareceu */ } paintAll(); }
+// Escala um modelo aberto. Com um modelo só, medidas, pontos e cortes acompanham
+const rescale = (m, s, keep) => { if (switching || loading) return Promise.reject(E('espere o processo atual terminar.')); switching = true; return v.setScale(m, s, keep, (c, i) => Paged.store(c, `${m.id}-e${i}-${++nGeo}`, true)).finally(() => { switching = false; }); };
+const esc1 = escala({ v, el, T, toast, unit: () => unit, fmtM, nf, apply: async (m, s, keep) => {
+  const was = m.scale, off = [...m.off], one = v.models.size === 1, more = one ? { measures: v.measures.map(x => ({ ...x, pts: x.pts.map(p => [...p]) })), marks: v.marks.map(k => ({ ...k, p: [...k.p] })), notes: v.notes.map(n => ({ ...n, p: [...n.p] })), box: boxState(), planes: planeState() } : null, b = v.modelBox(m), c = b.getCenter(new Vector3()), a = v.toWorld(new Vector3(c.x, c.y, b.min.z));
+  await rescale(m, s, keep); const b2 = v.modelBox(m), c2 = b2.getCenter(new Vector3()), z = v.toWorld(new Vector3(c2.x, c2.y, b2.min.z)), k = s / was, go = p => p.map((x, i) => z[i] + (x - a[i]) * k);
+  if (more) { for (const x of v.measures) x.pts = x.pts.map(go); for (const x of v.marks) { x.p = go(x.p); x.h *= k; } for (const x of v.notes) { x.p = go(x.p); x.cam = null; } if (more.box) setBox({ ...more.box, min: go(more.box.min), max: go(more.box.max) }); setPlanes(more.planes.map(x => ({ ...x, p: go(x.p) }))); }
+  history.push(Object.assign([], { scale: { id: m.id, scale: was, off, more } })); m.feats.clear(); diag('escala', { fator: +(s / was).toPrecision(6) }); mark(); v.fit(false); paintAll();
+} });
+// Um modelo aberto ou selecionado abre direto; com vários, pergunta qual
+const scaleBar = at => { const l = [...v.models.values()], one = l.length === 1 ? l[0] : v.selection.size === 1 ? v.models.get([...v.selection.keys()][0]) : null; if (one) esc1.open(one); else menu(at, l.map(m => [m.name, () => esc1.open(m)])); };
+const pts = pontos({ v, el, T, toast, menu, trash: f => trash(f), eye: (a, f) => eye(a, f), unit: () => unit, fmtN, fmtM, nf, loc, P, mark, errText, push: l => history.push(Object.assign([], { marks: l })), repaint: () => { showR('pontos'); sync(); } });
+const paintPts = () => { const b = $('#p-pontos'); b.replaceChildren(); pts.panel(b); }, paintRev = () => rev.panel($('#p-revisao'));
+const pesq = pesquisa({ v, docs, el, svg, T, N, P, cls, mark, menu, errText, mostra: id => D2 && d2.ativa(id), nameOf: (d, id) => (d.names && d.names[id]) || d.els[id]?.[1] || cls(d.els[id]?.[0] || ''), saveSet: (n, m) => { co.addSet(n, m); toast(T('Conjunto salvo na aba Conjuntos.')); } });
+const rev = revisao({ v, el, T, toast, menu, trash: f => trash(f), eye: (a, f) => eye(a, f), loc, N, mark, errText, bcf: t => co.bcf(t), makePdf, push: l => history.push(Object.assign([], { notes: l })), repaint: () => { showR('revisao'); sync(); },
+  nameOf: h => { const d = docs.get(h.m.id); return ((d?.names && d.names[h.id]) || d?.els[h.id]?.[1] || cls(d?.els[h.id]?.[0] || '')) + (docs.size > 1 ? ' (' + d.name + ')' : ''); }, jpeg: async b => { const u = URL.createObjectURL(new Blob([b])); try { return await flatten(u, [], 'image/jpeg'); } finally { URL.revokeObjectURL(u); } } });
+v.on.newnote = (p, hit) => rev.add(p, hit);
+async function reunit(d, u) { const m = v.models.get(d.id), opt = { off: m.off, rot3: m.rot3, scale: m.scale, yup: m.yup, color: m.color, visible: m.visible, hidden: [...m.hidden], deleted: [...m.deleted], edits: d.edits && [...d.edits].map(([e, x]) => [e, [...x]]), unit: u }; if (v.models.size === 1) { v.measures = []; v.ref = null; } docs.delete(d.id); d.worker.terminate(); v.removeModel(d.id); co.drop(); try { const n = await load(d.path, opt); docs.get(n.id).adj = true; v.fit(false); mark(); } catch { /* o aviso já apareceu */ } paintAll(); }
 const progress = d => { const r = document.querySelector(`[data-m=${d.id}]`); if (r) { r.querySelector('i').style.width = d.p * 100 + '%'; r.querySelector('.sub').textContent = d.stage ? T(d.stage) : ''; } };
 const eye = (off, fn) => el('button', { className: 'eye' + (off ? ' off' : ''), title: off ? T('Mostrar') : T('Ocultar'), onclick: e => { e.stopPropagation(); fn(); } }, svg(off ? EYE_OFF : EYE));
 
@@ -225,21 +381,24 @@ function pickModel(e, id) {
 }
 function paintModels() {
   const box = $('#p-modelos'); box.replaceChildren();
+  if (!docs.size && D2) { box.append(el('p', { className: 'note', textContent: T('Os desenhos abertos aparecem aqui e nas abas em cima. As folhas de cada um ficam embaixo.') })); return; }
   if (!docs.size) { box.append(el('p', { className: 'note', textContent: T('Os modelos abertos aparecem aqui. Você pode juntar quantos arquivos IFC, STEP, DWG e NWD quiser, como arquitetura, estrutura, instalações e equipamentos.') })); return; }
   for (const d of docs.values()) {
     const m = v.models.get(d.id), c = el('div', { className: 'model' + mark1(d.id), onclick: e => pickModel(e, d.id) }); c.dataset.m = d.id;
     if (!m) { c.append(el('b', { textContent: d.name }), el('div', { className: 'sub', textContent: d.stage ? T(d.stage) : '' }), el('div', { className: 'bar' }, el('i'))); box.append(c); progress(d); continue; }
-    c.append(el('div', { className: 'top' }, eye(!m.visible, () => { m.visible = !m.visible; v.applyMats(); mark(); paintModels(); paintTree(); }), el('b', { textContent: d.name, title: d.path + '\n' + T('Clique para selecionar o modelo inteiro') })));
+    c.append(el('div', { className: 'top' }, eye(!m.visible, () => { if (D2 && !m.visible) { d2.ativa(d.id); return; } m.visible = !m.visible; v.applyMats(); mark(); paintModels(); paintTree(); }), el('b', { textContent: d.name, title: d.path + '\n' + T('Clique para selecionar o modelo inteiro') })));
     if (m.moves.size) c.append(el('div', { className: 'sub' }, P(m.moves.size, 'peça movida', 'peças movidas') + ' ', el('button', { className: 'lk', textContent: T('Desfazer todas'), onclick: () => { const was = [...m.moves].map(([e, D]) => [m.id, e, D.clone()]); v.setMoveState(was.map(x => [x[0], x[1], null])); applyMove(null, was); paintModels(); } })));
     if (m.deleted.size) c.append(el('div', { className: 'sub' }, P(m.deleted.size, 'apagado', 'apagados') + ' ', el('button', { className: 'lk', textContent: T('Restaurar'), onclick: () => restore(m) })));
     const moved = m.rot3.some(Boolean) || m.yup || m.off.some(Boolean);
-    c.append(el('div', { className: 'sub', textContent: `${d.schema}, ${P(m.items.size - m.deleted.size, 'elemento', 'elementos')}${m.geo ? T(', alinhado pela georreferência') : ''}${moved ? T(', reposicionado') : ''}` }));
-    c.append(el('div', { className: 'acts' }, el('button', { className: 'line mv', textContent: T('Mover'), title: T('Mover ou girar o modelo inteiro com as setas'), onclick: () => { if (!m.visible) { m.visible = true; v.applyMats(); } v.setSelection(new Map([[d.id, new Set([...m.items.keys()].filter(k => !m.deleted.has(k)))]])); v.setTool('mover'); } }), el('button', { className: 'line', textContent: T('Posição'), onclick: () => { d.adj = !d.adj; d.pal = false; paintModels(); } }), el('button', { className: 'line cor', title: T('Pintar o modelo inteiro com uma cor'), onclick: () => { d.pal = !d.pal; d.adj = false; paintModels(); } }, el('i', { className: m.color ? '' : 'orig', style: m.color ? `background:${m.color}` : '' }), T('Cor')), el('button', { className: 'line', textContent: T('Fechar'), onclick: () => close(d.id) })));
-    if (d.adj) {
+    c.append(el('div', { className: 'sub', textContent: `${d.schema}, ${P(m.items.size - m.deleted.size, 'elemento', 'elementos')}${m.eco ? ', EcoMemory' : ''}${m.geo ? T(', alinhado pela georreferência') : ''}${moved ? T(', reposicionado') : ''}${m.scale !== 1 ? T(', escala {0}', +m.scale.toPrecision(6)) : ''}` }));
+    c.append(el('div', { className: 'acts' }, el('button', { className: 'line mv', textContent: T('Mover'), title: T('Mover ou girar o modelo inteiro com as setas'), onclick: () => { if (!m.visible) { m.visible = true; v.applyMats(); } v.setSelection(new Map([[d.id, new Set([...m.items.keys()].filter(k => !m.deleted.has(k)))]])); v.setTool('mover'); } }), el('button', { className: 'line', textContent: T('Escala'), title: T('Aumentar ou diminuir o modelo inteiro'), onclick: () => esc1.open(m) }), el('button', { className: 'line', textContent: D2 ? T('Ajustes') : T('Posição'), onclick: () => { d.adj = !d.adj; d.pal = false; paintModels(); } }), el('button', { className: 'line cor', title: T('Pintar o modelo inteiro com uma cor'), onclick: () => { d.pal = !d.pal; d.adj = false; paintModels(); } }, el('i', { className: m.color ? '' : 'orig', style: m.color ? `background:${m.color}` : '' }), T('Cor')), el('button', { className: 'line', textContent: T('Fechar'), onclick: () => close(d.id) })));
+    if (D2) c.querySelectorAll('.acts .mv').forEach(x => { x.nextSibling.remove(); x.remove(); });
+    if (d.adj && D2) c.append(planForm(d, m)); else if (d.adj) {
       const inp = (t, get, set) => el('label', {}, t, el('input', { type: 'number', step: 'any', value: +get().toFixed(4), onchange: e => { set(Number(e.target.value) || 0); replace(m); } }));
-      if (isNav(d.path)) c.append(el('label', { className: 'fld' }, el('span', { textContent: T('Unidade do arquivo') }), (() => { const s = el('select', { onchange: e => reunit(d, Number(e.target.value)) }, ...[[1, 'm'], [.01, 'cm'], [.001, 'mm'], [.3048, 'ft'], [.0254, 'in']].map(([k, t]) => el('option', { value: k, textContent: t }))); s.value = String({ m: 1, cm: .01, mm: .001, ft: .3048, in: .0254 }[d.srcUnit] || 1); return s; })()));
-      c.append(el('label', { className: 'fld', style: 'margin-top:8px' }, el('span', { textContent: T('Eixo vertical') }), (() => { const s = el('select', { onchange: e => { m.yup = e.target.value === 'y'; replace(m); v.fit(false); } }, el('option', { value: 'z', textContent: T('Z (padrão)') }), el('option', { value: 'y', textContent: 'Y' })); s.value = m.yup ? 'y' : 'z'; return s; })()));
-      c.append(el('div', { className: 'adj' }, ...['X', 'Y', 'Z'].map((a, i) => inp(T('Mover em {0} ({1})', a, unit.name), () => m.off[i] * unit.f, n => { m.off[i] = n / unit.f; })), ...['X', 'Y', 'Z'].map((a, i) => inp(T('Girar em {0} (graus)', a), () => m.rot3[i], n => { m.rot3[i] = n; })),
+      if (m.plan) c.append(planForm(d, m));
+      if (isNav(d.path)) c.append(el('label', { className: 'fld' }, el('span', { textContent: T('Unidade do arquivo'), title: T('É a unidade em que o arquivo foi gravado, não a das medidas. Só mude se o tamanho do modelo estiver errado.') }), (() => { const s = el('select', { onchange: e => reunit(d, Number(e.target.value)) }, ...[[1, 'm'], [.01, 'cm'], [.001, 'mm'], [.3048, 'ft'], [.0254, 'in']].map(([k, t]) => el('option', { value: k, textContent: t }))); s.value = String({ m: 1, cm: .01, mm: .001, ft: .3048, in: .0254 }[d.srcUnit] || 1); return s; })()));
+      if (!m.plan) c.append(el('label', { className: 'fld', style: 'margin-top:8px' }, el('span', { textContent: T('Eixo vertical') }), (() => { const s = el('select', { onchange: e => { m.yup = e.target.value === 'y'; replace(m); v.fit(false); } }, el('option', { value: 'z', textContent: T('Z (padrão)') }), el('option', { value: 'y', textContent: 'Y' })); s.value = m.yup ? 'y' : 'z'; return s; })()));
+      c.append(el('div', { className: 'adj' }, ...['X', 'Y', 'Z'].slice(0, m.plan ? 2 : 3).map((a, i) => inp(T('Mover em {0} ({1})', a, unit.name), () => m.off[i] * unit.f, n => { m.off[i] = n / unit.f; })), ...[0, 1, 2].slice(m.plan ? 2 : 0).map(i => inp(T('Girar em {0} (graus)', 'XYZ'[i]), () => m.rot3[i], n => { m.rot3[i] = n; })),
         el('button', { className: 'line', textContent: T('Alinhar por dois pontos'), onclick: () => { d.adj = true; v.setTool('alinhar'); } }), moved ? el('button', { className: 'line', textContent: T('Voltar à posição original'), onclick: () => { m.off = [0, 0, 0]; m.rot3 = [0, 0, 0]; m.yup = false; replace(m); } }) : null,
 null));
     }
@@ -253,10 +412,20 @@ null));
   }
 }
 const CORES = [['#d64545', 'Vermelho'], ['#e07b1f', 'Laranja'], ['#e8b818', 'Amarelo'], ['#4c9f45', 'Verde'], ['#1fa39a', 'Turquesa'], ['#2f55c8', 'Azul'], ['#8450b8', 'Roxo'], ['#d6559c', 'Rosa'], ['#8a5a36', 'Marrom'], ['#7d8790', 'Cinza']];
+// Ajustes próprios da planta 2D: altura do plano, unidade, folha e transparência
+function planForm(d, m) {
+  const z = () => v.modelBox(m).min.z + v.ref.origin[2], f = (t, x) => el('label', { className: 'fld' }, el('span', { textContent: t }), x), S = { m: 1, cm: .01, mm: .001, ft: .3048, in: .0254 }, now = m.plan.k * m.scale, alt = el('input', { type: 'number', step: 'any', className: 'alt', value: +(z() * unit.f).toFixed(4), onchange: e => { m.off = [m.off[0], m.off[1], m.off[2] + (Number(e.target.value) || 0) / unit.f - z()]; replace(m); } });
+  const un = el('select', { onchange: async e => { const k = Number(e.target.value); if (!k) return; try { await rescale(m, k / m.plan.k, 'origem'); v.fit(false); } catch (x) { toast(errText(x), true); } replace(m); } }, ...Object.entries(S).map(([t, k]) => el('option', { value: k, textContent: t })), el('option', { value: 0, textContent: T('Outra') })); un.value = String(Object.values(S).find(k => Math.abs(now / k - 1) < 1e-6) || 0);
+  const sh = m.plan.spaces?.length > 1 ? el('select', { onchange: async e => { const o = { space: e.target.value, alpha: m.plan.alpha, top: m.plan.top }; await addPlan([d.path], o.space); close(d.id); v.fit(false); } }, ...m.plan.spaces.map(s => el('option', { value: s, textContent: s === 'Model' ? T('Modelo') : s, selected: s === m.plan.space }))) : null;
+  if (D2) return el('div', { className: 'planta' }, f(T('Unidade do desenho'), un), f(T('Opacidade'), el('input', { type: 'range', min: .1, max: 1, step: .05, value: m.plan.alpha, oninput: e => { m.plan.alpha = Number(e.target.value); v.applyMats(); mark(); } })));
+  return el('div', { className: 'planta' }, f(T('Altura do plano ({0})', unit.name), alt), el('div', { className: 'btns' }, el('button', { className: 'line', textContent: T('Altura por um ponto do modelo'), onclick: () => { levelFor = m.id; v.setTool('nivel'); } }), [...v.models.values()].some(x => !x.plan) ? el('button', { className: 'line', textContent: T('Centralizar no modelo'), onclick: () => { const h = m.off[2]; centerPlan(m); m.off[2] = h; replace(m); v.fit(false); } }) : null), f(T('Unidade do desenho'), un), sh ? f(T('Folha'), sh) : null,
+    f(T('Opacidade'), el('input', { type: 'range', min: .1, max: 1, step: .05, value: m.plan.alpha, oninput: e => { m.plan.alpha = Number(e.target.value); v.applyMats(); mark(); } })), el('label', { className: 'chk' }, el('input', { type: 'checkbox', checked: m.plan.top, onchange: e => { m.plan.top = e.target.checked; v.applyMats(); mark(); } }), el('span', { textContent: T('Ver através do modelo') })));
+}
 function replace(m) { m.feats.clear(); v.place(m); mark(); paintModels(); }
 function close(id) {
+  if (D2) { const fp = docs.get(id)?.path; d2.solta(id); setTimeout(() => ed2.fechou(fp)); }
   const d = docs.get(id); d.worker?.terminate(); docs.delete(id); v.removeModel(id); v.setTool('select'); co.drop();
-  if (!v.models.size) { co.reset(); views = []; projectPath = null; history.length = 0; mark(false); } else mark();
+  if (!v.models.size) { co.reset(); v.marks = []; v.notes = []; views = []; shots = []; projectPath = null; history.length = 0; mark(false); } else mark();
   v.emit('select'); paintAll();
 }
 
@@ -264,12 +433,12 @@ function close(id) {
 let roots = [], nodeOf = new Map(), hits = null;
 function makeTree(d) {
   const m = v.models.get(d.id);
-  const alive = t => (m.items.has(t.id) && !m.deleted.has(t.id)) || t.c.some(alive) || (!t.c.length && !m.items.has(t.id));
+  const alive = t => (m.items.has(t.id) && !m.deleted.has(t.id) && !m.subst?.has(t.id)) || t.c.some(alive) || (!t.c.length && !m.items.has(t.id));
   const mk = (t, parent) => {
     const e = d.els[t.id], n = { d, parent, id: t.id, open: false, kids: null, all: null };
     n.label = t.id === -1 ? T('Sem pavimento') : e ? e[1] || cls(e[0]) : d.name; n.kind = e ? cls(e[0]) : '';
     n.src = t; nodeOf.set(d.id + ':' + t.id, n);
-    const live = m.deleted.size ? t.c.filter(alive) : t.c, leaves = live.filter(c => !c.c.length), rest = live.filter(c => c.c.length);
+    const live = m.deleted.size || m.subst?.size ? t.c.filter(alive) : t.c, leaves = live.filter(c => !c.c.length), rest = live.filter(c => c.c.length);
     n.kids = rest.map(c => mk(c, n));
     const by = new Map(); for (const c of leaves) { const k = cls((d.els[c.id] || [''])[0]); by.has(k) ? by.get(k).push(c) : by.set(k, [c]); }
     for (const [k, list] of [...by].sort((a, b) => a[0].localeCompare(b[0], lang()))) {
@@ -282,7 +451,7 @@ function makeTree(d) {
   for (let n = r; n && n.kids.length === 1 && n.kids[0].kids.length; n = n.kids[0]) n.open = true;
   return r;
 }
-const idsOf = n => { if (n.all) return n.all; const m = v.models.get(n.d.id), o = []; const go = k => { if (k.id != null && m.items.has(k.id) && !m.deleted.has(k.id)) o.push(k.id); k.kids.forEach(go); }; go(n); return (n.all = o); };
+const idsOf = n => { if (n.all) return n.all; const m = v.models.get(n.d.id), o = []; const go = k => { if (k.id != null && m.items.has(k.id) && !m.deleted.has(k.id) && !m.subst?.has(k.id)) o.push(k.id); k.kids.forEach(go); }; go(n); return (n.all = o); };
 function paintTree(open) {
   roots = []; nodeOf = new Map(); hits = null; $('#q').value = '';
   for (const d of docs.values()) if (v.models.has(d.id)) { const r = makeTree(d); if (d.opened) for (const k of d.opened) { const n = nodeOf.get(d.id + ':' + k); if (n) n.open = true; } roots.push(r); }
@@ -342,7 +511,7 @@ async function props(d, id) {
   const data = await new Promise(r => { d.reqs.set(my, r); d.worker.postMessage({ t: 'props', req: my, id, name: d.els[id]?.[1], loc: loc(), yn: [T('Sim'), T('Não')] }); });
   if (my !== req) return; box.replaceChildren();
   if (!data) { box.append(el('p', { className: 'note', textContent: T('Não foi possível ler as propriedades deste elemento.') })); return; }
-  box.append(el('p', { className: 'note', textContent: d.name }));
+  box.append(el('p', { className: 'note file', textContent: d.name, title: d.name }));
   if (v.models.get(d.id).items.has(id)) { const eq = same(d, id), n = [...eq.values()].reduce((a, b) => a + b.size, 0); if (n > 1) box.append(el('div', { className: 'btns' }, el('button', { className: 'line', textContent: T('Selecionar os {0} iguais', N(n)), title: T('Mesma classe e mesmo nome'), onclick: () => v.setSelection(eq) }))); }
   // s.sys: títulos e rótulos do próprio programa; os do arquivo aparecem como estão
   const tag = a => (a === 'GlobalId' ? a : a.replace(/^(.*?)( \d+)?$/, (_, t, n) => T(t) + (n || ''))), item = v.models.get(d.id).items.has(id), ed = (d.edits && d.edits.get(id)) || new Map(), text = b => (b && b.m !== undefined ? fmtM(b.m) : b && b.k ? T(b.k) : String(b ?? ''));
@@ -350,11 +519,29 @@ async function props(d, id) {
   if (editing && item) box.append(addForm(() => [[d, id]], data.filter(s => !s.sys || s.raw).map(s => s.name)));
   const cell = (key, val, can) => { const e = ed.get(key), now = e ?? val; if (!editing || !can) return el('td', { textContent: now, className: e !== undefined ? 'ed' : '', title: e !== undefined ? T('Editado. Valor original: {0}', val || '–') : '' });
     return el('td', {}, el('input', { type: 'text', value: now, ariaLabel: key[0] === '§' ? T(key.split(SEP)[1]) : key.split(SEP)[1], onchange: x => setProps([[d, id, key, x.target.value === val ? undefined : x.target.value]], true) })); };
-  const used = new Set();
-  for (const s of data) box.append(el('h3', { textContent: (s.sys ? T(s.name) : s.name) + (s.ofType ? T(' (do tipo)') : '') }), el('table', {}, ...s.rows.map(([a, b]) => { const key = (s.sys && !s.raw ? (s.name === 'Identificação' ? '§' : '§' + s.name) : s.name) + SEP + a, can = s.sys && !s.raw ? s.name === 'Identificação' && canEdit(d, a) : !(b && b.m !== undefined && s.sys); used.add(key); return el('tr', {}, el('td', { textContent: s.sys && !s.raw ? tag(a) : a }), cell(key, text(b), can)); }),
-    ...[...ed].filter(([k]) => !used.has(k) && k.split(SEP)[0] === (s.sys && !s.raw ? '§' : s.name) && (!s.sys || s.name === 'Identificação')).map(([k]) => { used.add(k); const n = k.split(SEP)[1]; return el('tr', {}, el('td', { textContent: s.sys ? tag(n) : n }), cell(k, '', true)); })));
-  const extra = new Map(); for (const [k] of ed) if (!used.has(k)) { const g = k.split(SEP)[0]; extra.has(g) ? extra.get(g).push(k) : extra.set(g, [k]); }
-  for (const [g, ks] of extra) box.append(el('h3', { textContent: g }), el('table', {}, ...ks.map(k => el('tr', {}, el('td', { textContent: k.split(SEP)[1] }), cell(k, '', true)))));
+  const used = new Set(), edited = (g, sys) => [...ed].filter(([k]) => !used.has(k) && k.split(SEP)[0] === g).map(([k]) => { used.add(k); const n = k.split(SEP)[1]; return { a: sys ? tag(n) : n, key: k, val: '', can: true }; });
+  const row = x => el('tr', {}, el('td', { textContent: x.a, title: x.from || '' }), cell(x.key, x.val, x.can)), groups = data.map(s => {
+    const own = s.sys && !s.raw, g = own ? (s.name === 'Identificação' ? '§' : '§' + s.name) : s.name, rows = s.rows.map(([a, b]) => { const key = g + SEP + a; used.add(key); return { a: own ? tag(a) : a, key, val: text(b), can: own ? s.name === 'Identificação' && canEdit(d, a) : !(b && b.m !== undefined && s.sys) }; });
+    if (!s.sys || s.name === 'Identificação') rows.push(...edited(own ? '§' : s.name, s.sys)); return { own, title: (s.sys ? T(s.name) : s.name) + (s.ofType ? T(' (do tipo)') : ''), rows };
+  });
+  const extra = new Set([...ed.keys()].filter(k => !used.has(k)).map(k => k.split(SEP)[0])); for (const g of extra) groups.push({ title: g, rows: edited(g), open: true });
+  const top = groups.filter(g => g.own), rest = groups.filter(g => !g.own && g.rows.length), main = mainProps(rest, new Set(top.flatMap(g => g.rows.map(r => r.val))));
+  for (const g of top) box.append(el('h3', { textContent: g.title }), el('table', {}, ...g.rows.map(row)));
+  if (main.length) box.append(el('h3', { textContent: T('Principais') }), el('table', {}, ...main.map(row)));
+  if (rest.length) {
+    const all = el('button', { className: 'lk', onclick: () => { const on = list.some(x => !x.open); list.forEach(x => { x.open = on; }); } }), name = () => { all.textContent = list.every(x => x.open) ? T('Recolher tudo') : T('Abrir tudo'); };
+    const list = rest.map(g => { const t = el('details', { className: 'grp', open: !!g.open || editing || openG.has(g.title) || g.rows.some(r => ed.has(r.key)) }, el('summary', {}, el('span', { textContent: g.title, title: g.title }), el('small', { textContent: N(g.rows.length) })), el('table', {}, ...g.rows.map(row))); t.ontoggle = () => { if (editing) return name(); t.open ? openG.add(g.title) : openG.delete(g.title); name(); }; return t; });
+    name(); box.append(el('div', { className: 'rest' }, el('h3', { textContent: T('Outras propriedades ({0})', N(rest.reduce((n, g) => n + g.rows.length, 0))) }), all), ...list);
+  }
+}
+// O que costuma interessar primeiro, achado pelo nome em qualquer grupo do arquivo (português, inglês, italiano, espanhol, alemão e francês)
+const openG = new Set(), KEYS = ['material(e|i|s|es)?|materiale? .*|.* material(e)?|matériau|werkstoff', 'type|tipo|typ|type name|family( and type| name)?|fam[ií]lia( e tipo)?|famiglia( e tipo)?|familie|famille|object ?type|tipo d[ei] oggetto|tipo d[eo] objeto', 'mark|type mark|marca|tag|tag ?number|contrassegno|position|posizione|posi[cç][aã]o', 'part ?number|item ?number|c[oó]digo|codice|code|article|articolo|artikel',
+  'descri(ption|zione|[cç][aã]o|pci[oó]n)|beschreibung|t[ií]tulo|title|titolo', 'layer|camada|livello layer|capa|calque', 'system ?name|nome (do )?sistema|system|sistema|line ?number|linea|linha|pipeline', 'system ?type|service|servizio|servi[cç]o|spec(ification)?', 'size|nominal ?(size|diameter)|(outside |inside |outer )?diameter|di[aâ]metro|durchmesser|diam[eè]tre|dn|dimensione', 'thickness|wall ?thickness|spessore|espessura|espesor|dicke|[eé]paisseur|profile?|perfil|profilo|section|sezione',
+  'length|cut ?length|lunghezza|comprimento|longitud|l[aä]nge|longueur', 'width|larghezza|largura|anchura|breite|largeur', 'height|altezza|altura|h[oö]he|hauteur', '(gross|net)?(side)? ?area|superficie|[aá]rea|fl[aä]che|surface', '(gross|net)? ?volume|volumen', '(gross|net)? ?weight|mass|massa|peso|gewicht|poids|masa', 'level|base (level|constraint)|schedule level|reference level|livello|n[ií]vel|pavimento|piano|ebene|niveau', 'manufacturer|fabricante|produttore|hersteller|fabricant', 'model|modello|modelo', 'load ?bearing|portante|fire ?rating|resist[eê]n(cia|za) al? fuoco|status|stato', 'revision|revis[aã]o|revisione'].map(x => new RegExp(`^(${x})$`, 'i'));
+function mainProps(groups, seen) {
+  const out = [], names = new Set();
+  for (const re of KEYS) { let hit = null; for (const g of groups) { hit = g.rows.find(r => { const a = r.a.trim(), x = r.val.trim(); return re.test(a) && x && x !== '0' && !seen.has(r.val) && !names.has(a.toLowerCase()) && x.replace(/\s/g, '').toLowerCase() !== a.replace(/\s/g, '').toLowerCase() && !/^(n\/?a|none|null|undefined|-+|–)$/i.test(x); }); if (hit) { out.push({ ...hit, from: g.title }); names.add(hit.a.trim().toLowerCase()); seen.add(hit.val); break; } } if (out.length === 12) break; }
+  return out;
 }
 /* edição: fica no projeto e nas exportações em IFC, NWD e NWC; o arquivo original não muda */
 const SEP = '\u0001', BUILT = ['Nome', 'Descrição', 'Tipo do objeto', 'Marca']; let editing = false, lastAdd = ['', '', ''];
@@ -372,6 +559,7 @@ function addForm(targets, groups = []) {
   return el('div', { className: 'addp' }, el('h3', { textContent: T('Adicionar propriedade') }), el('datalist', { id: 'dlg' }, ...[...new Set(groups)].map(g => el('option', { value: g }))), inp(0, T('Grupo'), 'dlg'), inp(1, T('Nome da propriedade')), inp(2, T('Valor')), el('button', { className: 'primary', textContent: T('Gravar'), onclick: go }));
 }
 function selected(keep) {
+  pesq.touched();
   let n = 0, one = null; for (const [id, s] of v.selection) { n += s.size; one = [id, [...s][0]]; }
   const box = $('#p-props');
   if (n === 1) { if (keep !== true && $('#p-cortes').hidden && v.tool !== 'mover') showR('props'); props(docs.get(one[0]), one[1]); }
@@ -382,9 +570,10 @@ function hideSel() { if (v.selection.size) { v.hideSelection(); mark(); v.emit('
 
 /* ---------- mover peças ---------- */
 let mv = { d: [0, 0, 0], ax: 2, g: 90 };
-function applyMove(M, was = v.moveState(v.selection)) { if (M) { v.transform(v.selection, M); v.settle(); } history.push(Object.assign([], { moves: was })); mark(); paintMover(); paintModels(); sync(); }
+function applyMove(M, was = v.moveState(v.selection)) { if (M) { v.transform(v.selection, M); v.settle(); } history.push(Object.assign([], { moves: was })); mark(); ed2?.moveu(); paintMover(); paintModels(); sync(); }
 const around = (c, ax, deg) => new Matrix4().makeTranslation(c).multiply(new Matrix4().makeRotationAxis(new Vector3().setComponent(ax, 1), deg * Math.PI / 180)).multiply(new Matrix4().makeTranslation(c.clone().negate()));
 function paintMover() {
+  if (D2) { ed2.painel(); return; }
   const box = $('#mover'), on = v.tool === 'mover' || v.tool === 'moverp'; box.hidden = !on; if (!on) return; const n = [...v.selection.values()].reduce((s, x) => s + x.size, 0), any = v.moveState(v.selection).some(x => x[2]), all = [...v.selection].every(([id, s]) => v.whole(v.models.get(id), s)), what = !all ? P(n, 'elemento', 'elementos') : v.selection.size === 1 ? docs.get([...v.selection.keys()][0]).name : P(v.selection.size, 'modelo', 'modelos');
   box.replaceChildren(el('div', { className: 'mt' }, el('b', { textContent: n ? T('Mover {0}', what) : T('Mover peças') }), el('button', { textContent: '×', title: T('Fechar'), ariaLabel: T('Fechar'), onclick: () => v.setTool('select') })));
   if (!n) { box.append(el('p', { className: 'note', textContent: T('Clique nas peças no modelo (Ctrl para somar) ou escolha na Árvore. Para mover um modelo inteiro, clique no nome dele em Modelos. Depois arraste as setas.') })); return; }
@@ -396,10 +585,10 @@ function paintMover() {
 }
 v.on.moving = (ax, d) => { $('#hint').hidden = false; $('#hint').textContent = `${'XYZ'[ax]} ${d >= 0 ? '+' : ''}${fmtM(d)}`; };
 v.on.moved = was => { hint(); applyMove(null, was); };
-v.on.movepts = d => { v.setTool('mover'); applyMove(new Matrix4().makeTranslation(d)); };
+v.on.movepts = (d, de) => { if (D2 && ed2.copiando()) { ed2.copiaPara(d, de); return; } if (D2) { v.setTool('select'); if (!ed2.editaveis()) return; } else v.setTool('mover'); applyMove(new Matrix4().makeTranslation(d)); };
 
 /* ---------- medidas, cortes e vistas ---------- */
-const NAMES = { dist: 'Distância', ang: 'Ângulo', coord: 'Coordenada' };
+const NAMES = { dist: 'Distância', ang: 'Ângulo', coord: 'Coordenada', area: 'Área', poli: 'Comprimento', raio: 'Raio' };
 function cleanMeasures() {
   if (v.measures.length) { history.push({ measures: v.measures }); v.measures = []; mark(); }
   v.draft = []; v.snap = null; hint(); v.redraw(); paintMeasures();
@@ -407,25 +596,36 @@ function cleanMeasures() {
 function paintMeasures() {
   sync();
   const box = $('#p-medidas'); box.replaceChildren(el('div', { className: 'unit' }, T('Unidade'), unitBox()));
-  if (!v.measures.length) { box.append(el('p', { className: 'note', textContent: T('Use Distância, Ângulo ou Coordenada na barra e clique nos pontos do modelo.') })); return; }
+  if (!v.measures.length) { box.append(el('p', { className: 'note', textContent: T('Use Distância, Ângulo, Área ou Coordenada na barra e clique nos pontos.') })); return; }
   box.append(el('div', { className: 'btns' }, el('button', { className: 'line', textContent: T('Apagar todas'), onclick: () => cleanMeasures() })));
+  const ar = v.measures.filter(m => m.kind === 'area' && m.on !== false); if (ar.length > 1) box.append(el('p', { className: 'tot', textContent: T('Total das áreas: {0}', fmtA(ar.reduce((s, m) => s + Viewer.value(m) * (m.neg ? -1 : 1), 0))) }));
   v.measures.forEach((m, i) => {
     const t = [], p = m.pts;
-    if (m.kind === 'dist') { const [dx, dy, dz] = [0, 1, 2].map(k => p[1][k] - p[0][k]); t.push(`ΔX ${fmtM(dx)}  ΔY ${fmtM(dy)}  ΔZ ${fmtM(dz)}`, T('Horizontal {0}', fmtM(Math.hypot(dx, dy)))); }
+    if (m.kind === 'dist') { const [dx, dy, dz] = [0, 1, 2].map(k => p[1][k] - p[0][k]); t.push(`ΔX ${fmtM(dx)}  ΔY ${fmtM(dy)}  ΔZ ${fmtM(dz)}`, T('Horizontal {0}', fmtM(Math.hypot(dx, dy))), D2 ? T('Ângulo com o eixo X: {0}°', nf((Math.atan2(dy, dx) * 180 / Math.PI + 360) % 360, 2)) : ''); }
+    if (m.kind === 'raio') t.push(`Ø ${fmtM(Viewer.value(m) * 2)}`, T('Circunferência {0}', fmtM(Viewer.value(m) * 2 * Math.PI)), T('Área do círculo {0}', fmtA(Math.PI * Viewer.value(m) ** 2)));
+    if (m.kind === 'poli') t.push(T('{0} trechos', N(p.length - 1)), ...(p.length < 9 ? p.slice(1).map((q, j) => `${j + 1}: ${fmtM(Math.hypot(q[0] - p[j][0], q[1] - p[j][1], q[2] - p[j][2]))}`) : []));
+    if (m.kind === 'area' && m.h) t.push(T('Altura {0}', fmtM(m.h)), T('Volume {0}', fmtV(Viewer.value(m) * m.h)));
+    if (m.kind === 'area') t.push(T('Perímetro {0}', fmtM(Viewer.perimeter(m))));
     if (m.kind === 'coord') { t.push(`X ${fmtN(p[0][0])}  Y ${fmtN(p[0][1])}  Z ${fmtN(p[0][2])}${unit.s}`); const g = v.toGeo(p[0]); if (g) t.push(`E ${nf(g[0])}  N ${nf(g[1])}  ${T('Cota')} ${nf(g[2])} m`, v.ref.map.crs); }
     const c = el('div', { className: 'card' }, eye(m.on === false, () => { m.on = m.on === false; v.redraw(); mark(); paintMeasures(); }), el('div', { className: 'm' }, el('div', { className: 'v', textContent: m.kind === 'coord' ? T(NAMES.coord) : `${T(NAMES[m.kind])} ${v.labels(m)[0]}` }), ...t.filter(Boolean).map(s => el('div', { className: 'd', textContent: s }))), trash(() => { v.measures.splice(i, 1); v.redraw(); mark(); paintMeasures(); }));
     c.onmouseenter = () => { m.hot = true; v.redraw(); }; c.onmouseleave = () => { delete m.hot; v.redraw(); }; box.append(c);
   });
 }
+function cleanCuts() {
+  if (!v.planes.length && !v.box) return; history.push({ cuts: { box: boxState(), planes: planeState() } });
+  v.planes = []; v.box = null; v.applyPlanes(); if (v.tool === 'corte') v.setTool('select'); mark(); paintPlanes(); v.redraw();
+}
 function paintPlanes() {
+  sync();
   const box = $('#p-cortes'), has = v.models.size > 0; box.replaceChildren();
   const b = (t, fn, dis = !has) => el('button', { className: 'line', textContent: t, disabled: dis, onclick: fn });
+  if (v.planes.length || v.box) box.append(el('div', { className: 'btns' }, el('button', { className: 'line', textContent: T('Limpar cortes'), onclick: () => cleanCuts() })));
   box.append(el('h3', { textContent: T('Caixa de corte') }));
   if (!v.box) box.append(el('div', { className: 'btns' }, b(T('Em todo o modelo'), () => newBox(false)), b(T('Na seleção'), () => newBox(true), !v.selection.size)), el('p', { className: 'note', textContent: T('Mostra só o que está dentro da caixa. Arraste as setas de cada face no modelo.') }));
   else {
     const k = v.box, all = v.bounds(), S = v.ref.origin, m = el('div', { className: 'm' });
     for (let ax = 0; ax < 3; ax++) for (const side of [0, 1]) {
-      const get = () => (side ? k.max : k.min).getComponent(ax), lo = Math.min(all.min.getComponent(ax) - .05, get()), hi = Math.max(all.max.getComponent(ax) + .05, get());
+      const get = () => (side ? k.max : k.min).getComponent(ax), lo = Math.min(all.min.getComponent(ax) - v.slack(.05), get()), hi = Math.max(all.max.getComponent(ax) + v.slack(.05), get());
       const val = el('span'), show = () => { val.textContent = fmtM(get() + S[ax]); }; show();
       const r = el('input', { type: 'range', min: lo, max: hi, step: 'any', value: get(), disabled: !k.on, ariaLabel: `${'XYZ'[ax]} ${side ? T('máx.') : T('mín.')}`, oninput: e => { v.moveFace(ax, side, Number(e.target.value)); show(); mark(); } });
       r.sync = () => { r.value = get(); show(); };
@@ -463,13 +663,41 @@ function paintViews() {
   views.forEach((w, i) => box.append(el('div', { className: 'card' }, el('div', { className: 'm' }, el('input', { type: 'text', value: w.name, ariaLabel: T('Nome da vista'), onchange: e => { w.name = e.target.value; mark(); } }), el('textarea', { rows: 1, value: w.note || '', placeholder: T('Comentário'), ariaLabel: T('Comentário'), onchange: e => { w.note = e.target.value; mark(); } })), el('button', { className: 'line', textContent: T('Abrir'), onclick: () => applyView(w) }), trash(() => { views.splice(i, 1); mark(); paintViews(); }))));
 }
 
+/* ---------- imagens anotadas ---------- */
+const shotsN = () => { setTimeout(fitBar); if (B.gal) B.gal.lastChild.textContent = T('Galeria') + (shots.length ? ` (${shots.length})` : ''); };
+async function capture() {
+  if (!v.models.size || document.querySelector('dialog[open]')) return; const url = await new Promise(async ok => { const r = new FileReader(); r.onload = () => ok(r.result); r.readAsDataURL(new Blob([await v.image()], { type: 'image/png' })); });
+  let n = shots.length + 1; while (shots.some(s => s.name === T('Imagem {0}', n))) n++; const s = { name: T('Imagem {0}', n), note: '', url, shapes: [] };
+  await annotate(s, { el, svg, toast, fresh: true, keep: async a => { s.shapes = a; s.th = await thumb(url, a); shots.push(s); mark(); shotsN(); toast(T('Imagem guardada na galeria. Quando terminar, abra a Galeria para exportar tudo junto.')); } });
+}
+function gallery() {
+  if (document.querySelector('dialog[open]')) return; const skip = new Set(), grid = el('div', { className: 'gal' }), msg = el('span', { className: 'note' }), chosen = () => shots.filter(s => !skip.has(s));
+  const run = f => async () => { msg.textContent = T('Exportando…'); pdf.disabled = pngs.disabled = true; try { msg.textContent = (await f(chosen())) || ''; } catch (e) { msg.textContent = T('Não foi possível exportar: {0}', errText(e)); } upd(); };
+  const pdf = el('button', { className: 'primary', textContent: T('Exportar em um PDF'), onclick: run(async l => { const pages = []; for (const s of l) pages.push({ title: s.name, note: s.note, jpg: await flatten(s.url, s.shapes, 'image/jpeg') }); const p = await window.pc.saveReport(T('imagens') + '.pdf', makePdf(pages)); return p && T('Arquivo salvo em {0}.', p); }) });
+  const pngs = el('button', { className: 'line', textContent: T('Exportar em PNG'), onclick: run(async l => { const dir = await window.pc.pickDir(); if (!dir) return; let i = 0; for (const s of l) await window.pc.saveShot(dir, `${String(++i).padStart(2, '0')} ${s.name}`, await flatten(s.url, s.shapes)); return T('{0} imagens salvas em {1}.', l.length, dir); }) });
+  const upd = () => { pdf.disabled = pngs.disabled = !chosen().length; shotsN(); }, move = (i, k) => { const [s] = shots.splice(i, 1); shots.splice(i + k, 0, s); mark(); paint(); };
+  const paint = () => {
+    grid.replaceChildren(...shots.map((s, i) => { const th = el('img', { alt: '', src: s.th || '' }); if (!s.th) thumb(s.url, s.shapes).then(u => { s.th = th.src = u; });
+      const edit = () => { d.close(); annotate(s, { el, svg, toast, keep: async a => { if (JSON.stringify(a) !== JSON.stringify(s.shapes)) { s.shapes = a; s.th = await thumb(s.url, a); mark(); } } }).then(gallery); };
+      return el('div', { className: 'shot' }, el('button', { className: 'th', title: T('Abrir e editar as anotações'), ariaLabel: T('Abrir e editar as anotações'), onclick: edit }, th),
+        el('div', { className: 'row' }, el('input', { type: 'checkbox', checked: !skip.has(s), title: T('Incluir na exportação'), ariaLabel: T('Incluir na exportação'), onchange: e => { e.target.checked ? skip.delete(s) : skip.add(s); upd(); } }), el('input', { type: 'text', value: s.name, ariaLabel: T('Nome da imagem'), onchange: e => { s.name = e.target.value.trim() || s.name; e.target.value = s.name; mark(); } })),
+        el('textarea', { rows: 2, value: s.note || '', placeholder: T('Comentário'), ariaLabel: T('Comentário'), onchange: e => { s.note = e.target.value; mark(); } }),
+        el('div', { className: 'row' }, el('button', { className: 'line', textContent: T('Editar'), onclick: edit }), el('span', { style: 'flex:1' }), el('button', { textContent: '←', title: T('Mover para antes'), ariaLabel: T('Mover para antes'), disabled: !i, onclick: () => move(i, -1) }), el('button', { textContent: '→', title: T('Mover para depois'), ariaLabel: T('Mover para depois'), disabled: i === shots.length - 1, onclick: () => move(i, 1) }), trash(() => { shots.splice(i, 1); mark(); paint(); }))); }));
+    if (!shots.length) grid.append(el('p', { className: 'note', textContent: T('Nenhuma imagem ainda. Use Imagem na barra para capturar a vista e anotar.') })); upd();
+  };
+  const d = el('dialog', { className: 'galeria' }, el('h2', { textContent: T('Galeria de imagens') }), el('p', { className: 'note', textContent: T('As anotações continuam editáveis. Salve o projeto para guardar a galeria.') }), grid, el('div', { className: 'btns end' }, msg, el('button', { className: 'line', textContent: T('Fechar'), onclick: () => d.close() }), pngs, pdf));
+  d.onclose = () => d.remove(); paint(); document.body.append(d); d.showModal();
+}
+// Só aceita o que o próprio editor grava
+const okShot = s => s && typeof s.url === 'string' && /^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(s.url) && Array.isArray(s.shapes) && s.shapes.every(a => /^(text|note|arrow|line|pen|mark|oval|rect|cloud|num|blur)$/.test(a.k) && /^#[0-9a-f]{6}$/.test(a.c) && [0, 1, 2].includes(a.w) && Array.isArray(a.p) && a.p.length >= (/^(text|num|pen|mark)$/.test(a.k) ? 1 : 2) && a.p.every(p => Array.isArray(p) && p.length === 2 && p.every(Number.isFinite)) && (a.t === undefined || typeof a.t === 'string'));
+
 /* ---------- projeto ---------- */
 async function save() {
   if (!v.models.size || loading) return;
-  const order = [...v.models.keys()];
-  const data = { app: 'Laguna 3D View', version: 1, ref: v.ref, cam: v.camState(), planes: planeState(), box: boxState(), style: v.style, measures: v.measures.map(({ kind, pts, on }) => ({ kind, pts, on })),
-    models: visState().map((s, i) => { const m = v.models.get(order[i]); return { path: docs.get(order[i]).path, off: m.off, rot3: m.rot3, moves: [...m.moves].map(([e, D]) => [e, D.elements]), edits: docs.get(order[i]).edits?.size ? [...docs.get(order[i]).edits].map(([e, x]) => [e, [...x]]) : undefined, yup: m.yup, color: m.color || null, unit: docs.get(order[i]).unit || undefined, visible: s.on, hidden: s.hidden, deleted: [...m.deleted] }; }),
-    views: views.map(w => ({ ...w, vis: w.vis && order.map(id => w.vis[id] || null) })), ...co.state(order) };
+  if (D2) d2.guarda(); const order = [...v.models.keys()];
+  const data = { app: 'Prosperus View', version: 1, modo: D2 ? '2d' : undefined, ref: v.ref, cam: v.camState(), planes: planeState(), box: boxState(), style: v.style, measures: v.measures.map(({ kind, pts, on, neg, h }) => ({ kind, pts, on, neg, h })), marks: pts.state(), notes: rev.state(),
+    models: visState().map((s, i) => { const m = v.models.get(order[i]); return { path: docs.get(order[i]).path, off: m.off, rot3: m.rot3, scale: m.scale !== 1 ? m.scale : undefined, moves: [...m.moves].map(([e, D]) => [e, D.elements]), edits: docs.get(order[i]).edits?.size ? [...docs.get(order[i]).edits].map(([e, x]) => [e, [...x]]) : undefined, plan: planState(m), d2: D2 ? docs.get(order[i]).st : undefined, yup: m.yup, color: m.color || null, unit: docs.get(order[i]).unit || undefined, visible: s.on, hidden: s.hidden, deleted: [...m.deleted], cad: D2 ? ed2.estado(docs.get(order[i])) : undefined }; }),
+    views: views.map(w => ({ ...w, vis: w.vis && order.map(id => w.vis[id] || null) })), shots: shots.map(({ name, note, url, shapes }) => ({ name, note, url, shapes })), ...co.state(order) };
   try { const p = await window.pc.saveProject(projectPath, data); if (p) { projectPath = p; mark(false); title(); toast(T('Projeto salvo. Ele aponta para os arquivos originais, que continuam onde estão.')); } }
   catch (e) { toast(T('Não foi possível salvar o projeto nesse local.'), true); }
 }
@@ -477,23 +705,25 @@ async function openProject(path) {
   if (loading) return;
   if (dirty && !confirm(T('O projeto atual tem alterações não salvas. Abrir outro mesmo assim?'))) return;
   if (!path) [path] = await window.pc.pick('project'); if (!path) return;
-  let d; try { d = await window.pc.readProject(path); if (!Array.isArray(d.models) || !d.ref) throw 0; } catch { toast(T('Esse arquivo não é um projeto válido do Laguna 3D View.'), true); return; }
+  let d; try { d = await window.pc.readProject(path); if (!Array.isArray(d.models) || !d.ref) throw 0; } catch { toast(T('Esse arquivo não é um projeto válido do Prosperus View.'), true); return; }
+  if (!!D2 !== (d.modo === '2d')) { D2 ? window.pc.abrir3d([path]) : window.pc.lote.abrir([path]); toast(D2 ? T('Este projeto é de modelos 3D e foi para a outra janela.') : T('Este projeto é de desenhos 2D e foi para o ambiente 2D.')); return; }
   for (const id of [...docs.keys()]) { docs.get(id).worker?.terminate(); docs.delete(id); v.removeModel(id); }
   v.setTool('select'); v.selection.clear(); history.length = 0; v.ref = d.ref; const ids = []; let lost = 0;
   const paths = []; for (const m of d.models) { let p = m.found; if (!p) { toast(T('Arquivo não encontrado: {0}. Indique onde ele está.', m.path)); [p] = await window.pc.pick('locate'); } paths.push(p); }
   for (const r of await Promise.allSettled(d.models.map((m, i) => (paths[i] ? load(paths[i], m) : Promise.reject(0))))) { if (r.status === 'fulfilled') ids.push(r.value.id); else { ids.push(null); lost++; } }
   if (!v.models.size) { v.ref = null; paintAll(); toast(T('Nenhum modelo do projeto pôde ser aberto.'), true); return; }
-  v.measures = d.measures || []; setBox(d.box); setPlanes(d.planes);
+  v.measures = d.measures || []; pts.restore(d.marks); rev.restore(d.notes); setBox(d.box); setPlanes(d.planes);
   co.restore(d, ids);
   views = (d.views || []).map(w => ({ ...w, vis: w.vis && Object.fromEntries((w.vis || []).map((s, i) => [ids[i], s]).filter(([a, b]) => a && b)) }));
-  if (d.style) setStyle(d.style); v.setCam(d.cam); projectPath = path; dirty = true; mark(false); if (lost) mark(); paintAll();
+  shots = (Array.isArray(d.shots) ? d.shots : []).filter(okShot).map(s => ({ name: String(s.name || ''), note: String(s.note || ''), url: s.url, shapes: s.shapes })); shotsN();
+  if (d.style) { v.setStyle(d.style); sync(); } v.setCam(d.cam); projectPath = path; dirty = true; mark(false); if (lost) mark(); paintAll();
 }
 
 /* ---------- exportar e converter ---------- */
 const stem = n => n.replace(/\.\w+$/, '');
 function exportDlg() {
   if (!v.models.size || loading) return;
-  const all = [...v.models.values()], painted = all.some(m => m.color), d = el('dialog', { className: 'exp' }, el('h2', { textContent: T('Exportar ou converter') }));
+  const all = [...v.models.values()].filter(m => !m.plan); if (!all.length) return; const painted = all.some(m => m.color), d = el('dialog', { className: 'exp' }, el('h2', { textContent: T('Exportar ou converter') })); if (all.length < v.models.size) d.append(el('p', { className: 'note', textContent: T('As plantas 2D são só referência e não entram na exportação.') }));
   const rad = (name, t, on) => { const r = el('input', { type: 'radio', name, checked: on, onchange: () => upd() }); return [r, el('label', {}, r, el('span', { textContent: t }))]; };
   const checks = all.map(m => el('input', { type: 'checkbox', checked: true, onchange: () => upd() })), cor = el('input', { type: 'checkbox', checked: true }), vis = el('input', { type: 'checkbox', onchange: () => upd() });
   const shown = m => m.visible && (!m.hidden.size || [...m.items.keys()].some(e => !v.off(m, e)));
@@ -502,17 +732,28 @@ function exportDlg() {
   const modes = el('div', { className: 'sep' }, oneL, twoL, eachL), note = el('p', { className: 'note' });
   const picked = () => all.filter((m, i) => checks[i].checked && (!vis.checked || shown(m))), mixed = l => l.some(m => m.step) && l.some(m => !m.step);
   const upd = () => {
-    const l = picked(); go.disabled = !l.length; modes.hidden = l.length < 2; twoL.hidden = !mixed(l);
-    note.textContent = (step.checked ? T('No STEP, curvas viram faces planas e as propriedades não são levadas. ') + (l.reduce((n, m) => n + docs.get(m.id).tris, 0) > 100000 ? T('Este conjunto é muito detalhado: o arquivo pode passar de 50 MB e demorar para abrir em outros programas; marque só o necessário. ') : '') : dwg.checked ? T('No DWG, as peças saem como malhas, não como sólidos editáveis. ') : l.some(m => m.step) ? T('Peças STEP e DWG entram no IFC como elementos genéricos, com faces planas. ') : '') + (vis.checked ? T('Elementos ocultos não saem; os cortados saem inteiros. ') : T('Os modelos saem na posição em que estão na tela, inclusive elementos ocultos ou cortados. ')) + (l.some(m => m.deleted.size) ? T('Os elementos apagados não saem. ') : '') + T('Os originais não são alterados.');
+    const l = picked(); go.disabled = !l.length; batBox.hidden = !bat.checked; if (bat.checked) levels(l); modes.hidden = l.length < 2 || bat.checked; twoL.hidden = !mixed(l);
+    note.textContent = (step.checked ? T('No STEP, curvas viram faces planas e as propriedades não são levadas. ') + (l.reduce((n, m) => n + docs.get(m.id).tris, 0) > 2e6 ? T('Este conjunto é grande demais para STEP: o arquivo pode ter centenas de MB e outros programas podem não abrir. Prefira IFC ou DWG, que ficam várias vezes menores, ou marque só o necessário. ') : l.reduce((n, m) => n + docs.get(m.id).tris, 0) > 100000 ? T('Este conjunto é muito detalhado: o arquivo pode passar de 50 MB e demorar para abrir em outros programas; marque só o necessário. ') : '') : dwg.checked ? T('No DWG, as peças saem como malhas, não como sólidos editáveis. ') : l.some(m => m.step) ? T('Peças STEP e DWG entram no IFC como elementos genéricos, com faces planas. ') : '') + (vis.checked ? T('Elementos ocultos não saem; os cortados saem inteiros. ') : T('Os modelos saem na posição em que estão na tela, inclusive elementos ocultos ou cortados. ')) + (l.some(m => m.deleted.size) ? T('Os elementos apagados não saem. ') : '') + T('Os originais não são alterados.');
   };
   d.append(...all.map((m, i) => el('label', {}, checks[i], el('span', { textContent: m.name }), el('small', { textContent: docs.get(m.id).schema }))), el('div', { className: 'sep' }, ifcL, stepL, dwgL, nwdL, nwcL), modes);
   d.append(el('label', { className: 'sep' }, vis, el('span', { textContent: T('Somente o que está visível') })));
+  // Lotes
+  const bat = el('input', { type: 'checkbox', onchange: () => upd() }), lim = el('input', { type: 'number', min: 1, max: 4000, step: 1, value: 50, ariaLabel: T('Tamanho máximo de cada arquivo (MB)') }), how = el('select', { ariaLabel: T('Separar') }), batBox = el('div', { className: 'lote' }, el('label', { className: 'fld' }, el('span', { textContent: T('Tamanho máximo de cada arquivo (MB)') }), lim), el('label', { className: 'fld' }, el('span', { textContent: T('Separar') }), how), el('p', { className: 'note', textContent: T('Segue a árvore do projeto original e nunca corta uma peça. Os arquivos saem numa pasta nova, com os nomes 1.1, 1.2, 2.1…, e um índice em CSV diz o que há em cada um.') }));
+  d.append(el('label', {}, bat, el('span', { textContent: T('Dividir em lotes') })), batBox); let sig = '';
+  const levels = l => { const s = l.map(m => m.id).join() + vis.checked; if (s === sig) return; sig = s; const was = how.value, R = l.map(m => lotTree(m, vis.checked)), opt = [['0', T('Juntar segmentos vizinhos até o limite')]]; let last = 0; for (let k = 1; k <= 5; k++) { const S = R.flatMap(r => nivel(r, k)); if (S.length === last) continue; last = S.length; if (S.length < 2) continue; if (S.length > 3000) break; opt.push([String(k), T('Um arquivo por segmento: {0} ({1}…)', N(S.length), S.slice(0, 2).map(n => n.name).filter(Boolean).join(', ').slice(0, 50))]); } how.replaceChildren(...opt.map(([k, t]) => el('option', { value: k, textContent: t }))); if (opt.some(o => o[0] === was)) how.value = was; };
   if (painted) d.append(el('label', {}, cor, el('span', { textContent: T('Levar as cores que escolhi para os modelos') })));
   const bar = el('div', { className: 'bar', hidden: true }, el('i')), msg = el('p', { className: 'err', hidden: true });
-  const go = el('button', { className: 'primary', textContent: T('Exportar') }), no = el('button', { className: 'line', textContent: T('Cancelar'), onclick: () => d.close() });
+  const go = el('button', { className: 'primary', textContent: T('Exportar') }), no = el('button', { className: 'line', textContent: T('Cancelar'), onclick: () => (ctl ? ctl.cancel() : d.close()) }); let ctl = null;
   go.onclick = async () => {
-    msg.hidden = true; const list = picked(), fmt = nwd.checked ? 'nwd' : nwc.checked ? 'nwc' : dwg.checked ? 'dwg' : step.checked ? 'step' : 'ifc', ext = '.' + fmt; go.disabled = true;
-    const sets = list.length > 1 && each.checked ? list.map(m => [m]) : two.checked && mixed(list) ? [list.filter(m => !m.step), list.filter(m => m.step)] : [list], saved = [], notes = new Set();
+    msg.hidden = true; const t0 = Date.now(), list = picked(), fmt = nwd.checked ? 'nwd' : nwc.checked ? 'nwc' : dwg.checked ? 'dwg' : step.checked ? 'step' : 'ifc', ext = '.' + fmt; go.disabled = true;
+    if (bat.checked) {
+      const mb = Number(lim.value); if (!(mb >= 1)) { go.disabled = false; msg.hidden = false; msg.textContent = T('Digite o tamanho máximo, a partir de 1 MB.'); return; }
+      let halt = false, r = null; ctl = { cancel() { halt = true; no.disabled = true; ctl.stop?.(); }, get halt() { return halt; } }; bar.hidden = false; note.textContent = T('Exportando…'); diag('exportar em lotes', { formato: fmt, limiteMB: mb, modelos: list.length });
+      try { r = await exportLots(list, fmt, mb * 1e6, Number(how.value), painted && cor.checked, vis.checked, ctl, (p, n) => { bar.firstChild.style.width = p * 100 + '%'; note.textContent = T('{0} arquivos prontos…', n); }); if (r) { toast(T('{0} arquivos salvos em {1}.', r.files, r.dir) + (r.over ? ' ' + T('{0} deles passam do limite, porque têm uma peça só, que não dá para dividir.', r.over) : '') + ' ' + r.notes.join(' ')); diag('exportado em lotes', { arquivos: r.files, segundos: Math.round((Date.now() - t0) / 1000) }); d.close(); } }
+      catch (e) { if (!halt) diag('falhou ao exportar', { formato: fmt, msg: errText(e).slice(0, 400), pilha: String(e?.stack || '').slice(0, 700) }); msg.hidden = false; msg.textContent = halt ? T('Exportação interrompida. Os arquivos já prontos ficaram na pasta.') : T('Não foi possível exportar: {0}', errText(e)); }
+      ctl = null; no.disabled = false; bar.hidden = true; upd(); return;
+    }
+    const sets = list.length > 1 && each.checked ? list.map(m => [m]) : two.checked && mixed(list) ? [list.filter(m => !m.step), list.filter(m => m.step)] : [list], saved = [], notes = new Set(); diag('exportar', { formato: fmt, modelos: list.map(m => known.get(m.name)), triangulos: list.reduce((n, m) => n + docs.get(m.id).tris, 0), heapMB: heap() });
     try {
       const dir = sets.length > 1 ? await window.pc.pickDir() : null;
       if (sets.length === 1 || dir) for (const l of sets) {
@@ -520,84 +761,124 @@ function exportDlg() {
         const r = await exportSet(l, list, name, dir, fmt, painted && cor.checked, vis.checked, p => { bar.hidden = false; no.disabled = true; bar.firstChild.style.width = (saved.length + p) / sets.length * 100 + '%'; });
         if (!r) break; saved.push(r.path); r.notes.forEach(n => notes.add(n));
       }
-      if (saved.length) { toast((saved.length > 1 ? T('{0} arquivos salvos em {1}.', saved.length, dir) : T('Arquivo salvo em {0}.', saved[0])) + ' ' + [...notes].join(' ')); d.close(); }
-    } catch (e) { msg.hidden = false; msg.textContent = T('Não foi possível exportar: {0}', errText(e)) + (saved.length ? T(' Já salvos: {0}.', saved.map(p => p.split(/[\\/]/).pop()).join(', ')) : ''); }
+      if (saved.length) { diag('exportado', { formato: fmt, segundos: Math.round((Date.now() - t0) / 1000), heapMB: heap() }); toast((saved.length > 1 ? T('{0} arquivos salvos em {1}.', saved.length, dir) : T('Arquivo salvo em {0}.', saved[0])) + ' ' + [...notes].join(' ')); d.close(); }
+    } catch (e) { diag('falhou ao exportar', { formato: fmt, msg: errText(e).slice(0, 400), pilha: String(e?.stack || '').slice(0, 700), heapMB: heap() }); msg.hidden = false; msg.textContent = T('Não foi possível exportar: {0}', errText(e)) + (saved.length ? T(' Já salvos: {0}.', saved.map(p => p.split(/[\\/]/).pop()).join(', ')) : ''); }
     no.disabled = false; bar.hidden = true; upd();
   };
-  d.oncancel = e => { if (no.disabled) e.preventDefault(); };
+  d.oncancel = e => { if (no.disabled || ctl) e.preventDefault(); };
   upd(); d.append(note, bar, msg, el('div', { className: 'btns end' }, no, go)); d.onclose = () => d.remove(); document.body.append(d); d.showModal();
 }
+// Árvore do modelo só com o que vai sair, pesada pelos triângulos
+function lotTree(m, seen) { const d = docs.get(m.id), has = e => m.items.has(e) && !m.deleted.has(e) && !(seen && m.hidden.has(e)); return podar(d.tree, has, e => m.items.get(e).reduce((s, p) => s + p[2], 0) / 3, e => (d.names && d.names[e]) || d.els[e]?.[1] || (d.els[e] ? cls(d.els[e][0]) : ''), [...m.items.keys()].filter(has)); }
+async function exportLots(list, fmt, max, level, colors, seen, ctl, progress) {
+  const root = await window.pc.pickDir(); if (!root) return null; const dir = await window.pc.makeDir(root, (list.length === 1 ? stem(list[0].name) : T('modelos')) + ' - ' + T('lotes')), rows = [], notes = new Set(), trees = list.map(m => lotTree(m, seen)), total = trees.reduce((s, t) => s + t.w, 0) || 1; let gone = 0, files = 0, over = 0; progress(0, 0);
+  for (const [i, m] of list.entries()) {
+    const t = trees[i], d = docs.get(m.id); if (!t.w) continue; const segs = level ? nivel(t, level) : nivel(t, 1), ratio = fmt === 'ifc' && !m.step ? 60 : { ifc: 25, step: 110, dwg: 15, nwd: 12, nwc: 12 }[fmt], tag = n => (level && n.length === 1 && n[0].name ? ' ' + n[0].name.replace(/[<>:"/\\|?*\x00-\x1f]/g, '_').trim().slice(0, 60) : '');
+    const parent = new Map(); if (level) for (const s of segs) for (const e of pecas([s])) parent.set(e, s);
+    const r = await lotes(segs, { max, ratio, juntar: !level, onDone: n => { gone += n.reduce((s, x) => s + x.w, 0); files++; progress(gone / total, files); },
+      write: async (nodes, limit, no, good) => {
+        if (ctl.halt) throw E('interrompido.'); const ids = pecas(nodes), keep = new Set(ids), seg = level && parent.get(ids[0]), name = `${stem(m.name)} ${no}${tag(seg ? [seg] : nodes)}.${fmt}`, w = nodes.reduce((s, x) => s + x.w, 0);
+        const x = await exportSet([m], list, name, dir, fmt, colors, seen, p => progress((gone + w * p) / total, files), { keep, max: limit, ok: good, ctl }); if (!x) throw E('falha ao montar o arquivo.'); if (x.over) return null; if (x.redo) return false; x.notes.forEach(n => notes.add(n));
+        rows.push([x.path.split(/[\\/]/).pop(), m.name, (seg ? [seg] : nodes).map(n => n.name || '–').slice(0, 40).join(' | ') + (nodes.length > 40 ? ` | +${nodes.length - 40}` : ''), ids.length, x.size / 1e6]); return x.size;
+      } });
+    over += r.over;
+  }
+  if (!files) throw E('nada para exportar.');
+  const q = s => { s = String(s); if (/^[=+@\t\r-]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
+  await window.pc.saveIndex(dir, T('indice') + '.csv', strToU8('\ufeff' + [[T('Arquivo'), T('Modelo'), T('Segmentos'), T('Elementos'), 'MB'].map(q).join(';'), ...rows.map(r => [q(r[0]), q(r[1]), q(r[2]), r[3], '"' + r[4].toLocaleString(loc(), { maximumFractionDigits: 2, useGrouping: false }) + '"'].join(';'))].join('\r\n')));
+  return { dir, files, over, notes: [...notes] };
+}
+// Propriedades de algumas peças, pedidas pelo gravador conforme ele avança
+async function setsFor(d, ids) { const out = {}, nav = isNav(d.path) || d.edits?.size, t = nav ? await co.rowsOf(d, ids) : null; for (const id of ids) out[id] = [...(d.info?.[id]?.length ? [{ name: 'DWG', rows: d.info[id] }] : []), ...(t ? co.groups(t.get(id) || []) : [])]; return out; }
 // group: tudo o que sai junto; dá o mesmo referencial a todos os arquivos, para que encaixem
-async function exportSet(models, group, name, dir, fmt, colors, seen, progress) {
-  const step = fmt === 'step', faces = fmt !== 'ifc', tabs = async m => { const d = docs.get(m.id); return Object.fromEntries([...(await co.table(d, p => progress(.3 * p)))].map(([k, r]) => [k, co.groups(r)])); };
+// lot: { keep, max, ok, ctl } grava só essas peças e desiste (devolve over) se o arquivo passar de max
+async function exportSet(models, group, name, dir, fmt, colors, seen, progress, lot) {
+  const step = fmt === 'step', faces = fmt !== 'ifc', tabs = async m => { const d = docs.get(m.id); return Object.fromEntries([...(lot ? await co.rowsOf(d, [...lot.keep]) : await co.table(d, p => progress(.3 * p)))].map(([k, r]) => [k, co.groups(r)])); };
   const gi = group.filter(m => !m.step), frame = gi.find(m => m.map) || gi[0] || group[0];
   const ifc = models.filter(m => !m.step), base = ifc.find(m => m.map) || ifc[0] || models[0], order = [base, ...models.filter(m => m !== base)];
   const fams = new Set(ifc.map(m => docs.get(m.id).schema.toUpperCase()).map(s => (s.startsWith('IFC2X') ? 'IFC2X3' : s.startsWith('IFC4X') ? 'IFC4X3' : 'IFC4')));
   const path = await window.pc.ifcBegin(name, [...docs.values()].map(d => d.path), dir); if (!path) return null;
-  let ok = false; progress(0); const w = new Worker('worker-juntar.js');
+  let ok = false, size = 0; progress(0); const w = new Worker('worker-juntar.js');
   try {
     const list = [], move = [], notes = []; let shift = [0, 0, 0];
     if (step && v.ref.origin.some(x => Math.abs(x) > 10000)) { shift = v.ref.origin.slice(); notes.push(T('O modelo está longe da origem, o que programas de CAD não aceitam bem; no STEP ele foi deslocado em X {0}, Y {1} e Z {2} m.', nf(-shift[0], 0), nf(-shift[1], 0), nf(-shift[2], 0))); }
     for (const m of order) {
-      const d = docs.get(m.id), gone = seen ? new Set([...m.deleted, ...[...m.hidden].filter(e => faces || !/^IfcSpace$/i.test(d.els[e][0]))]) : m.deleted, l = { name: m.name, T: v.exportT(m, frame), color: colors ? m.color || null : null }, label = id => (d.names && d.names[id]) || d.els[id][1] || cls(d.els[id][0]);
-      if (faces) Object.assign(l, { origin: m.origin, chunks: m.chunks.map(({ pos, idx, col, items }) => ({ pos, idx, col, items })), skip: gone, weld: !!d.info, names: Object.fromEntries([...m.items.keys()].map(id => [id, label(id)])),
-        layers: Object.fromEntries([...m.items.keys()].map(id => [id, d.info ? d.els[id][3] : `${stem(m.name)}${m.step ? '' : '_' + d.els[id][0].replace(/^ifc/i, '')}`])) });
-      else if (m.step) { const t = isNav(d.path) || d.edits?.size ? await tabs(m) : null; l.parts = v.parts(m, label, d.info && (id => d.info[id]), t && (id => t[id]), gone); } else { l.bytes = await readBytes(d.path); l.remove = removed(m, gone); l.edits = d.edits ? [...d.edits].filter(([e]) => !gone.has(e)).map(([e, x]) => [e, [...x]]) : []; l.origin = m.origin; l.move = [...m.moves].filter(([e]) => !gone.has(e)).map(([e, D]) => [e, D.elements.slice()]); move.push(l.bytes.buffer); }
+      const d = docs.get(m.id), ids = lot ? [...lot.keep] : [...m.items.keys()], gone = lot ? new Set([...m.items.keys()].filter(e => !lot.keep.has(e))) : seen ? new Set([...m.deleted, ...[...m.hidden].filter(e => faces || !/^IfcSpace$/i.test(d.els[e][0]))]) : m.deleted, l = { name: m.name, T: v.exportT(m, frame), color: colors ? m.color || null : null }, label = id => (d.names && d.names[id]) || d.els[id][1] || cls(d.els[id][0]);
+      if (faces || m.step) Object.assign(l, { id: m.id, sets: !faces && (!!d.info || isNav(d.path) || !!d.edits?.size), origin: m.origin, chunks: m.chunks.flatMap((c, at) => { if (lot) { let any = false; for (let i = 0; i < c.items.length && !any; i += 3) any = lot.keep.has(c.items[i]); if (!any) return []; } return [/^nw/.test(fmt) ? { pos: c.pos, idx: c.idx, col: c.col, items: c.items } : { at, items: c.items, n: c.eco ? c.ni : c.idx.length }]; }), skip: gone, weld: !!d.info, names: Object.fromEntries(ids.map(id => [id, label(id)])),
+        layers: Object.fromEntries(ids.map(id => [id, d.info ? d.els[id][3] : `${stem(m.name)}${m.step ? '' : '_' + d.els[id][0].replace(/^ifc/i, '')}`])) });
+      else { l.bytes = await readBytes(d.path); l.remove = lot ? removedLot(m, lot.keep) : removed(m, gone); l.edits = d.edits ? [...d.edits].filter(([e]) => !gone.has(e)).map(([e, x]) => [e, [...x]]) : []; l.origin = m.origin; l.scale = m.scale; l.move = [...m.moves].filter(([e]) => !gone.has(e)).map(([e, D]) => [e, D.elements.slice()]); move.push(l.bytes.buffer); }
       if (/^nw/.test(fmt)) Object.assign(l, { tree: d.tree, els: d.els, tabs: await tabs(m) });
       list.push(l);
     }
-    let q = Promise.resolve();
     const rep = await new Promise((yes, no) => {
+      if (lot) lot.ctl.stop = () => no(E('interrompido.'));
       w.onerror = e => no(e.message ? new Error(e.message) : E('falha ao montar o arquivo.'));
-      w.onmessage = ({ data: m }) => { if (m.t === 'progress') progress(m.p); else if (m.t === 'chunk') { q = q.then(() => window.pc.ifcChunk(m.c)); q.catch(no); } else if (m.t === 'done') q.then(() => yes(m.rep)); else no(new Error(m.msg)); };
+      w.onmessage = ({ data: m }) => {
+        const reply = data => w.postMessage({ t: 'reply', k: m.k, data });
+        if (m.t === 'progress') progress(m.p); else if (m.t === 'chunk') { size += m.c.length; if (lot && size > lot.max) { yes(null); return; } window.pc.ifcChunk(m.c).then(() => reply(), no); } else if (m.t === 'sets') setsFor(docs.get(m.id), m.ids).then(reply, no); else if (m.t === 'geo') { const { pos, idx, col } = v.models.get(m.id).chunks[m.i]; reply({ pos, idx, col }); } else if (m.t === 'done') yes(m.rep); else no(new Error(m.msg));
+      };
       w.postMessage({ list, fmt, wasm: new URL('./', location.href).href, shift, fam: fams.size === 1 ? [...fams][0] : 'IFC4', fileName: path.split(/[\\/]/).pop() }, move);
     });
+    if (!rep) return { over: true };
+    if (lot && !lot.ok(size)) return { redo: true };
     if (step && rep.surfaces) notes.push(T('{0} corpos saíram como sólidos e {1} como superfícies, porque a malha deles não fecha.', N(rep.solids), N(rep.surfaces)));
     if (!/^(ifc|nw[cd])$/.test(fmt) && models.some(m => docs.get(m.id).edits?.size)) notes.push(T('As propriedades editadas só saem em IFC, NWD e NWC.'));
     if (rep.unmoved) notes.push(T('{0} peças movidas voltaram à posição original no IFC, porque estão presas a um grid.', N(rep.unmoved)));
     if (!faces && rep.converted.length) notes.push(T('Convertido de IFC2X3 para IFC4: {0}.', rep.converted.join(', ')));
     if (!faces && rep.dropped) notes.push(T('{0} registros sem equivalente no IFC4 ficaram de fora.', N(rep.dropped)));
-    ok = true; return { path, notes };
+    ok = true; return { path, notes, size };
   } finally { w.terminate(); await window.pc.ifcEnd(ok); }
 }
 
 /* ---------- eventos ---------- */
-function paintAll() { co.paintSets(); co.paintClash(); paintModels(); paintTree(); paintMeasures(); paintPlanes(); paintViews(); paintUnits(); selected(); sync(); title(); }
+function paintAll() { co.paintSets(); co.paintClash(); paintModels(); paintTree(); paintMeasures(); paintPts(); paintRev(); paintPlanes(); paintViews(); paintUnits(); selected(); sync(); title(); }
 v.cores = Math.max(1, Math.min(6, NCPU - 1)); v.on.edges = n => { document.body.classList.toggle('calc', n > 0); if (n) $('#st').textContent = T('calculando as arestas'); else sync(); };
+v.on.heavy = n => { if (!v.told) { v.told = true; toast(n < 12e6 ? T('No modo econômico as arestas ficam desligadas para poupar memória. Para ligar, use Visual.') : T('Modelo muito grande ({0} milhões de triângulos): as arestas ficaram desligadas para economizar memória. Para ligar, use Visual.', nf(n / 1e6, 0))); } };
 v.on.select = k => { if (v.selection.size && co.active()) co.clear(); selected(k); if (!$('#p-conjuntos').hidden) co.paintSets(); };
 v.on.visibility = () => { paintModels(); drawTree(); sync(); };
 v.on.measures = () => { mark(); showR('medidas'); paintMeasures(); };
 v.on.planes = () => { mark(); showR('cortes'); paintPlanes(); };
 v.on.box = () => { mark(); document.querySelectorAll('#p-cortes .rng input').forEach(r => r.sync()); };
 v.on.align = (m, d) => { m.off = [m.off[0] + d.x, m.off[1] + d.y, m.off[2] + d.z]; replace(m); v.setTool('select'); toast(T('"{0}" foi movido {1}.', m.name, fmtM(d.length()))); };
-const HINT = { dist: ['Clique no primeiro ponto', 'Clique no segundo ponto'], ang: ['Clique no início do primeiro lado', 'Clique no vértice do ângulo', 'Clique no fim do segundo lado'], coord: ['Clique no ponto que quer ler'], corte: ['Clique na face por onde quer cortar'], moverp: ['Clique no ponto da peça que serve de referência', 'Clique onde esse ponto deve ficar'], alinhar: ['Clique em um ponto do modelo que vai se mover', 'Clique onde esse ponto deve ficar'] };
-const hint = () => { const h = HINT[v.tool]; $('#hint').hidden = !h; if (h) $('#hint').textContent = T(h[v.draft.length]); };
-v.on.tool = () => { hint(); sync(); paintMover(); }; v.on.draft = () => { hint(); sync(); };
+const HINT = { ednota: ['Clique onde o texto deve começar'], ednotas: ['Clique no ponto para onde a seta aponta', 'Clique onde fica o texto'], edcola: ['Clique onde colar'], edlinha: ['Clique no primeiro ponto da linha', 'Clique no ponto seguinte, ou digite a distância', 'Clique no ponto seguinte; Enter termina, clicar no primeiro ponto fecha'], edbase: ['Clique no ponto base, que fica parado'], edref: ['Clique no primeiro ponto da medida conhecida', 'Clique no segundo ponto da medida conhecida'], rapida: ['Passe o mouse para ver as distâncias livres; clique para guardar'], poli: ['Clique no primeiro ponto', 'Clique nos pontos seguintes; Enter ou duplo clique termina'], raio: ['Clique num círculo ou arco'], linhas: ['Clique na primeira linha e depois na segunda'], objeto: ['Clique no contorno: fechado dá a área, aberto dá o comprimento'], menos: ['Clique no primeiro canto da área', 'Clique no canto seguinte', 'Clique no canto seguinte', 'Clique no canto seguinte, ou no primeiro para fechar (Enter ou duplo clique também fecham)'], volume: ['Clique no primeiro canto da área', 'Clique no canto seguinte', 'Clique no canto seguinte', 'Clique no canto seguinte, ou no primeiro para fechar (Enter ou duplo clique também fecham)'], area: ['Clique no primeiro canto da área', 'Clique no canto seguinte', 'Clique no canto seguinte', 'Clique no canto seguinte, ou no primeiro para fechar (Enter ou duplo clique também fecham)'], nivel: ['Clique no ponto do modelo que dá a altura da planta'], janela: ['Para a direita (azul): só o que está inteiro dentro. Para a esquerda (verde): tudo o que tocar. Ctrl soma, Shift tira, Delete apaga.'], dist: ['Clique no primeiro ponto', 'Clique no segundo ponto'], ang: ['Clique no início do primeiro lado', 'Clique no vértice do ângulo', 'Clique no fim do segundo lado'], coord: ['Clique no ponto que quer ler'], corte: ['Clique na face por onde quer cortar'], escala: ['Clique no primeiro ponto da medida conhecida', 'Clique no segundo ponto'], ponto: ['Clique onde quer criar o ponto. Esc termina.'], revisar: ['Clique no ponto do modelo que quer comentar. Esc cancela.'], piquete: ['Clique onde quer cravar o piquete. Esc termina.'], moverp: ['Clique no ponto da peça que serve de referência', 'Clique onde esse ponto deve ficar'], alinhar: ['Clique em um ponto do modelo que vai se mover', 'Clique onde esse ponto deve ficar'] };
+const hint = () => { const h = HINT[v.tool]; $('#hint').hidden = !h; if (h) $('#hint').textContent = T(h[Math.min(v.draft.length, h.length - 1)]); };
+v.on.tool = () => { hint(); ed2?.ferramenta(); sync(); paintMover(); }; v.on.draft = () => { hint(); sync(); };
 v.on.hover = (p, kind) => {
   if (!p) { $('#coord').textContent = ''; return; } const g = v.toGeo(p);
-  $('#coord').textContent = `${kind && kind !== 'face' ? T(kind) + '   ' : ''}X ${fmtN(p[0])}   Y ${fmtN(p[1])}   Z ${fmtN(p[2])}${unit.s}${g ? `   |   E ${nf(g[0])}   N ${nf(g[1])}   ${T('Cota')} ${nf(g[2])} m` : ''}`;
+  $('#coord').textContent = `${kind && kind !== 'face' ? (ed2 ? ed2.nomeSnap(kind) : T(kind)) + '   ' : ''}X ${fmtN(p[0])}   Y ${fmtN(p[1])}   Z ${fmtN(p[2])}${unit.s}${g ? `   |   E ${nf(g[0])}   N ${nf(g[1])}   ${T('Cota')} ${nf(g[2])} m` : ''}`;
 };
 $('#open0').onclick = pickModels;
 addEventListener('keydown', e => {
+  if (D2 && document.body.dataset.tela !== 'desenho') return;
   if (e.ctrlKey && e.key.toLowerCase() === 'o') { e.preventDefault(); pickModels(); return; }
+  if (e.ctrlKey && e.key.toLowerCase() === 'f') { e.preventDefault(); if (!document.querySelector('dialog[open]')) { pesq.open(); sync(); } return; }
   if (e.ctrlKey && e.key.toLowerCase() === 's') { e.preventDefault(); save(); return; }
+  if (D2 && e.ctrlKey && /^[cxv]$/i.test(e.key) && !/INPUT|TEXTAREA/.test(e.target.tagName) && !document.querySelector('dialog[open]')) { if (ed2.area(e.key.toLowerCase())) e.preventDefault(); return; }
   if (e.ctrlKey && e.key.toLowerCase() === 'z' && !/INPUT|TEXTAREA/.test(e.target.tagName)) { e.preventDefault(); undo(); return; }
   if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName) && e.target.type !== 'range' || e.ctrlKey || e.altKey || document.querySelector('dialog[open]')) return;
-  if (e.key === 'Escape') { if (v.draft.length) { v.draft = []; v.redraw(); hint(); } else if (v.tool !== 'select') v.setTool('select'); else if (co.active()) co.clear(); else v.select(null); return; }
-  if (e.key === 'Delete') { eraseSel(); return; }
-  if (v.models.size && e.key.toLowerCase() === 'x') { showR('cortes'); tool('corte'); return; }
-  if (v.models.size && e.key.toLowerCase() === 'b') { newBox(v.selection.size > 0); return; }
-  const k = { d: 'dist', g: 'ang', c: 'coord', m: 'clean', v: 'move', h: 'hide', i: 'iso', t: 'all', f: 'fit', o: 'orto' }[e.key.toLowerCase()];
-  if (v.models.size && /^[er]$/i.test(e.key)) { const r = e.key.toLowerCase() === 'r'; setStyle(r ? (v.style === 'raiox' ? 'arestas' : 'raiox') : v.style === 'arestas' ? 'sombra' : 'arestas'); return; }
-  if (k && !B[k].disabled) B[k].click();
+  if (/^Arrow/.test(e.key)) { if (e.target.type === 'range' || !v.models.size) return; e.preventDefault(); v.glide(e.key, true, e.shiftKey); return; }
+  if (e.key === 'Escape') { if (v.marq) { v.marq = null; v.redraw(); } else if (v.draft.length) { v.draft = []; v.redraw(); hint(); } else if (v.tool !== 'select') v.setTool('select'); else if (ed2?.fecha()) return; else if (co.active()) co.clear(); else v.select(null); return; }
+  if (D2 && (e.key === 'F8' || e.key === 'F10')) { e.preventDefault(); ed2.guia(e.key === 'F8' ? 'orto' : 'polar'); return; }
+  if (D2 && /^[\d.,]$/.test(e.key) && ed2.digita(e.key)) { e.preventDefault(); return; }
+  if (D2 && e.key === 'F3') { e.preventDefault(); ed2.alterna(); return; }
+  if (e.key === 'Delete') { if (!D2 || (v.selection.size && ed2.editaveis())) eraseSel(); return; }
+  if (D2 && v.models.size && e.key.toLowerCase() === 'v') { ed2.comeca('mover'); return; }
+  if (!D2 && v.models.size && e.key.toLowerCase() === 'x') { showR('cortes'); tool('corte'); return; }
+  if (!D2 && v.models.size && e.key.toLowerCase() === 'b') { newBox(v.selection.size > 0); return; }
+  if (e.key === 'Enter' && v.closeArea()) return;
+  if (D2 && /^[xber]$/i.test(e.key)) return;
+  const k = { j: 'win', a: 'area', d: 'dist', g: 'ang', c: 'coord', m: 'clean', l: 'uncut', p: 'pts', n: 'rev', v: 'move', h: 'hide', i: 'iso', t: 'all', f: 'fit', o: 'orto' }[e.key.toLowerCase()];
+  if (v.models.size && /^[er]$/i.test(e.key)) { const r = e.key.toLowerCase() === 'r'; setStyle(r ? (v.style === 'raiox' ? 'arestas' : 'raiox') : seen() === 'arestas' ? 'sombra' : 'arestas'); return; }
+  if (k && !B[k].disabled && !FORA.has(k)) B[k].click();
 });
+addEventListener('keyup', e => { if (/^Arrow/.test(e.key)) v.glide(e.key, false, e.shiftKey); }); addEventListener('blur', () => v.glide(null, false));
 let depth = 0;
-addEventListener('dragenter', e => { e.preventDefault(); depth++; document.body.classList.add('drop'); });
+addEventListener('dragenter', e => { e.preventDefault(); if (e.dataTransfer?.types.includes('text/x-prosperus')) return; depth++; document.body.classList.add('drop'); });
 addEventListener('dragleave', () => { if (--depth <= 0) { depth = 0; document.body.classList.remove('drop'); } });
 addEventListener('dragover', e => e.preventDefault());
-addEventListener('drop', e => { e.preventDefault(); depth = 0; document.body.classList.remove('drop'); openFiles([...e.dataTransfer.files].map(f => window.pc.pathOf(f)).filter(Boolean)); });
+addEventListener('drop', e => { e.preventDefault(); depth = 0; document.body.classList.remove('drop'); const l = [...e.dataTransfer.files].map(f => window.pc.pathOf(f)).filter(Boolean); if (D2 && window.__ger && !$('#lote').hidden) { if (l.length) window.__ger.solta(l); } else openFiles(l); });
 window.__missing = missing; window.__lang = changeLang; window.__open = openFiles; window.__save = save;
 { let l = window.pc.system.slice(0, 2).toLowerCase(); try { l = localStorage.getItem('idioma') || l; } catch { /* usa o do sistema */ } setLang(LANGS[l] ? l : 'en'); }
 paintStatic(); showL('modelos'); showR('props'); v.setTool('select'); paintAll();
-window.pc.onOpen(openFiles);
+window.__docs = docs; if (D2) window.__ed = ed2; if (D2) { window.__tela = d2.ir; d2.monta(); } window.pc.onOpen(openFiles);
 window.pc.ready().then(f => f.length && openFiles(f));

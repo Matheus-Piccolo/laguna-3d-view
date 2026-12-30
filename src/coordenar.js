@@ -15,14 +15,18 @@ export function coordenar({ v, docs, el, $, cls, mark, toast, menu, trash, getVi
   let req = 1e6;
   async function table(d, onP = () => {}) {
     if (d.tab) return d.tab; const ids = [...v.models.get(d.id).items.keys()], out = new Map(), S = 1500;
-    for (let i = 0; i < ids.length; i += S) {
-      const part = ids.slice(i, i + S), my = ++req;
+    for (let i = 0; i < ids.length; i += S) { const part = ids.slice(i, i + S); for (const [k, r] of await rowsOf(d, part)) out.set(k, r); onP((i + part.length) / ids.length); }
+    return (d.tab = out);
+  }
+  // Só as peças pedidas, sem guardar: num modelo enorme a tabela inteira não caberia
+  async function rowsOf(d, part) {
+    if (d.tab) return new Map(part.map(k => [k, d.tab.get(k) || []])); const my = ++req, out = new Map();
+    {
       const r = await new Promise(ok => { d.reqs.set(my, ok); d.worker.postMessage({ t: 'table', req: my, ids: part, names: Object.fromEntries(part.map(k => [k, d.els[k]?.[1] || ''])), loc: 'en-US', yn: [T('Sim'), T('Não')] }); });
       if (!r) throw E('falha ao ler o arquivo.');
       for (const k of part) { const rows = []; for (const s of r[k] || []) for (const [a, b] of s.rows) { const x = b && b.m !== undefined ? String(+b.m.toFixed(6)) : b && b.k ? T(b.k) : String(b ?? ''); rows.push([s.sys ? T(s.name) : s.name, s.sys && !s.raw && a !== 'GlobalId' ? a.replace(/^(.*?)( \d+)?$/, (_, t, n) => T(t) + (n || '')) : a, x, b && b.m !== undefined]); } for (const [q, val] of (d.edits && d.edits.get(k)) || []) { const [g, n] = q.split('\u0001'), sys = g === '§', gg = sys ? T('Identificação') : g, nn = sys ? T(n) : n, h = rows.find(x => x[0] === gg && x[1] === nn); if (h) { h[2] = val; h[3] = false; } else rows.push([gg, nn, val, false]); } out.set(k, rows); }
-      onP((i + part.length) / ids.length);
     }
-    return (d.tab = out);
+    return out;
   }
   // Agrupada por título, para gravar em IFC e NWC
   const groups = rows => { const m = new Map(); for (const [t, a, b, len] of rows) if (a && b) { if (!m.has(t)) m.set(t, []); m.get(t).push([a, len ? b + ' m' : b]); } return [...m].map(([name, rows]) => ({ name, n: name, rows })); };
@@ -77,7 +81,7 @@ export function coordenar({ v, docs, el, $, cls, mark, toast, menu, trash, getVi
   async function pickSet(k) {
     if (k === 'sel') { if (!v.selection.size) throw E('selecione elementos no modelo antes de verificar.'); return copy(v.selection); }
     if (k.startsWith('c:')) { const s = sets[+k.slice(2)]; if (!s) throw E('esse conjunto não existe mais.'); return resolve(s); }
-    const ms = k === 'todos' ? [...v.models.values()].filter(m => m.visible) : [v.models.get(k.slice(2))].filter(Boolean); return new Map(ms.map(m => [m.id, new Set([...m.items.keys()].filter(e => !m.deleted.has(e)))]));
+    const ms = k === 'todos' ? [...v.models.values()].filter(m => m.visible && !m.plan) : [v.models.get(k.slice(2))].filter(m => m && !m.plan); return new Map(ms.map(m => [m.id, new Set([...m.items.keys()].filter(e => !m.deleted.has(e)))]));
   }
   const key = c => c.a.join(':') + '|' + c.b.join(':');
   async function verify() {
@@ -127,7 +131,7 @@ export function coordenar({ v, docs, el, $, cls, mark, toast, menu, trash, getVi
     const b = await v.image(), img = await createImageBitmap(new Blob([b])), k = Math.min(1, wmax / img.width), c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); return new Uint8Array(await (await new Promise(r => c.toBlob(r, type, .82))).arrayBuffer());
   }
   const b64 = u => { let s = ''; for (let i = 0; i < u.length; i += 32768) s += String.fromCharCode(...u.subarray(i, i + 32768)); return btoa(s); }, today = () => new Date().toLocaleDateString(loc());
-  async function keepCam(fn) { const cam = v.camState(), was = cur, sel = v.selection; v.setSelection(new Map()); try { return await fn(); } finally { v.setSelection(sel); v.setCam(cam); if (was) v.showClash([[v.models.get(was.a[0]), was.a[1]], [v.models.get(was.b[0]), was.b[1]]], was.p); else v.clearClash(); cur = was; } }
+  async function keepCam(fn) { const cam = v.camState(), was = cur, sel = v.selection; v.setSelection(new Map()); try { return await fn(); } finally { v.setSelection(sel); v.setCam(cam); if (was && v.models.has(was.a[0]) && v.models.has(was.b[0])) v.showClash([[v.models.get(was.a[0]), was.a[1]], [v.models.get(was.b[0]), was.b[1]]], was.p); else v.clearClash(); cur = was; } }
   async function report(kind) {
     const l = view(), prog = p => { const b = $('#p-clash .rep'); if (b) { b.hidden = false; b.firstChild.style.width = p * 100 + '%'; } }, tick = () => new Promise(r => setTimeout(r)); let bytes, cut = 0;
     try {
@@ -144,7 +148,7 @@ export function coordenar({ v, docs, el, $, cls, mark, toast, menu, trash, getVi
     } catch (e) { console.error(e); toast(T('Não foi possível exportar: {0}', errText(e)), true); } const b = $('#p-clash .rep'); if (b) b.hidden = true;
   }
   function bcf(topics) {
-    const x = s => esc(String(s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '')), H = '<?xml version="1.0" encoding="UTF-8"?>\n', now = new Date().toISOString(), out = { 'bcf.version': strToU8(H + '<Version VersionId="2.1"><DetailedVersion>2.1</DetailedVersion></Version>') }, who = 'Laguna 3D View', xyz = (n, a) => `<${n}><X>${a[0]}</X><Y>${a[1]}</Y><Z>${a[2]}</Z></${n}>`;
+    const x = s => esc(String(s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '')), H = '<?xml version="1.0" encoding="UTF-8"?>\n', now = new Date().toISOString(), out = { 'bcf.version': strToU8(H + '<Version VersionId="2.1"><DetailedVersion>2.1</DetailedVersion></Version>') }, who = 'Prosperus View', xyz = (n, a) => `<${n}><X>${a[0]}</X><Y>${a[1]}</Y><Z>${a[2]}</Z></${n}>`;
     topics.forEach((t, i) => {
       const id = crypto.randomUUID(), vp = crypto.randomUUID(), q = t.cam.q, rot = a => { const [X, Y, Z, W] = q, u = [Y * a[2] - Z * a[1], Z * a[0] - X * a[2], X * a[1] - Y * a[0]], w = [Y * u[2] - Z * u[1], Z * u[0] - X * u[2], X * u[1] - Y * u[0]]; return a.map((k, j) => k + 2 * (W * u[j] + w[j])); };
       const comp = (t.els || []).map(([m, e]) => { const d = docs.get(m), g = d.els[e]?.[2]; return `<Component${/^[0-3][\w$]{21}$/.test(g) ? ` IfcGuid="${g}"` : ''}><OriginatingSystem>${x(d.name)}</OriginatingSystem><AuthoringToolId>${x(nameOf(d, e))}</AuthoringToolId></Component>`; }).join('');
@@ -170,5 +174,5 @@ export function coordenar({ v, docs, el, $, cls, mark, toast, menu, trash, getVi
   }
   function reset() { if (worker) { worker.terminate(); worker = null; } sets = []; clashes = []; ran = false; cur = null; found = null; note = ''; filter = ''; test.a = test.b = 'todos'; v.clearClash(); }
   const drop = () => { found = null; if (cur && !alive(cur)) clear(); clashes = Object.assign(clashes.filter(alive), { cfg: clashes.cfg }); };
-  return { table, groups, paintSets, paintClash, state, restore, reset, drop, clear, viewsBcf, retitle: () => { for (const d of docs.values()) d.tab = null; }, active: () => !!cur, _: { get clashes() { return clashes; }, get sets() { return sets; }, test, verify, focus, bcf, report } };
+  return { table, rowsOf, groups, paintSets, paintClash, state, restore, reset, drop, clear, viewsBcf, bcf, addSet: (name, ids) => { sets.push({ name: name || T('Conjunto {0}', sets.length + 1), ids: copy(ids) }); mark(); paintSets(); paintClash(); }, retitle: () => { for (const d of docs.values()) d.tab = null; }, active: () => !!cur, _: { get clashes() { return clashes; }, get sets() { return sets; }, test, verify, focus, bcf, report } };
 }

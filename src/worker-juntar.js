@@ -1,4 +1,5 @@
-import { merge, stepToIfc } from './juntar.js';
+import { merge } from './juntar.js';
+import { writeIfcMeshes } from './ifc-malhas.js';
 import { writeStep } from './step.js';
 import { writeDwg } from './dwg.js';
 import { writeNwc } from './nwc-gravar.js';
@@ -14,21 +15,29 @@ function nwcRoot(list) {
   }).filter(k => k.kids.length);
   return kids;
 }
+// Cada pedaço só é produzido depois que o anterior foi gravado no disco: a memória não acumula o arquivo inteiro
+const waits = new Map(); let seq = 0; const ask = (msg, t = []) => new Promise(ok => { waits.set(++seq, ok); self.postMessage({ ...msg, k: seq }, t); }), emit = c => ask({ t: 'chunk', c }, [c.buffer]);
+const same = { R: [1, 0, 0, 0, 1, 0, 0, 0, 1], t: [0, 0, 0] };
 self.onmessage = async ({ data: d }) => {
+  if (d.t === 'reply') { const f = waits.get(d.k); waits.delete(d.k); f?.(d.data); return; }
   try {
+    for (const l of d.list) l.chunks?.forEach((c, i) => { if (!c.idx) c.load = () => ask({ t: 'geo', id: l.id, i: c.at ?? i }); });
     const onProgress = p => self.postMessage({ t: 'progress', p });
     if (d.fmt === 'nwc' || d.fmt === 'nwd') {
       const kids = nwcRoot(d.list), n = d.fileName.replace(/\.nw[cd]$/i, ''), root = kids.length === 1 ? { ...kids[0] } : { name: n, type: 'File', cls: 'LcOaPartition', kids };
-      for (const c of writeNwc(root, root.name.replace(/[\\/]/g, '_'), onProgress, d.fmt === 'nwd')) { const b = c.slice(); self.postMessage({ t: 'chunk', c: b }, [b.buffer]); } self.postMessage({ t: 'done', rep: {} }); return;
+      for (const c of writeNwc(root, root.name.replace(/[\\/]/g, '_'), onProgress, d.fmt === 'nwd')) await emit(c.slice()); self.postMessage({ t: 'done', rep: {} }); return;
     }
-    if (d.fmt !== 'ifc') {
-      const { chunks, rep } = d.fmt === 'dwg' ? await writeDwg(d.list, d.wasm, onProgress) : writeStep(d.list, { fileName: d.fileName, shift: d.shift, onProgress });
-      for (const c of chunks) self.postMessage({ t: 'chunk', c }, [c.buffer]);
-      self.postMessage({ t: 'done', rep }); return;
+    if (d.fmt === 'step') { const rep = await writeStep(d.list, { fileName: d.fileName, emit, shift: d.shift, onProgress }); self.postMessage({ t: 'done', rep }); return; }
+    if (d.fmt === 'dwg') { const { chunks, rep } = await writeDwg(d.list, d.wasm, onProgress); for (const c of chunks) for (let o = 0; o < c.length; o += 1 << 25) await emit(c.slice(o, o + (1 << 25))); self.postMessage({ t: 'done', rep }); return; }
+    const setsOf = (m, ids) => (m.sets ? ask({ t: 'sets', id: m.id, ids }) : {});
+    if (d.list.every(l => l.chunks)) { const rep = await writeIfcMeshes(d.list, { fam: d.fam, fileName: d.fileName, emit, setsOf, onProgress }); self.postMessage({ t: 'done', rep }); return; }
+    // Junto com arquivos IFC: as malhas viram um IFC em memória e entram na junção
+    for (const l of d.list) if (l.chunks) {
+      const parts = []; await writeIfcMeshes([{ ...l, T: same }], { fam: d.fam, fileName: l.name, emit: async b => { parts.push(b); }, setsOf, empty: true }); l.chunks = null;
+      l.bytes = new Uint8Array(parts.reduce((s, c) => s + c.length, 0)); let o = 0; for (const c of parts) { l.bytes.set(c, o); o += c.length; }
     }
-    for (const l of d.list) if (l.parts) { l.bytes = stepToIfc(l.name, l.parts, d.fam); l.parts = null; }
     const { chunks, rep } = merge(d.list, { fileName: d.fileName, onProgress });
-    for (const c of chunks) self.postMessage({ t: 'chunk', c }, [c.buffer]);
+    for (const c of chunks) await emit(c);
     self.postMessage({ t: 'done', rep });
   } catch (e) { self.postMessage({ t: 'error', msg: String((e && e.message) || e) }); }
 };
