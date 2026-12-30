@@ -20,7 +20,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: instalador
-          path: saida/Instalar-Laguna-3D-View.exe
+          path: saida/Instalar-Prosperus-View.exe
           if-no-files-found: error
 
   testar:
@@ -34,23 +34,23 @@ jobs:
         shell: pwsh
         run: |
           $prog = "$env:LOCALAPPDATA\Programs"
-          foreach ($n in 'Visualizador IFC', 'Vincula') {
+          foreach ($n in 'Visualizador IFC', 'Vincula', 'Laguna 3D View') {
             New-Item -ItemType Directory -Force "$prog\$n" | Out-Null
             Set-Content "$prog\$n\$n.exe" 'versao antiga'
           }
-          $p = Start-Process .\Instalar-Laguna-3D-View.exe -ArgumentList '/S' -Wait -PassThru
+          $p = Start-Process .\Instalar-Prosperus-View.exe -ArgumentList '/S' -Wait -PassThru
           if ($p.ExitCode -ne 0) { throw "O instalador terminou com o código $($p.ExitCode)" }
-          foreach ($n in 'Visualizador IFC', 'Vincula') { if (Test-Path "$prog\$n") { throw "$n não foi removido" } }
-          $exe = "$prog\Laguna 3D View\Laguna 3D View.exe"
+          foreach ($n in 'Visualizador IFC', 'Vincula', 'Laguna 3D View') { if (Test-Path "$prog\$n") { throw "$n não foi removido" } }
+          $exe = "$prog\Prosperus View\Prosperus View.exe"
           if (-not (Test-Path $exe)) { throw 'O programa não foi instalado' }
           Start-Process $exe
           Start-Sleep 20
-          $w = Get-Process 'Laguna 3D View' -ErrorAction SilentlyContinue | Where-Object MainWindowTitle
+          $w = Get-Process 'Prosperus View' -ErrorAction SilentlyContinue | Where-Object MainWindowTitle
           if (-not $w) { throw 'A janela do programa não abriu' }
           Write-Host "Janela aberta: $($w.MainWindowTitle)"
-          Get-Process 'Laguna 3D View' | Stop-Process -Force
+          Get-Process 'Prosperus View' | Stop-Process -Force
           Start-Sleep 3
-          Start-Process "$prog\Laguna 3D View\Desinstalar.exe" -ArgumentList '/S' -Wait
+          Start-Process "$prog\Prosperus View\Desinstalar.exe" -ArgumentList '/S' -Wait
           for ($i = 0; $i -lt 30 -and (Test-Path $exe); $i++) { Start-Sleep 1 }
           if (Test-Path $exe) { throw 'O programa não foi desinstalado' }
 
@@ -68,5 +68,5 @@ jobs:
           name: instalador
       - run: |
           v=$(node -p "require('./package.json').version")
-          { cat NOVIDADES.md; echo; echo "SHA-256: \`$(sha256sum Instalar-Laguna-3D-View.exe | cut -d' ' -f1)\`"; } > /tmp/notas.md
-          gh release create "v$v" Instalar-Laguna-3D-View.exe --target "$GITHUB_SHA" --title "Laguna 3D View $v" --notes-file /tmp/notas.md
+          { cat NOTAS.md; echo; echo "SHA-256: \`$(sha256sum Instalar-Prosperus-View.exe | cut -d' ' -f1)\`"; } > /tmp/notas.md
+          gh release create "v$v" Instalar-Prosperus-View.exe --target "$GITHUB_SHA" --title "Prosperus View $v" --notes-file /tmp/notas.md
