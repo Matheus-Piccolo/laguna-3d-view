@@ -1,4 +1,4 @@
-Componentes de terceiros usados pelo Laguna 3D View
+Componentes de terceiros usados pelo Prosperus View
 
 web-ifc é usado sem modificações, sob a MPL 2.0. Código-fonte: https://github.com/ThatOpen/engine_web-ifc
 
@@ -1501,28 +1501,44 @@ acadrust 0.7.0 (MPL 2.0) lê e grava DWG/DXF. É usado com modificações; o có
 Outras bibliotecas Rust compiladas em cadwasm.wasm:
 - adler2 2.0.1: 0BSD OR MIT OR Apache-2.0
 - adler32furious 0.1.2: MIT OR Apache-2.0
+- allocator-api2 0.2.22: MIT OR Apache-2.0
 - anyhow 1.0.105: MIT OR Apache-2.0
 - autocfg 1.5.2: Apache-2.0 OR MIT
 - bitflags 2.13.2: MIT OR Apache-2.0
 - bumpalo 3.20.4: MIT OR Apache-2.0
+- bytemuck 1.25.2: Zlib OR Apache-2.0 OR MIT
 - byteorder 1.5.1: Unlicense OR MIT
+- byteorder-lite 0.1.0: Unlicense OR MIT
 - cfg-if 1.0.5: MIT OR Apache-2.0
+- color_quant 1.1.0: MIT
+- core_maths 0.1.1: MIT
 - crc32fast 1.5.6: MIT OR Apache-2.0
 - earcut 0.4.13: MIT OR Apache-2.0
 - encoding_rs 0.8.44: (Apache-2.0 OR MIT) AND BSD-3-Clause
 - equivalent 1.0.3: Apache-2.0 OR MIT
+- fax 0.2.7: MIT
+- fdeflate 0.3.7: MIT OR Apache-2.0
 - flate2 1.2.0: MIT OR Apache-2.0
+- foldhash 0.1.5: Zlib
 - foldhash 0.2.0: Zlib
+- fontdue 0.9.5: MIT OR Apache-2.0 OR Zlib
 - futures-core 0.3.34: MIT OR Apache-2.0
 - futures-task 0.3.34: MIT OR Apache-2.0
 - futures-util 0.3.34: MIT OR Apache-2.0
+- gif 0.14.2: MIT OR Apache-2.0
+- half 2.7.1: MIT OR Apache-2.0
+- hashbrown 0.15.5: MIT OR Apache-2.0
 - hashbrown 0.17.2: MIT OR Apache-2.0
+- image 0.25.10: MIT OR Apache-2.0
 - indexmap 2.15.0: Apache-2.0 OR MIT
 - itoa 1.0.19: MIT OR Apache-2.0
 - js-sys 0.3.108: MIT OR Apache-2.0
+- libm 0.2.16: MIT
 - memchr 2.8.4: Unlicense OR MIT
 - minimal-lexical 0.2.1: MIT/Apache-2.0
+- miniz_oxide 0.8.9: MIT OR Zlib OR Apache-2.0
 - miniz_oxide 0.9.1: MIT OR Zlib OR Apache-2.0
+- moxcms 0.8.2: BSD-3-Clause OR Apache-2.0
 - multiversion_no_op 1.0.0: Apache-2.0 OR MIT
 - nom 7.1.3: MIT
 - num-traits 0.2.19: MIT OR Apache-2.0
@@ -1531,7 +1547,10 @@ Outras bibliotecas Rust compiladas em cadwasm.wasm:
 - phf 0.11.3: MIT
 - phf_shared 0.11.3: MIT
 - pin-project-lite 0.2.19: Apache-2.0 OR MIT
+- png 0.18.1: MIT OR Apache-2.0
 - proc-macro2 1.0.113: MIT OR Apache-2.0
+- pxfm 0.2.5: BSD-3-Clause OR Apache-2.0
+- quick-error 2.0.1: MIT/Apache-2.0
 - quote 1.0.47: MIT OR Apache-2.0
 - rustversion 1.0.23: MIT OR Apache-2.0
 - ryu 1.0.23: Apache-2.0 OR BSL-1.0
@@ -1542,19 +1561,27 @@ Outras bibliotecas Rust compiladas em cadwasm.wasm:
 - siphasher 1.0.6: MIT OR Apache-2.0
 - sirocco 0.4.3: MIT OR Apache-2.0
 - slab 0.4.12: MIT
+- syn 2.0.119: MIT OR Apache-2.0
 - syn 3.0.12: MIT OR Apache-2.0
 - thiserror 2.0.27: MIT OR Apache-2.0
 - thiserror-impl 2.0.27: MIT OR Apache-2.0
+- tiff 0.11.3: MIT
+- ttf-parser 0.21.1: MIT OR Apache-2.0
+- ttf-parser 0.25.1: MIT OR Apache-2.0
 - unicode-ident 1.0.27: (MIT OR Apache-2.0) AND Unicode-3.0
 - wasm-bindgen 0.2.131: MIT OR Apache-2.0
 - wasm-bindgen-macro 0.2.131: MIT OR Apache-2.0
 - wasm-bindgen-macro-support 0.2.131: MIT OR Apache-2.0
 - wasm-bindgen-shared 0.2.131: MIT OR Apache-2.0
 - web-time 1.1.0: MIT OR Apache-2.0
+- weezl 0.1.12: MIT OR Apache-2.0
 - whichever 0.7.3: MIT OR Apache-2.0
 - whichever-macros 0.7.3: MIT OR Apache-2.0
+- zerocopy 0.8.66: BSD-2-Clause OR Apache-2.0 OR MIT
 - zlib-rs 0.6.10: Zlib
 - zmij 1.0.23: MIT
+- zune-core 0.5.6: MIT OR Apache-2.0 OR Zlib
+- zune-jpeg 0.5.19: MIT OR Apache-2.0 OR Zlib
 
 
 ===== acadrust THIRD_PARTY_NOTICES.md =====
@@ -2005,3 +2032,11 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+------------------------------------------------------------------------
+Fontes de traço (pasta ui/fontes), geradas a partir das letras Hershey
+
+The Hershey Fonts were originally created by Dr. A. V. Hershey while working at
+the U. S. National Bureau of Standards. The format of the Font data in the
+distribution they were read from was originally created by James Hurt,
+Cognition, Inc., 900 Technology Park Drive, Billerica, MA 01821.

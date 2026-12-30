@@ -1,9 +1,9 @@
 {
-  "name": "laguna-3d-view",
-  "version": "0.7.0",
-  "description": "Laguna 3D View: visualizador de modelos IFC, STEP, DWG e Navisworks",
+  "name": "prosperus-view",
+  "version": "0.15.5",
+  "description": "Prosperus View: visualizador de modelos IFC, STEP, DWG e Navisworks",
   "license": "MIT",
-  "repository": "github:Matheus-Piccolo/laguna-3d-view",
+  "repository": "github:Matheus-Piccolo/prosperus-view",
   "main": "main.js",
   "scripts": {
     "construir": "node construir.mjs",
@@ -24,8 +24,8 @@
   },
   "private": true,
   "build": {
-    "appId": "br.laguna3dview",
-    "productName": "Laguna 3D View",
+    "appId": "br.prosperusview",
+    "productName": "Prosperus View",
     "electronLanguages": [
       "pt-BR",
       "en-US",
@@ -36,6 +36,7 @@
     ],
     "files": [
       "main.js",
+      "main-lote.js",
       "preload.js",
       "ui/**",
       "build/icon.png",

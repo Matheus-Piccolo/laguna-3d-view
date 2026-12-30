@@ -1,20 +1,20 @@
 Unicode true
 !include MUI2.nsh
 !include FileFunc.nsh
-!define APP "Laguna 3D View"
-!define EXE "Laguna 3D View.exe"
-!define UN "Software\Microsoft\Windows\CurrentVersion\Uninstall\Laguna3DView"
+!define APP "Prosperus View"
+!define EXE "Prosperus View.exe"
+!define UN "Software\Microsoft\Windows\CurrentVersion\Uninstall\ProsperusView"
 Name "${APP}"
-OutFile "saida/Instalar-Laguna-3D-View.exe"
+OutFile "saida/Instalar-Prosperus-View.exe"
 ; Só para o usuário atual: não pede administrador. Pasta fixa, para a desinstalação nunca apagar outra coisa.
 RequestExecutionLevel user
-InstallDir "$LOCALAPPDATA\Programs\Laguna 3D View"
+InstallDir "$LOCALAPPDATA\Programs\Prosperus View"
 SetCompressor /SOLID lzma
 VIProductVersion "${VERSAO}.0"
 VIAddVersionKey /LANG=1033 ProductName "${APP}"
 VIAddVersionKey /LANG=1033 FileDescription "Instalador do ${APP}"
 VIAddVersionKey /LANG=1033 FileVersion "${VERSAO}"
-VIAddVersionKey /LANG=1033 LegalCopyright "Matheus Gonçalves Piccolo"
+VIAddVersionKey /LANG=1033 LegalCopyright "Matheus Piccolo"
 !define MUI_ICON "build/icon.ico"
 !define MUI_UNICON "build/icon.ico"
 !define MUI_FINISHPAGE_RUN "$INSTDIR\${EXE}"
@@ -44,8 +44,20 @@ VIAddVersionKey /LANG=1033 LegalCopyright "Matheus Gonçalves Piccolo"
 !insertmacro TXT ABRIR "Open ${APP}" "Abrir o ${APP}" "Apri ${APP}" "Abrir ${APP}" "${APP} öffnen" "Ouvrir ${APP}"
 !insertmacro TXT FECHE "Close ${APP} to continue." "Feche o ${APP} para continuar." "Chiudi ${APP} per continuare." "Cierre ${APP} para continuar." "Schließen Sie ${APP}, um fortzufahren." "Fermez ${APP} pour continuer."
 !insertmacro TXT FECHEV "Close Visualizador IFC to continue." "Feche o Visualizador IFC para continuar." "Chiudi Visualizador IFC per continuare." "Cierre Visualizador IFC para continuar." "Schließen Sie Visualizador IFC, um fortzufahren." "Fermez Visualizador IFC pour continuer."
+!insertmacro TXT FECHEL "Close Laguna 3D View to continue." "Feche o Laguna 3D View para continuar." "Chiudi Laguna 3D View per continuare." "Cierre Laguna 3D View para continuar." "Schließen Sie Laguna 3D View, um fortzufahren." "Fermez Laguna 3D View pour continuer."
 !insertmacro TXT FECHEW "Close Vincula to continue." "Feche o Vincula para continuar." "Chiudi Vincula per continuare." "Cierre Vincula para continuar." "Schließen Sie Vincula, um fortzufahren." "Fermez Vincula pour continuer."
-!insertmacro TXT MODELO "IFC model" "Modelo IFC" "Modello IFC" "Modelo IFC" "IFC-Modell" "Modèle IFC"
+; As chaves Laguna3DView.* são internas e ficam com o nome antigo de propósito: trocar faria o Windows esquecer o programa padrão de cada formato
+; Nome neutro da chave antiga, que servia a todos os formatos: quem já escolheu o Laguna como padrão continua ligado a ela
+!insertmacro TXT MODELO "3D model" "Modelo 3D" "Modello 3D" "Modelo 3D" "3D-Modell" "Modèle 3D"
+!macro TIPO F
+  !insertmacro TXT T_${F} "${F} model" "Modelo ${F}" "Modello ${F}" "Modelo ${F}" "${F}-Modell" "Modèle ${F}"
+!macroend
+!insertmacro TIPO IFC
+!insertmacro TIPO STEP
+!insertmacro TIPO DWG
+!insertmacro TIPO DXF
+!insertmacro TIPO NWD
+!insertmacro TIPO NWC
 !insertmacro TXT PROJETO "${APP} project" "Projeto do ${APP}" "Progetto di ${APP}" "Proyecto de ${APP}" "Projekt von ${APP}" "Projet ${APP}"
 
 !macro FECHADO ALVO AVISO
@@ -81,9 +93,26 @@ VIAddVersionKey /LANG=1033 LegalCopyright "Matheus Gonçalves Piccolo"
   DeleteRegKey HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\${CHAVE}"
 !macroend
 
+; Cada formato tem o seu tipo, para o Windows mostrar o nome certo na pasta
+!macro REGTIPO F
+  WriteRegStr HKCU "Software\Classes\Laguna3DView.${F}" "" "$(T_${F})"
+  WriteRegStr HKCU "Software\Classes\Laguna3DView.${F}\DefaultIcon" "" "$INSTDIR\${EXE},0"
+  WriteRegStr HKCU "Software\Classes\Laguna3DView.${F}\shell\open\command" "" '"$INSTDIR\${EXE}" "%1"'
+!macroend
+!macro REGEXT E F
+  DeleteRegValue HKCU "Software\Classes\.${E}\OpenWithProgids" "Laguna3DView.Modelo"
+  WriteRegStr HKCU "Software\Classes\.${E}\OpenWithProgids" "Laguna3DView.${F}" ""
+!macroend
+!macro TIRAEXT E F
+  DeleteRegValue HKCU "Software\Classes\.${E}\OpenWithProgids" "Laguna3DView.Modelo"
+  DeleteRegValue HKCU "Software\Classes\.${E}\OpenWithProgids" "Laguna3DView.${F}"
+!macroend
+
 Section
   !insertmacro ANTIGO "Visualizador IFC" "VisualizadorIFC" FECHEV
   !insertmacro ANTIGO "Vincula" "Vincula" FECHEW
+  !insertmacro ANTIGO "Laguna 3D View" "Laguna3DView" FECHEL
+  Delete "$SMPROGRAMS\Laguna 2D View.lnk"
   !insertmacro FECHADO "$INSTDIR\${EXE}" FECHE
   RMDir /r "$INSTDIR"
   SetOutPath "$INSTDIR"
@@ -91,23 +120,32 @@ Section
   WriteUninstaller "$INSTDIR\Desinstalar.exe"
   CreateShortcut "$SMPROGRAMS\${APP}.lnk" "$INSTDIR\${EXE}"
   CreateShortcut "$DESKTOP\${APP}.lnk" "$INSTDIR\${EXE}"
-  ; .ifc entra em "Abrir com", sem trocar o programa padrão da pessoa
+  CreateShortcut "$SMPROGRAMS\Prosperus View 2D.lnk" "$INSTDIR\${EXE}" "--2d"
+  ; Os formatos entram em "Abrir com", sem trocar o programa padrão da pessoa
   WriteRegStr HKCU "Software\Classes\Laguna3DView.Modelo" "" "$(MODELO)"
   WriteRegStr HKCU "Software\Classes\Laguna3DView.Modelo\DefaultIcon" "" "$INSTDIR\${EXE},0"
   WriteRegStr HKCU "Software\Classes\Laguna3DView.Modelo\shell\open\command" "" '"$INSTDIR\${EXE}" "%1"'
-  WriteRegStr HKCU "Software\Classes\.ifc\OpenWithProgids" "Laguna3DView.Modelo" ""
-  WriteRegStr HKCU "Software\Classes\.ifczip\OpenWithProgids" "Laguna3DView.Modelo" ""
-  WriteRegStr HKCU "Software\Classes\.stp\OpenWithProgids" "Laguna3DView.Modelo" ""
-  WriteRegStr HKCU "Software\Classes\.step\OpenWithProgids" "Laguna3DView.Modelo" ""
-  WriteRegStr HKCU "Software\Classes\.dwg\OpenWithProgids" "Laguna3DView.Modelo" ""
-  WriteRegStr HKCU "Software\Classes\.dxf\OpenWithProgids" "Laguna3DView.Modelo" ""
+  !insertmacro REGTIPO IFC
+  !insertmacro REGTIPO STEP
+  !insertmacro REGTIPO DWG
+  !insertmacro REGTIPO DXF
+  !insertmacro REGTIPO NWD
+  !insertmacro REGTIPO NWC
+  !insertmacro REGEXT ifc IFC
+  !insertmacro REGEXT ifczip IFC
+  !insertmacro REGEXT stp STEP
+  !insertmacro REGEXT step STEP
+  !insertmacro REGEXT dwg DWG
+  !insertmacro REGEXT dxf DXF
+  !insertmacro REGEXT nwd NWD
+  !insertmacro REGEXT nwc NWC
   WriteRegStr HKCU "Software\Classes\Laguna3DView.Projeto" "" "$(PROJETO)"
   WriteRegStr HKCU "Software\Classes\Laguna3DView.Projeto\DefaultIcon" "" "$INSTDIR\${EXE},0"
   WriteRegStr HKCU "Software\Classes\Laguna3DView.Projeto\shell\open\command" "" '"$INSTDIR\${EXE}" "%1"'
   WriteRegStr HKCU "Software\Classes\.vifc" "" "Laguna3DView.Projeto"
   WriteRegStr HKCU "${UN}" "DisplayName" "${APP}"
   WriteRegStr HKCU "${UN}" "DisplayVersion" "${VERSAO}"
-  WriteRegStr HKCU "${UN}" "Publisher" "Matheus Gonçalves Piccolo"
+  WriteRegStr HKCU "${UN}" "Publisher" "Matheus Piccolo"
   WriteRegStr HKCU "${UN}" "DisplayIcon" "$INSTDIR\${EXE}"
   WriteRegStr HKCU "${UN}" "UninstallString" '"$INSTDIR\Desinstalar.exe"'
   WriteRegDWORD HKCU "${UN}" "NoModify" 1
@@ -119,20 +157,29 @@ Section
 SectionEnd
 
 Section Uninstall
-  StrCpy $INSTDIR "$LOCALAPPDATA\Programs\Laguna 3D View"
+  StrCpy $INSTDIR "$LOCALAPPDATA\Programs\Prosperus View"
   !insertmacro FECHADO "$INSTDIR\${EXE}" FECHE
   SetOutPath "$TEMP"
   RMDir /r "$INSTDIR"
   Delete "$SMPROGRAMS\${APP}.lnk"
   Delete "$DESKTOP\${APP}.lnk"
+  Delete "$SMPROGRAMS\Prosperus View 2D.lnk"
   DeleteRegKey HKCU "Software\Classes\Laguna3DView.Modelo"
   DeleteRegKey HKCU "Software\Classes\Laguna3DView.Projeto"
-  DeleteRegValue HKCU "Software\Classes\.ifc\OpenWithProgids" "Laguna3DView.Modelo"
-  DeleteRegValue HKCU "Software\Classes\.ifczip\OpenWithProgids" "Laguna3DView.Modelo"
-  DeleteRegValue HKCU "Software\Classes\.stp\OpenWithProgids" "Laguna3DView.Modelo"
-  DeleteRegValue HKCU "Software\Classes\.step\OpenWithProgids" "Laguna3DView.Modelo"
-  DeleteRegValue HKCU "Software\Classes\.dwg\OpenWithProgids" "Laguna3DView.Modelo"
-  DeleteRegValue HKCU "Software\Classes\.dxf\OpenWithProgids" "Laguna3DView.Modelo"
+  DeleteRegKey HKCU "Software\Classes\Laguna3DView.IFC"
+  DeleteRegKey HKCU "Software\Classes\Laguna3DView.STEP"
+  DeleteRegKey HKCU "Software\Classes\Laguna3DView.DWG"
+  DeleteRegKey HKCU "Software\Classes\Laguna3DView.DXF"
+  DeleteRegKey HKCU "Software\Classes\Laguna3DView.NWD"
+  DeleteRegKey HKCU "Software\Classes\Laguna3DView.NWC"
+  !insertmacro TIRAEXT ifc IFC
+  !insertmacro TIRAEXT ifczip IFC
+  !insertmacro TIRAEXT stp STEP
+  !insertmacro TIRAEXT step STEP
+  !insertmacro TIRAEXT dwg DWG
+  !insertmacro TIRAEXT dxf DXF
+  !insertmacro TIRAEXT nwd NWD
+  !insertmacro TIRAEXT nwc NWC
   DeleteRegKey HKCU "Software\Classes\.vifc"
   DeleteRegKey HKCU "${UN}"
   System::Call 'shell32::SHChangeNotify(i 0x08000000, i 0, p 0, p 0)'
