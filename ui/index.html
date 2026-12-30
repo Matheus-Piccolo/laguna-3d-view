@@ -2,22 +2,26 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<title>Laguna 3D View</title>
+<title>Prosperus View</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header id="bar"></header>
+<div id="topo"><header id="bar"></header><nav id="fita"></nav><div id="direita"></div></div>
+<section id="lote" hidden></section>
 <main>
   <aside id="left">
     <nav class="tabs" id="tabsL"></nav>
     <div class="search" hidden><input id="q" type="search"></div>
     <div class="pane" id="p-modelos"></div>
+    <div class="pane" id="p-camadas" hidden></div>
     <div class="pane" id="p-arvore" hidden></div>
     <div class="pane" id="p-vistas" hidden></div>
     <div class="pane" id="p-conjuntos" hidden></div>
   </aside>
   <section id="stage">
+    <div id="abas2d" hidden></div>
     <div id="view"></div>
+    <div id="folhas2d" hidden></div>
     <div id="empty">
       <h1></h1>
       <p></p>
@@ -32,10 +36,12 @@
     <div class="pane" id="p-props"></div>
     <div class="pane" id="p-medidas" hidden></div>
     <div class="pane" id="p-cortes" hidden></div>
+    <div class="pane" id="p-pontos" hidden></div>
+    <div class="pane" id="p-revisao" hidden></div>
     <div class="pane" id="p-clash" hidden></div>
   </aside>
 </main>
-<footer><span id="st"></span><span class="fr"><span id="coord"></span><span id="unit"></span></span></footer>
+<footer><span><span id="st"></span><span id="strm"></span></span><span id="encaixes"></span><span class="fr"><span id="coord"></span><span id="cantos"></span><span id="unit"></span></span></footer>
 <script type="module" src="app.js"></script>
 </body>
 </html>
