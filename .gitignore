@@ -2,3 +2,4 @@ node_modules/
 saida/
 ui/*.js
 ui/*.wasm
+ui/fontes/
