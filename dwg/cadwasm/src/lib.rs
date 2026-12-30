@@ -6,6 +6,7 @@ use acadrust::{CadDocument, DwgReadOptions, DwgReader, DwgWriter, DxfReader, Ent
 use serde_json::{json, Value};
 use std::collections::HashMap;
 use wasm_bindgen::prelude::*;
+pub mod desenho;
 
 fn kind(e: &EntityType) -> &'static str {
     match e {
@@ -75,7 +76,8 @@ pub fn read(bytes: Vec<u8>, dxf: bool, tol_mm: f64, part: usize, parts: usize) -
         if cur.as_ref() != Some(&key) {
             flush(&mut items, &mut head, &mut start, pos.len() / 3, idx.len()); weld.clear();
             let st = &f.style; let rgb = if st.aci7 { [190, 195, 200] } else { st.rgb };
-            let name = e.common().extended_data.get_record("VISUALIZADOR_IFC").and_then(|r| r.values.iter().find_map(|v| match v { acadrust::xdata::XDataValue::String(s) => Some(s.clone()), _ => None }));
+            let named = f.source.insert_path.iter().filter_map(|h| doc.get_entity(*h)).chain(std::iter::once(e)).find_map(|e| e.common().extended_data.get_record("VISUALIZADOR_IFC"));
+            let name = named.and_then(|r| r.values.iter().find_map(|v| match v { acadrust::xdata::XDataValue::String(s) => Some(s.clone()), _ => None }));
             for h in f.source.insert_path.iter() { inserts.insert(*h, ()); }
             head = json!({ "h": format!("{:X}", f.source.handle.value()), "k": kd, "t": e.as_entity().entity_type(), "l": st.layer, "c": format!("#{:02x}{:02x}{:02x}", rgb[0], rgb[1], rgb[2]), "o": st.opacity, "n": name,
                 "p": f.source.insert_path.iter().map(|h| format!("{:X}", h.value())).collect::<Vec<_>>() });
@@ -106,16 +108,25 @@ pub fn read(bytes: Vec<u8>, dxf: bool, tol_mm: f64, part: usize, parts: usize) -
 #[wasm_bindgen]
 pub fn write_dwg(meta: &str, pos: &[f64], idx: &[u32]) -> Result<Vec<u8>, JsError> { write(meta, pos, idx).map_err(|e| JsError::new(&e)) }
 pub fn write(meta: &str, pos: &[f64], idx: &[u32]) -> Result<Vec<u8>, String> {
-    let items: Vec<Value> = serde_json::from_str(meta).map_err(|e| e.to_string())?;
+    let meta: Value = serde_json::from_str(meta).map_err(|e| e.to_string())?;
+    let none = Vec::new(); let items = meta["items"].as_array().unwrap_or(&none); let ins = meta["ins"].as_array().unwrap_or(&none);
     let mut doc = CadDocument::with_version(acadrust::types::DxfVersion::AC1024);
     doc.header.insertion_units = 4;
     let _ = doc.app_ids.add(acadrust::tables::AppId::new("VISUALIZADOR_IFC"));
     let mut layers: std::collections::HashSet<String> = Default::default();
     let rgb = |s: &str| { let b = |i: usize| u8::from_str_radix(s.get(i..i + 2).unwrap_or("80"), 16).unwrap_or(128); Color::Rgb { r: b(1), g: b(3), b: b(5) } };
     let two = |v: &Value, k: &str| (v[k][0].as_u64().unwrap_or(0) as usize, v[k][1].as_u64().unwrap_or(0) as usize);
-    for it in &items {
+    // Peças repetidas: a malha fica uma vez só num bloco, e cada cópia é uma inserção
+    let mut blocks: HashMap<u64, (String, Handle)> = HashMap::new();
+    for it in items { if let Some(b) = it["b"].as_u64() { if !blocks.contains_key(&b) {
+        let name = format!("LAGUNA_{b}"); let h = doc.allocate_handle(); let (h1, h2) = (doc.allocate_handle(), doc.allocate_handle());
+        let mut rec = acadrust::tables::BlockRecord::new(name.clone()); rec.handle = h; rec.block_entity_handle = h1; rec.block_end_handle = h2; rec.units = 4;
+        doc.block_records.add(rec).map_err(|e| e.to_string())?; blocks.insert(b, (name, h)); } } }
+    let clean = |s: &str| -> String { s.chars().map(|c| if "<>/\\\":;?*|=`,".contains(c) || c.is_control() { '_' } else { c }).take(200).collect() };
+    for it in items {
+        let own = it["b"].as_u64().and_then(|b| blocks.get(&b)).map(|b| b.1);
         let (vs, vn) = two(it, "v"); let (is, inn) = two(it, "i"); let color = rgb(it["c"].as_str().unwrap_or("#808080"));
-        let layer: String = it["l"].as_str().unwrap_or("0").chars().map(|c| if "<>/\\\":;?*|=`,".contains(c) || c.is_control() { '_' } else { c }).take(200).collect();
+        let layer = if own.is_some() { "0".to_string() } else { clean(it["l"].as_str().unwrap_or("0")) };
         if layer != "0" && layers.insert(layer.clone()) { let mut l = acadrust::tables::Layer::new(layer.clone()); l.color = color; let _ = doc.layers.add(l); }
         let p = |i: usize| { let k = (vs + i) * 3; Vector3::new(pos[k], pos[k + 1], pos[k + 2]) };
         let tri = &idx[is..is + inn];
@@ -126,7 +137,7 @@ pub fn write(meta: &str, pos: &[f64], idx: &[u32]) -> Result<Vec<u8>, String> {
         let hidden = |a: u32, b: u32| edges.get(&ek(a, b)).is_some_and(|e| e.2 == 2 && nor[e.0 as usize].dot(&nor[e.1 as usize]) > 0.94);
         let _ = vn; let mut map: HashMap<u32, i16> = HashMap::new(); let mut m = PolyfaceMesh::new();
         let mut put = |m: &mut PolyfaceMesh| -> Result<(), String> {
-            if m.faces.is_empty() { return Ok(()) } let mut out = std::mem::replace(m, PolyfaceMesh::new()); out.common.layer = layer.clone(); out.common.color = color;
+            if m.faces.is_empty() { return Ok(()) } let mut out = std::mem::replace(m, PolyfaceMesh::new()); out.common.layer = layer.clone(); out.common.color = color; if let Some(h) = own { out.common.owner_handle = h; }
             if let Some(n) = it["n"].as_str().filter(|n| !n.is_empty()) { let mut r = acadrust::xdata::ExtendedDataRecord::new("VISUALIZADOR_IFC"); r.values.push(acadrust::xdata::XDataValue::String(n.chars().take(120).collect())); out.common.extended_data.add_record(r); }
             doc.add_entity(EntityType::PolyfaceMesh(out)).map(|_| ()).map_err(|e| e.to_string()) };
         for t in tri.chunks_exact(3) {
@@ -135,6 +146,17 @@ pub fn write(meta: &str, pos: &[f64], idx: &[u32]) -> Result<Vec<u8>, String> {
             m.faces.push(PolyfaceFace::triangle_with_visibility(v[0], v[1], v[2], hidden(t[0], t[1]), hidden(t[1], t[2]), hidden(t[2], t[0])));
         }
         put(&mut m)?;
+    }
+    for it in ins {
+        let Some((name, _)) = it["b"].as_u64().and_then(|b| blocks.get(&b)) else { continue }; let m: Vec<f64> = it["m"].as_array().map(|a| a.iter().map(|x| x.as_f64().unwrap_or(0.0)).collect()).unwrap_or_default(); if m.len() != 12 { continue }
+        // giro qualquer = direção normal + ângulo no plano dela, com o ponto no sistema da própria peça (OCS)
+        let z = Vector3::new(m[2], m[5], m[8]); let x = Vector3::new(m[0], m[3], m[6]); let t = Vector3::new(m[9], m[10], m[11]);
+        let ax = if z.x.abs() < 1.0 / 64.0 && z.y.abs() < 1.0 / 64.0 { Vector3::UNIT_Y.cross(&z) } else { Vector3::UNIT_Z.cross(&z) }; let ax = ax / ax.length(); let ay = z.cross(&ax);
+        let mut e = acadrust::entities::Insert::new(name.clone(), Vector3::new(t.dot(&ax), t.dot(&ay), t.dot(&z))); e.normal = z; e.rotation = x.dot(&ay).atan2(x.dot(&ax));
+        let layer = clean(it["l"].as_str().unwrap_or("0")); if layer != "0" && layers.insert(layer.clone()) { let mut l = acadrust::tables::Layer::new(layer.clone()); l.color = rgb(it["c"].as_str().unwrap_or("#808080")); let _ = doc.layers.add(l); }
+        e.common.layer = layer;
+        if let Some(n) = it["n"].as_str().filter(|n| !n.is_empty()) { let mut r = acadrust::xdata::ExtendedDataRecord::new("VISUALIZADOR_IFC"); r.values.push(acadrust::xdata::XDataValue::String(n.chars().take(120).collect())); e.common.extended_data.add_record(r); }
+        doc.add_entity(EntityType::Insert(e)).map_err(|e| e.to_string())?;
     }
     let mut out = std::io::Cursor::new(Vec::new()); DwgWriter::write_to_writer(&mut out, &doc).map_err(|e| e.to_string())?; Ok(out.into_inner())
 }
