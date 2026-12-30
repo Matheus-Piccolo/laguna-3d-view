@@ -143,6 +143,10 @@ Section
   WriteRegStr HKCU "Software\Classes\Laguna3DView.Projeto\DefaultIcon" "" "$INSTDIR\${EXE},0"
   WriteRegStr HKCU "Software\Classes\Laguna3DView.Projeto\shell\open\command" "" '"$INSTDIR\${EXE}" "%1"'
   WriteRegStr HKCU "Software\Classes\.vifc" "" "Laguna3DView.Projeto"
+  ; Preferência de placa de vídeo do Windows, só para este programa: alto desempenho. Se a pessoa já escolheu outra, fica a dela
+  ReadRegStr $0 HKCU "Software\Microsoft\DirectX\UserGpuPreferences" "$INSTDIR\${EXE}"
+  StrCmp $0 "" 0 +2
+  WriteRegStr HKCU "Software\Microsoft\DirectX\UserGpuPreferences" "$INSTDIR\${EXE}" "GpuPreference=2;"
   WriteRegStr HKCU "${UN}" "DisplayName" "${APP}"
   WriteRegStr HKCU "${UN}" "DisplayVersion" "${VERSAO}"
   WriteRegStr HKCU "${UN}" "Publisher" "Matheus Piccolo"
@@ -161,6 +165,7 @@ Section Uninstall
   !insertmacro FECHADO "$INSTDIR\${EXE}" FECHE
   SetOutPath "$TEMP"
   RMDir /r "$INSTDIR"
+  DeleteRegValue HKCU "Software\Microsoft\DirectX\UserGpuPreferences" "$INSTDIR\${EXE}"
   Delete "$SMPROGRAMS\${APP}.lnk"
   Delete "$DESKTOP\${APP}.lnk"
   Delete "$SMPROGRAMS\Prosperus View 2D.lnk"

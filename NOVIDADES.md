@@ -6,6 +6,28 @@ Baixe **Instalar-Prosperus-View.exe** e abra. Se o Windows mostrar um aviso, cli
 
 **Converte i file NWD di Navisworks in DWG, STEP e IFC, ed esporta anche in NWD.** Visualizzatore 3D gratuito per Windows a 64 bit, offline, senza account.
 
+## 0.16.3
+
+- Avisos aparecem em amarelo, com um triângulo de alerta, separados das mensagens de sucesso e dos erros.
+
+## 0.16.2
+
+- STEP: o aviso sobre peças abertas deixa claro que tudo foi exportado e que não é um erro.
+
+## 0.16.1
+
+- EcoMemory: em computadores com placa dedicada e 24 GB de memória ou mais, guarda até três vezes mais geometria na placa e não relê do disco quando a câmera volta a um lugar.
+- O menu Desempenho mostra quanto da geometria está na placa.
+- STEP: faces planas mais exatas, dentro da tolerância declarada no arquivo.
+
+## 0.16.0
+
+- Árvore: caixas para marcar o que exportar. Funciona em todos os formatos e também na divisão em lotes.
+- Árvore: botões em cada linha para dar zoom, isolar (e voltar ao que estava à vista), abrir uma prévia em 3D e trocar a cor daquele item.
+- As cores por item ficam salvas no projeto, podem ser desfeitas com Ctrl+Z e saem nos arquivos exportados.
+- EcoMemory fica na nova categoria Desempenho, que também mostra a placa de vídeo em uso.
+- Pede ao Windows a placa de vídeo de alto desempenho, usa a placa mesmo com driver antigo e avisa quando o desenho cai no processador.
+
 ## 0.15.5
 
 - No 3D, o botão Planta 2D agora só coloca a planta baixa no modelo. PDF em lote e conversão de versão de DWG ficam no Ambiente 2D.

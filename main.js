@@ -21,6 +21,8 @@ protocol.registerSchemesAsPrivileged([{ scheme: 'app', privileges: { standard: t
 // O programa não usa rede: bloqueia qualquer contato externo do Chromium
 // Em notebooks com duas placas, usa a dedicada (NVIDIA ou AMD)
 app.commandLine.appendSwitch('force_high_performance_gpu');
+// Sem isto o Chromium desenha pelo processador quando o driver está na lista de drivers antigos dele
+app.commandLine.appendSwitch('ignore-gpu-blocklist');
 app.commandLine.appendSwitch('host-resolver-rules', 'MAP * ~NOTFOUND');
 app.commandLine.appendSwitch('no-proxy-server');
 app.commandLine.appendSwitch('disable-component-update');

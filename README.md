@@ -66,6 +66,7 @@ As fontes SHX que não estão no computador são trocadas por fontes livres com 
 - Mede distâncias, ângulos, áreas e coordenadas em mm, cm, m e polegadas
 - Marca pontos de locação e anota no modelo, com relatório em PDF e BCF
 - Coloca uma planta DWG sobre o modelo 3D
+- Na árvore, marca o que exportar, dá zoom, isola, mostra uma prévia e muda a cor de cada item
 - Usa menos memória em modelos grandes com o EcoMemory
 - Corta o modelo com planos e caixa de corte
 - Move e gira modelos inteiros ou peças avulsas
@@ -74,6 +75,8 @@ As fontes SHX que não estão no computador são trocadas por fontes livres com 
 - Cria conjuntos de busca e vistas salvas com comentários
 - Mostra sombreado, com arestas, arestas visíveis, arestas ocultas e raio-X
 - Interface em português, inglês, italiano, espanhol, alemão e francês
+
+![Árvore com itens marcados, cores e prévia](imagens/arvore.png)
 
 | Interferências | Caixa de corte |
 |---|---|
@@ -137,6 +140,7 @@ NWD stores triangles, so the result is faceted geometry: flat faces in STEP and 
 - Move and rotate whole models or single parts
 - View and edit properties
 - Clash detection with HTML, CSV and BCF reports
+- Model tree: tick what to export, zoom, isolate, preview and colour any item
 - 2D window for DWG and DXF: measuring, layers, comparing revisions, simple edits saved to a copy
 - Batch PDF: finds sheet size, scale, number and revision from the frame and title block, with a plot dialog, CTB pens and direct printing
 
@@ -159,6 +163,7 @@ Il formato NWD contiene triangoli, quindi il risultato è una geometria a facce 
 - Spostamento e rotazione di modelli o singoli pezzi
 - Lettura e modifica delle proprietà
 - Controllo delle interferenze con report HTML, CSV e BCF
+- Albero del modello: spunta cosa esportare, zoom, isola, anteprima e colore di ogni elemento
 - Ambiente 2D per DWG e DXF: misure, layer, confronto tra revisioni, piccole modifiche salvate in una copia
 - PDF in serie: riconosce formato, scala, numero e revisione dalla squadratura e dal cartiglio, con finestra di stampa, penne CTB e stampa diretta
 
