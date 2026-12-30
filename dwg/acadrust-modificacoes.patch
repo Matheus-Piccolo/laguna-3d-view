@@ -1,4 +1,179 @@
-diff --strip-trailing-cr -ru original/src/io/dwg/dwg_document_builder.rs acadrust/src/io/dwg/dwg_document_builder.rs
+diff --strip-trailing-cr -ruN -x target -x Cargo.lock -x .cargo-ok original/Cargo.toml acadrust/Cargo.toml
+--- original/Cargo.toml	2006-07-23 22:21:28.000000000 -0300
++++ acadrust/Cargo.toml	2026-12-30 09:37:47.209553171 -0300
+@@ -65,6 +65,7 @@
+ render = [
+     "render-compile",
+     "dep:fontdue",
++    "dep:ttf-parser",
+     "dep:image",
+ ]
+ render-compile = ["dep:earcut"]
+@@ -2881,6 +2882,10 @@
+ [dependencies.foldhash]
+ version = "0.2"
+ 
++[dependencies.ttf-parser]
++version = "0.21"
++optional = true
++
+ [dependencies.fontdue]
+ version = "0.9"
+ optional = true
+diff --strip-trailing-cr -ruN -x target -x Cargo.lock -x .cargo-ok original/src/document.rs acadrust/src/document.rs
+--- original/src/document.rs	2006-07-23 22:21:28.000000000 -0300
++++ acadrust/src/document.rs	2026-12-29 19:07:47.034121769 -0300
+@@ -7931,3 +7931,66 @@
+     }
+     false
+ }
++
++impl CadDocument {
++    /// Laguna 3D View: takes out what `target` cannot hold (records of other programs kept as raw
++    /// bytes of the source version) and named colours before R2004. Returns (entities, objects) by name.
++    pub fn drop_version_locked(&mut self, target: DxfVersion) -> (Vec<String>, Vec<String>) {
++        let bad = |raw: bool, v: Option<DxfVersion>| !raw || v.is_some_and(|v| v != target) || target == DxfVersion::AC1009;
++        let mut ents = Vec::new();
++        let mut names = Vec::new();
++        for entity in self.entities() {
++            let name = match entity {
++                EntityType::Unknown(e) if bad(e.raw_dwg_data.is_some(), e.dwg_source_version) => Some(e.dxf_name.clone()),
++                EntityType::Extended(e) => match (&e.data, e.data.toolset_record()) {
++                    (_, Some((_, d))) if bad(d.raw_dwg_data.is_some(), d.dwg_source_version) => Some(d.dxf_name.to_string()),
++                    (crate::entities::ExtendedEntityData::Format(d), _) if bad(d.raw_dwg_data.is_some(), d.raw_dwg_version) => Some("SPDS".to_string()),
++                    _ => None,
++                },
++                _ => None,
++            };
++            if let Some(name) = name {
++                ents.push(entity.common().handle);
++                names.push(name);
++            }
++        }
++        drop(self.remove_entities(ents));
++        let mut gone = HashSet::new();
++        let mut objs = Vec::new();
++        for (handle, object) in &self.objects {
++            let name = match object {
++                ObjectType::Unknown { type_name, raw_dwg_data, raw_dwg_version, .. } if bad(raw_dwg_data.is_some(), *raw_dwg_version) => Some(type_name.clone()),
++                other => match other.toolset_record() {
++                    Some((_, o)) if bad(o.raw_dwg_data.is_some(), o.raw_dwg_version) => Some(o.dxf_name.to_string()),
++                    _ => None,
++                },
++            };
++            if let Some(name) = name {
++                gone.insert(*handle);
++                objs.push(name);
++            }
++        }
++        if !gone.is_empty() {
++            self.objects.retain(|h, _| !gone.contains(h));
++            for object in self.objects.values_mut() {
++                if let ObjectType::Dictionary(d) = object {
++                    d.entries.retain(|(_, h)| !gone.contains(h));
++                }
++            }
++        }
++        if target < DxfVersion::AC1018 {
++            for entity in self.entities_mut() {
++                let c = entity.common_mut();
++                c.color_name = None;
++                c.color_book_handle = None;
++                if let EntityType::Insert(i) = entity {
++                    for a in &mut i.attributes {
++                        a.common.color_name = None;
++                        a.common.color_book_handle = None;
++                    }
++                }
++            }
++        }
++        (names, objs)
++    }
++}
+diff --strip-trailing-cr -ruN -x target -x Cargo.lock -x .cargo-ok original/src/entities/modification/explode/leaders.rs acadrust/src/entities/modification/explode/leaders.rs
+--- original/src/entities/modification/explode/leaders.rs	2006-07-23 22:21:28.000000000 -0300
++++ acadrust/src/entities/modification/explode/leaders.rs	2026-12-30 08:48:30.221597137 -0300
+@@ -37,14 +37,18 @@
+     if n < 2 {
+         return Vec::new();
+     }
+-    let size = if leader.arrow_size > 1e-9 {
++    // The arrowhead has the size of the hook line: DIMASZ times DIMSCALE.
++    let size = if hook_size > 1e-9 {
++        hook_size
++    } else if leader.arrow_size > 1e-9 {
+         leader.arrow_size
+     } else {
+         0.18
+     };
+     let mut path = hooked_path(leader, hook_size);
+     let mut result = Vec::new();
+-    if leader.arrow_enabled {
++    // As in AutoCAD, a first segment too short for two arrows gets none.
++    if leader.arrow_enabled && (path[1] - path[0]).length() >= size * 2.0 {
+         let arrow = dimension_arrow(path[0], path[1], size, &leader.common, leader.normal);
+         let direction = (path[1] - path[0]).normalize();
+         if direction.length_squared() > 1e-20 {
+diff --strip-trailing-cr -ruN -x target -x Cargo.lock -x .cargo-ok original/src/entities/modification/explode/mod.rs acadrust/src/entities/modification/explode/mod.rs
+--- original/src/entities/modification/explode/mod.rs	2006-07-23 22:21:28.000000000 -0300
++++ acadrust/src/entities/modification/explode/mod.rs	2026-12-30 08:25:05.771279202 -0300
+@@ -286,7 +286,7 @@
+ pub(crate) use leaders::{explode_leader_hooked, leader_hook_size};
+ use dimensions::*;
+ #[cfg(feature = "render-compile")]
+-pub(crate) use text::mtext_tab_starts;
++pub(crate) use text::{mtext_line_alignments, mtext_tab_starts};
+ pub(crate) use hatch::hatch_area;
+ #[cfg(feature = "render-compile")]
+ pub(crate) use hatch::{explode_hatch_bounded, MAX_HATCH_PATTERN_LINES};
+diff --strip-trailing-cr -ruN -x target -x Cargo.lock -x .cargo-ok original/src/entities/modification/explode/text.rs acadrust/src/entities/modification/explode/text.rs
+--- original/src/entities/modification/explode/text.rs	2006-07-23 22:21:28.000000000 -0300
++++ acadrust/src/entities/modification/explode/text.rs	2026-12-30 08:25:51.557023973 -0300
+@@ -273,6 +273,43 @@
+         .collect()
+ }
+ 
++/// For each TEXT part `explode` makes of a formatted MTEXT, its line and the
++/// alignment its paragraph asks for (0 left, 1 centre, 2 right, `None` as the
++/// attachment point says), and the number of lines. `None` when the MTEXT is
++/// laid out as plain text, which already follows the attachment point.
++#[cfg(feature = "render-compile")]
++pub(crate) fn mtext_line_alignments(mtext: &MText) -> Option<(Vec<(usize, Option<u8>)>, usize)> {
++    use crate::entities::mtext_format::MTextParagraphAlignment as Align;
++    let formatted = mtext_format::parse_mtext(&mtext.value, false);
++    if !uses_formatted_layout(&formatted) {
++        return None;
++    }
++    let base_height = if mtext.height > 0.0 { mtext.height } else { 1.0 };
++    let lines = wrap_formatted_paragraphs(&formatted, mtext.rectangle_width, base_height);
++    // The alignment holds for later paragraphs until a code changes it.
++    let mut current = None;
++    let mut of_span: Vec<(*const mtext_format::MTextSpan, Option<u8>)> = Vec::new();
++    for paragraph in &formatted.paragraphs {
++        match paragraph.properties.alignment {
++            Some(Align::Center) => current = Some(1),
++            Some(Align::Right) => current = Some(2),
++            Some(Align::Default) => current = None,
++            Some(_) => current = Some(0),
++            None => {}
++        }
++        of_span.extend(paragraph.spans.iter().map(|span| (std::ptr::from_ref(span), current)));
++    }
++    let mut out = Vec::new();
++    for (index, line) in lines.iter().enumerate() {
++        for piece in line {
++            let span = std::ptr::from_ref(piece.span);
++            let align = of_span.iter().find(|(s, _)| *s == span).and_then(|(_, a)| *a);
++            out.push((index, align));
++        }
++    }
++    Some((out, lines.len()))
++}
++
+ fn uses_formatted_layout(document: &mtext_format::MTextDocument) -> bool {
+     has_paragraph_layout(document)
+         || document.paragraphs.iter().any(|paragraph| {
+diff --strip-trailing-cr -ruN -x target -x Cargo.lock -x .cargo-ok original/src/io/dwg/dwg_document_builder.rs acadrust/src/io/dwg/dwg_document_builder.rs
 --- original/src/io/dwg/dwg_document_builder.rs	2006-07-23 22:21:28.000000000 -0300
 +++ acadrust/src/io/dwg/dwg_document_builder.rs	2026-12-28 12:02:52.629136014 -0300
 @@ -909,6 +909,7 @@
@@ -49,7 +224,7 @@ diff --strip-trailing-cr -ru original/src/io/dwg/dwg_document_builder.rs acadrus
 +fn is_flat_type(t: i16) -> bool {
 +    matches!(t, 1 | 3 | 10 | 11 | 15..=27 | 31 | 32 | 34..=36 | 40 | 41 | 44..=47 | 77 | 78)
 +}
-diff --strip-trailing-cr -ru original/src/io/dwg/dwg_reader.rs acadrust/src/io/dwg/dwg_reader.rs
+diff --strip-trailing-cr -ruN -x target -x Cargo.lock -x .cargo-ok original/src/io/dwg/dwg_reader.rs acadrust/src/io/dwg/dwg_reader.rs
 --- original/src/io/dwg/dwg_reader.rs	2006-07-23 22:21:28.000000000 -0300
 +++ acadrust/src/io/dwg/dwg_reader.rs	2026-12-28 11:44:30.217961674 -0300
 @@ -374,6 +374,9 @@
@@ -78,7 +253,745 @@ diff --strip-trailing-cr -ru original/src/io/dwg/dwg_reader.rs acadrust/src/io/d
                          if let Some(progress) = &self.progress {
                              builder.set_progress_callback(std::sync::Arc::clone(progress));
                          }
-diff --strip-trailing-cr -ru original/src/render/tess.rs acadrust/src/render/tess.rs
+diff --strip-trailing-cr -ruN -x target -x Cargo.lock -x .cargo-ok original/src/render/compile.rs acadrust/src/render/compile.rs
+--- original/src/render/compile.rs	2006-07-23 22:21:28.000000000 -0300
++++ acadrust/src/render/compile.rs	2026-12-30 09:37:47.213096896 -0300
+@@ -11,7 +11,7 @@
+     ellipse_curve, ellipse_points, extract_range, fan_triangles, map_curve, path_length,
+     point_at_distance, point_chains, sample_curve, spline_curves, spline_points, transform_curve,
+ };
+-use super::dash::{fit_runs, fit_stretch, polyline_length, runs_on_segments, Run, SegmentPiece};
++use super::dash::{aligned_runs, fit_runs, fit_stretch, runs_by_part, Fit, polyline_length, runs_on_segments, Run, SegmentPiece};
+ use super::scene::{
+     Curve, DrawPath, EntityRef, FallbackEntry, Scene, SkippedEntity, Stroke, StrokePattern,
+ };
+@@ -85,6 +85,9 @@
+         max_hatch_pattern_lines: options.max_hatch_pattern_lines,
+         model_bounds: Vec::new(),
+         measuring: false,
++        laying_mtext: false,
++        stand_ins: HashSet::new(),
++        stand_in_widths: HashMap::new(),
+         decorated_sources: Vec::new(),
+         viewport_cull: None,
+         model_viewports: 0,
+@@ -273,13 +276,13 @@
+     visual: visual_style::ResolvedVisualStyle,
+     stack: HashSet<String>,
+     font_dirs: &'a [std::path::PathBuf],
+-    font_files: &'a [(String, Vec<u8>)],
++    font_files: &'a [(String, std::sync::Arc<[u8]>)],
+     resource_dirs: &'a [std::path::PathBuf],
+     fonts: HashMap<String, Option<FaceFont>>,
+     /// Parsed TrueType fonts, keyed by path. MText layout asks for advances
+     /// repeatedly, so parsing the file per call would dominate compile time.
+     #[cfg(feature = "render")]
+-    ttf_fonts: HashMap<std::path::PathBuf, Option<fontdue::Font>>,
++    ttf_fonts: HashMap<std::path::PathBuf, Option<super::face_metrics::FaceMetrics>>,
+     /// Layout tab. Lineweights are paper millimetres, and viewports open model space.
+     /// The layout plots its viewports before its own objects.
+     viewports_first: bool,
+@@ -319,6 +322,13 @@
+     model_bounds: Vec<MeasuredBounds>,
+     /// Set while [`Self::measure_model_bounds`] draws into its scratch scene.
+     measuring: bool,
++    /// The TEXTs being drawn are the lines of an MTEXT, already fitted.
++    laying_mtext: bool,
++    /// Styles whose font file is a free stand-in for one that is not there.
++    stand_ins: HashSet<String>,
++    /// How wide the letters of a missing font file were, as a part of the
++    /// stand-in's, going by the MTEXTs that keep their width.
++    stand_in_widths: HashMap<String, f64>,
+     /// Sources that drew, while measuring, a curve with the text or shapes of
+     /// a complex linetype, with how far those reach from the curve (see
+     /// [`Self::decoration_reach`]).
+@@ -974,7 +984,7 @@
+             .map(|style| style.font_file.as_str())
+             .filter(|file| !file.is_empty())
+             .unwrap_or(style_name);
+-        let name = lower_file_name(file);
++        let name = lower_file_name(file) + "?shape";
+         if !self.scene.missing_fonts.contains(&name) {
+             self.scene.missing_fonts.push(name);
+         }
+@@ -1473,6 +1483,7 @@
+             }
+             EntityType::Text(text) => {
+                 let decoded = crate::entities::mtext_format::decode_single_line(&text.value);
++                let room = if self.laying_mtext { 1.0 } else { self.stand_in_width(&text.style) };
+                 self.draw_label(
+                     &super::text_draw::GlyphLabel {
+                         text: &decoded.text,
+@@ -1485,7 +1496,7 @@
+                                 != crate::entities::TextVerticalAlignment::Baseline,
+                         height: text.height,
+                         rotation: text.rotation,
+-                        width_factor: text.width_factor,
++                        width_factor: if room == 1.0 { text.width_factor } else { room * if text.width_factor == 0.0 { 1.0 } else { text.width_factor } },
+                         oblique: text.oblique_angle,
+                         horizontal: text.horizontal_alignment as u8,
+                         vertical: text.vertical_alignment as u8,
+@@ -2402,7 +2413,7 @@
+                             label
+                                 .text
+                                 .chars()
+-                                .map(|ch| face.metrics(ch, 1.0).advance_width as f64)
++                                .map(|ch| face.metrics(ch, 1.0).advance_width as f64 * em_per_cap(face))
+                                 .collect()
+                         })
+                         .unwrap_or_default();
+@@ -2520,17 +2531,15 @@
+     }
+ 
+     #[cfg(feature = "render")]
+-    fn ttf_font(&mut self, font: &TtfRef) -> Option<&fontdue::Font> {
++    fn ttf_font(&mut self, font: &TtfRef) -> Option<&super::face_metrics::FaceMetrics> {
+         let key = font.cache_key();
+         if !self.ttf_fonts.contains_key(&key) {
+             let bytes = if font.path.as_os_str().is_empty() {
+-                self.memory_ttf(&font.name).map(|(_, bytes)| bytes.to_vec())
++                self.memory_ttf(&font.name).map(|(_, bytes)| bytes.clone())
+             } else {
+-                std::fs::read(&font.path).ok()
++                std::fs::read(&font.path).ok().map(std::sync::Arc::from)
+             };
+-            let parsed = bytes.and_then(|bytes| {
+-                fontdue::Font::from_bytes(bytes, fontdue::FontSettings::default()).ok()
+-            });
++            let parsed = bytes.and_then(super::face_metrics::FaceMetrics::new);
+             self.ttf_fonts.insert(key.clone(), parsed);
+         }
+         let font = self.ttf_fonts.get(&key)?;
+@@ -2540,7 +2549,7 @@
+     /// A TrueType, collection or OpenType file from `font_files`, matched
+     /// case-insensitively on the file name, or on the stem when `requested`
+     /// has no extension (a typeface name such as `Arial`).
+-    fn memory_ttf(&self, requested: &str) -> Option<(String, &[u8])> {
++    fn memory_ttf(&self, requested: &str) -> Option<(String, &std::sync::Arc<[u8]>)> {
+         let wanted = lower_file_name(requested);
+         let has_extension = std::path::Path::new(&wanted).extension().is_some();
+         self.font_files.iter().find_map(|(name, bytes)| {
+@@ -2553,7 +2562,7 @@
+                     && std::path::Path::new(&file)
+                         .file_stem()
+                         .is_some_and(|stem| stem.to_string_lossy() == wanted));
+-            matches.then_some((file, bytes.as_slice()))
++            matches.then_some((file, bytes))
+         })
+     }
+ 
+@@ -2566,7 +2575,7 @@
+         }
+         let shared = self
+             .memory_ttf(&font.name)
+-            .map(|(name, bytes)| (name, std::sync::Arc::<[u8]>::from(bytes)));
++            .map(|(name, bytes)| (name, bytes.clone()));
+         if let Some(shared) = shared {
+             self.scene.fonts.push(shared);
+         }
+@@ -2587,18 +2596,37 @@
+         let shape_file = style.is_some_and(|style| style.is_shape_file);
+         if let Some(style) = style {
+             if let Some(font) = self.load_style_font(style) {
++                if self.is_stand_in(&style.font_file) {
++                    self.stand_ins.insert(style_name.to_string());
++                }
+                 return Some(font);
+             }
+             for name in [&style.font_file, &style.true_type_font] {
+                 if name.is_empty() {
+                     continue;
+                 }
+-                let name = lower_file_name(name);
++                // A shape file must not be stood in for by letters: say so.
++                let name = lower_file_name(name) + if shape_file { "?shape" } else { "" };
+                 if !self.scene.missing_fonts.contains(&name) {
+                     self.scene.missing_fonts.push(name);
+                 }
+             }
+         }
++        // A font named inside an MTEXT (`\F` or `\f`) is a file or a typeface,
++        // not a style of the drawing.
++        if style.is_none() && !style_name.is_empty() && !style_name.starts_with('\u{0}') {
++            let named = crate::tables::TextStyle { font_file: style_name.to_string(), true_type_font: String::new(), big_font_file: String::new(), ..crate::tables::TextStyle::new("") };
++            if let Some(font) = self.load_style_font(&named) {
++                if self.is_stand_in(style_name) {
++                    self.stand_ins.insert(style_name.to_string());
++                }
++                return Some(font);
++            }
++            let name = lower_file_name(style_name);
++            if !self.scene.missing_fonts.contains(&name) {
++                self.scene.missing_fonts.push(name);
++            }
++        }
+         // A missing shape style must not borrow the stroke font: its numbers
+         // mean something else there.
+         if shape_file || (style.is_none() && style_name.starts_with('\u{0}')) {
+@@ -2608,6 +2636,55 @@
+         }
+     }
+ 
++    /// The width the letters of `style_name` had in the font that is not there,
++    /// as a part of those of its stand-in: the median over the MTEXTs of the
++    /// drawing written in that font, which keep how wide they were. 1 for a
++    /// font that is there, or when no MTEXT tells.
++    fn stand_in_width(&mut self, style_name: &str) -> f64 {
++        if self.font_for(style_name).is_none() || !self.stand_ins.contains(style_name) {
++            return 1.0;
++        }
++        let doc = self.doc;
++        let file_of = |name: &str| {
++            let file = super::style::text_style(doc, name).map_or(name, |style| style.font_file.as_str());
++            lower_file_name(file)
++        };
++        let wanted = file_of(style_name);
++        if let Some(ratio) = self.stand_in_widths.get(&wanted) {
++            return *ratio;
++        }
++        let mut ratios = Vec::new();
++        for entity in doc.entities() {
++            let EntityType::MText(mtext) = entity else { continue };
++            if mtext.extents_width <= 1e-9 || mtext.value.len() > 400 {
++                continue;
++            }
++            let mut parts = entity.explode();
++            let same = |part: &EntityType| matches!(part, EntityType::Text(text) if file_of(&text.style) == wanted);
++            if parts.is_empty() || !parts.iter().all(same) {
++                continue;
++            }
++            let widest = self.place_mtext_parts(mtext, &mut parts);
++            let ratio = mtext.extents_width / widest.max(1e-9);
++            if (0.5..1.5).contains(&ratio) {
++                ratios.push(ratio);
++            }
++            if ratios.len() >= 60 {
++                break;
++            }
++        }
++        ratios.sort_by(f64::total_cmp);
++        let ratio = ratios.get(ratios.len() / 2).copied().unwrap_or(1.0);
++        self.stand_in_widths.insert(wanted, ratio);
++        ratio
++    }
++
++    /// Whether the caller supplied one of its own free fonts under this name.
++    fn is_stand_in(&self, file: &str) -> bool {
++        self.font_data(file)
++            .is_some_and(|bytes| bytes.len() < 60_000 && bytes.windows(8).take(4000).any(|word| word == b"Hershey "))
++    }
++
+     fn load_style_font(&self, style: &crate::tables::TextStyle) -> Option<FaceFont> {
+         let mut names = Vec::new();
+         if !style.font_file.is_empty() {
+@@ -2672,7 +2749,7 @@
+                 .unwrap_or_else(|| file.clone());
+             (file.eq_ignore_ascii_case(&requested_file)
+                 || stem.eq_ignore_ascii_case(&requested_stem))
+-            .then_some(bytes.as_slice())
++            .then_some(&bytes[..])
+         })
+     }
+ 
+@@ -2918,9 +2995,11 @@
+         }
+         // One entity, one rank: the parts go through `draw_inner`, which does
+         // not take a new one. `active_transform` already is `transform`.
++        let outer = std::mem::replace(&mut self.laying_mtext, matches!(entity, EntityType::MText(_)));
+         for part in &parts {
+             self.draw_inner(part, frame, transform, path);
+         }
++        self.laying_mtext = outer;
+     }
+ 
+     /// A table's anonymous `*T` block holds the picture as AutoCAD shows it:
+@@ -3025,6 +3104,28 @@
+     }
+ 
+     fn layout_mtext_parts(&mut self, mtext: &crate::entities::MText, parts: &mut [EntityType]) {
++        let laid = parts.to_vec();
++        let widest = self.place_mtext_parts(mtext, parts);
++        // The file keeps how wide the text was in the font it was written with:
++        // letters of a stand-in font are made to take that same room.
++        let ratio = if widest > 1e-9 { mtext.extents_width / widest } else { 0.0 };
++        let stand_in = |part: &EntityType| matches!(part, EntityType::Text(text) if self.stand_ins.contains(&text.style));
++        if (0.5..1.5).contains(&ratio) && (ratio - 1.0).abs() > 0.005 && parts.iter().all(stand_in) {
++            parts.clone_from_slice(&laid);
++            for part in parts.iter_mut() {
++                if let EntityType::Text(text) = part {
++                    text.width_factor = if text.width_factor == 0.0 { ratio } else { text.width_factor * ratio };
++                }
++            }
++            self.place_mtext_parts(mtext, parts);
++        }
++        let (x_axis, y_axis) = mtext_text_axes(mtext);
++        self.align_mtext_parts(mtext, parts, x_axis, y_axis);
++    }
++
++    /// Puts the runs of each line one after the other; the widest line.
++    fn place_mtext_parts(&mut self, mtext: &crate::entities::MText, parts: &mut [EntityType]) -> f64 {
++        let mut widest = 0.0;
+         let (x_axis, y_axis) = mtext_text_axes(mtext);
+ 
+         // A run after a tab keeps its stop (or goes past it, when the
+@@ -3050,7 +3151,64 @@
+             if text.alignment_point.is_some() {
+                 text.alignment_point = Some(text.insertion_point);
+             }
++            let start = advance;
+             advance += self.text_advance(text);
++            if !text.value.trim().is_empty() {
++                let mut seen = text.clone();
++                seen.value = seen.value.trim_end().to_string();
++                widest = f64::max(widest, start + self.text_advance(&seen));
++            }
++        }
++        widest
++    }
++
++    /// A formatted MTEXT is laid out from its insertion point rightward and
++    /// down; move its lines to where the attachment point and the paragraph
++    /// alignment put them. Text set in columns keeps its place.
++    fn align_mtext_parts(&mut self, mtext: &crate::entities::MText, parts: &mut [EntityType], x_axis: Vector3, y_axis: Vector3) {
++        let attachment = mtext.attachment_point as i32 - 1;
++        let (column, row) = (attachment.rem_euclid(3), attachment.div_euclid(3).clamp(0, 2));
++        let Some((lines, count)) = crate::entities::modification::explode::mtext_line_alignments(mtext) else {
++            return;
++        };
++        if lines.len() != parts.len() || (column == 0 && row == 0 && lines.iter().all(|l| matches!(l.1, None | Some(0)))) {
++            return;
++        }
++        if mtext.column_data.column_count > 1 {
++            return;
++        }
++        let origin = mtext.insertion_point;
++        // left and right end of every line, trailing spaces left out
++        let mut ends: Vec<[f64; 2]> = vec![[f64::MAX, f64::MIN]; count];
++        for (part, (line, _)) in parts.iter().zip(&lines) {
++            let EntityType::Text(text) = part else { return };
++            let x = (text.insertion_point - origin).dot(&x_axis);
++            let mut seen = text.clone();
++            seen.value = seen.value.trim_end().to_string();
++            let end = x + self.text_advance(&seen);
++            let e = &mut ends[*line];
++            *e = [e[0].min(x), if seen.value.is_empty() { e[1] } else { e[1].max(end) }];
++        }
++        let width = if mtext.rectangle_width > 0.0 {
++            mtext.rectangle_width
++        } else {
++            ends.iter().map(|e| e[1]).fold(0.0, f64::max)
++        };
++        let left = -width * f64::from(column) / 2.0;
++        let height = if mtext.height > 0.0 { mtext.height } else { 1.0 };
++        let factor = if mtext.line_spacing_factor > 0.0 { mtext.line_spacing_factor } else { 1.0 };
++        let total = height + height * 5.0 / 3.0 * factor * count.saturating_sub(1) as f64;
++        let up = total * f64::from(row) / 2.0;
++        for (part, (line, align)) in parts.iter_mut().zip(&lines) {
++            let EntityType::Text(text) = part else { return };
++            let e = ends[*line];
++            let gap = if e[1] > e[0] { width - e[1] } else { 0.0 };
++            let share = f64::from(align.map_or(column, i32::from)) / 2.0;
++            let shift = x_axis * (left + gap * share) + y_axis * up;
++            text.insertion_point = text.insertion_point + shift;
++            if text.alignment_point.is_some() {
++                text.alignment_point = Some(text.insertion_point);
++            }
+         }
+     }
+ 
+@@ -3306,6 +3464,7 @@
+                         .chars()
+                         .map(|ch| font.metrics(ch, 1.0).advance_width as f64)
+                         .sum::<f64>()
++                        * em_per_cap(font)
+                         * height
+                         * width_factor
+                 }
+@@ -3383,6 +3542,7 @@
+             source.clone(),
+             path,
+             whole.then_some(&mut self.patterns),
++            fit_of(entity, &marks),
+         );
+         self.place_complex(points, &marks, entity, frame, source);
+     }
+@@ -3402,6 +3562,7 @@
+             source,
+             DrawPath::Dedicated,
+             None,
++            Fit::Aligned,
+         );
+     }
+ 
+@@ -3601,6 +3762,7 @@
+             DrawPath::Dedicated,
+             self.curve_samples,
+             whole.then_some(&mut self.patterns),
++            fit_of(entity, &marks),
+         );
+         if marks.iter().any(is_complex_mark) {
+             let along = curve_polyline(curves, samples);
+@@ -3637,7 +3799,11 @@
+         let triangles = if lengths.len() < 2 || !has_width {
+             solid
+         } else {
+-            let runs = fit_runs(polyline_length(points), &lengths);
++            let runs = match fit_of(entity, &marks) {
++                Fit::Stretched => fit_runs(polyline_length(points), &lengths),
++                Fit::Aligned => aligned_runs(polyline_length(points), &lengths),
++                Fit::ByVertex => runs_by_part(points.windows(2).map(|w| (w[1] - w[0]).length()), &lengths),
++            };
+             runs_on_segments(points, &runs)
+                 .into_iter()
+                 .filter_map(|piece| match piece {
+@@ -3658,6 +3824,20 @@
+                 .collect()
+         };
+         self.emit_fill(&triangles, entity, frame, source.clone(), false);
++        // A step without width is a thin line, as AutoCAD draws it. On screen the
++        // whole centre line is kept, so a wide polyline can be picked and snapped to.
++        if self.include_hidden_layers {
++            self.emit_dedicated(points, entity, frame, source.clone());
++        } else {
++            let mut from = 0;
++            while from < widths.len() {
++                if widths[from].0 > 1e-9 || widths[from].1 > 1e-9 { from += 1; continue; }
++                let mut to = from;
++                while to < widths.len() && widths[to].0 <= 1e-9 && widths[to].1 <= 1e-9 { to += 1; }
++                if let Some(run) = points.get(from..=to) { self.emit_dedicated(run, entity, frame, source.clone()); }
++                from = to;
++            }
++        }
+         self.place_complex(points, &marks, entity, frame, source);
+     }
+ 
+@@ -5091,7 +5271,7 @@
+                             .map(|font| {
+                                 data.text
+                                     .chars()
+-                                    .map(|ch| font.metrics(ch, 1.0).advance_width as f64)
++                                    .map(|ch| font.metrics(ch, 1.0).advance_width as f64 * em_per_cap(font))
+                                     .collect::<Vec<_>>()
+                             })
+                             .unwrap_or_else(|| vec![0.5; data.text.chars().count()])
+@@ -5389,6 +5569,11 @@
+         if path.is_empty() {
+             return None;
+         }
++        // Laguna 3D View: images handed over by the caller, matched by file name
++        let base = |p: &str| p.rsplit(['/', '\\']).next().unwrap_or(p).to_lowercase();
++        if let Some((_, bytes)) = self.font_files.iter().find(|(name, _)| base(name) == base(path)) {
++            return Some(bytes.to_vec());
++        }
+         let direct = std::path::Path::new(path);
+         if direct.is_file() {
+             return std::fs::read(direct).ok();
+@@ -5746,6 +5931,20 @@
+     }))
+ }
+ 
++/// How the linetype of `entity` runs along it.
++fn fit_of(entity: &EntityType, marks: &[super::style::PatternMark]) -> Fit {
++    if marks.iter().any(is_complex_mark) {
++        return Fit::Stretched;
++    }
++    let by_vertex = match entity {
++        EntityType::LwPolyline(poly) => !poly.plinegen,
++        EntityType::Polyline2D(poly) => poly.flags.bits() & 128 == 0,
++        EntityType::Polyline(poly) => poly.flags.bits() & 128 == 0,
++        _ => false,
++    };
++    if by_vertex { Fit::ByVertex } else { Fit::Aligned }
++}
++
+ /// Returns the vertices of the dashes it emitted (0 for a continuous chain).
+ ///
+ /// With `patterns`, a curve whose pattern can be drawn stays one stroke that
+@@ -5758,6 +5957,7 @@
+     source: EntityRef,
+     path: DrawPath,
+     patterns: Option<&mut PatternTable>,
++    fit: Fit,
+ ) -> usize {
+     if points.len() < 2 {
+         return 0;
+@@ -5772,7 +5972,17 @@
+     } else {
+         None
+     };
+-    if !patterned || pattern.is_some() {
++    let runs = if patterned && pattern.is_none() {
++        match fit {
++            Fit::Stretched => fit_runs(length, elements),
++            Fit::Aligned => aligned_runs(length, elements),
++            Fit::ByVertex => runs_by_part(points.windows(2).map(|w| (w[1] - w[0]).length()), elements),
++        }
++    } else {
++        Vec::new()
++    };
++    let solid = matches!(runs.as_slice(), [Run::Dash { start, end }] if *start <= 1e-9 && *end >= length * (1.0 - 1e-6));
++    if !patterned || pattern.is_some() || solid {
+         strokes.push(Stroke {
+             points: points.to_vec(),
+             closed: false,
+@@ -5787,7 +5997,6 @@
+         return 0;
+     }
+     let before = strokes.len();
+-    let runs = fit_runs(length, elements);
+     for piece in runs_on_segments(points, &runs) {
+         let (points, dot) = match piece {
+             SegmentPiece::Dash { start, end, .. } => (vec![start, end], false),
+@@ -5823,9 +6032,10 @@
+     path: DrawPath,
+     curve_samples: bool,
+     patterns: Option<&mut PatternTable>,
++    fit: Fit,
+ ) -> usize {
+     if curves.is_empty() {
+-        return emit_chain(strokes, samples, elements, style, source, path, patterns);
++        return emit_chain(strokes, samples, elements, style, source, path, patterns, fit);
+     }
+     let length = path_length(curves);
+     if length <= 1e-12 {
+@@ -5837,7 +6047,17 @@
+     } else {
+         None
+     };
+-    if !patterned || pattern.is_some() {
++    let runs = if patterned && pattern.is_none() {
++        match fit {
++            Fit::Stretched => fit_runs(length, elements),
++            Fit::Aligned => aligned_runs(length, elements),
++            Fit::ByVertex => runs_by_part(curves.iter().map(|curve| path_length(std::slice::from_ref(curve))), elements),
++        }
++    } else {
++        Vec::new()
++    };
++    let solid = matches!(runs.as_slice(), [Run::Dash { start, end }] if *start <= 1e-9 && *end >= length * (1.0 - 1e-6));
++    if !patterned || pattern.is_some() || solid {
+         let points = if !curve_samples {
+             curve_ends(curves)
+         } else if samples.len() >= 2 {
+@@ -5862,7 +6082,7 @@
+         return 0;
+     }
+     let before = strokes.len();
+-    for run in &fit_runs(length, elements) {
++    for run in &runs {
+         match *run {
+             Run::Dash { start, end } => {
+                 let pieces = extract_range(curves, start, end);
+@@ -8264,6 +8484,7 @@
+             run.source.clone(),
+             DrawPath::Dedicated,
+             None,
++            Fit::Aligned,
+         );
+     }
+     strokes
+@@ -8287,3 +8508,10 @@
+         value.round().clamp(0.0, 255.0) as u8
+     })
+ }
++
++/// Laguna 3D View: a drawing's text height is the height of the capitals, so the em square is larger.
++#[cfg(feature = "render")]
++fn em_per_cap(font: &super::face_metrics::FaceMetrics) -> f64 {
++    let cap = f64::from(font.metrics('H', 1000.0).bounds.height) / 1000.0;
++    if cap > 0.3 && cap < 1.0 { 1.0 / cap } else { 1.4 }
++}
+diff --strip-trailing-cr -ruN -x target -x Cargo.lock -x .cargo-ok original/src/render/dash.rs acadrust/src/render/dash.rs
+--- original/src/render/dash.rs	2006-07-23 22:21:28.000000000 -0300
++++ acadrust/src/render/dash.rs	2026-12-30 08:37:44.494071680 -0300
+@@ -55,6 +55,77 @@
+     runs
+ }
+ 
++/// Runs of a pattern as AutoCAD lays it out (alignment type A): the curve
++/// starts and ends on a dash at least half as long as the first one, the rest
++/// of the pattern keeps its true size between them, and a curve too short for
++/// one repeat is drawn continuous.
++pub(crate) fn aligned_runs(length: f64, elements: &[f64]) -> Vec<Run> {
++    let period: f64 = elements.iter().map(|element| element.abs()).sum();
++    let first = elements.first().copied().unwrap_or(0.0);
++    if first <= 0.0 || elements.len() < 2 || !(period > 1e-12) || length <= 1e-9 {
++        return fit_runs(length, elements);
++    }
++    let repeats = (length / period + 1e-6).floor();
++    if repeats < 1.0 || repeats > MAX_PATTERN_REPEATS {
++        return vec![Run::Dash { start: 0.0, end: length }];
++    }
++    let end = (length - repeats * period + first) / 2.0;
++    let mut runs = vec![Run::Dash { start: 0.0, end }];
++    let mut cursor = end;
++    for repeat in 0..repeats as usize {
++        for element in &elements[1..] {
++            if *element > 0.0 {
++                runs.push(Run::Dash { start: cursor, end: cursor + element });
++            } else if *element == 0.0 {
++                runs.push(Run::Dot { at: cursor });
++            }
++            cursor += element.abs();
++        }
++        let dash = if repeat + 1 == repeats as usize { length - cursor } else { first };
++        runs.push(Run::Dash { start: cursor, end: cursor + dash });
++        cursor += dash;
++    }
++    runs
++}
++
++/// [`aligned_runs`] over each of `parts` in turn, the dashes that meet at a
++/// joint made one: a polyline without PLINEGEN starts the pattern anew at
++/// every vertex.
++pub(crate) fn runs_by_part(parts: impl Iterator<Item = f64>, elements: &[f64]) -> Vec<Run> {
++    let mut runs: Vec<Run> = Vec::new();
++    let mut offset = 0.0;
++    for length in parts {
++        for run in aligned_runs(length, elements) {
++            match run {
++                Run::Dash { start, end } => {
++                    let (start, end) = (start + offset, end + offset);
++                    if let Some(Run::Dash { end: last, .. }) = runs.last_mut() {
++                        if (start - *last).abs() <= 1e-9 * (1.0 + start.abs()) {
++                            *last = end;
++                            continue;
++                        }
++                    }
++                    runs.push(Run::Dash { start, end });
++                }
++                Run::Dot { at } => runs.push(Run::Dot { at: at + offset }),
++            }
++        }
++        offset += length;
++    }
++    runs
++}
++
++/// How the pattern of a curve is laid out.
++#[derive(Clone, Copy, PartialEq)]
++pub(crate) enum Fit {
++    /// Stretched to whole repeats, as the text and shapes of a complex linetype are placed.
++    Stretched,
++    /// As AutoCAD does, over the whole curve.
++    Aligned,
++    /// As AutoCAD does, from vertex to vertex.
++    ByVertex,
++}
++
+ /// Stretch [`fit_runs`] gives `elements` over `length`, or `None` when it
+ /// draws the curve as one continuous run (or nothing, for a curve too short).
+ pub(crate) fn fit_stretch(length: f64, elements: &[f64]) -> Option<f64> {
+diff --strip-trailing-cr -ruN -x target -x Cargo.lock -x .cargo-ok original/src/render/face_metrics.rs acadrust/src/render/face_metrics.rs
+--- original/src/render/face_metrics.rs	1969-12-31 21:00:00.000000000 -0300
++++ acadrust/src/render/face_metrics.rs	2026-12-30 09:37:47.214234761 -0300
+@@ -0,0 +1,70 @@
++//! Measures of single letters of a TrueType font, read as they are asked for.
++//!
++//! A font such as Arial Unicode MS has some 50 000 glyphs: loading them all to
++//! measure the forty a drawing uses took longer than drawing the sheet.
++
++use std::cell::RefCell;
++use std::collections::HashMap;
++use std::sync::Arc;
++
++#[derive(Clone, Copy, Debug, Default)]
++pub(crate) struct Bounds {
++    pub xmin: f32,
++    pub ymin: f32,
++    pub width: f32,
++    pub height: f32,
++}
++
++#[derive(Clone, Copy, Debug, Default)]
++pub(crate) struct GlyphMetrics {
++    pub advance_width: f32,
++    /// Height in whole pixels.
++    pub height: usize,
++    pub bounds: Bounds,
++}
++
++pub(crate) struct FaceMetrics {
++    bytes: Arc<[u8]>,
++    /// In em units: advance, then the box of the ink.
++    seen: RefCell<HashMap<char, GlyphMetrics>>,
++}
++
++impl FaceMetrics {
++    pub(crate) fn new(bytes: Arc<[u8]>) -> Option<Self> {
++        ttf_parser::Face::parse(&bytes, 0).ok()?;
++        Some(Self { bytes, seen: RefCell::new(HashMap::new()) })
++    }
++
++    /// Measures of `ch` with the em at `px`.
++    pub(crate) fn metrics(&self, ch: char, px: f32) -> GlyphMetrics {
++        let known = self.seen.borrow().get(&ch).copied();
++        let unit = known.unwrap_or_else(|| {
++            let found = self.measure(ch).unwrap_or_default();
++            self.seen.borrow_mut().insert(ch, found);
++            found
++        });
++        let b = unit.bounds;
++        GlyphMetrics {
++            advance_width: unit.advance_width * px,
++            height: (b.height * px).ceil() as usize,
++            bounds: Bounds { xmin: b.xmin * px, ymin: b.ymin * px, width: b.width * px, height: b.height * px },
++        }
++    }
++
++    fn measure(&self, ch: char) -> Option<GlyphMetrics> {
++        let face = ttf_parser::Face::parse(&self.bytes, 0).ok()?;
++        let glyph = face.glyph_index(ch).unwrap_or(ttf_parser::GlyphId(0));
++        let em = f32::from(face.units_per_em());
++        let bounds = face.glyph_bounding_box(glyph).map_or_else(Bounds::default, |b| Bounds {
++            xmin: f32::from(b.x_min) / em,
++            ymin: f32::from(b.y_min) / em,
++            width: f32::from(b.x_max - b.x_min) / em,
++            height: f32::from(b.y_max - b.y_min) / em,
++        });
++        Some(GlyphMetrics {
++            advance_width: f32::from(face.glyph_hor_advance(glyph).unwrap_or(0)) / em,
++            height: 0,
++            bounds,
++        })
++    }
++}
+diff --strip-trailing-cr -ruN -x target -x Cargo.lock -x .cargo-ok original/src/render/mod.rs acadrust/src/render/mod.rs
+--- original/src/render/mod.rs	2006-07-23 22:21:28.000000000 -0300
++++ acadrust/src/render/mod.rs	2026-12-30 09:37:47.228433746 -0300
+@@ -34,6 +34,8 @@
+ mod scene;
+ mod sheet;
+ mod shx;
++#[cfg(feature = "render")]
++mod face_metrics;
+ mod stroke_font;
+ mod style;
+ mod tess;
+@@ -138,7 +140,7 @@
+     /// Font files supplied directly by the caller. The name is matched
+     /// against a text style's font filename, which lets browser callers use
+     /// uploaded SHX/SHP data without a filesystem.
+-    pub font_files: Vec<(String, Vec<u8>)>,
++    pub font_files: Vec<(String, std::sync::Arc<[u8]>)>,
+     /// Drawings of external references supplied directly by the caller, as
+     /// DWG or DXF bytes, the way [`Self::font_files`] supplies fonts.
+     ///
+diff --strip-trailing-cr -ruN -x target -x Cargo.lock -x .cargo-ok original/src/render/style.rs acadrust/src/render/style.rs
+--- original/src/render/style.rs	2006-07-23 22:21:28.000000000 -0300
++++ acadrust/src/render/style.rs	2026-12-30 08:37:44.494404006 -0300
+@@ -95,7 +95,9 @@
+     } else {
+         weight
+     };
+-    let cosmetic = !visual.lineweights || !doc.header.lineweight_display;
++    // LWDISPLAY only rules the screen: a plot has its own setting, which the
++    // caller applies to the widths it gets here.
++    let cosmetic = !visual.lineweights;
+     let lineweight_mm = if cosmetic {
+         0.0
+     } else {
+diff --strip-trailing-cr -ruN -x target -x Cargo.lock -x .cargo-ok original/src/render/tess.rs acadrust/src/render/tess.rs
 --- original/src/render/tess.rs	2006-07-23 22:21:28.000000000 -0300
 +++ acadrust/src/render/tess.rs	2026-12-28 12:51:49.376255510 -0300
 @@ -189,7 +189,21 @@
