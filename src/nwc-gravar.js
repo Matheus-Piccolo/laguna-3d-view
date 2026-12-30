@@ -66,6 +66,8 @@ function meshRecord8(tri) {
   const w = new W(pos.length * 4 + corner.length * 2 + 400), p1 = pi.length; w.i(100, 94, 101, 60, p1, pos.length); w.f(...(pos.length < 5e4 ? pos : [])); if (pos.length >= 5e4) for (const x of pos) w.f(x); if (pos.length / 3 !== p1) tokens(w, pi);
   w.i(0, 102, 100, -p1, pal.length / 3); if (pal.length) packBits(w, pal.map(x => x & 255), 8); if (pal.length / 3 !== p1) tokens(w, ni); w.i(0, nt, 3, nt); packBits(w, new Array(nt).fill(3), 3); w.i(corner.length); tokens(w, corner); return w.end();
 }
+// Pontos (classe 96): só as posições, como o próprio Navisworks grava os escaneamentos
+function pointRecord(p) { const n = p.length / 3, w = new W(p.length * 4 + 64); w.i(100, 96, 101, 60, n, p.length); w.need(p.length * 4); for (let i = 0; i < p.length; i++) { w.v.setFloat32(w.n, p[i], true); w.n += 4; } return w.i(0, 0, 0, 0).end(); }
 // Até 1.356 triângulos por registro: assim nenhuma cópia fica a mais de 4.095 posições e o código F0, que o Navisworks recusa com valor diferente de zero, nunca é preciso
 const MAX = 1356 * 9;
 const ascii = s => String(s).normalize('NFD').replace(/[^\x21-\x7e]+/g, '') || 'x';
@@ -73,22 +75,22 @@ const ascii = s => String(s).normalize('NFD').replace(/[^\x21-\x7e]+/g, '') || '
 /* root: { name, type, cls, kids, tabs: [{ n, rows: [[k, v]] }], meshes: [{ pos: Float64Array por triângulo em metros, color: [r,g,b,a] }] } */
 export function writeNwc(root, sourceName, progress = () => {}, nwd = false) {
   const H = new W(1 << 16), P = new W(1 << 16), F = new W(1 << 16), G = [new Uint8Array(4)], lens = [], chunks = [], looks = new Map(); new DataView(G[0].buffer).setInt32(0, 65536, true);
-  const all = [1 / 0, 1 / 0, 1 / 0, -1 / 0, -1 / 0, -1 / 0]; let seq = 0, props = 0, meshes = 0, total = 0, pend = new Uint8Array(65536), used = 0; const lim = nwd ? MAX : 162000, count = n => { for (const m of n.meshes || []) total += Math.ceil(m.pos.length / lim); (n.kids || []).forEach(count); }; count(root); if (!total) throw new Error('o arquivo não tem geometria 3D para mostrar.');
+  const all = [1 / 0, 1 / 0, 1 / 0, -1 / 0, -1 / 0, -1 / 0]; let seq = 0, props = 0, meshes = 0, total = 0, pend = new Uint8Array(65536), used = 0; const lim = nwd ? MAX : 162000, count = n => { for (const m of n.meshes || []) total += Math.ceil(m.pos.length / lim); if (n.pts) total++; (n.kids || []).forEach(count); }; count(root); if (!total) throw new Error('o arquivo não tem geometria 3D para mostrar.');
   const flush = b => { const z = pack(b); chunks.push(z.length); G.push(z); }, feed = b => { for (let o = 0; o < b.length;) { const k = Math.min(b.length - o, 65536 - used); pend.set(b.subarray(o, o + k), used); used += k; o += k; if (used === 65536) { flush(pend); used = 0; } } };
   const head = (grp, n, tabs) => { H.obj(grp ? 53 : 22); H.t(n.name).name(n.type || n.name, 'lcvis_' + ascii(n.cls || 'Group')).i(0, 0, tabs); };
   const frag = (m, s) => {
     const p = m.pos, lo = [1 / 0, 1 / 0, 1 / 0], hi = [-1 / 0, -1 / 0, -1 / 0]; for (let i = 0; i < p.length; i++) { const j = i % 3; if (p[i] < lo[j]) lo[j] = p[i]; if (p[i] > hi[j]) hi[j] = p[i]; }
     const c = lo.map((x, j) => (x + hi[j]) / 2), t = new Float32Array(p.length); for (let i = 0; i < p.length; i++) t[i] = (p[i] - c[i % 3]) * FT; const mn = [1 / 0, 1 / 0, 1 / 0], mx = [-1 / 0, -1 / 0, -1 / 0]; for (let i = 0; i < t.length; i++) { const j = i % 3; if (t[i] < mn[j]) mn[j] = t[i]; if (t[i] > mx[j]) mx[j] = t[i]; }
-    const rec = nwd ? meshRecord8(t) : meshRecord(t), hash = crypto.getRandomValues(new Int32Array(1))[0], T = c.map(x => x * FT); feed(rec); lens.push(rec.length);
-    F.obj(13); F.d(1).i(p.length / 9, 4, 0x2100, s); F.obj(14); F.d(...T); const k = m.color.join(); if (looks.has(k)) F.i(1, looks.get(k)); else { looks.set(k, F.obj(55)); F.i(1); F.obj(54); const [r, g, b, a] = m.color; F.f(.2 * r, .2 * g, .2 * b, r, g, b, 0, 0, 0, 0, 0, 0, 0, 1 - a); }
-    F.obj(93); F.f(...mn, ...mx).d(...T).f(1).i(hash, lens.length); for (let j = 0; j < 3; j++) { all[j] = Math.min(all[j], lo[j]); all[j + 3] = Math.max(all[j + 3], hi[j]); }; if (++meshes % 500 === 0) progress(meshes / total);
+    const rec = m.pontos ? pointRecord(t) : nwd ? meshRecord8(t) : meshRecord(t), hash = crypto.getRandomValues(new Int32Array(1))[0], T = c.map(x => x * FT); feed(rec); lens.push(rec.length);
+    F.obj(13); F.d(1).i(...(m.pontos ? [p.length / 3, 16, 0x40000100] : [p.length / 9, 4, 0x2100]), s); F.obj(14); F.d(...T); const k = (m.pontos ? 'p' : '') + m.color.join(); if (looks.has(k)) F.i(1, looks.get(k)); else { looks.set(k, F.obj(55)); F.i(1); F.obj(54); const [r, g, b, a] = m.color; const q = m.pontos ? 1 : .2; F.f(q * r, q * g, q * b, r, g, b, 0, 0, 0, 0, 0, 0, 0, 1 - a); }
+    F.obj(93); F.f(...mn, ...mx).d(...T).f(1).i(hash, lens.length); for (let j = 0; j < 3; j++) { all[j] = Math.min(all[j], lo[j]); all[j + 3] = Math.max(all[j + 3], hi[j]); }; if (++meshes % 500 === 0) progress(Math.min(1, meshes / total));
   };
   const node = n => {
-    const mesh = n.meshes || [], kids = n.kids || [], grp = seq === 0 || !mesh.length || kids.length, tabs = (n.tabs || []).filter(t => t.rows.length); let s = ++seq; head(grp, n, tabs.length);
+    const mesh = n.meshes || [], kids = n.kids || [], tem = mesh.length || n.pts, grp = seq === 0 || !tem || kids.length, tabs = (n.tabs || []).filter(t => t.rows.length); let s = ++seq; head(grp, n, tabs.length);
     for (const t of tabs) { H.i(0); P.obj(86); P.t(null).name(t.n, 'lcvis_' + ascii(t.i || t.n)).i(0, t.rows.length); for (const [k, v] of t.rows) P.name(k, 'lcvis_' + ascii(t.n) + '_' + ascii(k)).i(4).t(v); props++; }
-    if (grp) { H.i(kids.length + (mesh.length ? 1 : 0)); if (mesh.length) { s = ++seq; head(false, n, 0); } } for (const m of mesh) for (let o = 0; o < m.pos.length; o += lim) frag(m.pos.length > lim ? { ...m, pos: m.pos.subarray(o, o + lim) } : m, s); kids.forEach(node);
+    if (grp) { H.i(kids.length + (tem ? 1 : 0)); if (tem) { s = ++seq; head(false, n, 0); } } for (const m of mesh) for (let o = 0; o < m.pos.length; o += lim) frag(m.pos.length > lim ? { ...m, pos: m.pos.subarray(o, o + lim) } : m, s); if (n.pts) for (const x of n.pts()) frag(x, s); kids.forEach(node);
   };
-  H.i(1, 0, H.id++, 1); F.i(total); node(root); H.i(1); H.v.setInt32(4, props, true); if (used) flush(pend.slice(0, used));
+  H.i(1, 0, H.id++, 1); F.i(total); node(root); F.v.setInt32(0, meshes, true); H.i(1); H.v.setInt32(4, props, true); if (used) flush(pend.slice(0, used));
   const hier = H.end(), fr = F.end(), toc = new W(); toc.i(lens.length, chunks.length, ...[]); for (const x of chunks) toc.i(x); for (const x of lens) toc.i(x); const ct = pack(toc.end()); G.push(ct); const geo = new Uint8Array(G.reduce((s, b) => s + b.length, 0)); let o = 0; for (const b of G) { geo.set(b, o); o += b.length; }
   const src = new W(); src.l(7).t(sourceName).i(-1).l(Math.floor(Date.now() / 1000)).l(-1).t(SRC).t('Prosperus View');
   const part = new W(); part.obj(32); part.t('').t(nwd ? sourceName.replace(/\.\w+$/, '') + '.nwd' : sourceName).name('File', 'LcOaPartition').i(0, nwd ? 1 : 0, 1); part.obj(31); part.t(null).d(0, ...Array.from({ length: 14 }, (_, i) => (i < 6 ? 1 : 0))).i(2, 0).d(0, 0, 0).i(0).t(SRC).i(448, 3, 1).d(0, 0, 1, 0, 0, 0).i(0).t(null).i(1).t(sourceName).d(0, 0, 0, 1, 1, 0, 0).i(1, 0);

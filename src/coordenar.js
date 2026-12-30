@@ -81,7 +81,7 @@ export function coordenar({ v, docs, el, $, cls, mark, toast, menu, trash, getVi
   async function pickSet(k) {
     if (k === 'sel') { if (!v.selection.size) throw E('selecione elementos no modelo antes de verificar.'); return copy(v.selection); }
     if (k.startsWith('c:')) { const s = sets[+k.slice(2)]; if (!s) throw E('esse conjunto não existe mais.'); return resolve(s); }
-    const ms = k === 'todos' ? [...v.models.values()].filter(m => m.visible && !m.plan) : [v.models.get(k.slice(2))].filter(m => m && !m.plan); return new Map(ms.map(m => [m.id, new Set([...m.items.keys()].filter(e => !m.deleted.has(e)))]));
+    const ms = k === 'todos' ? [...v.models.values()].filter(m => m.visible && !m.plan && !m.boneco) : [v.models.get(k.slice(2))].filter(m => m && !m.plan); return new Map(ms.map(m => [m.id, new Set([...m.items.keys()].filter(e => !m.deleted.has(e)))]));
   }
   const key = c => c.a.join(':') + '|' + c.b.join(':');
   async function verify() {
@@ -92,7 +92,7 @@ export function coordenar({ v, docs, el, $, cls, mark, toast, menu, trash, getVi
       const r = await new Promise((ok, no) => {
         w.onerror = e => no(e.message ? new Error(e.message) : E('faltou memória ou o arquivo está danificado.'));
         w.onmessage = ({ data: m }) => { if (m.t === 'progress') { running = m.p; const b = $('#p-clash .bar'); if (b) { b.firstChild.style.width = m.p * 100 + '%'; $('#p-clash .run').textContent = P(m.n, 'interferência', 'interferências'); } } else if (m.t === 'done') ok(m); else no(new Error(m.msg)); };
-        w.postMessage({ kind: test.kind, tol: Math.max(test.tol, test.kind === 'folga' ? 1e-4 : 0), other: test.other && ms.length > 1, sets: [A, B].map(s => [...s].map(([k, x]) => [ix.get(k), [...x]])), models: ms.map(m => ({ mat: m.group.matrixWorld.elements.slice(), chunks: m.chunks.map(c => ({ pos: c.pos, idx: c.idx, items: c.items })) })) });
+        w.postMessage({ kind: test.kind, tol: Math.max(test.tol, test.kind === 'folga' ? 1e-4 : 0), other: test.other && ms.filter(m => !m.boneco).length > 1, sets: [A, B].map(s => [...s].map(([k, x]) => [ix.get(k), [...x]])), models: ms.map(m => ({ mat: m.group.matrixWorld.elements.slice(), chunks: m.chunks.map(c => ({ pos: c.pos, idx: c.idx, items: c.items })) })) });
       });
       const old = new Map(clashes.map(c => [key(c), c])), cfg = JSON.stringify([test.a, test.b, test.kind, test.other]), same = cfg === clashes.cfg, now = Date.now();
       const list = r.out.map(c => { const n = { a: [ms[c.a[0]].id, c.a[1]], b: [ms[c.b[0]].id, c.b[1]], d: c.d, in: !!c.in, p: v.toWorld(new Vector3(...c.p)), s: 'novo', c: '', t: now }; const o = old.get(key(n)); if (o) { n.s = o.s === 'resolvido' ? 'ativo' : o.s === 'novo' ? 'ativo' : o.s; n.c = o.c; n.t = o.t; } return n; });

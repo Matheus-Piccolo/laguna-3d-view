@@ -62,13 +62,6 @@
   "Abstand",
   "Distance"
  ],
- "Medir distância (D)": [
-  "Misura distanza (D)",
-  "Measure distance (D)",
-  "Medir distancia (D)",
-  "Abstand messen (D)",
-  "Mesurer une distance (D)"
- ],
  "Ângulo": [
   "Angolo",
   "Angle",
@@ -2204,26 +2197,12 @@
   "Maße löschen",
   "Effacer mesures"
  ],
- "Apagar todas as medidas da tela (M)": [
-  "Cancella tutte le misure dallo schermo (M)",
-  "Clear all measurements from the screen (M)",
-  "Borrar todas las medidas de la pantalla (M)",
-  "Alle Maße vom Bildschirm löschen (M)",
-  "Effacer toutes les mesures de l'écran (M)"
- ],
  "A lista parou em {0} resultados. Aumente a tolerância ou compare conjuntos menores.": [
   "L'elenco si è fermato a {0} risultati. Aumenta la tolleranza o confronta insiemi più piccoli.",
   "The list stopped at {0} results. Increase the tolerance or compare smaller sets.",
   "La lista se detuvo en {0} resultados. Aumente la tolerancia o compare conjuntos más pequeños.",
   "Die Liste endet bei {0} Ergebnissen. Erhöhen Sie die Toleranz oder vergleichen Sie kleinere Gruppen.",
   "La liste s'est arrêtée à {0} résultats. Augmentez la tolérance ou comparez des ensembles plus petits."
- ],
- "Abrir um ou vários IFC, STEP, DWG ou NWD (Ctrl+O)": [
-  "Apri uno o più file IFC, STEP, DWG o NWD (Ctrl+O)",
-  "Open one or more IFC, STEP, DWG or NWD files (Ctrl+O)",
-  "Abrir uno o varios IFC, STEP, DWG o NWD (Ctrl+O)",
-  "Eine oder mehrere IFC-, STEP-, DWG- oder NWD-Dateien öffnen (Strg+O)",
-  "Ouvrir un ou plusieurs fichiers IFC, STEP, DWG ou NWD (Ctrl+O)"
  ],
  "Adicionar propriedade": [
   "Aggiungi proprietà",
@@ -2428,13 +2407,6 @@
   "Elemente",
   "Éléments"
  ],
- "Escolha um ou vários arquivos IFC, STEP, DWG, NWD ou NWC, ou arraste-os para esta janela. Eles ficam no seu computador.": [
-  "Scegli uno o più file IFC, STEP, DWG, NWD o NWC, oppure trascinali in questa finestra. Restano sul tuo computer.",
-  "Choose one or more IFC, STEP, DWG, NWD or NWC files, or drag them into this window. They stay on your computer.",
-  "Elija uno o varios archivos IFC, STEP, DWG, NWD o NWC, o arrástrelos a esta ventana. Permanecen en su ordenador.",
-  "Wählen Sie eine oder mehrere IFC-, STEP-, DWG-, NWD- oder NWC-Dateien oder ziehen Sie sie in dieses Fenster. Sie bleiben auf Ihrem Computer.",
-  "Choisissez un ou plusieurs fichiers IFC, STEP, DWG, NWD ou NWC, ou faites-les glisser dans cette fenêtre. Ils restent sur votre ordinateur."
- ],
  "Escreva o nome da propriedade.": [
   "Scrivi il nome della proprietà.",
   "Enter the property name.",
@@ -2518,13 +2490,6 @@
   "Otra condición",
   "Weitere Bedingung",
   "Autre condition"
- ],
- "Modelos IFC, STEP, DWG e Navisworks": [
-  "Modelli IFC, STEP, DWG e Navisworks",
-  "IFC, STEP, DWG and Navisworks models",
-  "Modelos IFC, STEP, DWG y Navisworks",
-  "IFC-, STEP-, DWG- und Navisworks-Modelle",
-  "Modèles IFC, STEP, DWG et Navisworks"
  ],
  "Mostrar mais": [
   "Mostra altre",
@@ -2631,13 +2596,6 @@
   "Suchbereich",
   "Où rechercher"
  ],
- "Os modelos abertos aparecem aqui. Você pode juntar quantos arquivos IFC, STEP, DWG e NWD quiser, como arquitetura, estrutura, instalações e equipamentos.": [
-  "I modelli aperti appaiono qui. Puoi unire quanti file IFC, STEP, DWG e NWD vuoi, come architettura, struttura, impianti e macchinari.",
-  "Open models appear here. You can combine as many IFC, STEP, DWG and NWD files as you like, such as architecture, structure, services and equipment.",
-  "Los modelos abiertos aparecen aquí. Puede unir cuantos archivos IFC, STEP, DWG y NWD quiera, como arquitectura, estructura, instalaciones y equipos.",
-  "Geöffnete Modelle erscheinen hier. Sie können beliebig viele IFC-, STEP-, DWG- und NWD-Dateien kombinieren, etwa Architektur, Tragwerk, Haustechnik und Maschinen.",
-  "Les modèles ouverts apparaissent ici. Vous pouvez réunir autant de fichiers IFC, STEP, DWG et NWD que vous voulez, comme l'architecture, la structure, les réseaux et les équipements."
- ],
  "Por dois pontos": [
   "Per due punti",
   "By two points",
@@ -2736,13 +2694,6 @@
   "Überschneidungen unterhalb der Toleranz werden ignoriert, etwa Teile, die sich nur berühren.",
   "Les chevauchements inférieurs à la tolérance sont ignorés, comme les pièces qui se touchent seulement."
  ],
- "Só arquivos IFC, STEP, DWG, DXF, NWD e NWC são aceitos.": [
-  "Sono accettati solo file IFC, STEP, DWG, DXF, NWD e NWC.",
-  "Only IFC, STEP, DWG, DXF, NWD and NWC files are accepted.",
-  "Solo se aceptan archivos IFC, STEP, DWG, DXF, NWD y NWC.",
-  "Es werden nur IFC-, STEP-, DWG-, DXF-, NWD- und NWC-Dateien unterstützt.",
-  "Seuls les fichiers IFC, STEP, DWG, DXF, NWD et NWC sont acceptés."
- ],
  "Só entre arquivos diferentes": [
   "Solo tra file diversi",
   "Only between different files",
@@ -2812,13 +2763,6 @@
   "Vistas, comentarios e imágenes para abrir en otros programas BIM",
   "Ansichten, Kommentare und Bilder zum Öffnen in anderen BIM-Programmen",
   "Vues, commentaires et images à ouvrir dans d'autres logiciels BIM"
- ],
- "Visualizador, medidor, conversor e verificador de interferências para modelos IFC, STEP, DWG e NWD. Funciona offline e sem login.": [
-  "Visualizzatore, strumento di misura, convertitore e verifica interferenze per modelli IFC, STEP, DWG e NWD. Funziona offline e senza login.",
-  "Viewer, measuring tool, converter and clash checker for IFC, STEP, DWG and NWD models. Works offline, no login.",
-  "Visor, medidor, conversor y verificador de interferencias para modelos IFC, STEP, DWG y NWD. Funciona sin conexión y sin iniciar sesión.",
-  "Betrachter, Messwerkzeug, Konverter und Kollisionsprüfung für IFC-, STEP-, DWG- und NWD-Modelle. Funktioniert offline und ohne Anmeldung.",
-  "Visionneuse, outil de mesure, convertisseur et vérificateur d'interférences pour modèles IFC, STEP, DWG et NWD. Fonctionne hors ligne et sans connexion à un compte."
  ],
  "Z (padrão)": [
   "Z (predefinito)",
@@ -3297,11 +3241,11 @@
   "Rectangle"
  ],
  "Nuvem": [
-  "Nuvola",
+  "Cloud",
   "Cloud",
   "Nube",
-  "Wolke",
-  "Nuage"
+  "Cloud",
+  "Cloud"
  ],
  "Número": [
   "Numero",
@@ -4626,13 +4570,6 @@
   "Gruppe im Register Gruppen gespeichert.",
   "Ensemble enregistré dans l’onglet Ensembles."
  ],
- "J janela, D distância, G ângulo, C coordenada, M limpar medidas, V mover peças, X plano de corte, B caixa de corte, L limpar cortes, P pontos, N anotar, Ctrl+F pesquisar, H ocultar, I isolar, Delete apagar, Ctrl+Z desfazer, T mostrar tudo, F enquadrar, O ortogonal, E arestas, R raio-X, Esc cancelar": [
-  "J finestra, D distanza, G angolo, C coordinata, M cancella misure, V sposta pezzi, X piano di taglio, B box di taglio, L cancella sezioni, P punti, N annota, Ctrl+F cerca, H nascondi, I isola, Canc elimina, Ctrl+Z annulla, T mostra tutto, F inquadra, O ortogonale, E spigoli, R raggi X, Esc annulla il comando",
-  "J window, D distance, G angle, C coordinate, M clear measurements, V move parts, X section plane, B section box, L clear sections, P points, N annotate, Ctrl+F search, H hide, I isolate, Delete erase, Ctrl+Z undo, T show all, F fit, O orthographic, E edges, R X-ray, Esc cancel",
-  "J ventana, D distancia, G ángulo, C coordenada, M limpiar medidas, V mover piezas, X plano de corte, B caja de corte, L limpiar cortes, P puntos, N anotar, Ctrl+F buscar, H ocultar, I aislar, Supr borrar, Ctrl+Z deshacer, T mostrar todo, F encuadrar, O ortogonal, E aristas, R rayos X, Esc cancelar",
-  "J Fenster, D Abstand, G Winkel, C Koordinate, M Maße löschen, V Teile verschieben, X Schnittebene, B Schnittbox, L Schnitte löschen, P Punkte, N kommentieren, Strg+F suchen, H ausblenden, I isolieren, Entf löschen, Strg+Z rückgängig, T alles zeigen, F einpassen, O orthogonal, E Kanten, R Röntgen, Esc abbrechen",
-  "J fenêtre, D distance, G angle, C coordonnée, M effacer les mesures, V déplacer des pièces, X plan de coupe, B boîte de coupe, L effacer coupes, P points, N annoter, Ctrl+F rechercher, H masquer, I isoler, Suppr supprimer, Ctrl+Z annuler, T tout afficher, F cadrer, O orthogonale, E arêtes, R rayons X, Échap interrompre"
- ],
  "Selecionar por janela": [
   "Selezione a finestra",
   "Window selection",
@@ -4737,13 +4674,6 @@
   "Cambiar el cubo",
   "Würfel umschalten",
   "Changer le cube"
- ],
- "botão direito no cubo: eixos ou pontos cardeais": [
-  "tasto destro sul cubo: assi o punti cardinali",
-  "right-click the cube: axes or compass points",
-  "botón derecho en el cubo: ejes o puntos cardinales",
-  "Rechtsklick auf den Würfel: Achsen oder Himmelsrichtungen",
-  "clic droit sur le cube : axes ou points cardinaux"
  ],
  "\"{0}\" é um desenho 2D: abri como planta. Ajuste a altura e a escala no cartão dele, em Modelos.": [
   "\"{0}\" è un disegno 2D: aperto come pianta. Regola altezza e scala nella sua scheda, in Modelli.",
@@ -5536,13 +5466,6 @@
   "Erste Ecke der Fläche anklicken",
   "Cliquez sur le premier coin de la surface"
  ],
- "Clique nos pontos seguintes; Enter ou duplo clique termina": [
-  "Clicca i punti successivi; Invio o doppio clic termina",
-  "Click the next points; Enter or double-click finishes",
-  "Haz clic en los puntos siguientes; Intro o doble clic termina",
-  "Weitere Punkte anklicken; Eingabe oder Doppelklick beendet",
-  "Cliquez sur les points suivants ; Entrée ou double-clic termine"
- ],
  "Clique num círculo ou arco": [
   "Clicca un cerchio o un arco",
   "Click a circle or arc",
@@ -5934,13 +5857,6 @@
   "Ir a la ventana de modelos 3D",
   "Zum Fenster für 3D-Modelle",
   "Aller à la fenêtre des modèles 3D"
- ],
- "J janela, D distância, G ângulo, A área, C coordenada, M limpar medidas, P pontos, N anotar, Ctrl+F pesquisar, H ocultar, I isolar, Delete apagar, Ctrl+Z desfazer, T mostrar tudo, F enquadrar, Esc cancelar": [
-  "J finestra, D distanza, G angolo, A area, C coordinata, M pulisci misure, P punti, N annota, Ctrl+F cerca, H nascondi, I isola, Canc elimina, Ctrl+Z annulla, T mostra tutto, F inquadra, Esc annulla",
-  "J window, D distance, G angle, A area, C coordinate, M clear measurements, P points, N note, Ctrl+F search, H hide, I isolate, Delete erase, Ctrl+Z undo, T show all, F fit, Esc cancel",
-  "J ventana, D distancia, G ángulo, A área, C coordenada, M limpiar medidas, P puntos, N anotar, Ctrl+F buscar, H ocultar, I aislar, Supr borrar, Ctrl+Z deshacer, T mostrar todo, F encuadrar, Esc cancelar",
-  "J Fenster, D Abstand, G Winkel, A Fläche, C Koordinate, M Maße löschen, P Punkte, N Anmerkung, Strg+F suchen, H ausblenden, I isolieren, Entf löschen, Strg+Z rückgängig, T alles zeigen, F einpassen, Esc abbrechen",
-  "J fenêtre, D distance, G angle, A surface, C coordonnée, M effacer les mesures, P points, N annoter, Ctrl+F rechercher, H masquer, I isoler, Suppr supprimer, Ctrl+Z annuler, T tout afficher, F cadrer, Échap annuler"
  ],
  "Já existe um campo com esse nome.": [
   "Esiste già un campo con questo nome.",
@@ -9322,5 +9238,1139 @@
   "Se exportó todo: {0} cuerpos como sólidos y {1} como superficies, porque ya están abiertos en el archivo de origen.",
   "Alles wurde exportiert: {0} Körper als Volumenkörper und {1} als Flächen, weil sie schon in der Quelldatei offen sind.",
   "Tout a été exporté : {0} corps en solides et {1} en surfaces, car ils sont déjà ouverts dans le fichier d'origine."
+ ],
+ "Os modelos abertos aparecem aqui. Você pode juntar quantos arquivos IFC, STEP, DWG, NWD e SolidWorks quiser, como arquitetura, estrutura, instalações e equipamentos.": [
+  "I modelli aperti appaiono qui. Puoi unire quanti file IFC, STEP, DWG, NWD e SolidWorks vuoi, come architettura, struttura, impianti e macchinari.",
+  "Open models appear here. You can combine as many IFC, STEP, DWG, NWD and SolidWorks files as you like, such as architecture, structure, services and equipment.",
+  "Los modelos abiertos aparecen aquí. Puede unir cuantos archivos IFC, STEP, DWG, NWD y SolidWorks quiera, como arquitectura, estructura, instalaciones y equipos.",
+  "Geöffnete Modelle erscheinen hier. Sie können beliebig viele IFC-, STEP-, DWG-, NWD- und SolidWorks-Dateien kombinieren, etwa Architektur, Tragwerk, Haustechnik und Maschinen.",
+  "Les modèles ouverts apparaissent ici. Vous pouvez réunir autant de fichiers IFC, STEP, DWG, NWD et SolidWorks que vous voulez, comme l'architecture, la structure, les réseaux et les équipements."
+ ],
+ "Visualizador, medidor, conversor e verificador de interferências para modelos IFC, STEP, DWG, NWD e SolidWorks. Funciona offline e sem login.": [
+  "Visualizzatore, strumento di misura, convertitore e verifica interferenze per modelli IFC, STEP, DWG, NWD e SolidWorks. Funziona offline e senza login.",
+  "Viewer, measuring tool, converter and clash checker for IFC, STEP, DWG, NWD and SolidWorks models. Works offline, no login.",
+  "Visor, medidor, conversor y verificador de interferencias para modelos IFC, STEP, DWG, NWD y SolidWorks. Funciona sin conexión y sin iniciar sesión.",
+  "Betrachter, Messwerkzeug, Konverter und Kollisionsprüfung für IFC-, STEP-, DWG-, NWD- und SolidWorks-Modelle. Funktioniert offline und ohne Anmeldung.",
+  "Visionneuse, outil de mesure, convertisseur et vérificateur d'interférences pour modèles IFC, STEP, DWG, NWD et SolidWorks. Fonctionne hors ligne et sans connexion à un compte."
+ ],
+ "Encontrar peças que se atravessam ou ficam perto demais": [
+  "Trova i pezzi che si compenetrano o sono troppo vicini",
+  "Find parts that run through each other or are too close",
+  "Encontrar piezas que se atraviesan o están demasiado cerca",
+  "Teile finden, die sich durchdringen oder zu nah beieinander liegen",
+  "Trouver les pièces qui se traversent ou sont trop proches"
+ ],
+ "Pessoa": [
+  "Persona",
+  "Person",
+  "Persona",
+  "Person",
+  "Personne"
+ ],
+ "Colocar um boneco de 1,80 m para ter noção dos espaços": [
+  "Metti una figura umana di 1,80 m per farti un'idea degli spazi",
+  "Place a 1.80 m human figure to get a sense of scale",
+  "Colocar una figura humana de 1,80 m para hacerse una idea de los espacios",
+  "Eine 1,80 m große Figur platzieren, um die Größenverhältnisse einzuschätzen",
+  "Placer une silhouette de 1,80 m pour se rendre compte des espaces"
+ ],
+ "Clique no piso, no ponto onde a pessoa vai ficar": [
+  "Fai clic sul pavimento, nel punto in cui starà la persona",
+  "Click the floor where the person should stand",
+  "Haz clic en el suelo, en el punto donde estará la persona",
+  "Klicken Sie auf den Boden, wo die Person stehen soll",
+  "Cliquez sur le sol, à l'endroit où se tiendra la personne"
+ ],
+ "Desenhos do SolidWorks (SLDDRW) ainda não são lidos. Abra a peça ou a montagem, ou salve o desenho em DWG.": [
+  "I disegni di SolidWorks (SLDDRW) non vengono ancora letti. Apri la parte o l'assieme, oppure salva il disegno in DWG.",
+  "SolidWorks drawings (SLDDRW) are not supported yet. Open the part or assembly, or save the drawing as DWG.",
+  "Los dibujos de SolidWorks (SLDDRW) todavía no se leen. Abre la pieza o el ensamblaje, o guarda el dibujo en DWG.",
+  "SolidWorks-Zeichnungen (SLDDRW) werden noch nicht gelesen. Öffnen Sie das Teil oder die Baugruppe oder speichern Sie die Zeichnung als DWG.",
+  "Les mises en plan SolidWorks (SLDDRW) ne sont pas encore lues. Ouvrez la pièce ou l'assemblage, ou enregistrez la mise en plan en DWG."
+ ],
+ "Pessoa {0}": [
+  "Persona {0}",
+  "Person {0}",
+  "Persona {0}",
+  "Person {0}",
+  "Personne {0}"
+ ],
+ "Referência": [
+  "Riferimento",
+  "Reference",
+  "Referencia",
+  "Referenz",
+  "Référence"
+ ],
+ "{0}: {1} arquivos de peça não foram encontrados e ficaram de fora ({2}). Deixe-os na pasta da montagem, ou salve a montagem de novo no SolidWorks.": [
+  "{0}: {1} file di parte non sono stati trovati e sono rimasti fuori ({2}). Mettili nella cartella dell'assieme, oppure salva di nuovo l'assieme in SolidWorks.",
+  "{0}: {1} part files were not found and were left out ({2}). Put them in the assembly folder, or save the assembly again in SolidWorks.",
+  "{0}: no se encontraron {1} archivos de pieza y quedaron fuera ({2}). Ponlos en la carpeta del ensamblaje, o guarda de nuevo el ensamblaje en SolidWorks.",
+  "{0}: {1} Teiledateien wurden nicht gefunden und fehlen ({2}). Legen Sie sie in den Ordner der Baugruppe oder speichern Sie die Baugruppe in SolidWorks erneut.",
+  "{0} : {1} fichiers de pièce sont introuvables et ont été laissés de côté ({2}). Placez-les dans le dossier de l'assemblage, ou enregistrez de nouveau l'assemblage dans SolidWorks."
+ ],
+ "{0}: algumas peças aparecem na configuração em que foram salvas por último, não na usada pela montagem ({1}).": [
+  "{0}: alcuni pezzi appaiono nella configurazione dell'ultimo salvataggio, non in quella usata dall'assieme ({1}).",
+  "{0}: some parts appear in the configuration they were last saved in, not the one used by the assembly ({1}).",
+  "{0}: algunas piezas aparecen en la configuración en que se guardaron por última vez, no en la que usa el ensamblaje ({1}).",
+  "{0}: Einige Teile erscheinen in der zuletzt gespeicherten Konfiguration, nicht in der von der Baugruppe verwendeten ({1}).",
+  "{0} : certaines pièces apparaissent dans la configuration de leur dernier enregistrement, et non dans celle utilisée par l'assemblage ({1})."
+ ],
+ "lendo o SolidWorks": [
+  "lettura del file SolidWorks",
+  "reading the SolidWorks file",
+  "leyendo el SolidWorks",
+  "SolidWorks-Datei wird gelesen",
+  "lecture du fichier SolidWorks"
+ ],
+ "Peça SolidWorks": [
+  "Parte SolidWorks",
+  "SolidWorks part",
+  "Pieza SolidWorks",
+  "SolidWorks-Teil",
+  "Pièce SolidWorks"
+ ],
+ "Conjunto SolidWorks": [
+  "Assieme SolidWorks",
+  "SolidWorks assembly",
+  "Conjunto SolidWorks",
+  "SolidWorks-Baugruppe",
+  "Assemblage SolidWorks"
+ ],
+ "Corpo": [
+  "Corpo",
+  "Body",
+  "Cuerpo",
+  "Körper",
+  "Corps"
+ ],
+ "este arquivo é de uma versão do SolidWorks anterior a 2015. Abra e salve no SolidWorks atual, ou exporte em STEP.": [
+  "questo file è di una versione di SolidWorks precedente alla 2015. Aprilo e salvalo nella versione attuale, oppure esportalo in STEP.",
+  "this file is from a SolidWorks version older than 2015. Open and save it in a current version, or export it to STEP.",
+  "este archivo es de una versión de SolidWorks anterior a 2015. Ábrelo y guárdalo en la versión actual, o expórtalo a STEP.",
+  "diese Datei stammt aus einer SolidWorks-Version vor 2015. Öffnen und speichern Sie sie in einer aktuellen Version oder exportieren Sie sie als STEP.",
+  "ce fichier vient d'une version de SolidWorks antérieure à 2015. Ouvrez-le et enregistrez-le dans la version actuelle, ou exportez-le en STEP."
+ ],
+ "o conteúdo não é de um arquivo SolidWorks válido.": [
+  "il contenuto non è di un file SolidWorks valido.",
+  "the content is not a valid SolidWorks file.",
+  "el contenido no es de un archivo SolidWorks válido.",
+  "der Inhalt ist keine gültige SolidWorks-Datei.",
+  "le contenu n'est pas celui d'un fichier SolidWorks valide."
+ ],
+ "o arquivo não tem a malha de tela gravada. Abra no SolidWorks, reconstrua com Ctrl+Q e salve de novo.": [
+  "il file non contiene la mesh di visualizzazione. Aprilo in SolidWorks, ricostruisci con Ctrl+Q e salva di nuovo.",
+  "the file has no saved display mesh. Open it in SolidWorks, rebuild with Ctrl+Q and save again.",
+  "el archivo no tiene guardada la malla de pantalla. Ábrelo en SolidWorks, reconstruye con Ctrl+Q y guárdalo de nuevo.",
+  "die Datei enthält kein gespeichertes Anzeigenetz. Öffnen Sie sie in SolidWorks, bauen Sie sie mit Strg+Q neu auf und speichern Sie erneut.",
+  "le fichier ne contient pas le maillage d'affichage. Ouvrez-le dans SolidWorks, reconstruisez avec Ctrl+Q et enregistrez de nouveau."
+ ],
+ "as peças desta montagem não foram encontradas. Deixe os arquivos SLDPRT na mesma pasta, ou abra a montagem no SolidWorks e salve de novo. Faltou: {0}": [
+  "i pezzi di questo assieme non sono stati trovati. Metti i file SLDPRT nella stessa cartella, oppure apri l'assieme in SolidWorks e salvalo di nuovo. Mancano: {0}",
+  "the parts of this assembly were not found. Put the SLDPRT files in the same folder, or open the assembly in SolidWorks and save it again. Missing: {0}",
+  "no se encontraron las piezas de este ensamblaje. Deja los archivos SLDPRT en la misma carpeta, o abre el ensamblaje en SolidWorks y guárdalo de nuevo. Falta: {0}",
+  "die Teile dieser Baugruppe wurden nicht gefunden. Legen Sie die SLDPRT-Dateien in denselben Ordner oder öffnen Sie die Baugruppe in SolidWorks und speichern Sie sie erneut. Es fehlt: {0}",
+  "les pièces de cet assemblage sont introuvables. Placez les fichiers SLDPRT dans le même dossier, ou ouvrez l'assemblage dans SolidWorks et enregistrez-le de nouveau. Manque : {0}"
+ ],
+ "Clique nos pontos seguintes. Enter ou duplo clique termina, clicar no primeiro ponto fecha o perímetro, Backspace volta um ponto": [
+  "Clicca i punti successivi. Invio o doppio clic termina, un clic sul primo punto chiude il perimetro, Backspace toglie l'ultimo punto",
+  "Click the next points. Enter or double-click finishes, clicking the first point closes the perimeter, Backspace removes the last point",
+  "Haz clic en los puntos siguientes. Intro o doble clic termina, un clic en el primer punto cierra el perímetro, Retroceso quita el último punto",
+  "Weitere Punkte anklicken. Eingabe oder Doppelklick beendet, Klick auf den ersten Punkt schließt den Umfang, Rücktaste entfernt den letzten Punkt",
+  "Cliquez sur les points suivants. Entrée ou double-clic termine, un clic sur le premier point ferme le périmètre, Retour arrière enlève le dernier point"
+ ],
+ "Trajeto": [
+  "Percorso",
+  "Path",
+  "Trayecto",
+  "Strecke",
+  "Trajet"
+ ],
+ "Perímetro": [
+  "Perimetro",
+  "Perimeter",
+  "Perímetro",
+  "Umfang",
+  "Périmètre"
+ ],
+ "Medir por vários pontos: total e cada trecho, para tubos com curvas e perímetros (K)": [
+  "Misura su più punti: totale e ogni tratto, per tubi con curve e perimetri (K)",
+  "Measure through several points: total and each segment, for pipes with bends and perimeters (K)",
+  "Medir por varios puntos: total y cada tramo, para tubos con curvas y perímetros (K)",
+  "Über mehrere Punkte messen: Summe und jeder Abschnitt, für Rohre mit Bögen und Umfänge (K)",
+  "Mesurer par plusieurs points : total et chaque tronçon, pour les tubes coudés et les périmètres (K)"
+ ],
+ "Use Distância, Trajeto, Ângulo, Área ou Coordenada na barra e clique nos pontos.": [
+  "Usa Distanza, Percorso, Angolo, Area o Coordinata nella barra e clicca i punti.",
+  "Use Distance, Path, Angle, Area or Coordinate on the bar and click the points.",
+  "Usa Distancia, Trayecto, Ángulo, Área o Coordenada en la barra y haz clic en los puntos.",
+  "Abstand, Strecke, Winkel, Fläche oder Koordinate in der Leiste wählen und Punkte anklicken.",
+  "Utilisez Distance, Trajet, Angle, Surface ou Coordonnée dans la barre et cliquez sur les points."
+ ],
+ "Abrir um ou vários IFC, STEP, DWG, NWD, SolidWorks, Revit ou RVM (Ctrl+O)": [
+  "Apri uno o più file IFC, STEP, DWG, NWD, SolidWorks, Revit o RVM (Ctrl+O)",
+  "Open one or more IFC, STEP, DWG, NWD, SolidWorks, Revit or RVM files (Ctrl+O)",
+  "Abrir uno o varios IFC, STEP, DWG, NWD, SolidWorks, Revit o RVM (Ctrl+O)",
+  "Eine oder mehrere IFC-, STEP-, DWG-, NWD-, SolidWorks-, Revit- oder RVM-Dateien öffnen (Strg+O)",
+  "Ouvrir un ou plusieurs fichiers IFC, STEP, DWG, NWD, SolidWorks, Revit ou RVM (Ctrl+O)"
+ ],
+ "Escolha um ou vários arquivos IFC, STEP, DWG, NWD, SolidWorks, Revit ou RVM do AVEVA, ou arraste-os para esta janela. Eles ficam no seu computador.": [
+  "Scegli uno o più file IFC, STEP, DWG, NWD, SolidWorks, Revit o RVM di AVEVA, oppure trascinali in questa finestra. Restano sul tuo computer.",
+  "Choose one or more IFC, STEP, DWG, NWD, SolidWorks, Revit or AVEVA RVM files, or drag them into this window. They stay on your computer.",
+  "Elige uno o varios archivos IFC, STEP, DWG, NWD, SolidWorks, Revit o RVM de AVEVA, o arrástralos a esta ventana. Se quedan en tu ordenador.",
+  "Wählen Sie eine oder mehrere IFC-, STEP-, DWG-, NWD-, SolidWorks-, Revit- oder AVEVA-RVM-Dateien oder ziehen Sie sie in dieses Fenster. Sie bleiben auf Ihrem Computer.",
+  "Choisissez un ou plusieurs fichiers IFC, STEP, DWG, NWD, SolidWorks, Revit ou RVM d'AVEVA, ou faites-les glisser dans cette fenêtre. Ils restent sur votre ordinateur."
+ ],
+ "Pasta": [
+  "Cartella",
+  "Folder",
+  "Carpeta",
+  "Ordner",
+  "Dossier"
+ ],
+ "Filtrar por nome": [
+  "Filtra per nome",
+  "Filter by name",
+  "Filtrar por nombre",
+  "Nach Name filtern",
+  "Filtrer par nom"
+ ],
+ "Ordenar": [
+  "Ordina",
+  "Sort",
+  "Ordenar",
+  "Sortieren",
+  "Trier"
+ ],
+ "Mais recentes": [
+  "Più recenti",
+  "Newest",
+  "Más recientes",
+  "Neueste",
+  "Plus récents"
+ ],
+ "Maiores": [
+  "Più grandi",
+  "Largest",
+  "Más grandes",
+  "Größte",
+  "Plus gros"
+ ],
+ "Miniaturas": [
+  "Miniature",
+  "Thumbnails",
+  "Miniaturas",
+  "Miniaturansicht",
+  "Miniatures"
+ ],
+ "Lista": [
+  "Elenco",
+  "List",
+  "Lista",
+  "Liste",
+  "Liste"
+ ],
+ "Subir uma pasta": [
+  "Cartella superiore",
+  "Up one folder",
+  "Subir una carpeta",
+  "Eine Ebene höher",
+  "Dossier parent"
+ ],
+ "Usar a janela do Windows": [
+  "Usa la finestra di Windows",
+  "Use the Windows dialog",
+  "Usar la ventana de Windows",
+  "Windows-Dialog verwenden",
+  "Utiliser la fenêtre de Windows"
+ ],
+ "Nenhum arquivo com esse nome nesta pasta.": [
+  "Nessun file con questo nome in questa cartella.",
+  "No file with that name in this folder.",
+  "Ningún archivo con ese nombre en esta carpeta.",
+  "Keine Datei mit diesem Namen in diesem Ordner.",
+  "Aucun fichier de ce nom dans ce dossier."
+ ],
+ "Nenhum arquivo que o programa abre nesta pasta.": [
+  "Nessun file apribile in questa cartella.",
+  "No files the program can open in this folder.",
+  "Ningún archivo que el programa pueda abrir en esta carpeta.",
+  "Keine Dateien in diesem Ordner, die das Programm öffnen kann.",
+  "Aucun fichier que le programme peut ouvrir dans ce dossier."
+ ],
+ "{0} arquivos escolhidos, {1}": [
+  "{0} file scelti, {1}",
+  "{0} files selected, {1}",
+  "{0} archivos elegidos, {1}",
+  "{0} Dateien ausgewählt, {1}",
+  "{0} fichiers choisis, {1}"
+ ],
+ "Girar em 3D": [
+  "Ruota in 3D",
+  "Rotate in 3D",
+  "Girar en 3D",
+  "In 3D drehen",
+  "Tourner en 3D"
+ ],
+ "Este arquivo não traz uma imagem. Clique em Girar em 3D para montar a prévia.": [
+  "Questo file non contiene un'immagine. Fai clic su Ruota in 3D per creare l'anteprima.",
+  "This file has no embedded image. Click Rotate in 3D to build the preview.",
+  "Este archivo no trae una imagen. Haz clic en Girar en 3D para crear la vista previa.",
+  "Diese Datei enthält kein Bild. Klicken Sie auf In 3D drehen, um die Vorschau zu erstellen.",
+  "Ce fichier ne contient pas d'image. Cliquez sur Tourner en 3D pour créer l'aperçu."
+ ],
+ "Este arquivo não traz uma imagem.": [
+  "Questo file non contiene un'immagine.",
+  "This file has no embedded image.",
+  "Este archivo no trae una imagen.",
+  "Diese Datei enthält kein Bild.",
+  "Ce fichier ne contient pas d'image."
+ ],
+ "Não foi possível montar a prévia: {0}": [
+  "Impossibile creare l'anteprima: {0}",
+  "The preview could not be built: {0}",
+  "No se pudo crear la vista previa: {0}",
+  "Die Vorschau konnte nicht erstellt werden: {0}",
+  "Impossible de créer l'aperçu : {0}"
+ ],
+ "Não foi possível abrir esta pasta.": [
+  "Impossibile aprire questa cartella.",
+  "This folder could not be opened.",
+  "No se pudo abrir esta carpeta.",
+  "Dieser Ordner konnte nicht geöffnet werden.",
+  "Impossible d'ouvrir ce dossier."
+ ],
+ "Clique em um arquivo para ver a prévia.": [
+  "Fai clic su un file per vedere l'anteprima.",
+  "Click a file to see the preview.",
+  "Haz clic en un archivo para ver la vista previa.",
+  "Klicken Sie auf eine Datei, um die Vorschau zu sehen.",
+  "Cliquez sur un fichier pour voir l'aperçu."
+ ],
+ "Recentes": [
+  "Recenti",
+  "Recent",
+  "Recientes",
+  "Zuletzt verwendet",
+  "Récents"
+ ],
+ "Pastas": [
+  "Cartelle",
+  "Folders",
+  "Carpetas",
+  "Ordner",
+  "Dossiers"
+ ],
+ "Discos": [
+  "Dischi",
+  "Drives",
+  "Discos",
+  "Laufwerke",
+  "Disques"
+ ],
+ "Área de trabalho": [
+  "Desktop",
+  "Desktop",
+  "Escritorio",
+  "Desktop",
+  "Bureau"
+ ],
+ "Documentos": [
+  "Documenti",
+  "Documents",
+  "Documentos",
+  "Dokumente",
+  "Documents"
+ ],
+ "Downloads": [
+  "Download",
+  "Downloads",
+  "Descargas",
+  "Downloads",
+  "Téléchargements"
+ ],
+ "Pasta pessoal": [
+  "Cartella personale",
+  "Home folder",
+  "Carpeta personal",
+  "Persönlicher Ordner",
+  "Dossier personnel"
+ ],
+ "{0} abriu sem os atributos. Para vê-los, deixe o arquivo ATT exportado do AVEVA na mesma pasta, com o mesmo nome.": [
+  "{0} è stato aperto senza attributi. Per vederli, metti il file ATT esportato da AVEVA nella stessa cartella, con lo stesso nome.",
+  "{0} opened without attributes. To see them, keep the ATT file exported from AVEVA in the same folder, with the same name.",
+  "{0} se abrió sin los atributos. Para verlos, deja el archivo ATT exportado de AVEVA en la misma carpeta, con el mismo nombre.",
+  "{0} wurde ohne Attribute geöffnet. Um sie zu sehen, legen Sie die aus AVEVA exportierte ATT-Datei mit demselben Namen in denselben Ordner.",
+  "{0} s'est ouvert sans les attributs. Pour les voir, placez le fichier ATT exporté d'AVEVA dans le même dossier, avec le même nom."
+ ],
+ "{0}: {1} formas não puderam ser lidas e ficaram de fora.": [
+  "{0}: {1} forme non sono state lette e sono rimaste fuori.",
+  "{0}: {1} shapes could not be read and were left out.",
+  "{0}: {1} formas no se pudieron leer y quedaron fuera.",
+  "{0}: {1} Formen konnten nicht gelesen werden und fehlen.",
+  "{0} : {1} formes n'ont pas pu être lues et ont été laissées de côté."
+ ],
+ "este RVM foi exportado em texto. No AVEVA, exporte em formato binário.": [
+  "questo RVM è stato esportato come testo. In AVEVA, esportalo in formato binario.",
+  "this RVM was exported as text. In AVEVA, export it in binary format.",
+  "este RVM se exportó como texto. En AVEVA, expórtalo en formato binario.",
+  "diese RVM wurde als Text exportiert. Exportieren Sie sie in AVEVA im Binärformat.",
+  "ce RVM a été exporté en texte. Dans AVEVA, exportez-le au format binaire."
+ ],
+ "convertendo o Revit": [
+  "conversione del file Revit",
+  "converting the Revit file",
+  "convirtiendo el Revit",
+  "Revit-Datei wird konvertiert",
+  "conversion du fichier Revit"
+ ],
+ "este arquivo do Revit não pôde ser lido ({0}). Exporte em IFC pelo Revit e abra o IFC aqui.": [
+  "questo file di Revit non è stato letto ({0}). Esportalo in IFC da Revit e apri qui l'IFC.",
+  "this Revit file could not be read ({0}). Export it to IFC from Revit and open the IFC here.",
+  "este archivo de Revit no se pudo leer ({0}). Expórtalo a IFC desde Revit y abre el IFC aquí.",
+  "diese Revit-Datei konnte nicht gelesen werden ({0}). Exportieren Sie sie aus Revit als IFC und öffnen Sie die IFC hier.",
+  "ce fichier Revit n'a pas pu être lu ({0}). Exportez-le en IFC depuis Revit et ouvrez l'IFC ici."
+ ],
+ "{0}: leitura experimental do Revit. {1} Confira com o original antes de usar medidas.": [
+  "{0}: lettura sperimentale di Revit. {1} Confronta con l'originale prima di usare le misure.",
+  "{0}: experimental Revit reading. {1} Check against the original before relying on measurements.",
+  "{0}: lectura experimental de Revit. {1} Compara con el original antes de usar las medidas.",
+  "{0}: experimentelles Lesen von Revit. {1} Vergleichen Sie mit dem Original, bevor Sie Maße verwenden.",
+  "{0} : lecture expérimentale de Revit. {1} Comparez avec l'original avant d'utiliser les mesures."
+ ],
+ "{0} elementos aparecem só como caixa.": [
+  "{0} elementi appaiono solo come scatola.",
+  "{0} elements appear only as a box.",
+  "{0} elementos aparecen solo como caja.",
+  "{0} Elemente erscheinen nur als Quader.",
+  "{0} éléments n'apparaissent que sous forme de boîte."
+ ],
+ "Alguns elementos podem faltar.": [
+  "Alcuni elementi possono mancare.",
+  "Some elements may be missing.",
+  "Pueden faltar algunos elementos.",
+  "Einige Elemente können fehlen.",
+  "Certains éléments peuvent manquer."
+ ],
+ "Só arquivos IFC, STEP, DWG, DXF, NWD, NWC, SLDPRT, SLDASM, RVT, RVM e nuvens de pontos são aceitos.": [
+  "Sono accettati solo file IFC, STEP, DWG, DXF, NWD, NWC, SLDPRT, SLDASM, RVT, RVM e nuvole di punti.",
+  "Only IFC, STEP, DWG, DXF, NWD, NWC, SLDPRT, SLDASM, RVT, RVM and point cloud files are accepted.",
+  "Solo se aceptan archivos IFC, STEP, DWG, DXF, NWD, NWC, SLDPRT, SLDASM, RVT, RVM y nubes de puntos.",
+  "Nur IFC-, STEP-, DWG-, DXF-, NWD-, NWC-, SLDPRT-, SLDASM-, RVT-, RVM-Dateien und Punktwolken werden akzeptiert.",
+  "Seuls les fichiers IFC, STEP, DWG, DXF, NWD, NWC, SLDPRT, SLDASM, RVT, RVM et les nuages de points sont acceptés."
+ ],
+ "RCP e RCS são formatos fechados do ReCap. Exporte a nuvem em E57 e abra o E57 aqui.": [
+  "RCP e RCS sono formati chiusi di ReCap. Esporta la nuvola in E57 e apri qui l'E57.",
+  "RCP and RCS are closed ReCap formats. Export the cloud to E57 and open the E57 here.",
+  "RCP y RCS son formatos cerrados de ReCap. Exporta la nube en E57 y abre el E57 aquí.",
+  "RCP und RCS sind geschlossene ReCap-Formate. Exportieren Sie die Punktwolke als E57 und öffnen Sie die E57 hier.",
+  "RCP et RCS sont des formats fermés de ReCap. Exportez le nuage en E57 et ouvrez l'E57 ici."
+ ],
+ "{0}: a nuvem tem {1} pontos; foram carregados {2}, espalhados por igual, para caber na memória.": [
+  "{0}: la nuvola ha {1} punti; ne sono stati caricati {2}, distribuiti in modo uniforme, per stare in memoria.",
+  "{0}: the cloud has {1} points; {2} evenly spread points were loaded to fit in memory.",
+  "{0}: la nube tiene {1} puntos; se cargaron {2}, repartidos por igual, para que quepa en la memoria.",
+  "{0}: Die Wolke hat {1} Punkte; {2} gleichmäßig verteilte wurden geladen, damit sie in den Speicher passen.",
+  "{0} : le nuage a {1} points ; {2}, répartis uniformément, ont été chargés pour tenir en mémoire."
+ ],
+ "{0} pontos": [
+  "{0} punti",
+  "{0} points",
+  "{0} puntos",
+  "{0} Punkte",
+  "{0} points"
+ ],
+ "Pontos das nuvens": [
+  "Punti delle nuvole",
+  "Cloud points",
+  "Puntos de las nubes",
+  "Punkte der Wolken",
+  "Points des nuages"
+ ],
+ "Pontos das nuvens no NWD ou NWC": [
+  "Punti delle nuvole nel NWD o NWC",
+  "Cloud points in the NWD or NWC",
+  "Puntos de las nubes en el NWD o NWC",
+  "Punkte der Wolken in der NWD oder NWC",
+  "Points des nuages dans le NWD ou NWC"
+ ],
+ "Até 3 milhões (leve)": [
+  "Fino a 3 milioni (leggero)",
+  "Up to 3 million (light)",
+  "Hasta 3 millones (ligero)",
+  "Bis 3 Millionen (leicht)",
+  "Jusqu'à 3 millions (léger)"
+ ],
+ "Até 10 milhões": [
+  "Fino a 10 milioni",
+  "Up to 10 million",
+  "Hasta 10 millones",
+  "Bis 10 Millionen",
+  "Jusqu'à 10 millions"
+ ],
+ "Até 30 milhões": [
+  "Fino a 30 milioni",
+  "Up to 30 million",
+  "Hasta 30 millones",
+  "Bis 30 Millionen",
+  "Jusqu'à 30 millions"
+ ],
+ "Todos os carregados": [
+  "Tutti quelli caricati",
+  "All loaded points",
+  "Todos los cargados",
+  "Alle geladenen",
+  "Tous les points chargés"
+ ],
+ "As nuvens de pontos ficaram de fora: elas só saem em NWD e NWC.": [
+  "Le nuvole di punti sono rimaste fuori: si esportano solo in NWD e NWC.",
+  "Point clouds were left out: they can only be exported to NWD and NWC.",
+  "Las nubes de puntos quedaron fuera: solo se exportan en NWD y NWC.",
+  "Die Punktwolken wurden ausgelassen: Sie werden nur in NWD und NWC exportiert.",
+  "Les nuages de points ont été laissés de côté : ils ne s'exportent qu'en NWD et NWC."
+ ],
+ "nuvem de pontos só pode ser exportada em NWD ou NWC.": [
+  "la nuvola di punti si può esportare solo in NWD o NWC.",
+  "a point cloud can only be exported to NWD or NWC.",
+  "la nube de puntos solo se puede exportar en NWD o NWC.",
+  "eine Punktwolke kann nur als NWD oder NWC exportiert werden.",
+  "un nuage de points ne peut être exporté qu'en NWD ou NWC."
+ ],
+ "lendo a nuvem de pontos": [
+  "lettura della nuvola di punti",
+  "reading the point cloud",
+  "leyendo la nube de puntos",
+  "Punktwolke wird gelesen",
+  "lecture du nuage de points"
+ ],
+ "montando a nuvem de pontos": [
+  "preparazione della nuvola di punti",
+  "preparing the point cloud",
+  "preparando la nube de puntos",
+  "Punktwolke wird vorbereitet",
+  "préparation du nuage de points"
+ ],
+ "o arquivo não tem pontos para mostrar.": [
+  "il file non contiene punti da mostrare.",
+  "the file has no points to show.",
+  "el archivo no tiene puntos para mostrar.",
+  "die Datei enthält keine anzeigbaren Punkte.",
+  "le fichier ne contient aucun point à afficher."
+ ],
+ "este LAZ passa de 1,9 GB. Converta para LAS ou divida o arquivo.": [
+  "questo LAZ supera 1,9 GB. Convertilo in LAS o dividi il file.",
+  "this LAZ is over 1.9 GB. Convert it to LAS or split the file.",
+  "este LAZ supera 1,9 GB. Conviértelo a LAS o divide el archivo.",
+  "diese LAZ ist größer als 1,9 GB. Konvertieren Sie sie in LAS oder teilen Sie die Datei.",
+  "ce LAZ dépasse 1,9 Go. Convertissez-le en LAS ou divisez le fichier."
+ ],
+ "este LAZ usa um tipo de compressão que ainda não é lido. Converta para LAS.": [
+  "questo LAZ usa un tipo di compressione non ancora supportato. Convertilo in LAS.",
+  "this LAZ uses a compression type that is not supported yet. Convert it to LAS.",
+  "este LAZ usa un tipo de compresión que aún no se lee. Conviértelo a LAS.",
+  "diese LAZ verwendet eine noch nicht unterstützte Komprimierung. Konvertieren Sie sie in LAS.",
+  "ce LAZ utilise un type de compression non encore pris en charge. Convertissez-le en LAS."
+ ],
+ "Escaneamento": [
+  "Scansione",
+  "Scan",
+  "Escaneo",
+  "Scan",
+  "Numérisation"
+ ],
+ "Aumentar a barra de ferramentas": [
+  "Ingrandisci la barra degli strumenti",
+  "Make the toolbar larger",
+  "Agrandar la barra de herramientas",
+  "Symbolleiste vergrößern",
+  "Agrandir la barre d'outils"
+ ],
+ "Diminuir a barra de ferramentas": [
+  "Riduci la barra degli strumenti",
+  "Make the toolbar smaller",
+  "Reducir la barra de herramientas",
+  "Symbolleiste verkleinern",
+  "Réduire la barre d'outils"
+ ],
+ "Favoritos": [
+  "Preferiti",
+  "Favorites",
+  "Favoritos",
+  "Favoriten",
+  "Favoris"
+ ],
+ "Favoritar esta pasta": [
+  "Aggiungi questa cartella ai preferiti",
+  "Add this folder to favorites",
+  "Añadir esta carpeta a favoritos",
+  "Diesen Ordner zu Favoriten hinzufügen",
+  "Ajouter ce dossier aux favoris"
+ ],
+ "Tirar dos favoritos": [
+  "Rimuovi dai preferiti",
+  "Remove from favorites",
+  "Quitar de favoritos",
+  "Aus Favoriten entfernen",
+  "Retirer des favoris"
+ ],
+ "Nome do favorito": [
+  "Nome del preferito",
+  "Favorite name",
+  "Nombre del favorito",
+  "Name des Favoriten",
+  "Nom du favori"
+ ],
+ "Não foi possível salvar os favoritos.": [
+  "Impossibile salvare i preferiti.",
+  "Favorites could not be saved.",
+  "No se pudieron guardar los favoritos.",
+  "Favoriten konnten nicht gespeichert werden.",
+  "Impossible d'enregistrer les favoris."
+ ],
+ "Abra a pasta de um projeto e clique na estrela para guardá-la aqui.": [
+  "Apri la cartella di un progetto e clicca sulla stella per salvarla qui.",
+  "Open a project folder and click the star to keep it here.",
+  "Abre la carpeta de un proyecto y haz clic en la estrella para guardarla aquí.",
+  "Öffnen Sie einen Projektordner und klicken Sie auf den Stern, um ihn hier zu speichern.",
+  "Ouvrez le dossier d'un projet et cliquez sur l'étoile pour le garder ici."
+ ],
+ "Renomear": [
+  "Rinomina",
+  "Rename",
+  "Renombrar",
+  "Umbenennen",
+  "Renommer"
+ ],
+ "Verificar no local": [
+  "Verificare in cantiere",
+  "Check on site",
+  "Verificar en obra",
+  "Vor Ort prüfen",
+  "À vérifier sur place"
+ ],
+ "Conferir com o cliente": [
+  "Verificare con il cliente",
+  "Check with the client",
+  "Confirmar con el cliente",
+  "Mit dem Kunden klären",
+  "À voir avec le client"
+ ],
+ "Aguardando informação": [
+  "In attesa di informazioni",
+  "Waiting for information",
+  "A la espera de información",
+  "Warten auf Information",
+  "En attente d'information"
+ ],
+ "Rever na próxima revisão": [
+  "Rivedere nella prossima revisione",
+  "Review in the next revision",
+  "Revisar en la próxima revisión",
+  "In der nächsten Revision prüfen",
+  "À revoir à la prochaine révision"
+ ],
+ "Qual é a dimensão correta?": [
+  "Qual è la dimensione corretta?",
+  "What is the correct dimension?",
+  "¿Cuál es la dimensión correcta?",
+  "Welches Maß ist richtig?",
+  "Quelle est la bonne dimension ?"
+ ],
+ "Qual é o material?": [
+  "Qual è il materiale?",
+  "What is the material?",
+  "¿Cuál es el material?",
+  "Welches Material?",
+  "Quel est le matériau ?"
+ ],
+ "Esta peça é necessária?": [
+  "Questo pezzo è necessario?",
+  "Is this part needed?",
+  "¿Esta pieza es necesaria?",
+  "Wird dieses Teil benötigt?",
+  "Cette pièce est-elle nécessaire ?"
+ ],
+ "Confirmar a posição": [
+  "Confermare la posizione",
+  "Confirm the position",
+  "Confirmar la posición",
+  "Position bestätigen",
+  "Confirmer la position"
+ ],
+ "Confirmar a elevação": [
+  "Confermare la quota",
+  "Confirm the elevation",
+  "Confirmar la elevación",
+  "Höhe bestätigen",
+  "Confirmer l'élévation"
+ ],
+ "Interferência": [
+  "Interferenza",
+  "Clash",
+  "Interferencia",
+  "Kollision",
+  "Interférence"
+ ],
+ "Espaço insuficiente para montagem": [
+  "Spazio insufficiente per il montaggio",
+  "Not enough room for assembly",
+  "Espacio insuficiente para el montaje",
+  "Zu wenig Platz für die Montage",
+  "Espace insuffisant pour le montage"
+ ],
+ "Falta acesso para manutenção": [
+  "Manca l'accesso per la manutenzione",
+  "No access for maintenance",
+  "Falta acceso para mantenimiento",
+  "Kein Zugang für Wartung",
+  "Pas d'accès pour la maintenance"
+ ],
+ "Altura livre insuficiente": [
+  "Altezza libera insufficiente",
+  "Not enough headroom",
+  "Altura libre insuficiente",
+  "Zu geringe Durchgangshöhe",
+  "Hauteur libre insuffisante"
+ ],
+ "Sem acesso para soldagem": [
+  "Nessun accesso per la saldatura",
+  "No access for welding",
+  "Sin acceso para soldar",
+  "Kein Zugang zum Schweißen",
+  "Pas d'accès pour le soudage"
+ ],
+ "Sem espaço para a chave": [
+  "Nessuno spazio per la chiave",
+  "No room for the wrench",
+  "Sin espacio para la llave",
+  "Kein Platz für den Schlüssel",
+  "Pas de place pour la clé"
+ ],
+ "Risco de queda": [
+  "Rischio di caduta",
+  "Fall hazard",
+  "Riesgo de caída",
+  "Absturzgefahr",
+  "Risque de chute"
+ ],
+ "Falta guarda-corpo": [
+  "Manca il parapetto",
+  "Guardrail missing",
+  "Falta la barandilla",
+  "Geländer fehlt",
+  "Garde-corps manquant"
+ ],
+ "Peça fora de posição": [
+  "Pezzo fuori posizione",
+  "Part out of position",
+  "Pieza fuera de posición",
+  "Teil in falscher Position",
+  "Pièce mal positionnée"
+ ],
+ "Dimensão errada": [
+  "Dimensione errata",
+  "Wrong dimension",
+  "Dimensión incorrecta",
+  "Falsches Maß",
+  "Dimension erronée"
+ ],
+ "Material errado": [
+  "Materiale errato",
+  "Wrong material",
+  "Material incorrecto",
+  "Falsches Material",
+  "Mauvais matériau"
+ ],
+ "Furação não coincide": [
+  "I fori non coincidono",
+  "Holes do not match",
+  "Los agujeros no coinciden",
+  "Bohrungen passen nicht",
+  "Les perçages ne correspondent pas"
+ ],
+ "Peça faltando": [
+  "Pezzo mancante",
+  "Part missing",
+  "Falta una pieza",
+  "Teil fehlt",
+  "Pièce manquante"
+ ],
+ "Peça duplicada": [
+  "Pezzo duplicato",
+  "Duplicate part",
+  "Pieza duplicada",
+  "Teil doppelt",
+  "Pièce en double"
+ ],
+ "Solda faltando": [
+  "Saldatura mancante",
+  "Weld missing",
+  "Falta la soldadura",
+  "Schweißnaht fehlt",
+  "Soudure manquante"
+ ],
+ "Parafusos faltando": [
+  "Bulloni mancanti",
+  "Bolts missing",
+  "Faltan tornillos",
+  "Schrauben fehlen",
+  "Boulons manquants"
+ ],
+ "Não corresponde ao desenho": [
+  "Non corrisponde al disegno",
+  "Does not match the drawing",
+  "No corresponde al plano",
+  "Stimmt nicht mit der Zeichnung überein",
+  "Ne correspond pas au plan"
+ ],
+ "Conferido": [
+  "Verificato",
+  "Checked",
+  "Verificado",
+  "Geprüft",
+  "Vérifié"
+ ],
+ "Aprovado com observações": [
+  "Approvato con note",
+  "Approved with comments",
+  "Aprobado con observaciones",
+  "Mit Anmerkungen freigegeben",
+  "Approuvé avec observations"
+ ],
+ "Corrigido": [
+  "Corretto",
+  "Fixed",
+  "Corregido",
+  "Korrigiert",
+  "Corrigé"
+ ],
+ "Peça existente": [
+  "Pezzo esistente",
+  "Existing part",
+  "Pieza existente",
+  "Vorhandenes Teil",
+  "Pièce existante"
+ ],
+ "A cargo do cliente": [
+  "A cura del cliente",
+  "By the client",
+  "A cargo del cliente",
+  "Durch den Kunden",
+  "À la charge du client"
+ ],
+ "A cargo de terceiros": [
+  "A cura di terzi",
+  "By others",
+  "A cargo de terceros",
+  "Durch Dritte",
+  "À la charge de tiers"
+ ],
+ "Montar no local": [
+  "Montare in cantiere",
+  "Assemble on site",
+  "Montar en obra",
+  "Vor Ort montieren",
+  "À monter sur place"
+ ],
+ "Ver o desenho": [
+  "Vedere il disegno",
+  "See the drawing",
+  "Ver el plano",
+  "Siehe Zeichnung",
+  "Voir le plan"
+ ],
+ "Frases prontas": [
+  "Frasi pronte",
+  "Ready-made phrases",
+  "Frases listas",
+  "Fertige Sätze",
+  "Phrases prêtes"
+ ],
+ "Idioma das frases": [
+  "Lingua delle frasi",
+  "Phrase language",
+  "Idioma de las frases",
+  "Sprache der Sätze",
+  "Langue des phrases"
+ ],
+ "Guardar este texto como frase pronta": [
+  "Salva questo testo come frase pronta",
+  "Save this text as a ready-made phrase",
+  "Guardar este texto como frase lista",
+  "Diesen Text als fertigen Satz speichern",
+  "Enregistrer ce texte comme phrase prête"
+ ],
+ "Tirar esta frase": [
+  "Rimuovi questa frase",
+  "Remove this phrase",
+  "Quitar esta frase",
+  "Diesen Satz entfernen",
+  "Retirer cette phrase"
+ ],
+ "Mostrar na tela": [
+  "Mostra sullo schermo",
+  "Show on screen",
+  "Mostrar en pantalla",
+  "Am Bildschirm anzeigen",
+  "Afficher à l'écran"
+ ],
+ "Apagar todas as medidas da tela (Shift+M)": [
+  "Cancella tutte le misure dallo schermo (Shift+M)",
+  "Clear all measurements from the screen (Shift+M)",
+  "Borrar todas las medidas de la pantalla (Shift+M)",
+  "Alle Maße vom Bildschirm löschen (Shift+M)",
+  "Effacer toutes les mesures de l'écran (Shift+M)"
+ ],
+ "Medir distância (M ou D)": [
+  "Misura distanza (M o D)",
+  "Measure distance (M or D)",
+  "Medir distancia (M o D)",
+  "Abstand messen (M oder D)",
+  "Mesurer une distance (M ou D)"
+ ],
+ "J janela, M ou D distância, G ângulo, A área, C coordenada, Shift+M limpar medidas, P pontos, N anotar, Ctrl+F pesquisar, H ocultar, I isolar, Delete apagar, Ctrl+Z desfazer, T mostrar tudo, F enquadrar, Esc cancelar": [
+  "J finestra, M o D distanza, G angolo, A area, C coordinata, Shift+M pulisci misure, P punti, N annota, Ctrl+F cerca, H nascondi, I isola, Canc elimina, Ctrl+Z annulla, T mostra tutto, F inquadra, Esc annulla",
+  "J window, M or D distance, G angle, A area, C coordinate, Shift+M clear measurements, P points, N note, Ctrl+F search, H hide, I isolate, Delete erase, Ctrl+Z undo, T show all, F fit, Esc cancel",
+  "J ventana, M o D distancia, G ángulo, A área, C coordenada, Shift+M limpiar medidas, P puntos, N anotar, Ctrl+F buscar, H ocultar, I aislar, Supr borrar, Ctrl+Z deshacer, T mostrar todo, F encuadrar, Esc cancelar",
+  "J Fenster, M oder D Abstand, G Winkel, A Fläche, C Koordinate, Shift+M Maße löschen, P Punkte, N Anmerkung, Strg+F suchen, H ausblenden, I isolieren, Entf löschen, Strg+Z rückgängig, T alles zeigen, F einpassen, Esc abbrechen",
+  "J fenêtre, M ou D distance, G angle, A surface, C coordonnée, Shift+M effacer les mesures, P points, N annoter, Ctrl+F rechercher, H masquer, I isoler, Suppr supprimer, Ctrl+Z annuler, T tout afficher, F cadrer, Échap annuler"
+ ],
+ "J janela, M ou D distância, K trajeto, G ângulo, C coordenada, Shift+M limpar medidas, V mover peças, X plano de corte, B caixa de corte, L limpar cortes, P pontos, N anotar, Ctrl+F pesquisar, H ocultar, I isolar, Delete apagar, Ctrl+Z desfazer, T mostrar tudo, F enquadrar, O ortogonal, E arestas, R raio-X, Esc cancelar": [
+  "J finestra, M o D distanza, K percorso, G angolo, C coordinata, Shift+M cancella misure, V sposta pezzi, X piano di taglio, B box di taglio, L cancella sezioni, P punti, N annota, Ctrl+F cerca, H nascondi, I isola, Canc elimina, Ctrl+Z annulla, T mostra tutto, F inquadra, O ortogonale, E spigoli, R raggi X, Esc annulla il comando",
+  "J window, M or D distance, K path, G angle, C coordinate, Shift+M clear measurements, V move parts, X section plane, B section box, L clear sections, P points, N annotate, Ctrl+F search, H hide, I isolate, Delete erase, Ctrl+Z undo, T show all, F fit, O orthographic, E edges, R X-ray, Esc cancel",
+  "J ventana, M o D distancia, K trayecto, G ángulo, C coordenada, Shift+M limpiar medidas, V mover piezas, X plano de corte, B caja de corte, L limpiar cortes, P puntos, N anotar, Ctrl+F buscar, H ocultar, I aislar, Supr borrar, Ctrl+Z deshacer, T mostrar todo, F encuadrar, O ortogonal, E aristas, R rayos X, Esc cancelar",
+  "J Fenster, M oder D Abstand, K Strecke, G Winkel, C Koordinate, Shift+M Maße löschen, V Teile verschieben, X Schnittebene, B Schnittbox, L Schnitte löschen, P Punkte, N kommentieren, Strg+F suchen, H ausblenden, I isolieren, Entf löschen, Strg+Z rückgängig, T alles zeigen, F einpassen, O orthogonal, E Kanten, R Röntgen, Esc abbrechen",
+  "J fenêtre, M ou D distance, K trajet, G angle, C coordonnée, Shift+M effacer les mesures, V déplacer des pièces, X plan de coupe, B boîte de coupe, L effacer coupes, P points, N annoter, Ctrl+F rechercher, H masquer, I isoler, Suppr supprimer, Ctrl+Z annuler, T tout afficher, F cadrer, O orthogonale, E arêtes, R rayons X, Échap interrompre"
+ ],
+ "Editar linha infinita": [
+  "Modifica linea infinita",
+  "Edit infinite line",
+  "Editar línea infinita",
+  "Unendliche Linie bearbeiten",
+  "Modifier la ligne infinie"
+ ],
+ "Marcação": [
+  "Etichetta",
+  "Label",
+  "Marca",
+  "Bezeichnung",
+  "Repère"
+ ],
+ "Linhas paralelas a {0}": [
+  "Linee parallele a {0}",
+  "Lines parallel to {0}",
+  "Líneas paralelas a {0}",
+  "Parallelen zu {0}",
+  "Lignes parallèles à {0}"
+ ],
+ "Distâncias entre as linhas ({0})": [
+  "Distanze tra le linee ({0})",
+  "Distances between lines ({0})",
+  "Distancias entre las líneas ({0})",
+  "Abstände zwischen den Linien ({0})",
+  "Distances entre les lignes ({0})"
+ ],
+ "Separe por espaço. Para repetir, use 3*6000.": [
+  "Separa con uno spazio. Per ripetere, usa 3*6000.",
+  "Separate with spaces. To repeat, use 3*6000.",
+  "Separa con espacios. Para repetir, usa 3*6000.",
+  "Mit Leerzeichen trennen. Zum Wiederholen 3*6000 verwenden.",
+  "Séparez par des espaces. Pour répéter, utilisez 3*6000."
+ ],
+ "Lado": [
+  "Lato",
+  "Side",
+  "Lado",
+  "Seite",
+  "Côté"
+ ],
+ "Primeira marcação": [
+  "Prima etichetta",
+  "First label",
+  "Primera marca",
+  "Erste Bezeichnung",
+  "Premier repère"
+ ],
+ "Linha infinita": [
+  "Linea infinita",
+  "Infinite line",
+  "Línea infinita",
+  "Unendliche Linie",
+  "Ligne infinie"
+ ],
+ "Linhas infinitas": [
+  "Linee infinite",
+  "Infinite lines",
+  "Líneas infinitas",
+  "Unendliche Linien",
+  "Lignes infinies"
+ ],
+ "Criar linhas infinitas": [
+  "Crea linee infinite",
+  "Create infinite lines",
+  "Crear líneas infinitas",
+  "Unendliche Linien erstellen",
+  "Créer des lignes infinies"
+ ],
+ "Mostrar ou esconder…": [
+  "Mostra o nascondi…",
+  "Show or hide…",
+  "Mostrar u ocultar…",
+  "Ein- oder ausblenden…",
+  "Afficher ou masquer…"
+ ],
+ "Próxima marcação": [
+  "Prossima etichetta",
+  "Next label",
+  "Próxima marca",
+  "Nächste Bezeichnung",
+  "Repère suivant"
+ ],
+ "Ir até a linha": [
+  "Vai alla linea",
+  "Go to the line",
+  "Ir a la línea",
+  "Zur Linie gehen",
+  "Aller à la ligne"
+ ],
+ "Paralelas…": [
+  "Parallele…",
+  "Parallels…",
+  "Paralelas…",
+  "Parallelen…",
+  "Parallèles…"
+ ],
+ "Mostrar X, Y e Z na tela": [
+  "Mostra X, Y e Z sullo schermo",
+  "Show X, Y and Z on screen",
+  "Mostrar X, Y y Z en pantalla",
+  "X, Y und Z am Bildschirm anzeigen",
+  "Afficher X, Y et Z à l'écran"
+ ],
+ "Clique no primeiro ponto da linha infinita. Esc termina.": [
+  "Clicca sul primo punto della linea infinita. Esc termina.",
+  "Click the first point of the infinite line. Esc finishes.",
+  "Haz clic en el primer punto de la línea infinita. Esc termina.",
+  "Ersten Punkt der unendlichen Linie anklicken. Esc beendet.",
+  "Cliquez le premier point de la ligne infinie. Échap termine."
+ ],
+ "Clique num segundo ponto para dar a direção": [
+  "Clicca un secondo punto per dare la direzione",
+  "Click a second point to set the direction",
+  "Haz clic en un segundo punto para dar la dirección",
+  "Zweiten Punkt für die Richtung anklicken",
+  "Cliquez un second point pour donner la direction"
+ ],
+ "Eixo Z na vertical (padrão)": [
+  "Asse Z verticale (predefinito)",
+  "Z axis up (default)",
+  "Eje Z vertical (predeterminado)",
+  "Z-Achse nach oben (Standard)",
+  "Axe Z vertical (par défaut)"
+ ],
+ "Eixo Y na vertical": [
+  "Asse Y verticale",
+  "Y axis up",
+  "Eje Y vertical",
+  "Y-Achse nach oben",
+  "Axe Y vertical"
+ ],
+ "botão direito no cubo: eixos ou pontos cardeais, e eixo Z ou Y na vertical": [
+  "tasto destro sul cubo: assi o punti cardinali, e asse Z o Y verticale",
+  "right-click the cube: axes or compass points, and Z or Y axis up",
+  "botón derecho en el cubo: ejes o puntos cardinales, y eje Z o Y vertical",
+  "Rechtsklick auf den Würfel: Achsen oder Himmelsrichtungen, und Z- oder Y-Achse nach oben",
+  "clic droit sur le cube : axes ou points cardinaux, et axe Z ou Y vertical"
+ ],
+ "lendo o Inventor": [
+  "lettura di Inventor",
+  "reading Inventor",
+  "leyendo Inventor",
+  "Inventor wird gelesen",
+  "lecture d'Inventor"
+ ],
+ "Peça Inventor": [
+  "Parte Inventor",
+  "Inventor part",
+  "Pieza Inventor",
+  "Inventor-Bauteil",
+  "Pièce Inventor"
+ ],
+ "Conjunto Inventor": [
+  "Assieme Inventor",
+  "Inventor assembly",
+  "Conjunto Inventor",
+  "Inventor-Baugruppe",
+  "Ensemble Inventor"
+ ],
+ "{0}: {1} arquivos de peça não foram encontrados e ficaram de fora ({2}). Deixe os IPT e IAM na pasta da montagem.": [
+  "{0}: {1} file di parte non trovati e lasciati fuori ({2}). Tieni gli IPT e IAM nella cartella dell'assieme.",
+  "{0}: {1} part files were not found and were left out ({2}). Keep the IPT and IAM files in the assembly folder.",
+  "{0}: no se encontraron {1} archivos de pieza y quedaron fuera ({2}). Deja los IPT e IAM en la carpeta del conjunto.",
+  "{0}: {1} Bauteildateien wurden nicht gefunden und fehlen ({2}). IPT und IAM im Ordner der Baugruppe ablegen.",
+  "{0} : {1} fichiers de pièce introuvables, laissés de côté ({2}). Gardez les IPT et IAM dans le dossier de l'assemblage."
+ ],
+ "{0}: {1} arquivos não têm sólido gravado e não aparecem ({2}).": [
+  "{0}: {1} file non contengono un solido e non compaiono ({2}).",
+  "{0}: {1} files have no saved solid and do not appear ({2}).",
+  "{0}: {1} archivos no tienen un sólido guardado y no aparecen ({2}).",
+  "{0}: {1} Dateien enthalten keinen Volumenkörper und erscheinen nicht ({2}).",
+  "{0} : {1} fichiers n'ont pas de solide enregistré et n'apparaissent pas ({2})."
+ ],
+ "não foi possível ler este arquivo do Inventor ({0}). Exporte em STEP pelo Inventor e abra o STEP.": [
+  "impossibile leggere questo file Inventor ({0}). Esporta in STEP da Inventor e apri lo STEP.",
+  "this Inventor file could not be read ({0}). Export STEP from Inventor and open the STEP.",
+  "no se pudo leer este archivo de Inventor ({0}). Exporta en STEP desde Inventor y abre el STEP.",
+  "diese Inventor-Datei konnte nicht gelesen werden ({0}). Aus Inventor als STEP exportieren und öffnen.",
+  "impossible de lire ce fichier Inventor ({0}). Exportez en STEP depuis Inventor et ouvrez le STEP."
+ ],
+ "a montagem está vazia ou guarda as peças de um jeito que ainda não é lido.": [
+  "l'assieme è vuoto o salva le parti in un modo non ancora leggibile.",
+  "the assembly is empty or stores its parts in a way that cannot be read yet.",
+  "el conjunto está vacío o guarda las piezas de una forma que aún no se lee.",
+  "die Baugruppe ist leer oder speichert ihre Teile auf eine noch nicht lesbare Weise.",
+  "l'assemblage est vide ou enregistre ses pièces d'une façon pas encore lisible."
+ ],
+ "o arquivo não tem um sólido gravado.": [
+  "il file non contiene un solido.",
+  "the file has no saved solid.",
+  "el archivo no tiene un sólido guardado.",
+  "die Datei enthält keinen Volumenkörper.",
+  "le fichier n'a pas de solide enregistré."
+ ],
+ "esta peça tem superfícies que ainda não são lidas por completo, e por isso não foi aberta. Exporte em STEP pelo Inventor e abra o STEP.": [
+  "questa parte ha superfici non ancora lette del tutto, perciò non è stata aperta. Esporta in STEP da Inventor e apri lo STEP.",
+  "this part has surfaces that cannot be fully read yet, so it was not opened. Export STEP from Inventor and open the STEP.",
+  "esta pieza tiene superficies que aún no se leen por completo y por eso no se abrió. Exporta en STEP desde Inventor y abre el STEP.",
+  "dieses Bauteil hat Flächen, die noch nicht vollständig gelesen werden, und wurde daher nicht geöffnet. Aus Inventor als STEP exportieren und öffnen.",
+  "cette pièce a des surfaces pas encore lues entièrement, elle n'a donc pas été ouverte. Exportez en STEP depuis Inventor et ouvrez le STEP."
+ ],
+ "as peças desta montagem não foram encontradas. Deixe os arquivos IPT e IAM na mesma pasta. Faltou: {0}": [
+  "le parti di questo assieme non sono state trovate. Tieni i file IPT e IAM nella stessa cartella. Manca: {0}",
+  "the parts of this assembly were not found. Keep the IPT and IAM files in the same folder. Missing: {0}",
+  "no se encontraron las piezas de este conjunto. Deja los archivos IPT e IAM en la misma carpeta. Falta: {0}",
+  "die Teile dieser Baugruppe wurden nicht gefunden. IPT und IAM im selben Ordner ablegen. Es fehlt: {0}",
+  "les pièces de cet assemblage sont introuvables. Gardez les IPT et IAM dans le même dossier. Manque : {0}"
+ ],
+ "Modelos IFC, STEP, DWG, Navisworks, SolidWorks, Inventor, Revit e RVM": [
+  "Modelli IFC, STEP, DWG, Navisworks, SolidWorks, Inventor, Revit e RVM",
+  "IFC, STEP, DWG, Navisworks, SolidWorks, Inventor, Revit and RVM models",
+  "Modelos IFC, STEP, DWG, Navisworks, SolidWorks, Inventor, Revit y RVM",
+  "IFC-, STEP-, DWG-, Navisworks-, SolidWorks-, Revit- und RVM-Modelle",
+  "Modèles IFC, STEP, DWG, Navisworks, SolidWorks, Inventor, Revit et RVM"
+ ],
+ "{0}: {1} peças ou submontagens ainda não são lidas por completo e ficaram de fora ({2}). Para ter tudo, exporte em STEP pelo Inventor.": [
+  "{0}: {1} parti o sottoassiemi non ancora leggibili del tutto sono stati lasciati fuori ({2}). Per avere tutto, esporta in STEP da Inventor.",
+  "{0}: {1} parts or subassemblies cannot be fully read yet and were left out ({2}). For everything, export STEP from Inventor.",
+  "{0}: {1} piezas o subconjuntos aún no se leen por completo y quedaron fuera ({2}). Para tenerlo todo, exporta en STEP desde Inventor.",
+  "{0}: {1} Bauteile oder Unterbaugruppen werden noch nicht vollständig gelesen und fehlen ({2}). Für alles aus Inventor als STEP exportieren.",
+  "{0} : {1} pièces ou sous-ensembles pas encore lus entièrement ont été laissés de côté ({2}). Pour tout avoir, exportez en STEP depuis Inventor."
+ ],
+ "só {0} dos {1} itens desta montagem puderam ser lidos, e por isso ela não foi aberta. Exporte em STEP pelo Inventor e abra o STEP.": [
+  "solo {0} dei {1} elementi di questo assieme sono leggibili, perciò non è stato aperto. Esporta in STEP da Inventor e apri lo STEP.",
+  "only {0} of the {1} items in this assembly could be read, so it was not opened. Export STEP from Inventor and open the STEP.",
+  "solo se pudieron leer {0} de los {1} elementos de este conjunto y por eso no se abrió. Exporta en STEP desde Inventor y abre el STEP.",
+  "nur {0} von {1} Elementen dieser Baugruppe konnten gelesen werden, daher wurde sie nicht geöffnet. Aus Inventor als STEP exportieren und öffnen.",
+  "seuls {0} des {1} éléments de cet assemblage ont pu être lus, il n'a donc pas été ouvert. Exportez en STEP depuis Inventor et ouvrez le STEP."
  ]
 }

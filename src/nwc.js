@@ -342,7 +342,7 @@ function raw(r, cls, ver) {
   let s = r.i32(); if (s) { if (s !== id++) throw r.bad('ordem'); r.need(61); r.need(n); r.skip(8 * n); }
   s = r.i32(); if (s) { if (s !== id++) throw r.bad('ordem'); const k = r.i32(); if (k !== 100 && k !== 59) throw r.bad('normais'); r.need(n); nrm = new Float32Array(n * 3); const p = r.p; r.skip((k === 100 ? 6 : 12) * n); for (let i = 0; i < n * 3; i++) nrm[i] = k === 100 ? r.v.getInt16(p + i * 2, true) : r.v.getFloat32(p + i * 4, true); r.pad(4); }
   s = r.i32(); if (s) { if (s !== id) throw r.bad('ordem'); r.need(58); r.i32(); r.need(n); r.skip(4 * n); }
-  if (cls !== 94) return { skip: cls }; if (!nrm) throw r.bad('sem normais');
+  if (cls !== 94) return { skip: cls, pts: cls === 96 ? pos : null }; if (!nrm) throw r.bad('sem normais');
   const plain = c => { const z = ver >= 75 ? 2 : 4; if (c > (r.b.length - r.p) / z) throw r.bad('fim'); const o = new Int32Array(c); for (let i = 0; i < c; i++) { o[i] = z === 2 ? r.v.getUint16(r.p + i * 2, true) : r.v.getInt32(r.p + i * 4, true); if (o[i] < 0) throw r.bad('índice'); } r.p += z * c; r.pad(4); return o; };
   const c = r.i32(); if (c <= 0) throw r.bad('faixas'); const l = plain(c), k = ver >= 20 ? r.i32() : 0; if (k < 0) throw r.bad('cantos'); const q = k ? plain(k) : iota(n); for (const x of q) if (x >= n) throw r.bad('índice'); checkLens(r, l, 3, q.length); r.end(); return { pos, nrm, idx: strips(q, l) };
 }
@@ -363,7 +363,7 @@ function record(b, bits, compact, isRaw, ver) {
     if (pal === p1) nrm = pn; else { const t = r.tokens(p1, pal, true); nrm = new Float32Array(3 * p1); for (let i = 0; i < p1; i++) for (let k = 0; k < 3; k++) nrm[i * 3 + k] = t[i] >= 0 ? pn[t[i] * 3 + k] : AX[-t[i] - 1][k]; }
   }
   s = r.i32(); const col = s !== 0; if (col) { if (s !== id) throw r.bad('ordem'); r.need(58); r.need(5634); r.need(-p1); const c = r.i32(); if (c <= 0) throw r.bad('cores'); r.skip(4 * c); if (c !== p1) r.tokens(p1, c, false); }
-  if (cls !== 94) return { skip: cls }; if (compact ? uv || nrm || col : !nrm) throw r.bad('campos');
+  if (cls !== 94) return { skip: cls, pts: cls === 96 ? pos : null }; if (compact ? uv || nrm || col : !nrm) throw r.bad('campos');
   const c = r.i32(), w = r.i32(); if (c <= 0 || w < 1 || w > 31) throw r.bad('faixas'); r.need(c); const l = r.packed(c, w), k = r.i32(); if (k < 0 || (!compact && k > 0 && k < p1) || k > 64 * r.b.length) throw r.bad('cantos'); let q;
   if (!k) q = iota(p1); else if (compact) { q = new Int32Array(k); for (let i = 0; i < k; i++) { if (r.byte() !== 0xf0) throw r.bad('canto'); q[i] = r.byte() << 8 | r.byte(); if (q[i] >= p1) throw r.bad('canto'); } r.pad(4); } else q = r.tokens(k, p1, false);
   checkLens(r, l, 3, q.length); r.end(compact ? 4 : 8); return { pos, nrm, idx: strips(q, l) };

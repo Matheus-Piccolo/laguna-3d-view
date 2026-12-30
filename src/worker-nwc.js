@@ -1,4 +1,5 @@
 // Abre arquivos do Navisworks (.nwd e .nwc): geometria, cores, árvore, propriedades e vistas salvas
+import { blocos } from './nuvem-blocos.js';
 import { unzlibSync } from 'fflate';
 import { readNwc, Bad } from './nwc.js';
 import { combina } from './achar.js';
@@ -25,22 +26,27 @@ async function load(d) {
   const walk = (n, up) => { const k = { id: list.length, n, up, kids: [] }; list.push(k); for (const c of n.kids || []) k.kids.push(walk(c, k)); return k; };
   const tops = (r.top || []).map(n => walk(n, null)); nodes = list;
   const leafOf = new Map(); // folha -> peça
-  const geo = r.geo, solid = f => { const k = geo.kind(f.rec); return k === 94 || k === 104 || k === 105; }, used = new Set(); for (const f of r.frags) if (solid(f)) used.add(f.seq);
+  const geo = r.geo, solid = f => { const k = geo.kind(f.rec); return k === 94 || k === 96 || k === 104 || k === 105; }, used = new Set(); for (const f of r.frags) if (solid(f)) used.add(f.seq);
   const loose = (k, o) => { let c = 0; for (const q of k.kids) if (!q.n.x) c += q.kids.length ? loose(q, o) : used.has(q.id) ? 1 : 0; return c; };
   const assign = (k, e) => { if (k.n.x && (!k.kids.length || loose(k) <= 60)) e = k; else if (k.n.x) e = null; if (!k.kids.length) { if (used.has(k.id)) leafOf.set(k.id, e || k); } for (const c of k.kids) assign(c, e); }; tops.forEach(k => assign(k, null));
   const label = k => { for (let q = k; q; q = q.up) if (q.n.name) return q.n.name; return k.n.type; };
   const fileOf = k => { let last = ''; for (let q = k; q; q = q.up) if (q.n.c === 32) return q.n.name || last; else last = q.n.name; return last; };
   const layerOf = k => { for (let q = k; q; q = q.up) if (/layer/i.test(q.n.cls) && q.n.name) return q.n.name; return ''; };
   /* malhas */
-  let g0 = null; const first = r.frags.find(f => solid(f) && (g0 = geo.get(f.rec))?.idx?.length); if (!first && geo.bad) throw new Error('geometria: ' + geo.why); if (!first) throw new Error('o arquivo não tem geometria 3D para mostrar.');
-  const p0 = lift(first.pose, unit), q0 = g0.pos, origin = [0, 1, 2].map(j => Math.round(p0.m[j * 3] * q0[0] + p0.m[j * 3 + 1] * q0[1] + p0.m[j * 3 + 2] * q0[2] + p0.t[j]) || 0);
+  let g0 = null; const first = r.frags.find(f => solid(f) && ((g0 = geo.get(f.rec))?.idx?.length || g0?.pts?.length)); if (!first && geo.bad) throw new Error('geometria: ' + geo.why); if (!first) throw new Error('o arquivo não tem geometria 3D para mostrar.');
+  const p0 = lift(first.pose, unit), q0 = g0.pts || g0.pos, origin = [0, 1, 2].map(j => Math.round(p0.m[j * 3] * q0[0] + p0.m[j * 3 + 1] * q0[1] + p0.m[j * 3 + 2] * q0[2] + p0.t[j]) || 0);
   const by = new Map(); let skipped = 0; for (const f of r.frags) { if (!solid(f)) { skipped += geo.kind(f.rec) ? 1 : 0; continue; } const k = leafOf.get(f.seq), id = k ? k.id : f.seq + 1e8; by.has(id) ? by.get(id).push(f) : by.set(id, [f]); }
   if (by.size > 300) order(by, geo, origin);
+  // Nuvens de pontos dentro do NWD: juntadas por peça e divididas em blocos no fim
+  const nuv = new Map(), PT = 1 << 18; let npts = 0; const pontos = (e, P, f, box) => {
+    let L = nuv.get(e); if (!L) nuv.set(e, (L = [])); const { m, t } = lift(f.pose, unit), T = t.map((x, j) => x - origin[j]), c = f.look.slice(0, 3).reduce((s, x, j) => s | Math.round(255 * Math.min(1, Math.max(0, x))) << 8 * j, 0); let u = L.at(-1);
+    for (let i = 0; i < P.length; i += 3) { if (!u || u.n === PT) L.push((u = { pos: new Float32Array(PT * 3), cor: new Uint32Array(PT), n: 0 })); const q = u.n++; u.cor[q] = c; for (let j = 0; j < 3; j++) { const w = m[j * 3] * P[i] + m[j * 3 + 1] * P[i + 1] + m[j * 3 + 2] * P[i + 2] + T[j]; u.pos[q * 3 + j] = w; if (w < box[j]) box[j] = w; if (w > box[j + 3]) box[j + 3] = w; } npts++; }
+  };
   let lastRec = -1, lastGeo = null; const open = [newChunk(false), newChunk(true)], names = {}; let tris = 0, done = 0;
   for (const [e, fs] of by) {
     const box = [1 / 0, 1 / 0, 1 / 0, -1 / 0, -1 / 0, -1 / 0], runs = new Map();
     for (const f of fs) {
-      const g = f.rec === lastRec ? lastGeo : (lastGeo = geo.get((lastRec = f.rec))); if (!g?.idx?.length) continue; const nv = g.pos.length / 3, ni = g.idx.length, a = f.look[3], tr = a < .99 ? 1 : 0; let c = open[tr];
+      const g = f.rec === lastRec ? lastGeo : (lastGeo = geo.get((lastRec = f.rec))); if (g?.pts) { pontos(e, g.pts, f, box); continue; } if (!g?.idx?.length) continue; const nv = g.pos.length / 3, ni = g.idx.length, a = f.look[3], tr = a < .99 ? 1 : 0; let c = open[tr];
       if (c.pos.n && c.pos.n / 3 + nv > MAX_VERTS) { for (const [q, s] of runs) if (q === c) { c.items.push(e, s, c.idx.n - s); runs.delete(q); } finish(c, post); c = open[tr] = newChunk(!!tr); }
       if (!runs.has(c)) runs.set(c, c.idx.n);
       const base = c.pos.n / 3; c.pos.need(nv * 3); c.nrm.need(nv * 4); c.col.need(nv * 4); c.idx.need(ni); const { m, t } = lift(f.pose, unit), T = t.map((x, j) => x - origin[j]);
@@ -57,7 +63,7 @@ async function load(d) {
     if (!runs.size && box[0] === 1 / 0) by.delete(e); else { for (const [c, s] of runs) c.items.push(e, s, c.idx.n - s); boxes.set(e, box); }
     if (++done % 2000 === 0) post({ t: 'progress', p: .85 + .1 * done / by.size, stage: 'montando a geometria' });
   }
-  geo.free(); r.frags = null; open.forEach(c => c.pos.n && finish(c, post));
+  geo.free(); r.frags = null; open.forEach(c => c.pos.n && finish(c, post)); for (const [e, L] of nuv) blocos(L, L.reduce((s, u) => s + u.n, 0), x => { x.id = e; post({ t: 'nuvem', b: x }, [x.pos.buffer, x.cor.buffer]); });
   /* árvore para a tela: só ramos com geometria, peças viram folhas */
   const hidden = []; const show = (k, h) => {
     h = h || k.n.hid || hid0.has(k.id); if (by.has(k.id)) { els[k.id] = [k.n.type || 'Item', label(k), '', layerOf(k) || fileOf(k)]; names[k.id] = label(k); if (h) hidden.push(k.id); return { id: k.id, c: k.kids.map(c => show(c, h)).filter(Boolean) }; }
@@ -66,7 +72,7 @@ async function load(d) {
   for (const k of tops) { const q = show(k, false); if (q) tree.c.push(q); }
   for (const id of by.keys()) if (id >= 1e8) { els[id] = ['Item', `Item ${id - 1e8}`, '', '']; tree.c.push({ id, c: [] }); }
   const views = r.views.map(w => ({ name: w.name, p: w.pos.map(x => x * unit), q: w.q, ortho: w.ortho, h: (w.focal > 0 ? w.focal * unit : 20) }));
-  post({ t: 'done', origin, tris, count: by.size, tree, els, unit: 1, map: null, schema: d.kind, names, hidden, views, badParts: geo.bad, noTree: !!r.treeError || !r.top, unitKnown: known, srcUnit: uname[unit] || null, skipped, navVersion: r.version });
+  post({ t: 'done', origin, tris, count: by.size, tree, els, unit: 1, map: null, schema: d.kind, names, hidden, views, badParts: geo.bad, noTree: !!r.treeError || !r.top, unitKnown: known, srcUnit: uname[unit] || null, skipped, pontos: npts, navVersion: r.version });
   if (r.treeError || geo.bad) console.warn('Navisworks', r.version, r.treeError, geo.bad, geo.why, r.entries);
 }
 

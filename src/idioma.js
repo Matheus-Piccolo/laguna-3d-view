@@ -12,6 +12,8 @@ export function T(k, ...a) {
   const e = DIC[k]; if (!e) missing.add(k);
   const s = cur === 'pt' || !e ? k : e[COL[cur]]; return a.length ? fill(s, a) : s;
 }
+// Um texto num idioma escolhido, diferente do da tela
+export const em = (l, k) => (l === 'pt' || !DIC[k] || !(l in COL) ? k : DIC[k][COL[l]]);
 export const N = n => n.toLocaleString(loc());
 export const P = (n, one, many) => `${N(n)} ${T(n === 1 ? one : many)}`;
 // Erros vindos dos leitores: "chave\u0001parâmetro\u0001parâmetro"

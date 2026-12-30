@@ -1,9 +1,11 @@
 // Motor 3D: modelos, câmera, seleção, encaixe, cortes e anotações. Eixos do IFC (Z para cima), em metros.
+import { VERT, letra, sinal, corDe, mostrado } from './eixos.js';
 import * as THREE from 'three';
 import { MeshBVH } from 'three-mesh-bvh';
 import { T, loc } from './idioma.js';
 import { TIPOS } from './revisao.js';
 import { porJanela } from './janela.js';
+import { iniciaNuvem } from './nuvem.js';
 
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const Z = V(0, 0, 1), RAD = Math.PI / 180, FOV = 45;
@@ -25,7 +27,8 @@ export const fmtA = a => { const f = (n, d) => n.toLocaleString(loc(), { minimum
 
 const COLD = Symbol('no disco');
 const retasDe = l => { const o = new Map(); for (let i = 0; i < (l || []).length; i += 5) o.set(l[i], l.slice(i + 1, i + 5)); return o; };
-const GUIA = /^(dist|poli|area|menos|volume|moverp|edref|edlinha|ednotas)$/;
+const EIXO = ['#c0392b', '#1e7a37', '#1f5fbf'];
+const GUIA = /^(eixo|dist|poli|area|menos|volume|moverp|edref|edlinha|ednotas)$/;
 // Cruzamento de duas retas no plano: ponto e posição em cada uma
 function cruza({ a, b }, { a: c, b: d }) { const ux = b.x - a.x, uy = b.y - a.y, wx = d.x - c.x, wy = d.y - c.y, D = ux * wy - uy * wx; if (Math.abs(D) < 1e-9 * Math.hypot(ux, uy) * Math.hypot(wx, wy) || !D) return null; const t = ((c.x - a.x) * wy - (c.y - a.y) * wx) / D, u = ((c.x - a.x) * uy - (c.y - a.y) * ux) / D; return { t, u, p: a.clone().lerp(b, t) }; }
 export class Viewer {
@@ -56,8 +59,8 @@ export class Viewer {
     this.canvas = this.renderer.domElement;
     this.over = document.createElement('canvas'); this.over.className = 'over';
     host.append(this.canvas, this.over);
-    this.marks = []; this.notes = []; this.budget = 6e8; this.used = 0; this.loads = 0; this.arrived = []; this.canvas.addEventListener('webglcontextrestored', () => { this.occ = null; for (const m of this.models.values()) for (const c of m.chunks) { c.q = c.probe = null; c.ask = c.occ = false; } for (const [m, c] of this.ecos()) this.unload(m, c); this.redraw(); });
-    this.pivot = V(); this.lookFrom(V(-1, 1.2, -.8));
+    this.deltas = true; this.marks = []; this.notes = []; this.budget = 6e8; this.used = 0; this.loads = 0; this.arrived = []; this.canvas.addEventListener('webglcontextrestored', () => { this.occ = null; for (const m of this.models.values()) for (const c of m.chunks) { c.q = c.probe = null; c.ask = c.occ = false; } for (const [m, c] of this.ecos()) this.unload(m, c); this.redraw(); });
+    this.nuvem = iniciaNuvem(this); this.pivot = V(); this.lookFrom(V(-1, 1.2, -.8));
     new ResizeObserver(() => this.resize()).observe(host);
     this.resize(); this.bind();
   }
@@ -124,12 +127,13 @@ export class Viewer {
     if (first) this.ref = { origin: [...d.origin], map: d.map || null };
     // Com só STEP aberto, o primeiro IFC georreferenciado passa a definir as coordenadas reais
     if (!first && !this.ref.map && d.map && [...this.models.values()].every(x => x.step)) this.ref.map = d.map;
-    const m = { step: /^(STEP|DWG|DXF|NWD|NWC)( 2D)?$/.test(d.schema), plan: d.plan ? { alpha: 1, top: false, ...d.plan, centers: d.centers, marcos: d.marcos, irmaos: new Map((d.irmaos || []).flatMap(g => g.map(i => [i, g]))), travadas: new Set(), retas: retasDe(d.retas), desl: new Set(d.hidden || []) } : null, extras: [], yup: false, id, name, origin: d.origin, map: d.map, chunks: [], items: new Map(), hidden: new Set(), deleted: new Set(), tintas: new Map(), moves: new Map(), orig: new Map(), scale: 1, visible: true, off: [0, 0, 0], rot3: [0, 0, 0], group: new THREE.Group(), feats: new Map(), hasSel: false };
+    const m = { step: /^(STEP|DWG|DXF|NWD|NWC|SolidWorks|Inventor)( 2D| \d+)?$/.test(d.schema) || !!d.boneco || !!d.malha, boneco: !!d.boneco, plan: d.plan ? { alpha: 1, top: false, ...d.plan, centers: d.centers, marcos: d.marcos, irmaos: new Map((d.irmaos || []).flatMap(g => g.map(i => [i, g]))), travadas: new Set(), retas: retasDe(d.retas), desl: new Set(d.hidden || []) } : null, extras: [], yup: false, id, name, origin: d.origin, map: d.map, chunks: [], items: new Map(), hidden: new Set(), deleted: new Set(), tintas: new Map(), moves: new Map(), orig: new Map(), scale: 1, visible: true, off: [0, 0, 0], rot3: [0, 0, 0], group: new THREE.Group(), feats: new Map(), hasSel: false };
     for (const c of chunks) {
       if (c.eco) { this.addPaged(m, c); continue; }
       this.addPlain(m, c);
     }
-    const b0 = new THREE.Box3(); for (const c of m.chunks) b0.union(c.geo.boundingBox); m.c0 = b0.getCenter(V()); // centro de giro, sempre o do arquivo original
+    for (const b of d.nuvens || []) this.nuvem.poe(m, b);
+    const b0 = new THREE.Box3(); for (const c of m.chunks) b0.union(c.geo.boundingBox); for (const x of m.nuvens || []) b0.union(x.caixa); m.c0 = b0.getCenter(V()); // centro de giro, sempre o do arquivo original
     for (const i of d.imgs || []) this.imagem(m, i);
     this.models.set(id, m); this.scene.add(m.group); if (m.plan && this.dark) this.tint(m);
     this.place(m); this.applyMats();
@@ -203,7 +207,7 @@ export class Viewer {
       next.push(n); pair.set(c, n); onP((i + 1) / old.length);
     }
     for (const c of old) { this.freeQuery(c); this.dropLines(c); if (c.eco) { c.pin = false; this.unload(m, c); c.drop(); c.mem = null; } c.mesh.removeFromParent(); c.sel.removeFromParent(); c.geo.dispose(); c.selGeo.dispose(); }
-    m.chunks = []; m.items = new Map(); m.eco = false; for (const n of next) { const ch = eco ? (this.addPaged(m, n), n) : this.addPlain(m, n); pair.set(n, ch); }
+    if (k !== 1) this.nuvem.escala(m, k); m.chunks = []; m.items = new Map((m.nuvens || []).map(x => [x.id, []])); m.eco = false; for (const n of next) { const ch = eco ? (this.addPaged(m, n), n) : this.addPlain(m, n); pair.set(n, ch); }
     for (const l of m.orig.values()) for (const o of l) { o.c = pair.get(pair.get(o.c)) || o.c; if (k !== 1) o.pos = Float32Array.from(o.pos, x => x * k); }
     m.hasSel = true; m.feats.clear(); this.refreshHidden(m); this.applyMats(); this.makeEdges(); this.redraw();
   }
@@ -315,7 +319,7 @@ export class Viewer {
       for (let i = 0; i < k.length; i++) for (let j = 0; j < 3; j++) { c.pos[k[i] * 3 + j] = e[j] * pos[i * 3] + e[4 + j] * pos[i * 3 + 1] + e[8 + j] * pos[i * 3 + 2] + e[12 + j]; c.nrm[k[i] * 4 + j] = Math.round(e[j] * nrm[i * 3] + e[4 + j] * nrm[i * 3 + 1] + e[8 + j] * nrm[i * 3 + 2]); }
       const a = k[0], n = k[k.length - 1] - a + 1; for (const [t, w] of [['position', 3], ['normal', 4]]) { const x = c.geo.attributes[t]; x.addUpdateRange(a * w, n * w); x.needsUpdate = true; } c.stale = true;
     }
-    if (D) m.moves.set(id, D); else { m.moves.delete(id); m.orig.delete(id); } m.feats.delete(id);
+    if (D) m.moves.set(id, D); else { m.moves.delete(id); m.orig.delete(id); } m.feats.delete(id); for (const x of m.nuvens || []) if (x.id === id) this.nuvem.ajusta(m, x);
   }
   // Modelo inteiro selecionado: anda como um bloco, pela posição do modelo, e não peça por peça
   whole(m, set) { if ((m.plan && this.flat) || !set || set.size < m.items.size - m.deleted.size || m.items.size === m.deleted.size) return false; for (const e of m.items.keys()) if (!set.has(e) && !m.deleted.has(e)) return false; return true; }
@@ -341,19 +345,19 @@ export class Viewer {
   removeModel(id) {
     const m = this.models.get(id); if (!m) return;
     for (const c of m.chunks) { this.freeQuery(c); if (c.eco) { c.pin = false; this.unload(m, c); c.drop(); c.mem = null; } this.dropLines(c); c.geo.dispose(); c.selGeo.dispose(); } if (m.eco) window.pc.geoDrop(m.id);
-    this.clearClash(); this.setColor(m, null); m.pm?.wire.dispose(); m.pm?.fill.dispose(); for (const x of m.extras || []) { x.geometry.dispose(); x.material.map.dispose(); x.material.dispose(); } this.scene.remove(m.group); this.models.delete(id); this.selection.delete(id);
+    this.clearClash(); this.setColor(m, null); m.pm?.wire.dispose(); m.pm?.fill.dispose(); for (const x of m.extras || []) { x.geometry.dispose(); x.material.map.dispose(); x.material.dispose(); } this.nuvem.tira(m); this.scene.remove(m.group); this.models.delete(id); this.selection.delete(id);
     if (!this.models.size) { this.ref = null; this.measures = []; this.planes = []; this.box = null; this.draft = []; this.snap = null; this.applyPlanes(); }
     this.redraw();
   }
   modelBox(m) {
     const b = new THREE.Box3();
     for (const c of m.chunks) b.union(c.geo.boundingBox.clone().applyMatrix4(m.group.matrixWorld));
-    return b;
+    return m.nuvens ? this.nuvem.caixa(m, null, b) : b;
   }
   itemsBox(m, ids, b = new THREE.Box3()) {
     const v = V(), M = m.group.matrixWorld;
     for (const e of ids) for (const [c, s, n, i] of m.items.get(e) || []) if (c.eco && !c.pin) { const a = c.info, k = i * 7; if (a[k] <= a[k + 3]) for (let q = 0; q < 8; q++) b.expandByPoint(v.set(a[k + (q & 1 ? 3 : 0)], a[k + (q & 2 ? 4 : 1)], a[k + (q & 4 ? 5 : 2)]).applyMatrix4(M)); } else for (let i = s; i < s + n; i++) { const k = c.idx[i] * 3; b.expandByPoint(v.set(c.pos[k], c.pos[k + 1], c.pos[k + 2]).applyMatrix4(m.group.matrixWorld)); }
-    return b;
+    return m.nuvens ? this.nuvem.caixa(m, ids instanceof Set ? ids : new Set(ids), b) : b;
   }
   // Linhas e preenchimentos da planta 2D, sem luz: cor do arquivo ou uma cor só
   planMat(m, kind) {
@@ -552,7 +556,7 @@ export class Viewer {
     this.updateCam();
     this.sun.position.copy(this.cam.position).add(V(.5, .9, .6).applyQuaternion(this.cam.quaternion).multiplyScalar(50));
     this.sun.target.position.copy(this.cam.position).add(this.dir()); this.sun.target.updateMatrixWorld();
-    this.cull(); this.stream(); this.renderer.render(this.scene, this.cam); this.occlusion(); this.drawOver();
+    this.cull(); this.stream(); this.nuvem.quadro(); this.renderer.render(this.scene, this.cam); this.occlusion(); this.drawOver();
   }
   // Pergunta à placa de vídeo quais blocos estão inteiros atrás de outros: desenha a caixa de cada um, sem pintar nada, e vê se algum pixel passa
   occlusion() {
@@ -595,8 +599,8 @@ export class Viewer {
     return new THREE.Ray(o, d);
   }
   cut(p) { return this.boxPlanes().some(k => k.distanceToPoint(p) < -1e-6) || this.planes.some(k => k.on && k.plane.distanceToPoint(p) < -1e-6); }
-  pick(x, y) {
-    const ray = this.ray(x, y), list = [], at = V(); let best = null;
+  pick(x, y, reto) {
+    const ray = reto || this.ray(x, y), list = [], at = V(); let best = null;
     for (const m of this.models.values()) {
       if (!m.visible) continue;
       const r = ray.clone().applyMatrix4(m.inv); for (const c of m.chunks) if (!c.eco || c.on) { const b = c.geo.boundingBox, near = b.containsPoint(r.origin) ? 0 : r.intersectBox(b, at) ? at.distanceTo(r.origin) : -1; if (near >= 0 || !c.eco) list.push([Math.max(0, near), m, r, c]); }
@@ -620,7 +624,7 @@ export class Viewer {
         c.bvh.raycast(r, THREE.DoubleSide).sort((a, b) => a.distance - b.distance).some(test);
       }
     }
-    return this.pickPlan(x, y, best);
+    best = this.nuvem.pega(ray, best); return reto ? best : this.pickPlan(x, y, best);
   }
   // A planta não tem faces para o raio bater: vale a linha mais próxima do ponteiro
   pickPlan(x, y, best) {
@@ -705,7 +709,26 @@ export class Viewer {
   }
   // Troca os pedaços de uma linha tracejada pela linha inteira
   inteiras(m, S) { const R = m.plan.retas; if (!R?.size) return S; const vi = new Set(), o = []; for (const s of S) { const q = R.get(s.id); if (!q) { o.push(s); continue; } if (vi.has(s.id)) continue; vi.add(s.id); const D = m.moves.get(s.id), f = (x, y) => { const p = V(x * m.scale, y * m.scale, 0); if (D) p.applyMatrix4(D); return p.applyMatrix4(m.group.matrixWorld); }; o.push({ ...s, a: f(q[0], q[1]), b: f(q[2], q[3]) }); } return o; }
-  snapAt(x, y) { if (this.flat && this.osnap) return this.snap2(x, y); const s = this.snap0(x, y), c = this.centerAt(x, y); if (c) { const q = p => { const [a, b] = this.screen(p); return Math.hypot(a - x, b - y); }; if (!s || !/canto|meio|cruz/.test(s.kind) || q(c.p) <= q(s.p) + 2) return c; } if (s || !this.flat) return s; const m = [...this.models.values()].find(q => q.visible), p = m && this.planPoint(m, x, y); return p ? { p: p.applyMatrix4(m.group.matrixWorld), kind: 'livre', hit: { m, p, plan: true } } : null; }
+  // Além dos encaixes do modelo: cruzamento de linhas infinitas e, para criá-las, o plano horizontal quando não há peça sob o ponteiro
+  snapAt(x, y) {
+    const s = this.snapM(x, y); if (!/^(eixo|dist|ang|coord|poli|area|menos|volume|ponto|piquete)$/.test(this.tool)) return s; const m = () => [...this.models.values()].find(q => q.visible);
+    const E = this.oculto?.has('eixo') ? [] : this.marks.filter(k => k.kind === 'eixo' && k.on !== false).slice(0, 200); let best = null;
+    for (let i = 0; i < E.length; i++) for (let j = i + 1; j < E.length; j++) { const a = E[i], b = E[j], ux = a.q[0] - a.p[0], uy = a.q[1] - a.p[1], wx = b.q[0] - b.p[0], wy = b.q[1] - b.p[1], D = ux * wy - uy * wx; if (Math.abs(D) < 1e-6 * Math.hypot(ux, uy) * Math.hypot(wx, wy) || !D) continue; const t = ((b.p[0] - a.p[0]) * wy - (b.p[1] - a.p[1]) * wx) / D, p = this.toScene([a.p[0] + ux * t, a.p[1] + uy * t, a.p[2]]); if (!this.front(p)) continue; const [X, Y] = this.screen(p), d = Math.hypot(X - x, Y - y); if (d < 12 && (!best || d < best.d)) best = { d, p }; }
+    if (best) return { p: best.p, kind: 'cruz', hit: s?.hit || { m: m(), p: best.p } };
+    if (s || this.tool !== 'eixo') return s; const b = this.bounds(); if (b.isEmpty()) return null; const r = this.ray(x, y), z = this.draft.length ? this.draft[0].z : b.min.z, t = (z - r.origin.z) / r.direction.z; if (!(t > 0) || !Number.isFinite(t)) return null; const p = r.origin.clone().addScaledVector(r.direction, t); return b.distanceToPoint(p) > (this.radius || 20) * 10 ? null : { p, kind: 'livre', hit: { m: m(), p } };
+  }
+  // Direção da linha infinita: horizontal, ou vertical se o segundo ponto está quase na prumada; perto de X ou Y ela trava no eixo, a não ser num encaixe
+  eixoFim(a, s) {
+    const d = s.p.clone().sub(a), h = Math.hypot(d.x, d.y), z = Math.abs(d.z); if (h < 1e-9 && z < 1e-9) return null; if (!this.flat && h < z * .05) return V(a.x, a.y, a.z + (d.z < 0 ? -z : z)); if (h < 1e-9) return null;
+    const q = V(s.p.x, s.p.y, a.z); if (!/canto|meio|cruz|centro|quad|no|ins|geo|orto|polar/.test(s.kind)) { if (Math.abs(d.y) < h * .052) q.y = a.y; else if (Math.abs(d.x) < h * .052) q.x = a.x; } return q;
+  }
+  // Trecho da linha que passa pelos modelos, com uma folga (em coordenadas da cena)
+  eixoExt(p, q, B = this.bounds()) {
+    const a = this.toScene(p), u = this.toScene(q).sub(a).normalize(); if (B.isEmpty()) return { a, u, lo: -10, hi: 10, c: a.clone(), R: 1e4 }; let lo = Infinity, hi = -Infinity; const c = V();
+    for (let i = 0; i < 8; i++) { const t = c.set(i & 1 ? B.max.x : B.min.x, i & 2 ? B.max.y : B.min.y, i & 4 ? B.max.z : B.min.z).sub(a).dot(u); lo = Math.min(lo, t); hi = Math.max(hi, t); }
+    const f = B.getSize(V()).length() * .06 || 1; return { a, u, lo: lo - f, hi: hi + f, c: a.clone().addScaledVector(u, (lo + hi) / 2), R: (B.getSize(V()).length() + this.viewH || 20) * 60 };
+  }
+  snapM(x, y) { if (this.flat && this.osnap) return this.snap2(x, y); const s = this.snap0(x, y), c = this.centerAt(x, y); if (c) { const q = p => { const [a, b] = this.screen(p); return Math.hypot(a - x, b - y); }; if (!s || !/canto|meio|cruz/.test(s.kind) || q(c.p) <= q(s.p) + 2) return c; } if (s || !this.flat) return s; const m = [...this.models.values()].find(q => q.visible), p = m && this.planPoint(m, x, y); return p ? { p: p.applyMatrix4(m.group.matrixWorld), kind: 'livre', hit: { m, p, plan: true } } : null; }
   // Corda de um círculo: os vértices dela não são extremos de verdade, só as pontas do arco
   round(m, id, a, b) { const C = m.plan.centers || []; const A = a.clone().applyMatrix4(m.inv), B = b.clone().applyMatrix4(m.inv), k = m.scale; for (let i = 0; i < C.length; i += 4) if (C[i + 3] === id) { const R = C[i + 2] * k, x = C[i] * k, y = C[i + 1] * k; if (Math.abs(Math.hypot(A.x - x, A.y - y) - R) < R * 2e-3 && Math.abs(Math.hypot(B.x - x, B.y - y) - R) < R * 2e-3) return true; } return false; }
   snap0(x, y) {
@@ -800,15 +823,15 @@ export class Viewer {
   static perimeter(m) { return m.pts.reduce((s, p, i) => s + V(...p).distanceTo(V(...m.pts[(i + 1) % m.pts.length])), 0); }
   labels(m) {
     if (m.kind === 'area') return [(m.neg ? '− ' : '') + fmtA(Viewer.value(m)), ...(m.h ? [fmtV(Viewer.value(m) * m.h)] : [])];
-    if (m.kind === 'poli') return [fmtM(Viewer.value(m))]; if (m.kind === 'raio') return [`R ${fmtM(Viewer.value(m))}`, `Ø ${fmtM(Viewer.value(m) * 2)}`];
+    if (m.kind === 'poli') return [(m.pts.length > 2 ? T('Total') + ' ' : '') + fmtM(Viewer.value(m))]; if (m.kind === 'raio') return [`R ${fmtM(Viewer.value(m))}`, `Ø ${fmtM(Viewer.value(m) * 2)}`];
     if (m.kind === 'dist') return [fmtM(Viewer.value(m))];
     if (m.kind === 'ang') return [`${nf(Viewer.value(m), 2)}°`];
-    const g = this.toGeo(m.pts[0]), p = m.pts[0];
+    const g = this.toGeo(m.pts[0]), p = mostrado(m.pts[0]);
     return g ? [`E ${nf(g[0])} m`, `N ${nf(g[1])} m`, `${T('Cota')} ${nf(g[2])} m`] : [`X ${fmtM(p[0])}`, `Y ${fmtM(p[1])}`, `Z ${fmtM(p[2])}`];
   }
-  segment(a, b) {
+  segment(a, b, perto = 1) {
     // recorta no plano próximo para não inverter linhas atrás da câmera
-    const n = this.dir(), o = this.cam.position, lim = this.ortho ? -Infinity : this.cam.near;
+    const n = this.dir(), o = this.cam.position, lim = this.ortho ? -Infinity : this.cam.near * perto;
     const da = a.clone().sub(o).dot(n) - lim, db = b.clone().sub(o).dot(n) - lim;
     if (da < 0 && db < 0) return null;
     if (Number.isFinite(lim)) { if (da < 0) a = a.clone().lerp(b, da / (da - db) + 1e-6); else if (db < 0) b = b.clone().lerp(a, db / (db - da) + 1e-6); }
@@ -830,26 +853,52 @@ export class Viewer {
     const draw = (m, col) => {
       const P = m.pts.map(p => this.toScene(p));
       if (m.kind === 'area' && P.length > 2) { const Q = P.map(p => this.front(p) && this.screen(p)); if (Q.every(Boolean)) { g.beginPath(); Q.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.closePath(); g.fillStyle = col + '2e'; g.fill(); } line(P.at(-1), P[0], col, m.open ? [6, 5] : []); }
+      // Distância como no SolidWorks: os trechos em X, Y e Z e a diagonal; o valor que não cabe no trecho vai para a etiqueta da diagonal
+      if (m.kind === 'dist' && P[1] && this.deltas) {
+        const w = m.pts[1].map((x, i) => x - m.pts[0][i]), ax = [0, 1, 2].filter(i => Math.abs(w[i]) > 5e-5); if (ax.length > 1) {
+          let c = P[0].clone(); const E = [], caixas = [], extra = []; for (const i of ax) { const d = c.clone().setComponent(i, P[1].getComponent(i)); E.push([i, c, d]); c = d; }
+          const S = this.segment(P[0], P[1]), t0 = this.labels(m)[0]; for (const [i, a, b] of E) line(a, b, EIXO[corDe(i)], [6, 4]); line(P[0], P[1], col); P.forEach(p => dot(p, col));
+          const mk = (x, y, t) => { const L = g.measureText(t).width + 12; return [x - L / 2, y - 10, x + L / 2, y + 10]; }, bate = (a, b) => a[0] < b[2] + 2 && a[2] > b[0] - 2 && a[1] < b[3] + 2 && a[3] > b[1] - 2; if (S) caixas.push(mk((S[0][0] + S[1][0]) / 2, (S[0][1] + S[1][1]) / 2, t0));
+          const soltas = []; for (const [i, a, b] of E) { const s = this.segment(a, b), t = letra(i) + ' ' + fmtM(Math.abs(w[i])); if (!s) { extra.push([t, i]); continue; } const k = [.5, .35, .65, .2, .8].map(f => mk(s[0][0] + (s[1][0] - s[0][0]) * f, s[0][1] + (s[1][1] - s[0][1]) * f, t)).find(k => !caixas.some(q => bate(q, k))); if (!k || Math.hypot(s[1][0] - s[0][0], s[1][1] - s[0][1]) < 26) { extra.push([t, i]); continue; } caixas.push(k); soltas.push([t, i, k]); }
+          for (const [t, i, k] of soltas) { g.beginPath(); g.roundRect(k[0], k[1], k[2] - k[0], 20, 4); g.fillStyle = '#fffffff2'; g.fill(); g.lineWidth = 1.5; g.strokeStyle = EIXO[corDe(i)]; g.stroke(); g.fillStyle = EIXO[corDe(i)]; g.fillText(t, k[0] + 6, k[1] + 11); }
+          if (S) { const x = (S[0][0] + S[1][0]) / 2, y = (S[0][1] + S[1][1]) / 2, L = Math.max(...[t0, ...extra.map(e => e[0])].map(t => g.measureText(t).width)) + 14, H = 22 + extra.length * 17; g.beginPath(); g.roundRect(x - L / 2, y - 11, L, H, 4); g.fillStyle = extra.length ? '#fffffff2' : col; g.fill(); g.lineWidth = 1.5; g.strokeStyle = col; g.stroke(); g.beginPath(); g.roundRect(x - L / 2, y - 11, L, 22, 4); g.fillStyle = col; g.fill(); g.fillStyle = '#fff'; g.fillText(t0, x - L / 2 + 7, y + 1); extra.forEach(([t, i], n) => { g.fillStyle = EIXO[corDe(i)]; g.fillText(t, x - L / 2 + 7, y + 20 + n * 17); }); }
+          return;
+        }
+      }
       for (let i = 1; i < P.length; i++) line(P[i - 1], P[i], col);
       if (P.length < 25) P.forEach(p => dot(p, col));
       if (m.kind === 'area') { if (P[2]) tag(P.reduce((a, p) => a.add(p), V()).multiplyScalar(1 / P.length), this.labels(m), col); }
       else if (m.kind === 'coord') tag(P[0], this.labels(m), col, 12, -14);
-      else if (m.kind === 'poli' && P[1]) tag(P.at(-1), this.labels(m), col, 12, -14);
+      else if (m.kind === 'poli' && P[1]) {
+        // O valor de cada trecho aparece quando cabe nele; o total, no fim
+        if (P.length > 2 && P.length < 200) for (let i = 1; i < P.length; i++) { const s = this.segment(P[i - 1], P[i]), t = fmtM(P[i].distanceTo(P[i - 1])); if (!s || Math.hypot(s[1][0] - s[0][0], s[1][1] - s[0][1]) < g.measureText(t).width + 26) continue; const x = (s[0][0] + s[1][0]) / 2, y = (s[0][1] + s[1][1]) / 2, w = g.measureText(t).width + 10; g.fillStyle = '#ffffffee'; g.strokeStyle = col; g.lineWidth = 1.2; g.beginPath(); g.roundRect(x - w / 2, y - 9, w, 18, 4); g.fill(); g.stroke(); g.fillStyle = col; g.fillText(t, x - w / 2 + 5, y + 1); }
+        tag(P.at(-1), this.labels(m), col, 12, -20);
+      }
       else if (m.kind === 'raio' && P[1]) { tag(P[0].clone().lerp(P[1], .5), this.labels(m), col); }
       else if (m.kind === 'dist' && P[1]) tag(P[0].clone().lerp(P[1], .5), this.labels(m), col);
       else if (m.kind === 'ang' && P[2]) tag(P[1], this.labels(m), col, 12, -14);
     };
-    for (const k of this.marks) if (k.on !== false) {
+    // Linha infinita: traço e ponto de lado a lado da tela, com a marcação num círculo em cada ponta
+    const recorta = (s, m) => { const [[x0, y0], [x1, y1]] = s, dx = x1 - x0, dy = y1 - y0; let t0 = 0, t1 = 1; for (const [p, q] of [[-dx, x0 - m], [dx, this.w - m - x0], [-dy, y0 - m], [dy, this.h - m - y0]]) { if (!p) { if (q < 0) return null; continue; } const r = q / p; if (p < 0) t0 = Math.max(t0, r); else t1 = Math.min(t1, r); } return t0 > t1 ? null : [[x0 + t0 * dx, y0 + t0 * dy], [x0 + t1 * dx, y0 + t1 * dy]]; };
+    const bolha = ([x, y], t, col) => { const r = Math.max(12, g.measureText(t).width / 2 + 6); g.beginPath(); if (r > 26) g.roundRect(x - r, y - 12, r * 2, 24, 12); else g.arc(x, y, r, 0, 7); g.fillStyle = '#fff'; g.fill(); g.lineWidth = 2; g.strokeStyle = col; g.stroke(); g.fillStyle = col; g.fillText(t, x - g.measureText(t).width / 2, y + 1); };
+    let caixaE = null; const eixo = (p, q, nome, col, forte) => {
+      const e = this.eixoExt(p, q, (caixaE ||= this.bounds())), at = t => e.a.clone().addScaledVector(e.u, t), s = this.segment(e.c.clone().addScaledVector(e.u, -e.R), e.c.clone().addScaledVector(e.u, e.R), .01), l = s && recorta(s, 0); if (!l) return null;
+      for (const [w, c] of [[4, '#ffffffb0'], [forte ? 2.6 : 1.6, col]]) { g.setLineDash(c === col ? [16, 5, 3, 5] : []); g.lineWidth = w; g.strokeStyle = c; g.beginPath(); g.moveTo(...l[0]); g.lineTo(...l[1]); g.stroke(); } g.setLineDash([]); if (!nome) return null;
+      const m = this.segment(at(e.lo), at(e.hi)), n = (m && recorta(m, 18)) || recorta(s, 18); return n && [n, nome, col];
+    };
+    const bolhas = []; for (const k of this.marks) if (k.kind === 'eixo' && k.on !== false && (k.hot || !this.oculto?.has('eixo'))) { const b = eixo(k.p, k.q, k.name, k.hot ? '#b3420b' : k.color, k.hot); if (b) bolhas.push(b); }
+    for (const [[a, b], t, c] of bolhas) { bolha(a, t, c); if (Math.hypot(a[0] - b[0], a[1] - b[1]) > 40) bolha(b, t, c); }
+    for (const k of this.marks) if (k.kind !== 'eixo' && k.on !== false && (k.hot || !this.oculto?.has(k.kind))) {
       const p = this.toScene(k.p), col = k.hot ? '#b3420b' : k.color; if (k.kind === 'piquete') {
         const top = p.clone(); top.z += k.h; line(p, top, col); if (this.front(p) && this.front(top)) { const [x, y] = this.screen(top), [bx, by] = this.screen(p); g.fillStyle = col; g.strokeStyle = '#fff'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(x, y); g.lineTo(x + 15, y + 5); g.lineTo(x, y + 10); g.closePath(); g.stroke(); g.fill(); g.beginPath(); g.ellipse(bx, by, 5, 2.5, 0, 0, 7); g.stroke(); g.fill(); tag(top, [k.name], col, 18, -8); }
       } else if (this.front(p)) { const [x, y] = this.screen(p); for (const [w, c] of [[4.5, '#ffffffd0'], [2, col]]) { g.lineWidth = w; g.strokeStyle = c; g.beginPath(); g.arc(x, y, 6, 0, 7); g.moveTo(x - 10, y); g.lineTo(x + 10, y); g.moveTo(x, y - 10); g.lineTo(x, y + 10); g.stroke(); } tag(p, [k.name], col, 14, -14); }
     }
-    this.measures.forEach(m => m.on !== false && draw(m, m.hot ? '#b3420b' : '#0b5f8f'));
+    this.measures.forEach(m => m.on !== false && (m.hot || !this.oculto?.has('medida')) && draw(m, m.hot ? '#b3420b' : '#0b5f8f'));
     const pts = this.draft.map(p => this.toWorld(p));
     if (this.lin1) line(this.lin1.a, this.lin1.b, '#b3420b');
     if (pts.length || this.snap) {
       if (this.snap && this.tool !== 'select') pts.push(this.toWorld(this.snap.p));
-      const kind = this.tool;
+      const kind = this.tool; if (kind === 'eixo' && this.draft.length && this.snap) { const f = this.eixoFim(this.draft[0], this.snap); if (f) { const b = eixo(pts[0], this.toWorld(f), this.proxEixo, '#b3420b', true); if (b) { bolha(b[0][0], b[1], b[2]); bolha(b[0][1], b[1], b[2]); } } }
       if (kind === 'dist' || kind === 'ang' || kind === 'area' || kind === 'poli') draw({ kind, pts, open: true }, '#b3420b'); else if (/^(menos|volume)$/.test(kind)) draw({ kind: 'area', pts, open: true }, '#b3420b');
       else if (kind === 'edlinha') for (let i = 1; i < pts.length; i++) line(this.toScene(pts[i - 1]), this.toScene(pts[i]), '#0c4a6b'); else if ((kind === 'alinhar' || kind === 'moverp' || kind === 'ednotas' || kind === 'edref' || kind === 'escala') && pts.length > 1) line(this.toScene(pts[0]), this.toScene(pts[1]), '#b3420b', [6, 5]);
     }
@@ -869,7 +918,7 @@ export class Viewer {
       for (let i = 0; i < 8; i++) for (const k of [1, 2, 4]) if (!(i & k)) { const s = this.segment(P(i), P(i | k)); if (s) { g.moveTo(s[0][0], s[0][1]); g.lineTo(s[1][0], s[1][1]); } }
       g.stroke();
       for (const h of this.grips()) {
-        const hot = this.hotGrip && this.hotGrip.ax === h.ax && this.hotGrip.side === h.side, col = ['#c0392b', '#23803c', '#1f5fbf'][h.ax];
+        const hot = this.hotGrip && this.hotGrip.ax === h.ax && this.hotGrip.side === h.side, col = ['#c0392b', '#23803c', '#1f5fbf'][corDe(h.ax)];
         const q = this.screen(h.p.clone().addScaledVector(h.n, .01)), t = Math.atan2(q[1] - h.y, q[0] - h.x);
         g.save(); g.translate(h.x, h.y); g.beginPath(); g.arc(0, 0, hot ? 12 : 10, 0, 7); g.fillStyle = col; g.fill(); g.lineWidth = 2; g.strokeStyle = '#fff'; g.stroke();
         g.rotate(t); g.beginPath(); g.moveTo(-5, 0); g.lineTo(5, 0); g.moveTo(-2, -3); g.lineTo(-5, 0); g.lineTo(-2, 3); g.moveTo(2, -3); g.lineTo(5, 0); g.lineTo(2, 3); g.lineWidth = 1.6; g.stroke(); g.restore();
@@ -877,8 +926,8 @@ export class Viewer {
     }
     const mg = this.moveGrips(); if (mg.length) {
       const c = this.screen(this.selCenter());
-      for (const h of mg) { const hot = this.hotGrip && this.hotGrip.mv && this.hotGrip.ax === h.ax, col = ['#c0392b', '#23803c', '#1f5fbf'][h.ax], a = Math.atan2(h.y - c[1], h.x - c[0]); for (const [w, k] of [[6, '#fff'], [hot ? 4 : 3, col]]) { g.lineWidth = w; g.strokeStyle = k; g.beginPath(); g.moveTo(c[0], c[1]); g.lineTo(h.x - 8 * Math.cos(a), h.y - 8 * Math.sin(a)); g.stroke(); }
-        g.save(); g.translate(h.x, h.y); g.rotate(a); g.beginPath(); g.moveTo(9, 0); g.lineTo(-9, -8); g.lineTo(-9, 8); g.closePath(); g.fillStyle = col; g.fill(); g.lineWidth = 1.5; g.strokeStyle = '#fff'; g.stroke(); g.restore(); g.fillStyle = col; g.fillText('XYZ'[h.ax], h.x + 15 * Math.cos(a) - 4, h.y + 15 * Math.sin(a)); }
+      for (const h of mg) { const hot = this.hotGrip && this.hotGrip.mv && this.hotGrip.ax === h.ax, col = ['#c0392b', '#23803c', '#1f5fbf'][corDe(h.ax)], a = Math.atan2(h.y - c[1], h.x - c[0]); for (const [w, k] of [[6, '#fff'], [hot ? 4 : 3, col]]) { g.lineWidth = w; g.strokeStyle = k; g.beginPath(); g.moveTo(c[0], c[1]); g.lineTo(h.x - 8 * Math.cos(a), h.y - 8 * Math.sin(a)); g.stroke(); }
+        g.save(); g.translate(h.x, h.y); g.rotate(a); g.beginPath(); g.moveTo(9, 0); g.lineTo(-9, -8); g.lineTo(-9, 8); g.closePath(); g.fillStyle = col; g.fill(); g.lineWidth = 1.5; g.strokeStyle = '#fff'; g.stroke(); g.restore(); g.fillStyle = col; g.fillText((sinal(h.ax) < 0 ? '−' : '') + letra(h.ax), h.x + 15 * Math.cos(a) - 4, h.y + 15 * Math.sin(a)); }
       g.beginPath(); g.arc(c[0], c[1], 5, 0, 7); g.fillStyle = '#fff'; g.fill(); g.lineWidth = 2; g.strokeStyle = '#33414d'; g.stroke();
     }
     if (this.fast && this.tool === 'rapida') for (const m of this.fast) draw(m, '#b3420b');
@@ -890,7 +939,7 @@ export class Viewer {
   }
 
   /* ---------- anotações de revisão ---------- */
-  noteSpots() { const o = []; if (!this.ref) return o; this.notes.forEach((n, i) => { if (n.on === false || (this.hideDone && n.done && !n.hot)) return; const p = this.toScene(n.p); if (!this.front(p)) return; const [x, y] = this.screen(p); if (x < -300 || y < -60 || x > this.w + 40 || y > this.h + 80) return; o.push({ n, i, x, y, cy: y - 34, z: p.sub(this.cam.position).dot(this.dir()) }); }); return o.sort((a, b) => b.z - a.z); }
+  noteSpots() { const o = []; if (!this.ref) return o; this.notes.forEach((n, i) => { if (n.on === false || (!n.hot && (this.hideNotes || this.tiposOff?.has(n.kind) || (this.hideDone && n.done)))) return; const p = this.toScene(n.p); if (!this.front(p)) return; const [x, y] = this.screen(p); if (x < -300 || y < -60 || x > this.w + 40 || y > this.h + 80) return; o.push({ n, i, x, y, cy: y - 34, z: p.sub(this.cam.position).dot(this.dir()) }); }); return o.sort((a, b) => b.z - a.z); }
   noteAt(x, y) { let f = null; for (const s of this.noteSpots()) if (Math.hypot(x - s.x, y - s.cy) < 15) f = s.n; return f; }
   drawNotes(g) {
     if (!this.notes.length) return; g.save(); g.textBaseline = 'middle'; g.lineJoin = 'round';
@@ -954,9 +1003,9 @@ export class Viewer {
   drawCube(g) {
     if (this.flat) return;
     const c = this.cubeAt(), { rot, put } = this.cubeT(), hot = this.hotCube, cells = this.cubeCells(), names = { '0,0,1': T('Cima'), '0,0,-1': T('Baixo'), '0,-1,0': T('Frente'), '0,1,0': T('Trás'), '-1,0,0': T('Esquerda'), '1,0,0': T('Direita') }; g.save(); g.lineJoin = 'round'; const under = cells.some(s => s.k === '0,0,-1'); if (this.compass) for (const [x, y] of [[0, -1], [0, 1], [-1, 0], [1, 0]]) names[`${x},${y},0`] = this.wind(x, y);
-    const axes = [[V(1, 0, 0), '#c0392b', 'X'], [V(0, 1, 0), '#23803c', 'Y'], [V(0, 0, 1), '#1f5fbf', 'Z']].map(([v, col, t]) => [rot(v), col, t, v]);
+    const canto = V(-1, VERT.y ? 1 : -1, -1), axes = [[V(1, 0, 0), '#c0392b', 'X'], ...(VERT.y ? [[V(0, 0, 1), '#23803c', 'Y'], [V(0, -1, 0), '#1f5fbf', 'Z']] : [[V(0, 1, 0), '#23803c', 'Y'], [V(0, 0, 1), '#1f5fbf', 'Z']])].map(([v, col, t]) => [rot(v), col, t, v]);
     // eixos saindo do canto de origem, ao longo das arestas, para não cobrir os nomes
-    const at0 = (v, k) => put(V(-1, -1, -1).addScaledVector(v, k)), axis = ([, col, t, v], a = 0) => { g.strokeStyle = g.fillStyle = col; g.lineWidth = 2.2; g.beginPath(); g.moveTo(...at0(v, a)); g.lineTo(...at0(v, 2.6)); g.stroke(); const [x, y] = at0(v, 2.95); g.font = '600 12.5px "Segoe UI",system-ui,sans-serif'; g.textAlign = 'center'; g.fillText(t, x, y); };
+    const at0 = (v, k) => put(canto.clone().addScaledVector(v, k)), axis = ([, col, t, v], a = 0) => { g.strokeStyle = g.fillStyle = col; g.lineWidth = 2.2; g.beginPath(); g.moveTo(...at0(v, a)); g.lineTo(...at0(v, 2.6)); g.stroke(); const [x, y] = at0(v, 2.95); g.font = '600 12.5px "Segoe UI",system-ui,sans-serif'; g.textAlign = 'center'; g.fillText(t, x, y); };
     if (!this.compass) axes.forEach(a => axis(a)); else if (!under) this.drawCompass(g, put);
     for (const s of cells) { const v = Math.round(225 + 28 * s.f); g.beginPath(); s.P.forEach((p, i) => (i ? g.lineTo(...p) : g.moveTo(...p))); g.closePath(); g.fillStyle = s.k === hot ? '#8cc4e6' : `rgb(${v - 6},${v - 2},${v})`; g.fill(); g.strokeStyle = g.fillStyle; g.lineWidth = .7; g.stroke(); }
     // contorno e nome de cada face, deitado sobre ela
@@ -1025,6 +1074,8 @@ export class Viewer {
       const t = ((c.x - a.x) * wy - (c.y - a.y) * wx) / D, v = V(a.x + ux * t, a.y + uy * t, a.z), far = (e, f, o) => (o.distanceTo(v) > 1e-6 ? o : e.distanceTo(v) > f.distanceTo(v) ? e : f); return fim([{ kind: 'ang', pts: [far(a, b, p), v, far(c, d, q)].map(z => this.toWorld(z)) }]);
     } return false;
   }
+  // Volta um ponto do que está sendo medido
+  voltaPonto() { if (!this.draft.length || !/^(poli|area|menos|volume|edlinha)$/.test(this.tool)) return false; this.draft.pop(); this.emit('draft'); this.redraw(); return true; }
   closeArea() { if (this.tool === 'edlinha') { if (this.draft.length > 1) this.emit('edlinha', this.draft.map(p => p.clone()), false); this.draft = []; this.snap = null; this.emit('draft'); this.redraw(); return true; } if (this.tool === 'poli' && this.draft.length > 1) { this.measures.push({ kind: 'poli', pts: this.draft.map(p => this.toWorld(p)) }); this.draft = []; this.snap = null; this.emit('measures'); this.emit('draft'); this.redraw(); return true; } if (!/^(area|menos|volume)$/.test(this.tool) || this.draft.length < 3) return false; const nova = { kind: 'area', pts: this.draft.map(p => this.toWorld(p)) }; if (this.tool === 'menos') nova.neg = true; this.measures.push(nova); if (this.tool === 'volume') this.emit('altura', nova); this.draft = []; this.snap = null; this.emit('measures'); this.emit('draft'); this.redraw(); return true; }
   setTool(t) { this.linhasVistas = []; this.geoP = null; this.marq = null; this.fast = this.lin1 = null; this.tool = t; this.draft = []; this.snap = null; this.host.dataset.tool = t; this.redraw(); this.emit('tool', t); }
   // Aceita um ponto exato, como se fosse um clique: usado para digitar a distância
@@ -1032,8 +1083,11 @@ export class Viewer {
   click(x, y, add, tries = 0) {
     if (!this.models.size) return; const nt = this.tool === 'select' && this.noteAt(x, y); if (nt) { this.emit('note', nt); return; }
     // Primeiro traz do disco o que o clique precisa, sem parar a tela
-    if (tries < 30 && this.gently(() => (/^(select|janela|mover|corte)$/.test(this.tool) ? this.pick(x, y) : this.snapAt(x, y)), () => { this.canvas.style.cursor = ''; this.click(x, y, add, tries + 1); }) === COLD) { this.canvas.style.cursor = 'progress'; return; }
+    if (tries < 30 && this.gently(() => (/^(select|janela|mover|corte|boneco)$/.test(this.tool) ? this.pick(x, y) : this.snapAt(x, y)), () => { this.canvas.style.cursor = ''; this.click(x, y, add, tries + 1); }) === COLD) { this.canvas.style.cursor = 'progress'; return; }
     if (/^(select|janela|mover)$/.test(this.tool)) { const h = this.pick(x, y); if (h) this.select(h.m.id, [h.id], add); else if (this.tool === 'janela') { this.marq = { x0: x, y0: y, x1: x, y1: y, open: true }; this.redraw(); } else if (!add) this.select(null); return; }
+    if (this.tool === 'boneco') { const h = this.pick(x, y); if (!h) return; let p = h.p;
+      // Clique em parede: desce até o piso logo abaixo, a um passo dela
+      if (Math.abs(h.n.z) < .5) { const q = this.pick(0, 0, new THREE.Ray(h.p.clone().addScaledVector(V(h.n.x, h.n.y, 0).normalize(), .35), V(0, 0, -1))); if (q) p = q.p; } this.emit('boneco', this.toWorld(p)); return; }
     if (this.tool === 'corte') { const h = this.pick(x, y); if (h) { this.addPlane(h.n.clone().negate(), h.p.clone().addScaledVector(h.n, -this.slack(.001))); this.emit('planes'); this.setTool('select'); } return; }
     if (this.click2d(x, y)) return;
     const s = this.snapAt(x, y); if (!s) return;
@@ -1044,8 +1098,10 @@ export class Viewer {
     const [x, y] = this.screen(s.p);
     if (this.tool === 'alinhar' && !this.draft.length) this.alignHit = s.hit.m;
     if (/^(area|menos|volume)$/.test(this.tool) && this.draft.length > 2) { const [fx, fy] = this.screen(this.draft[0]); if (Math.hypot(fx - x, fy - y) < 10) { this.closeArea(); return; } }
+    // Trajeto: clicar no primeiro ponto fecha o perímetro
+    if (this.tool === 'poli' && this.draft.length > 2) { const [fx, fy] = this.screen(this.draft[0]); if (Math.hypot(fx - x, fy - y) < 10) { this.draft.push(this.draft[0].clone()); this.closeArea(); return; } }
     this.draft.push(s.p);
-    const need = { dist: 2, ang: 3, coord: 1, alinhar: 2, moverp: 2, edbase: 1, edref: 2, ednota: 1, ednotas: 2, edcola: 1, escala: 2, ponto: 1, piquete: 1, revisar: 1, nivel: 1 }[this.tool];
+    const need = { dist: 2, ang: 3, coord: 1, alinhar: 2, moverp: 2, edbase: 1, edref: 2, ednota: 1, ednotas: 2, edcola: 1, escala: 2, ponto: 1, piquete: 1, eixo: 2, revisar: 1, nivel: 1 }[this.tool];
     if (this.draft.length === need) {
       const d = this.draft; this.draft = [];
       if (this.tool === 'moverp') { this.emit('movepts', d[1].clone().sub(d[0]), d[0]); return; } if (/^(ednotas?|edcola)$/.test(this.tool)) { this.emit(this.tool, ...d.map(p => p.clone())); return; }
@@ -1053,6 +1109,7 @@ export class Viewer {
       if (this.tool === 'nivel') { this.snap = null; this.setTool('select'); this.emit('level', d[0].clone()); return; }
       if (this.tool === 'escala') { this.emit('scalepts', s.hit?.m, d[1].distanceTo(d[0])); return; }
       if (this.tool === 'revisar') { this.snap = null; this.setTool('select'); this.emit('newnote', this.toWorld(d[0]), s.hit); return; }
+      if (this.tool === 'eixo') { const f = this.eixoFim(d[0], s); if (f) this.emit('mark', 'eixo', this.toWorld(d[0]), this.toWorld(f)); else this.draft = [d[0]]; this.emit('draft'); this.redraw(); return; }
       if (this.tool === 'ponto' || this.tool === 'piquete') { this.emit('mark', this.tool, this.toWorld(d[0])); this.emit('draft'); this.redraw(); return; }
       if (this.tool === 'alinhar') { this.emit('align', this.alignHit, d[1].clone().sub(d[0])); return; }
       this.measures.push({ kind: this.tool, pts: d.map(p => this.toWorld(p)) }); this.emit('measures');
@@ -1099,7 +1156,7 @@ export class Viewer {
         this.rehover = () => { this.rehover = null; if (!drag && !hover && this.models.size) look(x, y); }; look(x, y);
       });
       const look = (x, y) => {
-        if (/^(select|janela|corte|mover)$/.test(this.tool)) { const h = this.gently(() => this.pick(x, y)); if (h !== COLD) { this.rehover = null; this.emit('hover', h && this.toWorld(h.p)); } return; }
+        if (/^(select|janela|corte|mover|boneco)$/.test(this.tool)) { const h = this.gently(() => this.pick(x, y)); if (h !== COLD) { this.rehover = null; this.emit('hover', h && this.toWorld(h.p)); } return; }
         if (/^(rapida|raio|linhas|objeto)$/.test(this.tool)) { this.snap = null; if (this.tool === 'rapida') this.quick(x, y); this.redraw(); return; }
         const s = this.gently(() => this.snapAt(x, y)); if (s === COLD) return; this.rehover = null; this.snap = s; this.emit('hover', this.snap && this.toWorld(this.snap.p), this.snap && this.snap.kind); this.redraw();
       };
