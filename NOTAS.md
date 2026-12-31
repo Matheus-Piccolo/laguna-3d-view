@@ -1,55 +1,70 @@
-Agora dá para exportar só as partes do modelo que interessam, direto da árvore.
+Agora o Prosperus View abre peças e montagens do **Autodesk Inventor** e do **SolidWorks**, além de nuvens de pontos, AVEVA e Revit.
 
 Baixe **Instalar-Prosperus-View.exe** e abra. Ele troca a versão antiga e mantém as suas preferências. Se o Windows mostrar um aviso, clique em **Mais informações** e depois em **Executar assim mesmo**.
 
 [English](#english) · [Italiano](#italiano)
 
-## Árvore do modelo
+## Novos formatos
 
-![Árvore com itens marcados, cores e prévia](https://raw.githubusercontent.com/Matheus-Piccolo/prosperus-view/main/imagens/arvore.png)
+- **Autodesk Inventor (IPT e IAM):** peças, montagens e submontagens, com cores. Testado com arquivos das versões 2015 a 2027
+- **SolidWorks (SLDPRT e SLDASM):** de 2015 em diante, com árvore, cores, materiais e propriedades
+- **Nuvens de pontos:** E57, LAS, LAZ, PLY, PTS, PTX e XYZ. Dá para medir nos pontos e exportar tudo junto em NWD ou NWC
+- **AVEVA E3D e PDMS (RVM e ATT):** com hierarquia, cores e atributos
+- **Revit (RVT):** leitura experimental; alguns elementos podem faltar
 
-- **Marcar e exportar:** marque peças ou galhos inteiros e exporte só eles em IFC, STEP, DWG, NWD ou NWC, em um arquivo ou em lotes
-- **Prévia:** veja um item sozinho em 3D, com as dimensões, sem mexer na vista
-- **Cor por item:** pinte um galho ou uma peça. A cor fica salva no projeto e sai nos arquivos exportados
-- **Zoom e isolar** em cada linha. Um segundo clique volta ao que estava à vista
+Nenhum desses programas precisa estar instalado. SolidWorks, Inventor, AVEVA e Revit podem ser convertidos em IFC, STEP, DWG, NWD e NWC.
 
-## Desempenho
+## Medir e marcar
 
-- O menu EcoMemory mostra a placa de vídeo em uso e quanto da geometria está nela
-- O programa pede ao Windows a placa de alto desempenho e avisa se o desenho cair no processador
-- Com placa dedicada e 24 GB de memória ou mais, o EcoMemory guarda até 3 GB na placa e relê menos do disco
+![Linhas de eixo e medida em X, Y e Z](https://raw.githubusercontent.com/Matheus-Piccolo/prosperus-view/main/imagens/medidas.png)
 
-## Outras mudanças
+- **Distância** com os trechos em X, Y e Z e a diagonal. A tecla **M** agora mede; **Shift+M** limpa as medidas
+- **Trajeto** por vários pontos, com o total e cada trecho
+- **Linhas infinitas** com marcação A, B, C ou 1, 2, 3 e cópias paralelas por distância
+- **Pessoa** de 1,80 m para dar noção dos espaços
+- **Anotações** com frases prontas em seis idiomas, e um painel para mostrar ou esconder cada tipo
 
-- Avisos em amarelo, com triângulo de alerta, separados dos erros
-- STEP com faces planas mais exatas e um aviso mais claro sobre peças que já são abertas no arquivo de origem
-- PDF em lote e conversão de versão de DWG ficam só no Ambiente 2D
+## Interface
+
+- **Janela Abrir nova**, com miniaturas, prévia em 3D, pastas favoritas, Dropbox e OneDrive
+- **Barra de ferramentas** usa a largura toda, pode ser ampliada e funciona melhor nos seis idiomas
+- **Eixo Y na vertical**, como opção, pelo botão direito no cubo
+- **Interferências** com botão próprio na barra
+- Trocar o idioma vale para as janelas 3D e 2D
 
 A lista completa, versão por versão, está em [NOVIDADES.md](https://github.com/Matheus-Piccolo/prosperus-view/blob/main/NOVIDADES.md).
 
-**Ainda não tem:** tabelas de penas STB. A impressão direta foi testada só com impressora virtual, então comece com uma folha.
+**Limites:** uma peça ou montagem do Inventor que não possa ser lida por completo não abre, e o programa sugere exportar em STEP. Deixe as peças na mesma pasta da montagem. Confira medidas e exportações importantes no programa de origem.
 
 ---
 
 ### English
 
-You can now export only the parts you need, straight from the model tree.
+Prosperus View now opens **Autodesk Inventor** and **SolidWorks** parts and assemblies, plus point clouds, AVEVA and Revit files.
 
-- **Tick and export** parts or whole branches to IFC, STEP, DWG, NWD or NWC
-- **Preview** any item on its own in 3D, with its dimensions
-- **Colour per item**, saved in the project and kept in exported files
-- **Zoom and isolate** buttons on every row
-- **Graphics card** in use shown in the EcoMemory menu, with a warning when drawing falls back to the processor
+- **Inventor (IPT, IAM)**, tested with files from versions 2015 to 2027, and **SolidWorks (SLDPRT, SLDASM)** from 2015 on, with colours
+- **Point clouds:** E57, LAS, LAZ, PLY, PTS, PTX and XYZ, also exported inside NWD and NWC
+- **AVEVA RVM** with attributes, and **Revit RVT** (experimental, some elements may be missing)
+- Distances show X, Y, Z and the direct length; multi-point paths; infinite grid lines with labels
+- New Open window with thumbnails, 3D preview and favourite folders
+- Ready-made annotation phrases in six languages, and a panel to show or hide each type
+- Optional Y-up axis
+
+An Inventor file that cannot be read completely is not opened; the program suggests exporting STEP instead.
 
 ### Italiano
 
-Ora si possono esportare solo le parti che servono, direttamente dall'albero del modello.
+Prosperus View ora apre parti e assiemi di **Autodesk Inventor** e **SolidWorks**, oltre a nuvole di punti, file AVEVA e Revit.
 
-- **Spunta ed esporta** pezzi o interi rami in IFC, STEP, DWG, NWD o NWC
-- **Anteprima** 3D di un singolo elemento, con le dimensioni
-- **Colore per elemento**, salvato nel progetto e mantenuto nei file esportati
-- **Zoom e isola** su ogni riga
-- **Scheda video** in uso indicata nel menu EcoMemory, con un avviso se il disegno passa al processore
+- **Inventor (IPT, IAM)**, provato con file dalle versioni 2015 alla 2027, e **SolidWorks (SLDPRT, SLDASM)** dal 2015 in poi, con i colori
+- **Nuvole di punti:** E57, LAS, LAZ, PLY, PTS, PTX e XYZ, esportate anche dentro NWD e NWC
+- **AVEVA RVM** con gli attributi e **Revit RVT** (sperimentale, alcuni elementi possono mancare)
+- Le distanze mostrano X, Y, Z e la diagonale; percorsi a più punti; linee d'asse infinite con etichette
+- Nuova finestra Apri con miniature, anteprima 3D e cartelle preferite
+- Frasi pronte per le annotazioni in sei lingue e un pannello per mostrare o nascondere ogni tipo
+- Asse Y verticale, come opzione
+
+Un file Inventor che non può essere letto per intero non viene aperto: il programma suggerisce di esportare in STEP.
 
 ---
 

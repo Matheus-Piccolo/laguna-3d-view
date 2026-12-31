@@ -2,7 +2,7 @@
 
 # Prosperus View
 
-**Converte NWD do Navisworks em geometria CAD (DWG, STEP e IFC), também grava NWD e publica desenhos DWG em PDF em lote. Visualizador 3D e 2D gratuito para Windows, offline e sem login.**
+**Converte NWD do Navisworks em geometria CAD (DWG, STEP e IFC), também grava NWD, abre SolidWorks e Autodesk Inventor e publica desenhos DWG em PDF em lote. Visualizador 3D e 2D gratuito para Windows, offline e sem login.**
 
 *Free NWD to DWG, STEP and IFC converter, 3D and 2D viewer and DWG to PDF batch plotter for Windows. It also writes NWD. Offline, no account. [English](#english)*
 
@@ -12,7 +12,7 @@
 
 ## Baixar
 
-**[Baixar o instalador para Windows](https://github.com/Matheus-Piccolo/prosperus-view/releases/latest/download/Instalar-Prosperus-View.exe)** (110 MB). Não precisa de administrador. As outras versões ficam na [página de versões](https://github.com/Matheus-Piccolo/prosperus-view/releases).
+**[Baixar o instalador para Windows](https://github.com/Matheus-Piccolo/prosperus-view/releases/latest/download/Instalar-Prosperus-View.exe)** (125 MB). Não precisa de administrador. As outras versões ficam na [página de versões](https://github.com/Matheus-Piccolo/prosperus-view/releases).
 
 O instalador ainda não tem assinatura digital, então o Windows pode mostrar um aviso. Clique em **Mais informações** e depois em **Executar assim mesmo**.
 
@@ -63,7 +63,11 @@ As fontes SHX que não estão no computador são trocadas por fontes livres com 
 ## O que mais ele faz
 
 - Abre vários arquivos ao mesmo tempo e junta tudo em uma cena
-- Mede distâncias, ângulos, áreas e coordenadas em mm, cm, m e polegadas
+- Abre peças e montagens do SolidWorks e do Autodesk Inventor, com cores, sem precisar desses programas
+- Abre nuvens de pontos de escaneamento 3D e as exporta junto dos modelos em NWD
+- Mede distâncias em X, Y, Z e diagonal, trajetos com vários pontos, ângulos, áreas e coordenadas, em mm, cm, m e polegadas
+- Cria linhas de eixo infinitas com marcação A, B, C ou 1, 2, 3 e cópias paralelas
+- Coloca uma pessoa de 1,80 m na cena, para dar noção dos espaços
 - Marca pontos de locação e anota no modelo, com relatório em PDF e BCF
 - Coloca uma planta DWG sobre o modelo 3D
 - Na árvore, marca o que exportar, dá zoom, isola, mostra uma prévia e muda a cor de cada item
@@ -77,6 +81,10 @@ As fontes SHX que não estão no computador são trocadas por fontes livres com 
 - Interface em português, inglês, italiano, espanhol, alemão e francês
 
 ![Árvore com itens marcados, cores e prévia](imagens/arvore.png)
+
+Linhas de eixo e distância com os trechos em X, Y e Z:
+
+![Linhas de eixo e medida em X, Y e Z](imagens/medidas.png)
 
 | Interferências | Caixa de corte |
 |---|---|
@@ -94,6 +102,11 @@ As fontes SHX que não estão no computador são trocadas por fontes livres com 
 | DWG 2D | Sim | PDF e outras versões de DWG e DXF |
 | DXF | Sim | PDF e outras versões, no ambiente 2D |
 | NWD e NWC (Navisworks) | Sim | Sim |
+| SLDPRT e SLDASM (SolidWorks 2015 ou mais novo) | Sim | Não |
+| RVM e ATT (AVEVA E3D, PDMS) | Sim | Não |
+| IPT e IAM (Autodesk Inventor) | Sim | Não |
+| RVT (Revit, experimental) | Sim | Não |
+| E57, LAS, LAZ, PLY, PTS, PTX e XYZ (nuvem de pontos) | Sim | Sim, dentro do NWD ou NWC |
 
 ## Privacidade
 
@@ -102,7 +115,9 @@ O programa não usa a internet, não tem conta e não coleta dados. Seus arquivo
 ## Limites conhecidos
 
 - Projeto novo e feito por uma pessoa: confira medidas e exportações importantes no programa de origem.
-- NWD e DWG são formatos fechados. Alguns arquivos podem não abrir ou perder detalhes.
+- NWD, DWG, SolidWorks, Inventor e Revit são formatos fechados. Alguns arquivos podem não abrir ou perder detalhes.
+- Inventor: peça ou montagem que não possa ser lida por completo não abre, e o programa sugere o STEP.
+- Revit: leitura experimental, e alguns elementos podem faltar.
 - Só há versão para Windows de 64 bits.
 
 Achou um erro? Abra uma **Issue** com a versão do programa e o que aconteceu. Não envie arquivos confidenciais, porque as Issues são públicas.
@@ -121,7 +136,7 @@ npm start
 npm run instalador
 ```
 
-Os principais arquivos são `main.js` (janela e arquivos), `src/app.js` (interface), `src/viewer.js` (3D), `src/worker*.js` (leitura dos formatos) e `src/idiomas.json` (traduções). Para refazer `dwg/cadwasm.wasm.gz`, aplique `dwg/acadrust-modificacoes.patch` ao acadrust 0.7.0, compile `dwg/cadwasm` para `wasm32-unknown-unknown` e rode `wasm-bindgen --target web` e comprima o resultado com gzip. As fontes de traço saem de `fontes.py`. No fim de `dwg/cadwasm.js` há uma função acrescentada à mão, `soltar`, que precisa ser mantida.
+Os principais arquivos são `main.js` (janela e arquivos), `src/app.js` (interface), `src/viewer.js` (3D), `src/worker*.js` (leitura dos formatos) e `src/idiomas.json` (traduções). Para refazer `dwg/cadwasm.wasm.gz`, aplique `dwg/acadrust-modificacoes.patch` ao acadrust 0.7.0, compile `dwg/cadwasm` para `wasm32-unknown-unknown` e rode `wasm-bindgen --target web` e comprima o resultado com gzip. Os módulos `rvtwasm` e `cadnativo` são compilados do mesmo jeito, a partir de `dwg/rvtwasm/fonte` e `dwg/cadnativo/fonte`, e comprimidos com brotli (o segundo, dividido em três partes). As fontes de traço saem de `fontes.py`. No fim de `dwg/cadwasm.js` há uma função acrescentada à mão, `soltar`, que precisa ser mantida.
 
 Os instaladores publicados são gerados pelo próprio GitHub a partir deste código, em `.github/workflows/publicar.yml`, e testados em um Windows antes de sair.
 
@@ -135,7 +150,9 @@ To convert: open the `.nwd` file, click **Export**, choose DWG, STEP or IFC.
 
 NWD stores triangles, so the result is faceted geometry: flat faces in STEP and meshes in DWG. It works well for reference, measuring and coordination, but it is not a parametric solid. Large models make very heavy STEP files, so prefer DWG or IFC, or export only the visible parts. Convert only files you are allowed to use.
 
-- Measure distances, angles and coordinates
+- Opens SolidWorks and Autodesk Inventor parts and assemblies, AVEVA RVM, Revit files (experimental) and 3D scan point clouds
+- Measure distances (X, Y, Z and direct), multi-point paths, angles and coordinates
+- Infinite grid lines with A, B, C or 1, 2, 3 labels
 - Section planes and section box
 - Move and rotate whole models or single parts
 - View and edit properties
@@ -158,7 +175,9 @@ Per convertire: apri il file `.nwd`, clicca **Esporta** e scegli DWG, STEP o IFC
 
 Il formato NWD contiene triangoli, quindi il risultato è una geometria a facce piane in STEP e a mesh in DWG. Va bene come riferimento, per misurare e per il coordinamento, ma non è un solido parametrico. I modelli grandi producono file STEP molto pesanti: meglio DWG o IFC, oppure esporta solo ciò che è visibile. Converti solo file che sei autorizzato a usare.
 
-- Misure di distanze, angoli e coordinate
+- Apre parti e assiemi di SolidWorks e Autodesk Inventor, RVM di AVEVA, file Revit (sperimentale) e nuvole di punti da scansione 3D
+- Misure di distanze (X, Y, Z e diretta), percorsi a più punti, angoli e coordinate
+- Linee d'asse infinite con etichette A, B, C o 1, 2, 3
 - Piani e box di sezione
 - Spostamento e rotazione di modelli o singoli pezzi
 - Lettura e modifica delle proprietà

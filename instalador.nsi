@@ -58,6 +58,10 @@ VIAddVersionKey /LANG=1033 LegalCopyright "Matheus Piccolo"
 !insertmacro TIPO DXF
 !insertmacro TIPO NWD
 !insertmacro TIPO NWC
+!insertmacro TIPO SLDPRT
+!insertmacro TIPO SLDASM
+!insertmacro TIPO RVM
+!insertmacro TIPO RVT
 !insertmacro TXT PROJETO "${APP} project" "Projeto do ${APP}" "Progetto di ${APP}" "Proyecto de ${APP}" "Projekt von ${APP}" "Projet ${APP}"
 
 !macro FECHADO ALVO AVISO
@@ -131,6 +135,10 @@ Section
   !insertmacro REGTIPO DXF
   !insertmacro REGTIPO NWD
   !insertmacro REGTIPO NWC
+  !insertmacro REGTIPO SLDPRT
+  !insertmacro REGTIPO SLDASM
+  !insertmacro REGTIPO RVM
+  !insertmacro REGTIPO RVT
   !insertmacro REGEXT ifc IFC
   !insertmacro REGEXT ifczip IFC
   !insertmacro REGEXT stp STEP
@@ -139,6 +147,12 @@ Section
   !insertmacro REGEXT dxf DXF
   !insertmacro REGEXT nwd NWD
   !insertmacro REGEXT nwc NWC
+  !insertmacro REGEXT sldprt SLDPRT
+  !insertmacro REGEXT sldasm SLDASM
+  !insertmacro REGEXT ipt IPT
+  !insertmacro REGEXT iam IAM
+  !insertmacro REGEXT rvm RVM
+  !insertmacro REGEXT rvt RVT
   WriteRegStr HKCU "Software\Classes\Laguna3DView.Projeto" "" "$(PROJETO)"
   WriteRegStr HKCU "Software\Classes\Laguna3DView.Projeto\DefaultIcon" "" "$INSTDIR\${EXE},0"
   WriteRegStr HKCU "Software\Classes\Laguna3DView.Projeto\shell\open\command" "" '"$INSTDIR\${EXE}" "%1"'
@@ -177,6 +191,10 @@ Section Uninstall
   DeleteRegKey HKCU "Software\Classes\Laguna3DView.DXF"
   DeleteRegKey HKCU "Software\Classes\Laguna3DView.NWD"
   DeleteRegKey HKCU "Software\Classes\Laguna3DView.NWC"
+  DeleteRegKey HKCU "Software\Classes\Laguna3DView.SLDPRT"
+  DeleteRegKey HKCU "Software\Classes\Laguna3DView.SLDASM"
+  DeleteRegKey HKCU "Software\Classes\Laguna3DView.RVM"
+  DeleteRegKey HKCU "Software\Classes\Laguna3DView.RVT"
   !insertmacro TIRAEXT ifc IFC
   !insertmacro TIRAEXT ifczip IFC
   !insertmacro TIRAEXT stp STEP
@@ -185,6 +203,12 @@ Section Uninstall
   !insertmacro TIRAEXT dxf DXF
   !insertmacro TIRAEXT nwd NWD
   !insertmacro TIRAEXT nwc NWC
+  !insertmacro TIRAEXT sldprt SLDPRT
+  !insertmacro TIRAEXT sldasm SLDASM
+  !insertmacro TIRAEXT ipt IPT
+  !insertmacro TIRAEXT iam IAM
+  !insertmacro TIRAEXT rvm RVM
+  !insertmacro TIRAEXT rvt RVT
   DeleteRegKey HKCU "Software\Classes\.vifc"
   DeleteRegKey HKCU "${UN}"
   System::Call 'shell32::SHChangeNotify(i 0x08000000, i 0, p 0, p 0)'

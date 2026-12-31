@@ -6,6 +6,48 @@ Baixe **Instalar-Prosperus-View.exe** e abra. Se o Windows mostrar um aviso, cli
 
 **Converte i file NWD di Navisworks in DWG, STEP e IFC, ed esporta anche in NWD.** Visualizzatore 3D gratuito per Windows a 64 bit, offline, senza account.
 
+## 0.20.0
+
+- Abre peças (IPT) e montagens (IAM) do Autodesk Inventor, testado com arquivos das versões 2015 a 2027, com cores e submontagens. Peça ou montagem que não possa ser lida por completo não abre: o programa avisa e sugere o STEP.
+- Modelos do Inventor saem em IFC, STEP, DWG, NWD e NWC.
+
+## 0.19.2
+
+- Barra de ferramentas: cabe na janela nos seis idiomas e, em janelas estreitas, rola inteira, também no ambiente 2D.
+- Idioma, ajuda e sobre passam para o rodapé, nos ambientes 3D e 2D.
+- Trocar o idioma numa janela troca também na outra.
+- O menu do botão direito no cubo não sai mais da tela.
+
+## 0.19.1
+
+- Eixo Y na vertical, como opção no botão direito do cubo e no menu Vistas. O padrão continua sendo Z. Coordenadas, medidas, cortes e pontos acompanham a escolha.
+- Barra de ferramentas ocupa toda a largura, com espaço igual entre os botões e as setas afastadas dos ícones.
+
+## 0.19.0
+
+- Abre nuvens de pontos de escaneamento 3D: E57, LAS, LAZ, PLY, PTS, PTX e XYZ, com cor ou intensidade. Dá para medir direto nos pontos, cortar, mover e ver junto dos modelos.
+- Nuvens saem junto dos modelos em NWD e NWC, como pontos, e as que já vêm dentro de um NWD agora aparecem.
+- Janela Abrir: pastas favoritas, Dropbox, OneDrive e outras nuvens na lista, e miniaturas vazias não aparecem mais em branco.
+- Barra de ferramentas ampliável, que rola para os lados com a roda do mouse.
+- Anotações: frases prontas para cada tipo, em seis idiomas, mais as que a pessoa guardar. Um painel mostra ou esconde cada tipo de comentário, os piquetes, os pontos, as linhas infinitas e as medidas.
+- Linhas infinitas com marcação A, B, C ou 1, 2, 3, cópias paralelas por distância, encaixe nos cruzamentos e saída em CSV e DXF.
+- A distância mostra os trechos em X, Y e Z e a diagonal. A tecla M mede; Shift+M limpa as medidas.
+- SolidWorks: procura peças embutidas em submontagens e escolhe sozinho o eixo vertical das montagens.
+
+## 0.18.0
+
+- Abre RVM do AVEVA E3D, PDMS e Marine, com a hierarquia, as cores e os atributos do arquivo ATT.
+- Abre projetos do Revit (RVT) sem o Revit instalado. A leitura é experimental: melhor de 2023 a 2025, e alguns elementos podem faltar.
+- Janela Abrir nova: pastas, lugares recentes, miniaturas e prévia que gira em 3D antes de abrir. A janela do Windows continua disponível.
+- Barra: Ortogonal sempre à vista, idioma menor e botões que se empilham em vez de irem para o menu Mais.
+
+## 0.17.0
+
+- Abre peças e montagens do SolidWorks (SLDPRT e SLDASM, de 2015 em diante) sem o SolidWorks instalado: árvore, corpos, cores, materiais e propriedades. Dá para exportar em IFC, STEP, DWG, NWD e NWC.
+- Medição por trajeto: vários pontos seguidos, com o total e o valor de cada trecho. Fecha perímetros.
+- Pessoa: um boneco de 1,80 m para ter noção dos espaços. Não entra na exportação.
+- Botão Interferências na barra do 3D.
+
 ## 0.16.3
 
 - Avisos aparecem em amarelo, com um triângulo de alerta, separados das mensagens de sucesso e dos erros.
