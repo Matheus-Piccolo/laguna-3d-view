@@ -1,0 +1,22 @@
+name: Estatísticas
+
+# Aba Actions > Estatísticas > Run workflow: mostra quantas vezes cada arquivo publicado foi baixado. Abra a execução para ver a tabela
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+jobs:
+  contar:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - run: |
+          gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --paginate > lista.json
+          jq -rs 'def n(f): ([.assets[] | select(.name | test(f)) | .download_count] | add // 0);
+            add as $r
+            | "## Downloads por versão\n\n| Versão | Publicada | Instalações | Atualizações | Consultas de versão nova |\n|---|---|---:|---:|---:|",
+              ($r[] | "| \(.tag_name) | \((.published_at // "")[0:10]) | \(n("^Instalar")) | \(n("^Atualizacao")) | \(n("^versao")) |"),
+              "| **Total** | | **\([$r[] | n("^Instalar")] | add)** | **\([$r[] | n("^Atualizacao")] | add)** | **\([$r[] | n("^versao")] | add)** |",
+              "\nCada computador com o aviso ligado consulta no máximo uma vez por dia. São contagens de download: a mesma pessoa pode contar mais de uma vez."' lista.json >> "$GITHUB_STEP_SUMMARY"

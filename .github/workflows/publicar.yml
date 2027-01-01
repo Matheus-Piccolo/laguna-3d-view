@@ -17,10 +17,17 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y nsis
       - run: npm ci
       - run: npm run instalador
+      - name: Pacote de atualização, assinado com a chave secreta do projeto
+        env:
+          CHAVE_ATUALIZACAO: ${{ secrets.CHAVE_ATUALIZACAO }}
+        run: node ferramentas/pacote.mjs
       - uses: actions/upload-artifact@v4
         with:
           name: instalador
-          path: saida/Instalar-Prosperus-View.exe
+          path: |
+            saida/Instalar-Prosperus-View.exe
+            saida/Atualizacao-Prosperus-View.bin
+            saida/versao.json
           if-no-files-found: error
 
   testar:
@@ -69,4 +76,4 @@ jobs:
       - run: |
           v=$(node -p "require('./package.json').version")
           { cat NOTAS.md; echo; echo "SHA-256: \`$(sha256sum Instalar-Prosperus-View.exe | cut -d' ' -f1)\`"; } > /tmp/notas.md
-          gh release create "v$v" Instalar-Prosperus-View.exe --target "$GITHUB_SHA" --title "Prosperus View $v" --notes-file /tmp/notas.md
+          gh release create "v$v" Instalar-Prosperus-View.exe Atualizacao-Prosperus-View.bin versao.json --target "$GITHUB_SHA" --title "Prosperus View $v" --notes-file /tmp/notas.md
