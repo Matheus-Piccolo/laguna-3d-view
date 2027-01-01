@@ -297,7 +297,7 @@ let escolheV = null, abrindo = false; const escolhe = async k => { if (abrindo) 
 async function amostra(path, { vivo, passo, mata }) {
   const nav = isNav(path), sw = isSw(path), rvm = isRvm(path), inv = isInv(path), bytes = await readBytes(path, passo); if (!vivo()) return null; const w = new Worker(nav ? 'worker-nwc.js' : sw ? 'worker-solidworks.js' : inv ? 'worker-inventor.js' : rvm ? 'worker-rvm.js' : isDwg(path) ? 'worker-dwg.js' : isStep(path) ? 'worker-step.js' : 'worker.js'), partes = []; let tri = 0, fora = false;
   try {
-    const d = await new Promise((ok, no) => { mata(() => { w.terminate(); no(new Error('fechou')); }); w.onerror = e => no(new Error(e.message || 'erro')); w.onmessage = ({ data: m }) => { if (m.t === 'progress') passo(m.p); else if (m.t === 'vizinho') window.pc.swVizinho(path, m.arq, !!m.novo).catch(() => null).then(b => w.postMessage({ t: 'vizinho', k: m.k, bytes: b }, b ? [b.buffer] : [])); else if (m.t === 'chunk') { if (tri < 3e6) { tri += m.idx.length / 3; partes.push({ transp: m.transp, pos: m.pos, nrm: m.nrm, col: m.col, idx: m.idx }); } else fora = true; } else if (m.t === 'done') ok(m); else if (m.t === 'error') no(new Error(m.msg)); };
+    const d = await new Promise((ok, no) => { mata(() => { w.terminate(); no(new Error('fechou')); }); w.onerror = e => no(new Error(e.message || 'erro')); w.onmessage = ({ data: m }) => { if (m.t === 'progress') passo(m.p); else if (m.t === 'vizinho') window.pc.swVizinho(path, m.arq, m.modo).catch(() => null).then(b => w.postMessage({ t: 'vizinho', k: m.k, bytes: b }, b ? [b.buffer] : [])); else if (m.t === 'chunk') { if (tri < 3e6) { tri += m.idx.length / 3; partes.push({ transp: m.transp, pos: m.pos, nrm: m.nrm, col: m.col, idx: m.idx }); } else fora = true; } else if (m.t === 'done') ok(m); else if (m.t === 'error') no(new Error(m.msg)); };
       w.postMessage({ t: 'load', bytes, dxf: /dxf$/i.test(path), nome: path.split(/[\\/]/).pop(), cores: Math.max(1, NCPU - 1), kind: nav && path.slice(-3).toUpperCase(), unit: null, res: false, wasm: new URL('./', location.href).href }, [bytes.buffer]); });
     if (!partes.length) throw E('o arquivo não tem geometria 3D para mostrar.'); return { partes, yup: d.yup, total: d.count, mostra: fora ? 0 : d.count };
   } finally { w.terminate(); }
@@ -380,7 +380,7 @@ async function loadNow(id, path, opt, before, threads) {
           if (eco) disk = disk.then(() => save(m)); else early.push(m);
         } else if (m.t === 'done') disk.then(() => { chunks.push(...early.splice(0)); diag(eco ? 'modo econômico' : 'modo completo', { arq: who, geometriaMB: Math.round(sum / 1e6) }); return bad; }).then(() => (bad ? no(E('não foi possível gravar os arquivos temporários. Verifique o espaço livre no disco.')) : ok(m))); else if (m.t === 'error') no(new Error(m.msg));
       };
-      w.postMessage({ t: 'load', eco: fine && Math.round(Math.min(220000, Math.max(50000, bytes.length / (nav ? 1000 : 4000)))), bytes, dxf, nome: gente ? doc.name : path.split(/[\\/]/).pop(), at: opt?.at, att, tam, teto, ext: nuv && path.split('.').pop().toLowerCase(), schema: T('Referência'), cores: threads, kind: nav && path.slice(-3).toUpperCase(), unit: opt?.unit || null, space: opt?.plan?.space, res: D2, parts: window.__parts, wasm: new URL('./', location.href).href }, [bytes.buffer]);
+      w.postMessage({ t: 'load', eco: fine && Math.round(Math.min(220000, Math.max(50000, bytes.length / (nav ? 1000 : 4000)))), bytes, dxf, nome: gente ? doc.name : path.split(/[\\/]/).pop(), at: opt?.at, mudadas: opt?.mudadas, att, tam, teto, ext: nuv && path.split('.').pop().toLowerCase(), schema: T('Referência'), cores: threads, kind: nav && path.slice(-3).toUpperCase(), unit: opt?.unit || null, space: opt?.plan?.space, res: D2, parts: window.__parts, wasm: new URL('./', location.href).href }, [bytes.buffer]);
     });
     // DWG só com desenho 2D: abre como planta em vez de recusar
     let flat = false; const d = await ate(read(bytes).catch(async e => { if (!dwg || opt?.plan || !/não tem geometria 3D/.test(e?.message)) throw e; if (!opt) { window.pc.lote.abrir([path]); throw new Error('__2d'); } flat = true; w.terminate(); w = doc.worker = new Worker('worker-planta.js'); return read(await readBytes(path)); }));
@@ -389,7 +389,7 @@ async function loadNow(id, path, opt, before, threads) {
     doc.find = (ids, q) => new Promise((ok, no) => { const my = ++nFind; doc.reqs.set(my, x => (x ? ok(x) : no(E('falha ao ler o arquivo.')))); w.postMessage({ t: 'find', req: my, ids, q, names: {}, loc: loc(), yn: [T('Sim'), T('Não')] }); });
     if (!chunks.length && !nuvens.length) throw E('o arquivo não tem geometria 3D para mostrar.'); if (nuv) d.malha = true;
     doc.p = 1; doc.stage = 'montando a geometria'; await ate(before); if (!docs.has(id)) throw E('leitura cancelada.');
-    Object.assign(doc, d, { stage: null }); if (path !== BONECO) doc.base = await window.pc.vigBase(path).catch(() => null);
+    Object.assign(doc, d, { stage: null, mudadas: opt?.mudadas }); if (path !== BONECO) doc.base = await window.pc.vigBase(path).catch(() => null);
     if (d.lost && d.lost.length) toast(T('{0}: {1} sólidos não puderam ser lidos e ficaram de fora (handles {2}).', doc.name, N(d.lost.length), d.lost.map(x => x[1]).join(', ')), 'alerta');
     if (d.known === false && (!opt || opt.novo)) toast(T('{0} não informa a unidade; tratei como milímetros.', doc.name));
     if (d.cut) toast(T('{0} é grande demais para aparecer inteiro: parte do desenho ficou de fora da tela. O arquivo não muda.', doc.name), 'alerta');
@@ -963,7 +963,9 @@ async function atualizaDoc(d, path = d.path) {
   if (D2) { const a = d2.atual; d2.guarda(); for (const x of [...docs.values()].filter(x => x.path === d.path && v.models.has(x.id))) await troca(x, path, a); } else await troca(d, path);
 }
 async function troca(d, path, ativo) {
-  if (!v.models.has(d.id) || d.atualizando) return; const opt = { ...foto(d), path, troca: true, mudaram: undefined }, mexidas = nAlt(d, v.models.get(d.id)), ordem = [...v.models.keys()], c0 = co.state(ordem); d.atualizando = true; paintModels(); let n;
+  if (!v.models.has(d.id) || d.atualizando) return; const agora = d.base && path === d.path ? await window.pc.vigVe(Object.keys(d.base)).catch(() => null) : null; if (!v.models.has(d.id) || d.atualizando) return;
+  // Peças alteradas com a montagem aberta: só elas são lidas do próprio arquivo
+  const opt = { ...foto(d), path, troca: true, mudadas: agora ? [...new Set([...(d.mudadas || []), ...Object.keys(d.base).filter(f => f !== d.path && agora[f] && agora[f] !== d.base[f])])] : undefined }, mexidas = nAlt(d, v.models.get(d.id)), ordem = [...v.models.keys()], c0 = co.state(ordem); d.atualizando = true; paintModels(); let n;
   try { n = await load(path, opt); } catch { d.atualizando = false; parados = parados.filter(x => x.opt !== opt); paintModels(); if (docs.has(d.id)) toast(T('A versão que já estava aberta continua como estava.')); return; }
   if (!docs.has(d.id)) { close(n.id); return; } const nd = docs.get(n.id), par = nd.par || new Map(), muda = l => (l || []).map(e => par.get(e)).filter(e => e !== undefined), sel = muda([...(v.selection.get(d.id) || [])]), k = ordem.indexOf(d.id); nd.adj = d.adj; nd.altA = d.altA; nd.tick = d.tick; nd.troca = false; if (!D2 && d.st) nd.st = d.st;
   if (D2) { nd.st = d.st; if (ativo === d.id) d2.ativa(n.id, d2.atual === n.id); d2.solta(d.id); }
