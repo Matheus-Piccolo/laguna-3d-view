@@ -1,71 +1,78 @@
-Agora o Prosperus View abre peças e montagens do **Autodesk Inventor** e do **SolidWorks**, além de nuvens de pontos, AVEVA e Revit.
+O Prosperus View agora calcula **peso e baricentro**, trata **tubos vazados** e percebe quando o **arquivo original mudou**, sem perder o que você fez.
 
 Baixe **Instalar-Prosperus-View.exe** e abra. Ele troca a versão antiga e mantém as suas preferências. Se o Windows mostrar um aviso, clique em **Mais informações** e depois em **Executar assim mesmo**.
 
 [English](#english) · [Italiano](#italiano)
 
-## Novos formatos
+## Arquivo que mudou no disco
 
-- **Autodesk Inventor (IPT e IAM):** peças, montagens e submontagens, com cores. Testado com arquivos das versões 2015 a 2027
-- **SolidWorks (SLDPRT e SLDASM):** de 2015 em diante, com árvore, cores, materiais e propriedades
-- **Nuvens de pontos:** E57, LAS, LAZ, PLY, PTS, PTX e XYZ. Dá para medir nos pontos e exportar tudo junto em NWD ou NWC
-- **AVEVA E3D e PDMS (RVM e ATT):** com hierarquia, cores e atributos
-- **Revit (RVT):** leitura experimental; alguns elementos podem faltar
+![Aviso de arquivo alterado](https://raw.githubusercontent.com/Matheus-Piccolo/prosperus-view/main/imagens/atualizar.png)
 
-Nenhum desses programas precisa estar instalado. SolidWorks, Inventor, AVEVA e Revit podem ser convertidos em IFC, STEP, DWG, NWD e NWC.
+- Aviso amarelo no cartão do modelo quando o arquivo é salvo de novo no programa de origem. Vale para todos os formatos
+- **Atualizar** lê a versão nova e mantém cores, peças movidas, ocultas e suprimidas, pesos, materiais, conjuntos, vistas e medidas
+- **Substituir** por outra versão do arquivo e **Limpar alterações**
+- Em montagens do SolidWorks e do Inventor, as peças também são vigiadas
 
-## Medir e marcar
+## Peso e baricentro
 
-![Linhas de eixo e medida em X, Y e Z](https://raw.githubusercontent.com/Matheus-Piccolo/prosperus-view/main/imagens/medidas.png)
+![Peso de uma estrutura metálica](https://raw.githubusercontent.com/Matheus-Piccolo/prosperus-view/main/imagens/peso.png)
 
-- **Distância** com os trechos em X, Y e Z e a diagonal. A tecla **M** agora mede; **Shift+M** limpa as medidas
-- **Trajeto** por vários pontos, com o total e cada trecho
-- **Linhas infinitas** com marcação A, B, C ou 1, 2, 3 e cópias paralelas por distância
-- **Pessoa** de 1,80 m para dar noção dos espaços
-- **Anotações** com frases prontas em seis idiomas, e um painel para mostrar ou esconder cada tipo
+- Peso, volume e centro de massa de uma peça, de várias ou de tudo o que está visível
+- Biblioteca de materiais, com o material lido do arquivo quando existe
+- Peso digitado para peças ou grupos, como máquinas
+- O baricentro na tela aceita medidas
 
-## Interface
+## Tubos vazados
 
-- **Janela Abrir nova**, com miniaturas, prévia em 3D, pastas favoritas, Dropbox e OneDrive
-- **Barra de ferramentas** usa a largura toda, pode ser ampliada e funciona melhor nos seis idiomas
-- **Eixo Y na vertical**, como opção, pelo botão direito no cubo
-- **Interferências** com botão próprio na barra
-- Trocar o idioma vale para as janelas 3D e 2D
+- Tubos desenhados como barra maciça aparecem e pesam com furo
+- Espessura lida do arquivo ou do schedule no código da linha. Quando falta, você escolhe a norma por classe (ASME, EN, ISO) ou digita
 
-A lista completa, versão por versão, está em [NOVIDADES.md](https://github.com/Matheus-Piccolo/prosperus-view/blob/main/NOVIDADES.md).
+## E mais
 
-**Limites:** uma peça ou montagem do Inventor que não possa ser lida por completo não abre, e o programa sugere exportar em STEP. Deixe as peças na mesma pasta da montagem. Confira medidas e exportações importantes no programa de origem.
+- **Filtro avançado** por material, perfil, nome, cor, peso ou qualquer propriedade
+- **Suprimir** componentes, como nos programas de CAD
+- **Tab** esconde a peça e **Shift+Tab** traz de volta
+- **Menu do botão direito**, transparência por peça e prévia na árvore
+- **Relatar problema**: abre uma Issue já preenchida, sem nomes de arquivos
+- **Atualização pelo próprio programa**, com pacote pequeno e assinado
+- Corrigido: com o EcoMemory ligado, desenhos DWG e DXF abriam em branco no Ambiente 2D
+
+A lista completa está em [NOVIDADES.md](https://github.com/Matheus-Piccolo/prosperus-view/blob/main/NOVIDADES.md).
+
+**Limites:** o peso vem do volume do modelo e das densidades escolhidas; confira antes de usar em içamento ou transporte. Tês e válvulas continuam maciços. Numa montagem do SolidWorks, a posição das peças é a da última vez em que a montagem foi salva.
 
 ---
 
 ### English
 
-Prosperus View now opens **Autodesk Inventor** and **SolidWorks** parts and assemblies, plus point clouds, AVEVA and Revit files.
+Prosperus View now calculates **weight and centre of gravity**, handles **hollow pipes** and notices when the **original file has changed**, keeping your work.
 
-- **Inventor (IPT, IAM)**, tested with files from versions 2015 to 2027, and **SolidWorks (SLDPRT, SLDASM)** from 2015 on, with colours
-- **Point clouds:** E57, LAS, LAZ, PLY, PTS, PTX and XYZ, also exported inside NWD and NWC
-- **AVEVA RVM** with attributes, and **Revit RVT** (experimental, some elements may be missing)
-- Distances show X, Y, Z and the direct length; multi-point paths; infinite grid lines with labels
-- New Open window with thumbnails, 3D preview and favourite folders
-- Ready-made annotation phrases in six languages, and a panel to show or hide each type
-- Optional Y-up axis
+- **Changed files:** a yellow notice appears on the model card when the file is saved again in its original program. **Update** loads the new version and keeps colours, moved, hidden and suppressed parts, weights, materials, sets, views and measurements. All formats
+- **Weight and centre of gravity** of parts, groups or the whole model, with a material library and typed weights; you can measure from the centre of gravity
+- **Hollow pipes:** pipes drawn as solid bars get their bore, from the thickness or schedule in the file, or from the standard you choose (ASME, EN, ISO)
+- **Advanced filter** by material, profile, name, colour, weight or any property
+- **Suppress** components, right-click menu, transparency per part
+- **Report a problem** opens a prefilled issue without file names
+- **Built-in updates** with a small signed package
+- Fixed: DWG and DXF drawings opened blank in the 2D window with EcoMemory on
 
-An Inventor file that cannot be read completely is not opened; the program suggests exporting STEP instead.
+Weights come from model volume and the chosen densities. Check them before lifting or transport.
 
 ### Italiano
 
-Prosperus View ora apre parti e assiemi di **Autodesk Inventor** e **SolidWorks**, oltre a nuvole di punti, file AVEVA e Revit.
+Prosperus View ora calcola **peso e baricentro**, gestisce i **tubi cavi** e si accorge quando il **file originale è cambiato**, mantenendo il lavoro fatto.
 
-- **Inventor (IPT, IAM)**, provato con file dalle versioni 2015 alla 2027, e **SolidWorks (SLDPRT, SLDASM)** dal 2015 in poi, con i colori
-- **Nuvole di punti:** E57, LAS, LAZ, PLY, PTS, PTX e XYZ, esportate anche dentro NWD e NWC
-- **AVEVA RVM** con gli attributi e **Revit RVT** (sperimentale, alcuni elementi possono mancare)
-- Le distanze mostrano X, Y, Z e la diagonale; percorsi a più punti; linee d'asse infinite con etichette
-- Nuova finestra Apri con miniature, anteprima 3D e cartelle preferite
-- Frasi pronte per le annotazioni in sei lingue e un pannello per mostrare o nascondere ogni tipo
-- Asse Y verticale, come opzione
+- **File modificati:** un avviso giallo compare sulla scheda del modello quando il file viene salvato di nuovo nel programma d'origine. **Aggiorna** carica la nuova versione e mantiene colori, pezzi spostati, nascosti e soppressi, pesi, materiali, insiemi, viste e misure. Tutti i formati
+- **Peso e baricentro** di pezzi, gruppi o dell'intero modello, con libreria di materiali e pesi inseriti a mano; si può misurare dal baricentro
+- **Tubi cavi:** i tubi disegnati pieni ricevono il foro, dallo spessore o schedule nel file o dalla norma scelta (ASME, UNI EN, ISO)
+- **Filtro avanzato** per materiale, profilo, nome, colore, peso o qualsiasi proprietà
+- **Sopprimi** componenti, menu del tasto destro, trasparenza per pezzo
+- **Segnala un problema** apre una segnalazione già compilata, senza nomi di file
+- **Aggiornamento integrato** con un pacchetto piccolo e firmato
+- Corretto: con EcoMemory attivo i disegni DWG e DXF si aprivano vuoti nell'ambiente 2D
 
-Un file Inventor che non può essere letto per intero non viene aperto: il programma suggerisce di esportare in STEP.
+Il peso deriva dal volume del modello e dalle densità scelte. Verificalo prima di sollevamenti o trasporti.
 
 ---
 
-Modelo das imagens: BSI (2020) "Duplex Apartment Test Files", buildingSMART International, [CC BY 4.0](https://github.com/buildingsmart-community/Community-Sample-Test-Files), com cores alteradas.
+Modelo das imagens: BSI (2020) "Medical-Dental Test Files", buildingSMART International, [CC BY 4.0](https://github.com/buildingsmart-community/Community-Sample-Test-Files), com cores alteradas e peças ocultas.

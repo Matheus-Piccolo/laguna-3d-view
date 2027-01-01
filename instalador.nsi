@@ -62,6 +62,8 @@ VIAddVersionKey /LANG=1033 LegalCopyright "Matheus Piccolo"
 !insertmacro TIPO SLDASM
 !insertmacro TIPO RVM
 !insertmacro TIPO RVT
+!insertmacro TIPO IPT
+!insertmacro TIPO IAM
 !insertmacro TXT PROJETO "${APP} project" "Projeto do ${APP}" "Progetto di ${APP}" "Proyecto de ${APP}" "Projekt von ${APP}" "Projet ${APP}"
 
 !macro FECHADO ALVO AVISO
@@ -139,6 +141,8 @@ Section
   !insertmacro REGTIPO SLDASM
   !insertmacro REGTIPO RVM
   !insertmacro REGTIPO RVT
+  !insertmacro REGTIPO IPT
+  !insertmacro REGTIPO IAM
   !insertmacro REGEXT ifc IFC
   !insertmacro REGEXT ifczip IFC
   !insertmacro REGEXT stp STEP
@@ -195,6 +199,8 @@ Section Uninstall
   DeleteRegKey HKCU "Software\Classes\Laguna3DView.SLDASM"
   DeleteRegKey HKCU "Software\Classes\Laguna3DView.RVM"
   DeleteRegKey HKCU "Software\Classes\Laguna3DView.RVT"
+  DeleteRegKey HKCU "Software\Classes\Laguna3DView.IPT"
+  DeleteRegKey HKCU "Software\Classes\Laguna3DView.IAM"
   !insertmacro TIRAEXT ifc IFC
   !insertmacro TIRAEXT ifczip IFC
   !insertmacro TIRAEXT stp STEP

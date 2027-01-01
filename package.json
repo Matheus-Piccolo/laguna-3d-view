@@ -1,10 +1,10 @@
 {
   "name": "prosperus-view",
-  "version": "0.20.0",
+  "version": "0.24.0",
   "description": "Prosperus View: visualizador de modelos IFC, STEP, DWG e Navisworks",
   "license": "MIT",
   "repository": "github:Matheus-Piccolo/prosperus-view",
-  "main": "main.js",
+  "main": "inicio.js",
   "scripts": {
     "construir": "node construir.mjs",
     "start": "node construir.mjs && electron .",
@@ -36,6 +36,10 @@
       "fr"
     ],
     "files": [
+      "inicio.js",
+      "main-assina.js",
+      "main-atualiza.js",
+      "atualizacao.pub",
       "main.js",
       "main-lote.js",
       "main-abrir.js",

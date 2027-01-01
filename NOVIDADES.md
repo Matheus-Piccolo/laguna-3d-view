@@ -6,6 +6,86 @@ Baixe **Instalar-Prosperus-View.exe** e abra. Se o Windows mostrar um aviso, cli
 
 **Converte i file NWD di Navisworks in DWG, STEP e IFC, ed esporta anche in NWD.** Visualizzatore 3D gratuito per Windows a 64 bit, offline, senza account.
 
+## 0.24.0
+
+- O programa percebe quando um arquivo aberto muda no disco e mostra um aviso amarelo no cartão dele. Atualizar lê a versão nova e mantém o que você fez: cores, peças movidas, ocultas, suprimidas e apagadas, propriedades, materiais, pesos, espessuras de tubo, conjuntos, vistas e medidas. Vale para todos os formatos, também no ambiente 2D.
+- Montagens do SolidWorks e do Inventor: os arquivos das peças também são vigiados. No SolidWorks, uma peça gravada depois da montagem aparece já na versão nova.
+- Alterações, no cartão do modelo: quantas peças você mudou, Substituir por outra versão do arquivo e Limpar alterações.
+- Projetos salvos também reencontram as peças quando o arquivo original mudou.
+
+## 0.23.5
+
+- Tubos vazados: uma classe que começa com S e um número de schedule, como S40L, volta a ser lida como schedule e entra como Auto. DN100 com S40L sai com parede de 6,02 mm. Quando o número não é um schedule do diâmetro, a escolha fica com você.
+- Schedules 5S e 10S em diâmetros grandes agora seguem a ASME B36.19.
+
+## 0.23.4
+
+- Tubos vazados: escolha a norma de cada classe (ASME B36.10, ASME B36.19, EN 10220 com ou sem costura, EN 10255 e EN ISO 1127), a série e o material, ou digite a espessura.
+- Os tubos cuja espessura já está no arquivo aparecem na mesma janela, marcados como Auto. Dá para trocar só os que estiverem errados.
+- As ferramentas de medida encaixam no baricentro que estiver visível na tela.
+- Relatar problema: abre no navegador um relato do GitHub já preenchido. Os dados técnicos vão sem nomes de arquivos nem pastas, a pessoa confere antes, e o programa não envia nada sozinho.
+
+## 0.23.3
+
+- Tubos vazados por classe: o programa reconhece a classe da tubulação no código da linha e junta os tubos por ela. Você escolhe o schedule uma vez para cada classe, e ele já vem preenchido da próxima vez.
+- Corrigido: um código como S40L era lido como Sch 40, mas ele é a classe (material e pressão), não a espessura.
+
+## 0.23.2
+
+- Tubos vazados: curvas de DWG 3D agora também são reconhecidas.
+- O schedule é lido do código da linha quando está escrito nele, como SCH40.
+- Filtro avançado: botões no topo para suprimidos, ocultos, peso alterado, material alterado e tubos vazados, com a quantidade de cada um.
+
+## 0.23.1
+
+- O aviso de versão nova aparece sozinho, assim que ela sai. Se você deixar para depois, ele volta dia sim, dia não. Dá para desligar em Sobre.
+- Filtro avançado por situação: suprimidos, ocultos, peso alterado por você, material escolhido por você ou colocado pelo programa, tubos vazados, movidos, cor alterada e propriedades editadas. Também filtra por grupo de peso.
+- Peso: Ctrl + clique soma peças, na tela ou na árvore, e o painel lista cada uma com o peso dela.
+
+## 0.23.0
+
+- Tubos vazados: um botão liga e desliga. Tubos, curvas, luvas e reduções desenhados como barra maciça aparecem e pesam com furo, pela espessura ou schedule que está no arquivo. Onde o arquivo não informa, você escolhe por diâmetro.
+- Atualização pelo próprio programa: ele avisa quando sai uma versão nova e baixa só um pacote pequeno, assinado, quando você manda.
+- Tab esconde a seleção ou a peça embaixo do mouse, e Shift+Tab traz de volta. O Ctrl+H saiu.
+- Peso, grupo e material escolhidos por você vão nas propriedades do NWD, NWC e IFC exportados, e o programa lê de volta.
+- Corrigido: conexões que o Revit grava duas vezes no mesmo lugar pesavam o dobro.
+
+## 0.22.0
+
+- Peso e baricentro agora ficam no painel da direita, junto das propriedades: peso, material considerado e de onde ele veio (do arquivo, do programa ou escolhido por você).
+- O peso pode ser digitado, para um componente ou para um grupo que forma uma máquina. O grupo tem nome e entra no total.
+- Suprimir componentes, como nos programas de CAD: continuam na árvore, mas saem da vista, do peso, das interferências e das exportações (Ctrl+E; Ctrl+Shift+E reativa).
+- Filtro avançado por material, perfil, nome, cor, peso, comprimento, volume, pavimento, camada ou qualquer propriedade, com lista dos valores que existem no modelo.
+- Árvore: peso, suprimir, menu do botão direito e prévia sempre ativa, que mostra o item ao parar o mouse sobre ele.
+- Material lido também do Inventor e do STEP, e perfil lido do IFC.
+- Corrigido: em alguns modelos o cálculo de peso não terminava. Peças do SolidWorks com rosca cosmética ficavam fora do peso.
+
+## 0.21.0
+
+- Peso e baricentro: calcula o peso, o volume e o centro de massa das peças selecionadas ou de tudo o que está visível, e mostra o baricentro na tela.
+- Biblioteca de materiais com densidades que podem ser ajustadas, e materiais novos. O material é lido do arquivo quando existe; quando falta ou não é reconhecido, o programa avisa, considera aço carbono e deixa trocar.
+- Lista de pesos e baricentros em CSV.
+- Botão direito do mouse: ocultar, isolar, mover, cor, transparência, peso, apagar e outros comandos, no 3D e no 2D.
+- Ctrl+H oculta a seleção; Ctrl+Shift+H mostra tudo.
+
+## 0.20.3
+
+- Botão vermelho para parar a abertura de um arquivo que travou ou demora, sem afetar os outros. A seta circular recomeça ou tenta de novo.
+- O cartão do arquivo mostra há quanto tempo ele está abrindo.
+- Medidas em pés: decimais (ft) e em pés e polegadas, até 1/16.
+
+## 0.20.2
+
+- As arestas aparecem sozinhas em modelos bem maiores, também com o EcoMemory ligado. O limite agora segue a memória e a placa de vídeo do computador. Se a imagem ficar lenta, elas somem só enquanto a câmera se move.
+- Transparência na árvore: em cada linha, do arquivo inteiro a uma peça. Fica salva no projeto e aceita Ctrl+Z.
+- Os painéis laterais podem ser recolhidos por um botão na borda e voltam com a mesma largura e posição.
+- Tachinha na barra de ferramentas: solte para arrastar as categorias e prenda para fixar a ordem.
+
+## 0.20.1
+
+- Corrigido: com o EcoMemory ligado, os desenhos DWG e DXF abriam com a tela vazia no Ambiente 2D.
+- O Ambiente 2D agora tem fundo preto por padrão. O botão Fundo, no rodapé, volta para o claro.
+
 ## 0.20.0
 
 - Abre peças (IPT) e montagens (IAM) do Autodesk Inventor, testado com arquivos das versões 2015 a 2027, com cores e submontagens. Peça ou montagem que não possa ser lida por completo não abre: o programa avisa e sugere o STEP.

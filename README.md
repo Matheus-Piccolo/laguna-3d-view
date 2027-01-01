@@ -60,6 +60,47 @@ O botão **Ambiente 2D** abre uma janela só para DWG e DXF.
 
 As fontes SHX que não estão no computador são trocadas por fontes livres com a mesma largura de texto. Se você tiver as originais, coloque os arquivos na pasta de fontes do programa.
 
+## Arquitetura
+
+Abra o projeto em IFC e corte o prédio com a caixa de corte para ver os ambientes por dentro.
+
+![Casa em IFC vista por fora](imagens/arquitetura.png)
+
+![A mesma casa cortada, com os ambientes e os móveis](imagens/interior.png)
+
+![Pavimento de uma clínica, cortado na horizontal](imagens/clinica.png)
+
+## Peso e baricentro
+
+Selecione uma peça, várias, ou calcule tudo o que está visível. O programa mostra peso, volume e centro de massa, e o baricentro aparece na tela e aceita medidas.
+
+![Peso e baricentro de uma estrutura metálica](imagens/peso.png)
+
+- Lê o material do arquivo quando ele existe. Quando falta, avisa, considera aço carbono e deixa você trocar
+- Aceita peso digitado para uma peça ou para um grupo, como uma máquina comprada pronta
+- Exporta a lista em CSV
+- Suprime componentes, como nos programas de CAD: eles saem da vista, do peso e das exportações
+
+![Peso e baricentro de uma máquina CNC aberta em STEP](imagens/maquina.png)
+
+O cálculo usa o volume do modelo. Confira antes de usar em içamento ou transporte.
+
+## Tubos vazados
+
+Muitos modelos trazem o tubo como barra maciça, e o peso sai errado. O botão **Tubos vazados** coloca o furo na tela e nas contas, pela espessura ou schedule que está no arquivo ou no código da linha.
+
+![Escolha da norma e da espessura por classe de linha](imagens/tubos.png)
+
+Quando o arquivo não informa, você escolhe a norma por classe (ASME B36.10, ASME B36.19, EN 10220, EN 10255 ou EN ISO 1127) ou digita a espessura. Tês e válvulas continuam maciços.
+
+## Quando o arquivo original muda
+
+O programa percebe que um arquivo aberto foi alterado no disco e avisa no cartão dele. **Atualizar** lê a versão nova e mantém cores, peças movidas, ocultas e suprimidas, pesos, materiais, conjuntos, vistas e medidas. Se alguma peça alterada não existir mais, ele diz quantas.
+
+![Aviso de arquivo alterado, com o botão Atualizar](imagens/atualizar.png)
+
+Vale para todos os formatos. Em montagens do SolidWorks e do Inventor, os arquivos das peças também são vigiados.
+
 ## O que mais ele faz
 
 - Abre vários arquivos ao mesmo tempo e junta tudo em uma cena
@@ -76,15 +117,21 @@ As fontes SHX que não estão no computador são trocadas por fontes livres com 
 - Move e gira modelos inteiros ou peças avulsas
 - Mostra e edita propriedades, como número e classe de linha de tubulação
 - Verifica interferências (clash) e exporta relatório em HTML, CSV e BCF
+- Filtra por material, perfil, nome, cor, peso, pavimento ou qualquer propriedade
+- Atualiza a si mesmo por um pacote pequeno e assinado, só quando você manda
 - Cria conjuntos de busca e vistas salvas com comentários
 - Mostra sombreado, com arestas, arestas visíveis, arestas ocultas e raio-X
 - Interface em português, inglês, italiano, espanhol, alemão e francês
 
 ![Árvore com itens marcados, cores e prévia](imagens/arvore.png)
 
-Linhas de eixo e distância com os trechos em X, Y e Z:
+Filtro avançado por material:
 
-![Linhas de eixo e medida em X, Y e Z](imagens/medidas.png)
+![Filtro avançado por material](imagens/filtro.png)
+
+Distância do baricentro até um ponto da máquina, com os trechos em X, Y e Z:
+
+![Medida a partir do baricentro em X, Y e Z](imagens/medidas.png)
 
 | Interferências | Caixa de corte |
 |---|---|
@@ -110,7 +157,9 @@ Linhas de eixo e distância com os trechos em X, Y e Z:
 
 ## Privacidade
 
-O programa não usa a internet, não tem conta e não coleta dados. Seus arquivos ficam no seu computador.
+O programa funciona sem internet, não tem conta e não coleta dados. Seus arquivos ficam no seu computador.
+
+A única conexão é a de atualização: o programa pergunta ao GitHub, no máximo uma vez por dia, qual é a última versão, e só baixa o pacote quando você manda. Nenhum arquivo ou dado seu é enviado. O GitHub conta essas consultas e vê o endereço de internet, como qualquer site. Vem ligada, e dá para desligar em Sobre. Cada pacote é assinado, e o programa recusa qualquer um que não confira.
 
 ## Limites conhecidos
 
@@ -120,7 +169,7 @@ O programa não usa a internet, não tem conta e não coleta dados. Seus arquivo
 - Revit: leitura experimental, e alguns elementos podem faltar.
 - Só há versão para Windows de 64 bits.
 
-Achou um erro? Abra uma **Issue** com a versão do programa e o que aconteceu. Não envie arquivos confidenciais, porque as Issues são públicas.
+Achou um erro? No programa, use **Sobre > Relatar problema**: ele abre uma Issue já preenchida, sem nomes de arquivos nem pastas, e você confere antes de enviar. Também dá para abrir a **Issue** direto aqui. Não envie arquivos confidenciais, porque as Issues são públicas.
 
 ## Mudou de nome
 
@@ -153,6 +202,10 @@ NWD stores triangles, so the result is faceted geometry: flat faces in STEP and 
 - Opens SolidWorks and Autodesk Inventor parts and assemblies, AVEVA RVM, Revit files (experimental) and 3D scan point clouds
 - Measure distances (X, Y, Z and direct), multi-point paths, angles and coordinates
 - Infinite grid lines with A, B, C or 1, 2, 3 labels
+- Weight and centre of gravity of parts, machines or the whole model, with a material library; the centre of gravity can be measured from
+- Hollow pipes: pipes drawn as solid bars get their bore on screen and in the weight, from the schedule in the file or a standard you choose (ASME, EN, ISO)
+- Notices when an open file changes on disk; **Update** loads the new version and keeps what you did
+- Advanced filter by material, profile, name, colour, weight or any property
 - Section planes and section box
 - Move and rotate whole models or single parts
 - View and edit properties
@@ -178,6 +231,10 @@ Il formato NWD contiene triangoli, quindi il risultato è una geometria a facce 
 - Apre parti e assiemi di SolidWorks e Autodesk Inventor, RVM di AVEVA, file Revit (sperimentale) e nuvole di punti da scansione 3D
 - Misure di distanze (X, Y, Z e diretta), percorsi a più punti, angoli e coordinate
 - Linee d'asse infinite con etichette A, B, C o 1, 2, 3
+- Peso e baricentro di pezzi, macchine o dell'intero modello, con libreria di materiali; si può misurare a partire dal baricentro
+- Tubi cavi: i tubi disegnati pieni ricevono il foro a schermo e nel peso, dallo schedule nel file o dalla norma scelta (ASME, UNI EN, ISO)
+- Avvisa quando un file aperto cambia su disco; **Aggiorna** carica la nuova versione e mantiene il lavoro fatto
+- Filtro avanzato per materiale, profilo, nome, colore, peso o qualsiasi proprietà
 - Piani e box di sezione
 - Spostamento e rotazione di modelli o singoli pezzi
 - Lettura e modifica delle proprietà
@@ -198,6 +255,11 @@ Feito por Matheus Gonçalves Piccolo com Claude Code. Contato: abra uma Issue ne
 
 O código do Prosperus View está sob a licença [MIT](LICENSE). Ele usa web-ifc (MPL 2.0), OpenCASCADE e occt-import-js (LGPL 2.1), acadrust (MPL 2.0), NwcIO, three.js, three-mesh-bvh, fflate e Electron (MIT), e as letras Hershey. Os textos completos estão em [LICENCAS.txt](LICENCAS.txt).
 
-Os modelos das imagens são públicos: BSI (2020) "Duplex Apartment Test Files", buildingSMART International, [CC BY 4.0](https://github.com/buildingsmart-community/Community-Sample-Test-Files) (cores alteradas, formatos convertidos e folhas 2D geradas a partir do modelo), e a casa de exemplo AC20-FZK-Haus, do KIT (Karlsruhe Institute of Technology).
+Os modelos das imagens são públicos:
+
+- Clínica, estrutura metálica e dutos: BSI (2020) "Medical-Dental Test Files", buildingSMART International, [CC BY 4.0](https://github.com/buildingsmart-community/Community-Sample-Test-Files). Cores alteradas, lajes e outras peças ocultas e formatos convertidos.
+- Fresadora CNC: [Evo, da Mekanika](https://github.com/mekanika-dev/evo), © 2025 Mekanika SRL, CERN-OHL-S 2.0. O modelo foi só aberto e medido, sem mudanças. A Mekanika não tem vínculo com este programa.
+- Casa e desenhos 2D: BSI (2020) "Duplex Apartment Test Files", buildingSMART International, [CC BY 4.0](https://github.com/buildingsmart-community/Community-Sample-Test-Files). Cores alteradas, e folhas 2D geradas a partir do modelo.
+- Tubulação da janela de espessuras: modelo de exemplo do próprio projeto.
 
 Autodesk, AutoCAD e Navisworks são marcas da Autodesk, Inc. Este programa não tem vínculo com a Autodesk.
