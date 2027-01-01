@@ -154,10 +154,19 @@ ipcMain.handle('sw-vizinho', async (_e, montagem, gravado, modo) => {
   const le = async c => { await anota(_e, montagem, c); if (modo === 'vigia') return null; if (modo === 'novo') try { if ((await fs.stat(c)).mtimeMs < (await fs.stat(montagem)).mtimeMs + 2000) return null; } catch { return null; } return fs.readFile(c); };
   const inv = /\.iam$/i.test(montagem); if (!(inv ? /\.i(pt|am)$/i : /\.sldasm$/i.test(montagem) ? /\.sld(prt|asm)$/i : /$^/).test(gravado)) return null; if (inv) gravado = String(gravado).split('*').pop(); const p = String(gravado).split(/[\\/]+/).filter(x => x && x !== '.' && x !== '..' && !/^[A-Za-z]:$/.test(x)), dir = path.dirname(montagem), l = [];
   for (const d of [dir, path.dirname(dir)]) for (let k = Math.min(5, p.length); k >= 1; k--) l.push(path.join(d, ...p.slice(-k))); // do caminho mais completo para o nome sozinho: pastas diferentes podem ter peças de mesmo nome
+  // Pastas de projeto mais acima: só com pelo menos uma pasta do caminho gravado, para não pegar outra peça de mesmo nome
+  for (let d = path.dirname(path.dirname(dir)), q = 0; q < 3 && d !== path.dirname(d); q++, d = path.dirname(d)) for (let k = Math.min(6, p.length); k >= 2; k--) l.push(path.join(d, ...p.slice(-k)));
   if (/^[A-Za-z]:\\/.test(gravado)) l.push(path.normalize(gravado));
+  // Caminho de rede: só na mesma pasta compartilhada em que a montagem está
+  const rede = x => /^\\\\([^\\?.][^\\]*\\[^\\]+)\\/.exec(path.win32.normalize(String(x)))?.[1].toLowerCase(); if (rede(gravado) && rede(gravado) === rede(montagem)) l.push(path.normalize(gravado));
   for (const c of l) try { const s = await fs.stat(c); if (s.isFile() && s.size < 1e9) return await le(c); } catch { /* tenta o próximo */ }
   // Inventor: o projeto espalha as peças em subpastas (Workgroups, Libraries); procura pelo nome abaixo da pasta da montagem
-  if (inv) { if (pastaInv?.dir !== dir) { const m = new Map(); let n = 0; const anda = async (q, k) => { let e = []; try { e = await fs.readdir(q, { withFileTypes: true }); } catch { return; } for (const x of e) { if (++n > 40000) return; const c = path.join(q, x.name); if (x.isDirectory()) { if (k < 6 && !/^(OldVersions|\.git|node_modules)$/i.test(x.name)) await anda(c, k + 1); } else if (/\.i(pt|am)$/i.test(x.name) && !m.has(x.name.toLowerCase().normalize('NFC'))) m.set(x.name.toLowerCase().normalize('NFC'), c); } }; await anda(dir, 0); pastaInv = { dir, m }; } const c = pastaInv.m.get((p.at(-1) || '').toLowerCase().normalize('NFC')); if (c) try { return await le(c); } catch { /* sem ela */ } }
+  if (inv) {
+    const chave = x => x.toLowerCase().normalize('NFC');
+    if (pastaInv?.dir !== dir || Date.now() - pastaInv.t > 6e4) { const m = new Map(); let n = 0; const anda = async (q, k) => { let e = []; try { e = await fs.readdir(q, { withFileTypes: true }); } catch { return; } for (const x of e) { if (++n > 40000) return; const c = path.join(q, x.name); if (x.isDirectory()) { if (k < 6 && !/^(OldVersions|\.git|node_modules)$/i.test(x.name)) await anda(c, k + 1); } else if (/\.i(pt|am)$/i.test(x.name)) { const y = chave(x.name); if (m.has(y)) m.get(y).push(c); else m.set(y, [c]); } } }; await anda(dir, 0); pastaInv = { dir, m, t: Date.now() }; }
+    // Com nomes repetidos em pastas diferentes, vale o que tem mais pastas em comum com o caminho gravado
+    const casa = c => { const q = c.split(/[\\/]+/); let i = 1; while (i <= p.length && i <= q.length && chave(q.at(-i)) === chave(p.at(-i))) i++; return i; }, c = (pastaInv.m.get(chave(p.at(-1) || '')) || []).slice().sort((a, b) => casa(b) - casa(a))[0]; if (c) try { return await le(c); } catch { /* sem ela */ }
+  }
   return null;
 }); let pastaInv = null;
 // Atributos do AVEVA: arquivo de mesmo nome, ao lado do RVM

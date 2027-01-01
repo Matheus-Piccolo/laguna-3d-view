@@ -42,7 +42,7 @@ O botão **Ambiente 2D** abre uma janela só para DWG e DXF.
 
 ![Planta aberta no ambiente 2D](imagens/desenho-2d.png)
 
-- Mede distância, raio, ângulo, área e volume, com encaixes de extremidade, meio, centro, interseção e outros
+- Mede distância, raio, ângulo e área, com encaixes de extremidade, meio, centro, interseção e outros
 - Gerencia camadas e compara duas revisões do mesmo desenho
 - Faz correções simples antes de imprimir: mover, copiar, girar, escalar, apagar, corrigir textos, notas e linhas. O original não muda; as edições vão para uma cópia
 - Converte a versão de vários DWG e DXF de uma vez
@@ -165,7 +165,7 @@ A única conexão é a de atualização: o programa pergunta ao GitHub, no máxi
 
 - Projeto novo e feito por uma pessoa: confira medidas e exportações importantes no programa de origem.
 - NWD, DWG, SolidWorks, Inventor e Revit são formatos fechados. Alguns arquivos podem não abrir ou perder detalhes.
-- Inventor: peça ou montagem que não possa ser lida por completo não abre, e o programa sugere o STEP.
+- Inventor: a montagem usa as peças ao lado dela e, quando faltam, a imagem 3D que o Inventor guardou no próprio IAM. Nessas peças o peso é aproximado. Montagens salvas sem essa imagem precisam dos IPT.
 - Revit: leitura experimental, e alguns elementos podem faltar.
 - Só há versão para Windows de 64 bits.
 

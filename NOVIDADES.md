@@ -6,6 +6,19 @@ Baixe **Instalar-Prosperus-View.exe** e abra. Se o Windows mostrar um aviso, cli
 
 **Converte i file NWD di Navisworks in DWG, STEP e IFC, ed esporta anche in NWD.** Visualizzatore 3D gratuito per Windows a 64 bit, offline, senza account.
 
+## 0.24.3
+
+- **Volume** passou para o Ambiente 3D, no grupo Medir: contorne a base e digite a altura, ou clique num ponto do modelo que esteja na altura do topo. O volume aparece desenhado na tela.
+- No Ambiente 2D o botão Volume saiu da barra.
+
+## 0.24.2
+
+- Inventor: a montagem (IAM) usa também a imagem 3D que o próprio Inventor guarda dentro dela. Peças que faltam na pasta ou que não podem ser lidas aparecem no lugar certo, e muitas montagens abrem só com o arquivo IAM.
+- Inventor: peça alterada depois que a montagem foi salva aparece como estava na montagem, com aviso, em vez de ficar fora do lugar.
+- Inventor: a cor trocada só na montagem aparece na peça.
+- Inventor: peças de mesmo nome em pastas diferentes não se misturam mais, e a busca alcança as pastas do projeto acima da montagem.
+- Inventor: peça com alguma superfície não reconhecida agora abre, com aviso de que pode faltar uma face. Antes ela era recusada.
+
 ## 0.24.1
 
 - Corrigido: montagens do SolidWorks com peças de data mais nova que a montagem abriam com peças fora do lugar e cores trocadas. A montagem volta a aparecer como foi salva no SolidWorks.

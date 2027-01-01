@@ -4,6 +4,11 @@ Baixe **Instalar-Prosperus-View.exe** e abra. Ele troca a versão antiga e mant�
 
 **Correção da 0.24.1:** montagens do SolidWorks podiam abrir com peças fora do lugar e cores trocadas. Se você tem a 0.24.0, atualize.
 
+**Novo na 0.24.3:**
+
+- Montagens do Inventor abrem mesmo com peças faltando ou que antes eram recusadas, com as posições e as cores da montagem salva
+- **Volume** no Ambiente 3D: contorne a base e dê a altura, digitada ou marcada no modelo
+
 [English](#english) · [Italiano](#italiano)
 
 ## Arquivo que mudou no disco
