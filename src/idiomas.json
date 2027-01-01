@@ -12759,5 +12759,110 @@
   "Cambios",
   "Änderungen",
   "Modifications"
+ ],
+ "{0}: pode faltar alguma face em {1}. Confira com o original antes de usar peso e medidas.": [
+  "{0}: in {1} potrebbe mancare qualche faccia. Confronta con l'originale prima di usare peso e misure.",
+  "{0}: some faces may be missing in {1}. Check against the original before using weight and measurements.",
+  "{0}: puede faltar alguna cara en {1}. Compruébalo con el original antes de usar peso y medidas.",
+  "{0}: In {1} können Flächen fehlen. Vor Verwendung von Gewicht und Maßen mit dem Original vergleichen.",
+  "{0} : il peut manquer des faces dans {1}. Vérifiez avec l'original avant d'utiliser le poids et les mesures."
+ ],
+ "{0}: {1} depois que a montagem foi salva ({2}). Mostrei como estava na montagem. Para ver a versão nova, abra e salve a montagem no Inventor.": [
+  "{0}: {1} dopo il salvataggio dell'assieme ({2}). Le ho mostrate com'erano nell'assieme. Per vedere la versione nuova, apri e salva l'assieme in Inventor.",
+  "{0}: {1} after the assembly was saved ({2}). Shown as they were in the assembly. To see the new version, open and save the assembly in Inventor.",
+  "{0}: {1} después de guardar el ensamblaje ({2}). Se muestran como estaban en el ensamblaje. Para ver la versión nueva, abre y guarda el ensamblaje en Inventor.",
+  "{0}: {1} nach dem Speichern der Baugruppe ({2}). Angezeigt wird der Stand aus der Baugruppe. Für die neue Version die Baugruppe in Inventor öffnen und speichern.",
+  "{0} : {1} après l'enregistrement de l'assemblage ({2}). Affiché tel qu'il était dans l'assemblage. Pour voir la nouvelle version, ouvrez et enregistrez l'assemblage dans Inventor."
+ ],
+ "peça mudou": [
+  "parte cambiata",
+  "part changed",
+  "pieza cambió",
+  "Teil geändert",
+  "pièce modifiée"
+ ],
+ "peças mudaram": [
+  "parti cambiate",
+  "parts changed",
+  "piezas cambiaron",
+  "Teile geändert",
+  "pièces modifiées"
+ ],
+ "{0}: {1} da imagem 3D gravada na montagem ({2}). Nelas o peso é aproximado.": [
+  "{0}: {1} dall'immagine 3D salvata nell'assieme ({2}). Per queste il peso è approssimato.",
+  "{0}: {1} from the 3D image saved in the assembly ({2}). Their weight is approximate.",
+  "{0}: {1} de la imagen 3D guardada en el ensamblaje ({2}). Su peso es aproximado.",
+  "{0}: {1} aus dem in der Baugruppe gespeicherten 3D-Bild ({2}). Ihr Gewicht ist ein Näherungswert.",
+  "{0} : {1} de l'image 3D enregistrée dans l'assemblage ({2}). Leur poids est approximatif."
+ ],
+ "peça veio": [
+  "parte presa",
+  "part taken",
+  "pieza tomada",
+  "Teil übernommen",
+  "pièce reprise"
+ ],
+ "peças vieram": [
+  "parti prese",
+  "parts taken",
+  "piezas tomadas",
+  "Teile übernommen",
+  "pièces reprises"
+ ],
+ "Volume de um espaço: contorne a base e dê a altura": [
+  "Volume di uno spazio: traccia la base e indica l'altezza",
+  "Volume of a space: outline the base and give the height",
+  "Volumen de un espacio: contornea la base e indica la altura",
+  "Volumen eines Raums: Grundfläche umfahren und Höhe angeben",
+  "Volume d'un espace : tracez la base et donnez la hauteur"
+ ],
+ "Todas as medições: rápida, contínua, raio, ângulo e área": [
+  "Tutte le misure: rapida, continua, raggio, angolo e area",
+  "All measurements: quick, continuous, radius, angle and area",
+  "Todas las mediciones: rápida, continua, radio, ángulo y área",
+  "Alle Messungen: schnell, fortlaufend, Radius, Winkel und Fläche",
+  "Toutes les mesures : rapide, continue, rayon, angle et aire"
+ ],
+ "Área da base: {0}": [
+  "Area della base: {0}",
+  "Base area: {0}",
+  "Área de la base: {0}",
+  "Grundfläche: {0}",
+  "Aire de la base : {0}"
+ ],
+ "Marcar o topo no modelo": [
+  "Indica la sommità nel modello",
+  "Pick the top in the model",
+  "Marcar la parte superior en el modelo",
+  "Oberkante im Modell wählen",
+  "Pointer le sommet dans le modèle"
+ ],
+ "Esse ponto está no mesmo plano da base. Escolha um ponto mais alto ou mais baixo.": [
+  "Questo punto è sullo stesso piano della base. Scegli un punto più alto o più basso.",
+  "This point is on the same plane as the base. Choose a higher or lower point.",
+  "Este punto está en el mismo plano que la base. Elige un punto más alto o más bajo.",
+  "Dieser Punkt liegt in der Ebene der Grundfläche. Wählen Sie einen höheren oder tieferen Punkt.",
+  "Ce point est dans le même plan que la base. Choisissez un point plus haut ou plus bas."
+ ],
+ "Clique no primeiro canto da base": [
+  "Fai clic sul primo angolo della base",
+  "Click the first corner of the base",
+  "Haz clic en la primera esquina de la base",
+  "Erste Ecke der Grundfläche anklicken",
+  "Cliquez sur le premier coin de la base"
+ ],
+ "Clique no canto seguinte, ou no primeiro para fechar (Enter ou duplo clique também fecham). Depois vem a altura.": [
+  "Fai clic sull'angolo successivo, o sul primo per chiudere (anche Invio o doppio clic). Poi si indica l'altezza.",
+  "Click the next corner, or the first one to close (Enter or double-click also close). The height comes next.",
+  "Haz clic en la esquina siguiente, o en la primera para cerrar (Enter o doble clic también cierran). Después viene la altura.",
+  "Nächste Ecke anklicken oder zum Schließen die erste (auch Enter oder Doppelklick). Danach folgt die Höhe.",
+  "Cliquez sur le coin suivant, ou sur le premier pour fermer (Entrée ou double-clic aussi). La hauteur vient ensuite."
+ ],
+ "Clique num ponto do modelo que esteja na altura do topo": [
+  "Fai clic su un punto del modello all'altezza della sommità",
+  "Click a point of the model at the height of the top",
+  "Haz clic en un punto del modelo a la altura de la parte superior",
+  "Einen Punkt des Modells auf Höhe der Oberkante anklicken",
+  "Cliquez sur un point du modèle à la hauteur du sommet"
  ]
 }

@@ -788,7 +788,7 @@ export class Viewer {
     return { p: b.p, kind: 'centro', hit: s?.hit || { m: [...this.models.values()].find(q => q.visible), p: b.p } };
   }
   snapE(x, y) {
-    const s = this.snapM(x, y); if (!/^(eixo|dist|ang|coord|poli|area|menos|volume|ponto|piquete)$/.test(this.tool)) return s; const m = () => [...this.models.values()].find(q => q.visible);
+    const s = this.snapM(x, y); if (!/^(eixo|dist|ang|coord|poli|area|menos|volume|topo|ponto|piquete)$/.test(this.tool)) return s; const m = () => [...this.models.values()].find(q => q.visible);
     const E = this.oculto?.has('eixo') ? [] : this.marks.filter(k => k.kind === 'eixo' && k.on !== false).slice(0, 200); let best = null;
     for (let i = 0; i < E.length; i++) for (let j = i + 1; j < E.length; j++) { const a = E[i], b = E[j], ux = a.q[0] - a.p[0], uy = a.q[1] - a.p[1], wx = b.q[0] - b.p[0], wy = b.q[1] - b.p[1], D = ux * wy - uy * wx; if (Math.abs(D) < 1e-6 * Math.hypot(ux, uy) * Math.hypot(wx, wy) || !D) continue; const t = ((b.p[0] - a.p[0]) * wy - (b.p[1] - a.p[1]) * wx) / D, p = this.toScene([a.p[0] + ux * t, a.p[1] + uy * t, a.p[2]]); if (!this.front(p)) continue; const [X, Y] = this.screen(p), d = Math.hypot(X - x, Y - y); if (d < 12 && (!best || d < best.d)) best = { d, p }; }
     if (best) return { p: best.p, kind: 'cruz', hit: s?.hit || { m: m(), p: best.p } };
@@ -897,9 +897,11 @@ export class Viewer {
     if (m.kind === 'area') { const o = V(...m.pts[0]), t = V(); for (let i = 1; i < m.pts.length - 1; i++) t.add(V(...m.pts[i]).sub(o).cross(V(...m.pts[i + 1]).sub(o))); return t.length() / 2; }
     return 0;
   }
+  // Direção da altura: perpendicular à base, apontando para cima (ou para o lado positivo, numa base em pé)
+  static normal(m) { const o = V(...m.pts[0]), t = V(); for (let i = 1; i < m.pts.length - 1; i++) t.add(V(...m.pts[i]).sub(o).cross(V(...m.pts[i + 1]).sub(o))); t.normalize(); const k = Math.abs(t.z) > 1e-3 ? t.z : Math.abs(t.x) > Math.abs(t.y) ? t.x : t.y; return k < 0 ? t.negate() : t; }
   static perimeter(m) { return m.pts.reduce((s, p, i) => s + V(...p).distanceTo(V(...m.pts[(i + 1) % m.pts.length])), 0); }
   labels(m) {
-    if (m.kind === 'area') return [(m.neg ? '− ' : '') + fmtA(Viewer.value(m)), ...(m.h ? [fmtV(Viewer.value(m) * m.h)] : [])];
+    if (m.kind === 'area') return [(m.neg ? '− ' : '') + fmtA(Viewer.value(m)), ...(m.h ? [fmtV(Viewer.value(m) * Math.abs(m.h))] : [])];
     if (m.kind === 'poli') return [(m.pts.length > 2 ? T('Total') + ' ' : '') + fmtM(Viewer.value(m))]; if (m.kind === 'raio') return [`R ${fmtM(Viewer.value(m))}`, `Ø ${fmtM(Viewer.value(m) * 2)}`];
     if (m.kind === 'dist') return [fmtM(Viewer.value(m))];
     if (m.kind === 'ang') return [`${nf(Viewer.value(m), 2)}°`];
@@ -930,6 +932,8 @@ export class Viewer {
     const draw = (m, col) => {
       const P = m.pts.map(p => this.toScene(p));
       if (m.kind === 'area' && P.length > 2) { const Q = P.map(p => this.front(p) && this.screen(p)); if (Q.every(Boolean)) { g.beginPath(); Q.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.closePath(); g.fillStyle = col + '2e'; g.fill(); } line(P.at(-1), P[0], col, m.open ? [6, 5] : []); }
+      // Volume: a tampa e as arestas em pé
+      if (m.kind === 'area' && m.h && !this.flat && P.length > 2) { const n = Viewer.normal(m).multiplyScalar(m.h).toArray(), Q = m.pts.map(p => this.toScene(p.map((c, i) => c + n[i]))), S = Q.map(p => this.front(p) && this.screen(p)); if (S.every(Boolean)) { g.beginPath(); S.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.closePath(); g.fillStyle = col + '1f'; g.fill(); } Q.forEach((q, i) => { line(q, Q[(i + 1) % Q.length], col); line(P[i], q, col); }); }
       // Distância como no SolidWorks: os trechos em X, Y e Z e a diagonal; o valor que não cabe no trecho vai para a etiqueta da diagonal
       if (m.kind === 'dist' && P[1] && this.deltas) {
         const w = m.pts[1].map((x, i) => x - m.pts[0][i]), ax = [0, 1, 2].filter(i => Math.abs(w[i]) > 5e-5); if (ax.length > 1) {
@@ -1180,11 +1184,12 @@ export class Viewer {
     // Trajeto: clicar no primeiro ponto fecha o perímetro
     if (this.tool === 'poli' && this.draft.length > 2) { const [fx, fy] = this.screen(this.draft[0]); if (Math.hypot(fx - x, fy - y) < 10) { this.draft.push(this.draft[0].clone()); this.closeArea(); return; } }
     this.draft.push(s.p);
-    const need = { dist: 2, ang: 3, coord: 1, alinhar: 2, moverp: 2, edbase: 1, edref: 2, ednota: 1, ednotas: 2, edcola: 1, escala: 2, ponto: 1, piquete: 1, eixo: 2, revisar: 1, nivel: 1 }[this.tool];
+    const need = { dist: 2, ang: 3, coord: 1, alinhar: 2, moverp: 2, edbase: 1, edref: 2, ednota: 1, ednotas: 2, edcola: 1, escala: 2, ponto: 1, piquete: 1, eixo: 2, revisar: 1, nivel: 1, topo: 1 }[this.tool];
     if (this.draft.length === need) {
       const d = this.draft; this.draft = [];
       if (this.tool === 'moverp') { this.emit('movepts', d[1].clone().sub(d[0]), d[0]); return; } if (/^(ednotas?|edcola)$/.test(this.tool)) { this.emit(this.tool, ...d.map(p => p.clone())); return; }
       if (this.tool === 'edbase') { this.emit('edbase', d[0].clone()); return; } if (this.tool === 'edref') { this.emit('edref', d[0].clone(), d[1].clone()); return; }
+      if (this.tool === 'topo') { this.snap = null; this.emit('topo', this.toWorld(d[0])); return; }
       if (this.tool === 'nivel') { this.snap = null; this.setTool('select'); this.emit('level', d[0].clone()); return; }
       if (this.tool === 'escala') { this.emit('scalepts', s.hit?.m, d[1].distanceTo(d[0])); return; }
       if (this.tool === 'revisar') { this.snap = null; this.setTool('select'); this.emit('newnote', this.toWorld(d[0]), s.hit); return; }
