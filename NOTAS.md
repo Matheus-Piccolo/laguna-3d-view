@@ -2,6 +2,8 @@ O Prosperus View agora calcula **peso e baricentro**, trata **tubos vazados** e 
 
 Baixe **Instalar-Prosperus-View.exe** e abra. Ele troca a versão antiga e mantém as suas preferências. Se o Windows mostrar um aviso, clique em **Mais informações** e depois em **Executar assim mesmo**.
 
+**Correção da 0.24.1:** montagens do SolidWorks podiam abrir com peças fora do lugar e cores trocadas. Se você tem a 0.24.0, atualize.
+
 [English](#english) · [Italiano](#italiano)
 
 ## Arquivo que mudou no disco
@@ -45,6 +47,8 @@ A lista completa está em [NOVIDADES.md](https://github.com/Matheus-Piccolo/pros
 
 ### English
 
+**Fixed in 0.24.1:** SolidWorks assemblies could open with misplaced parts and wrong colours. If you have 0.24.0, please update.
+
 Prosperus View now calculates **weight and centre of gravity**, handles **hollow pipes** and notices when the **original file has changed**, keeping your work.
 
 - **Changed files:** a yellow notice appears on the model card when the file is saved again in its original program. **Update** loads the new version and keeps colours, moved, hidden and suppressed parts, weights, materials, sets, views and measurements. All formats
@@ -59,6 +63,8 @@ Prosperus View now calculates **weight and centre of gravity**, handles **hollow
 Weights come from model volume and the chosen densities. Check them before lifting or transport.
 
 ### Italiano
+
+**Corretto nella 0.24.1:** gli assiemi SolidWorks potevano aprirsi con parti fuori posto e colori sbagliati. Se hai la 0.24.0, aggiorna.
 
 Prosperus View ora calcola **peso e baricentro**, gestisce i **tubi cavi** e si accorge quando il **file originale è cambiato**, mantenendo il lavoro fatto.
 

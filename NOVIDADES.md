@@ -6,6 +6,12 @@ Baixe **Instalar-Prosperus-View.exe** e abra. Se o Windows mostrar um aviso, cli
 
 **Converte i file NWD di Navisworks in DWG, STEP e IFC, ed esporta anche in NWD.** Visualizzatore 3D gratuito per Windows a 64 bit, offline, senza account.
 
+## 0.24.1
+
+- Corrigido: montagens do SolidWorks com peças de data mais nova que a montagem abriam com peças fora do lugar e cores trocadas. A montagem volta a aparecer como foi salva no SolidWorks.
+- Atualizar continua trazendo a peça que você mudou com a montagem aberta aqui, agora com as cores da montagem e só quando a configuração é a mesma.
+- Peças de mesmo nome em pastas diferentes não se misturam mais.
+
 ## 0.24.0
 
 - O programa percebe quando um arquivo aberto muda no disco e mostra um aviso amarelo no cartão dele. Atualizar lê a versão nova e mantém o que você fez: cores, peças movidas, ocultas, suprimidas e apagadas, propriedades, materiais, pesos, espessuras de tubo, conjuntos, vistas e medidas. Vale para todos os formatos, também no ambiente 2D.

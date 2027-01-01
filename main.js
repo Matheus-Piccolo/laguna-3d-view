@@ -149,11 +149,12 @@ ipcMain.handle('read-model', async (_e, p) => {
   return fs.readFile(p);
 });
 // Peça de uma montagem do SolidWorks: ao lado dela, nas subpastas do caminho gravado ou no próprio caminho, só em disco com letra (nunca \\\\servidor)
-// soNovo: devolve a peça só se ela foi gravada depois da montagem; de todo modo ela passa a ser vigiada
-ipcMain.handle('sw-vizinho', async (_e, montagem, gravado, soNovo) => {
-  const le = async c => { await anota(_e, montagem, c); if (soNovo) try { if ((await fs.stat(c)).mtimeMs < (await fs.stat(montagem)).mtimeMs + 2000) return null; } catch { return null; } return fs.readFile(c); };
+// modo 'vigia': só passa a vigiar a peça. modo 'novo': devolve a peça se ela foi gravada depois da montagem
+ipcMain.handle('sw-vizinho', async (_e, montagem, gravado, modo) => {
+  const le = async c => { await anota(_e, montagem, c); if (modo === 'vigia') return null; if (modo === 'novo') try { if ((await fs.stat(c)).mtimeMs < (await fs.stat(montagem)).mtimeMs + 2000) return null; } catch { return null; } return fs.readFile(c); };
   const inv = /\.iam$/i.test(montagem); if (!(inv ? /\.i(pt|am)$/i : /\.sldasm$/i.test(montagem) ? /\.sld(prt|asm)$/i : /$^/).test(gravado)) return null; if (inv) gravado = String(gravado).split('*').pop(); const p = String(gravado).split(/[\\/]+/).filter(x => x && x !== '.' && x !== '..' && !/^[A-Za-z]:$/.test(x)), dir = path.dirname(montagem), l = [];
-  for (const d of [dir, path.dirname(dir)]) for (let k = 1; k <= Math.min(5, p.length); k++) l.push(path.join(d, ...p.slice(-k))); if (/^[A-Za-z]:\\/.test(gravado)) l.push(path.normalize(gravado));
+  for (const d of [dir, path.dirname(dir)]) for (let k = Math.min(5, p.length); k >= 1; k--) l.push(path.join(d, ...p.slice(-k))); // do caminho mais completo para o nome sozinho: pastas diferentes podem ter peças de mesmo nome
+  if (/^[A-Za-z]:\\/.test(gravado)) l.push(path.normalize(gravado));
   for (const c of l) try { const s = await fs.stat(c); if (s.isFile() && s.size < 1e9) return await le(c); } catch { /* tenta o próximo */ }
   // Inventor: o projeto espalha as peças em subpastas (Workgroups, Libraries); procura pelo nome abaixo da pasta da montagem
   if (inv) { if (pastaInv?.dir !== dir) { const m = new Map(); let n = 0; const anda = async (q, k) => { let e = []; try { e = await fs.readdir(q, { withFileTypes: true }); } catch { return; } for (const x of e) { if (++n > 40000) return; const c = path.join(q, x.name); if (x.isDirectory()) { if (k < 6 && !/^(OldVersions|\.git|node_modules)$/i.test(x.name)) await anda(c, k + 1); } else if (/\.i(pt|am)$/i.test(x.name) && !m.has(x.name.toLowerCase().normalize('NFC'))) m.set(x.name.toLowerCase().normalize('NFC'), c); } }; await anda(dir, 0); pastaInv = { dir, m }; } const c = pastaInv.m.get((p.at(-1) || '').toLowerCase().normalize('NFC')); if (c) try { return await le(c); } catch { /* sem ela */ } }
