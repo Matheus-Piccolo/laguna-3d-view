@@ -1,13 +1,15 @@
 // Lê um STEP com o OpenCASCADE (occt-import-js) e entrega no mesmo formato do leitor de IFC
 import occt from 'occt-import-js';
 import { plan } from './step-partes.js';
+import { parse } from './juntar.js';
+import { materiaisStep } from './step-material.js';
 import { acharEm } from './achar.js';
 import { MAX_VERTS, setEco, toLin, newChunk, finish } from './malha.js';
 
 const post = (m, t) => self.postMessage(m, t || []);
 const text = s => String(s || '').replace(/\\X2\\([0-9A-F]+)\\X0\\/gi, (_, h) => h.match(/.{4}/g).map(x => String.fromCharCode(parseInt(x, 16))).join('')).replace(/\\X\\([0-9A-F]{2})/gi, (_, h) => String.fromCharCode(parseInt(h, 16)));
 const GREY = [.45, .48, .52];
-const info = new Map();
+const info = new Map(), feito = new Map(), junto = s => text(s).replace(/\s+/g, ''); let mats = new Map(); // id -> material; nome do produto -> material
 
 // Uma peça lida é colocada em cada posição da montagem
 function moved(m, M, unit) {
@@ -32,11 +34,11 @@ function build(r, unit) {
     for (const f of m.brep_faces || []) if (f.color) for (let t = f.first * 3; t <= f.last * 3 + 2; t++) for (let j = 0; j < 3; j++) c.col.a[n0 + I[t] * 4 + j] = f.color[j] * 255;
     const s = c.idx.n; for (let k = 0; k < I.length; k++) c.idx.a[s + k] = base + I[k];
     c.pos.n = p; c.nrm.n = c.col.n = n; c.idx.n = s + I.length; c.items.push(id, s, I.length); tris += I.length / 3; count++;
-    els[id] = ['Peça', text(m.name), '', '']; info.set(id, b.map(x => x.slice()));
+    els[id] = ['Peça', text(m.name), '', '']; const mt = mats.get(junto(m.name)); if (mt) feito.set(id, mt); info.set(id, b.map(x => x.slice()));
   });
   if (c.pos.n) finish(c, post);
   const node = x => {
-    const own = text(x.name); if (x.meshes.length > 1 && own) x.meshes.forEach((i, n) => { if (els[i + 1] && !text(r.meshes[i].name)) els[i + 1][1] = `${own} [${n + 1}]`; });
+    const own = text(x.name), mt = mats.get(junto(x.name)); if (mt) for (const i of x.meshes) if (els[i + 1]) feito.set(i + 1, mt); if (x.meshes.length > 1 && own) x.meshes.forEach((i, n) => { if (els[i + 1] && !text(r.meshes[i].name)) els[i + 1][1] = `${own} [${n + 1}]`; });
     const kids = x.meshes.filter(i => els[i + 1]).map(i => ({ id: i + 1, c: [] })), sub = x.children.map(node).filter(Boolean), nm = text(x.name);
     if (!kids.length && !sub.length) return null;
     if (kids.length === 1 && !sub.length) { if (nm) els[kids[0].id][1] = nm; return kids[0]; }
@@ -75,13 +77,14 @@ async function parallel(p, wasm, cores, stage) {
   const node = (t, M) => { M = mul(M, t.T); return { name: t.name, meshes: t.pd ? own.get(t.pd).map(m => meshes.push({ ...m, M }) - 1) : [], children: t.c.map(c => node(c, M)) }; }, I12 = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0]; const kids = p.tree.map(t => node(t, I12));
   return { root: { name: '', meshes: [], children: kids }, meshes, unit: p.unit };
 }
-const props = (id, name) => { const b = info.get(id); return [{ sys: true, name: 'Identificação', rows: [['Classe', { k: b ? 'Peça STEP' : 'Conjunto STEP' }], ['Nome', name || '']] }, ...(b ? [{ sys: true, name: 'Dimensões gerais', rows: ['X', 'Y', 'Z'].map((a, j) => [`Em ${a}`, { m: b[1][j] - b[0][j] }]) }] : [])]; };
+const props = (id, name) => { const b = info.get(id); return [{ sys: true, name: 'Identificação', rows: [['Classe', { k: b ? 'Peça STEP' : 'Conjunto STEP' }], ['Nome', name || '']] }, ...(b ? [{ sys: true, name: 'Dimensões gerais', rows: ['X', 'Y', 'Z'].map((a, j) => [`Em ${a}`, { m: b[1][j] - b[0][j] }]) }] : []), ...(feito.has(id) ? [{ sys: true, raw: true, name: 'Propriedades', rows: [['Material', feito.get(id)]] }] : [])]; };
 self.onmessage = async ({ data: d }) => {
   try {
     if (d.t === 'part') await part(d);
     else if (d.t === 'load') { setEco(d.eco);
-      const cores = Math.max(1, d.cores || 1), big = d.bytes.length > 5e6, stage = big ? 'lendo o STEP, pode levar mais de um minuto' : 'lendo o STEP'; post({ t: 'progress', p: .04, stage }); let r = null;
-      if (!d.whole) try { const p = plan(d.bytes, cores); if (p && (p.inst > p.jobs.length || p.jobs.length > 1)) r = await parallel(p, d.wasm, cores, stage); } catch (e) { console.warn('STEP por partes:', e); }
+      const cores = Math.max(1, d.cores || 1), big = d.bytes.length > 5e6, stage = big ? 'lendo o STEP, pode levar mais de um minuto' : 'lendo o STEP'; post({ t: 'progress', p: .04, stage }); let r = null, f = null;
+      if (!d.whole || !big) try { f = parse(d.bytes); mats = new Map([...materiaisStep(f)].map(([n, m]) => [junto(n), text(m).replace(/\s+/g, ' ')])); } catch { f = null; }
+      if (!d.whole) try { const p = plan(d.bytes, cores, f || undefined); if (p && (p.inst > p.jobs.length || p.jobs.length > 1)) r = await parallel(p, d.wasm, cores, stage); } catch (e) { console.warn('STEP por partes:', e); }
       if (r) { post({ t: 'progress', p: .92, stage: 'montando a geometria' }); build(r, r.unit); return; }
       const lib = await occt({ locateFile: () => d.wasm + 'occt-import-js.wasm' });
       post({ t: 'progress', p: .15, stage }); r = lib.ReadStepFile(d.bytes, { linearUnit: 'meter', linearDeflectionType: 'bounding_box_ratio', linearDeflection: .001, angularDeflection: .4 });

@@ -10372,5 +10372,2392 @@
   "solo se pudieron leer {0} de los {1} elementos de este conjunto y por eso no se abrió. Exporta en STEP desde Inventor y abre el STEP.",
   "nur {0} von {1} Elementen dieser Baugruppe konnten gelesen werden, daher wurde sie nicht geöffnet. Aus Inventor als STEP exportieren und öffnen.",
   "seuls {0} des {1} éléments de cet assemblage ont pu être lus, il n'a donc pas été ouvert. Exportez en STEP depuis Inventor et ouvrez le STEP."
+ ],
+ "Transparência": [
+  "Trasparenza",
+  "Transparency",
+  "Transparencia",
+  "Transparenz",
+  "Transparence"
+ ],
+ "Transparência deste item": [
+  "Trasparenza di questo elemento",
+  "Transparency of this item",
+  "Transparencia de este elemento",
+  "Transparenz dieses Elements",
+  "Transparence de cet élément"
+ ],
+ "Recolher o painel": [
+  "Comprimi il pannello",
+  "Collapse panel",
+  "Contraer el panel",
+  "Bereich einklappen",
+  "Réduire le panneau"
+ ],
+ "Mostrar o painel": [
+  "Mostra il pannello",
+  "Show panel",
+  "Mostrar el panel",
+  "Bereich anzeigen",
+  "Afficher le panneau"
+ ],
+ "vários": [
+  "vari",
+  "mixed",
+  "varios",
+  "gemischt",
+  "divers"
+ ],
+ "Arraste as categorias para mudar a ordem. Clique na tachinha para fixar a barra.": [
+  "Trascina le categorie per cambiare l'ordine. Clicca sulla puntina per fissare la barra.",
+  "Drag the categories to change the order. Click the pin to lock the bar.",
+  "Arrastre las categorías para cambiar el orden. Haga clic en la chincheta para fijar la barra.",
+  "Ziehen Sie die Kategorien, um die Reihenfolge zu ändern. Klicken Sie auf die Nadel, um die Leiste zu fixieren.",
+  "Faites glisser les catégories pour changer l'ordre. Cliquez sur la punaise pour fixer la barre."
+ ],
+ "Fixar a barra": [
+  "Fissa la barra",
+  "Lock the bar",
+  "Fijar la barra",
+  "Leiste fixieren",
+  "Fixer la barre"
+ ],
+ "Soltar a barra para mudar a ordem das categorias": [
+  "Sblocca la barra per cambiare l'ordine delle categorie",
+  "Unlock the bar to change the order of the categories",
+  "Soltar la barra para cambiar el orden de las categorías",
+  "Leiste lösen, um die Reihenfolge der Kategorien zu ändern",
+  "Libérer la barre pour changer l'ordre des catégories"
+ ],
+ "Voltar à ordem original": [
+  "Torna all'ordine originale",
+  "Back to the original order",
+  "Volver al orden original",
+  "Ursprüngliche Reihenfolge wiederherstellen",
+  "Revenir à l'ordre d'origine"
+ ],
+ "Começar de novo": [
+  "Ricomincia",
+  "Start over",
+  "Empezar de nuevo",
+  "Neu starten",
+  "Recommencer"
+ ],
+ "Parar a abertura": [
+  "Interrompi l'apertura",
+  "Stop opening",
+  "Detener la apertura",
+  "Öffnen abbrechen",
+  "Arrêter l'ouverture"
+ ],
+ "Tentar de novo": [
+  "Riprova",
+  "Try again",
+  "Intentar de nuevo",
+  "Erneut versuchen",
+  "Réessayer"
+ ],
+ "Abertura interrompida.": [
+  "Apertura interrotta.",
+  "Opening stopped.",
+  "Apertura detenida.",
+  "Öffnen abgebrochen.",
+  "Ouverture arrêtée."
+ ],
+ "Não foi possível abrir este arquivo.": [
+  "Impossibile aprire questo file.",
+  "This file could not be opened.",
+  "No se pudo abrir este archivo.",
+  "Diese Datei konnte nicht geöffnet werden.",
+  "Impossible d'ouvrir ce fichier."
+ ],
+ "Pés decimais": [
+  "Piedi decimali",
+  "Decimal feet",
+  "Pies decimales",
+  "Dezimalfuß",
+  "Pieds décimaux"
+ ],
+ "Pés e polegadas, até 1/16": [
+  "Piedi e pollici, fino a 1/16",
+  "Feet and inches, to 1/16",
+  "Pies y pulgadas, hasta 1/16",
+  "Fuß und Zoll, bis 1/16",
+  "Pieds et pouces, jusqu'au 1/16"
+ ],
+ "Peso": [
+  "Peso",
+  "Weight",
+  "Peso",
+  "Gewicht",
+  "Poids"
+ ],
+ "peso": [
+  "peso",
+  "weight",
+  "peso",
+  "gewicht",
+  "poids"
+ ],
+ "Peso e baricentro": [
+  "Peso e baricentro",
+  "Weight and centre of gravity",
+  "Peso y baricentro",
+  "Gewicht und Schwerpunkt",
+  "Poids et centre de gravité"
+ ],
+ "Peso e baricentro da seleção, com biblioteca de materiais": [
+  "Peso e baricentro della selezione, con libreria di materiali",
+  "Weight and centre of gravity of the selection, with a material library",
+  "Peso y baricentro de la selección, con biblioteca de materiales",
+  "Gewicht und Schwerpunkt der Auswahl, mit Materialbibliothek",
+  "Poids et centre de gravité de la sélection, avec bibliothèque de matériaux"
+ ],
+ "Voltar um ponto": [
+  "Torna indietro di un punto",
+  "Undo last point",
+  "Volver un punto",
+  "Letzten Punkt zurücknehmen",
+  "Annuler le dernier point"
+ ],
+ "Terminar": [
+  "Termina",
+  "Finish",
+  "Terminar",
+  "Fertigstellen",
+  "Terminer"
+ ],
+ "Enquadrar a seleção": [
+  "Inquadra la selezione",
+  "Zoom to selection",
+  "Encuadrar la selección",
+  "Auswahl einpassen",
+  "Cadrer la sélection"
+ ],
+ "Enquadrar tudo": [
+  "Inquadra tutto",
+  "Zoom to everything",
+  "Encuadrar todo",
+  "Alles einpassen",
+  "Tout cadrer"
+ ],
+ "Vista isométrica": [
+  "Vista isometrica",
+  "Isometric view",
+  "Vista isométrica",
+  "Isometrische Ansicht",
+  "Vue isométrique"
+ ],
+ "Perspectiva": [
+  "Prospettiva",
+  "Perspective",
+  "Perspectiva",
+  "Perspektive",
+  "Perspective"
+ ],
+ "Selecionar tudo": [
+  "Seleziona tutto",
+  "Select all",
+  "Seleccionar todo",
+  "Alles auswählen",
+  "Tout sélectionner"
+ ],
+ "Mover ou girar": [
+  "Sposta o ruota",
+  "Move or rotate",
+  "Mover o girar",
+  "Verschieben oder drehen",
+  "Déplacer ou tourner"
+ ],
+ "Cor…": [
+  "Colore…",
+  "Colour…",
+  "Color…",
+  "Farbe…",
+  "Couleur…"
+ ],
+ "Transparência…": [
+  "Trasparenza…",
+  "Transparency…",
+  "Transparencia…",
+  "Transparenz…",
+  "Transparence…"
+ ],
+ "Caixa de corte na seleção": [
+  "Box di sezione sulla selezione",
+  "Section box around selection",
+  "Caja de corte en la selección",
+  "Schnittbox um die Auswahl",
+  "Boîte de coupe sur la sélection"
+ ],
+ "Mostrar na árvore": [
+  "Mostra nell'albero",
+  "Show in tree",
+  "Mostrar en el árbol",
+  "Im Baum anzeigen",
+  "Afficher dans l'arborescence"
+ ],
+ "Selecionar iguais": [
+  "Seleziona uguali",
+  "Select identical",
+  "Seleccionar iguales",
+  "Gleiche auswählen",
+  "Sélectionner les identiques"
+ ],
+ "Calculando…": [
+  "Calcolo in corso…",
+  "Calculating…",
+  "Calculando…",
+  "Berechnung…",
+  "Calcul en cours…"
+ ],
+ "Calculando… {0}%": [
+  "Calcolo in corso… {0}%",
+  "Calculating… {0}%",
+  "Calculando… {0}%",
+  "Berechnung… {0}%",
+  "Calcul en cours… {0}%"
+ ],
+ "Há componentes sem material no arquivo. O peso deles foi calculado como aço carbono. Troque o material no painel, se for outro.": [
+  "Ci sono componenti senza materiale nel file. Il loro peso è stato calcolato come acciaio al carbonio. Se è un altro, cambia il materiale nel pannello.",
+  "Some components have no material in the file. Their weight was calculated as carbon steel. Change the material in the panel if it is different.",
+  "Hay componentes sin material en el archivo. Su peso se calculó como acero al carbono. Cambie el material en el panel si es otro.",
+  "Einige Bauteile haben in der Datei kein Material. Ihr Gewicht wurde als Kohlenstoffstahl berechnet. Ändern Sie das Material im Bereich, falls es ein anderes ist.",
+  "Certains composants n'ont pas de matériau dans le fichier. Leur poids a été calculé en acier au carbone. Changez le matériau dans le panneau si c'en est un autre."
+ ],
+ "Vários materiais": [
+  "Più materiali",
+  "Several materials",
+  "Varios materiales",
+  "Mehrere Materialien",
+  "Plusieurs matériaux"
+ ],
+ "Outro material…": [
+  "Altro materiale…",
+  "Other material…",
+  "Otro material…",
+  "Anderes Material…",
+  "Autre matériau…"
+ ],
+ "Nome do material": [
+  "Nome del materiale",
+  "Material name",
+  "Nombre del material",
+  "Materialname",
+  "Nom du matériau"
+ ],
+ "Densidade": [
+  "Densità",
+  "Density",
+  "Densidad",
+  "Dichte",
+  "Densité"
+ ],
+ "Biblioteca de materiais": [
+  "Libreria di materiali",
+  "Material library",
+  "Biblioteca de materiales",
+  "Materialbibliothek",
+  "Bibliothèque de matériaux"
+ ],
+ "Densidade em kg/m³. Os valores são típicos: ajuste para o material real quando precisar de precisão. Vale para todos os projetos neste computador.": [
+  "Densità in kg/m³. I valori sono tipici: adattali al materiale reale quando serve precisione. Vale per tutti i progetti su questo computer.",
+  "Density in kg/m³. The values are typical: adjust them to the real material when you need precision. Applies to all projects on this computer.",
+  "Densidad en kg/m³. Los valores son típicos: ajústelos al material real cuando necesite precisión. Vale para todos los proyectos en este equipo.",
+  "Dichte in kg/m³. Die Werte sind typisch: Passen Sie sie an das echte Material an, wenn es genau sein muss. Gilt für alle Projekte auf diesem Computer.",
+  "Densité en kg/m³. Les valeurs sont typiques : adaptez-les au matériau réel si vous avez besoin de précision. Valable pour tous les projets sur cet ordinateur."
+ ],
+ "Valores originais": [
+  "Valori originali",
+  "Original values",
+  "Valores originales",
+  "Ursprüngliche Werte",
+  "Valeurs d'origine"
+ ],
+ "escolhido": [
+  "scelto",
+  "chosen",
+  "elegido",
+  "gewählt",
+  "choisi"
+ ],
+ "do arquivo": [
+  "dal file",
+  "from the file",
+  "del archivo",
+  "aus der Datei",
+  "du fichier"
+ ],
+ "camadas do arquivo": [
+  "strati del file",
+  "layers from the file",
+  "capas del archivo",
+  "Schichten aus der Datei",
+  "couches du fichier"
+ ],
+ "sem material: aço por padrão": [
+  "senza materiale: acciaio predefinito",
+  "no material: steel by default",
+  "sin material: acero por defecto",
+  "ohne Material: Stahl als Standard",
+  "sans matériau : acier par défaut"
+ ],
+ "não reconhecido: aço por padrão": [
+  "non riconosciuto: acciaio predefinito",
+  "not recognised: steel by default",
+  "no reconocido: acero por defecto",
+  "nicht erkannt: Stahl als Standard",
+  "non reconnu : acier par défaut"
+ ],
+ "Componente": [
+  "Componente",
+  "Component",
+  "Componente",
+  "Bauteil",
+  "Composant"
+ ],
+ "Origem do material": [
+  "Origine del materiale",
+  "Material source",
+  "Origen del material",
+  "Herkunft des Materials",
+  "Origine du matériau"
+ ],
+ "sem volume fechado": [
+  "senza volume chiuso",
+  "no closed volume",
+  "sin volumen cerrado",
+  "kein geschlossenes Volumen",
+  "sans volume fermé"
+ ],
+ "aproximado": [
+  "approssimato",
+  "approximate",
+  "aproximado",
+  "ungefähr",
+  "approximatif"
+ ],
+ "Não foi possível calcular: {0}": [
+  "Impossibile calcolare: {0}",
+  "Could not calculate: {0}",
+  "No se pudo calcular: {0}",
+  "Berechnung nicht möglich: {0}",
+  "Calcul impossible : {0}"
+ ],
+ "{0} componentes selecionados. O cálculo pode levar alguns minutos.": [
+  "{0} componenti selezionati. Il calcolo può richiedere alcuni minuti.",
+  "{0} components selected. The calculation may take a few minutes.",
+  "{0} componentes seleccionados. El cálculo puede tardar unos minutos.",
+  "{0} Bauteile ausgewählt. Die Berechnung kann einige Minuten dauern.",
+  "{0} composants sélectionnés. Le calcul peut prendre quelques minutes."
+ ],
+ "{0} componentes selecionados": [
+  "{0} componenti selezionati",
+  "{0} components selected",
+  "{0} componentes seleccionados",
+  "{0} Bauteile ausgewählt",
+  "{0} composants sélectionnés"
+ ],
+ "{0} componentes visíveis": [
+  "{0} componenti visibili",
+  "{0} visible components",
+  "{0} componentes visibles",
+  "{0} sichtbare Bauteile",
+  "{0} composants visibles"
+ ],
+ "A seleção não tem componentes sólidos para calcular.": [
+  "La selezione non ha componenti solidi da calcolare.",
+  "The selection has no solid components to calculate.",
+  "La selección no tiene componentes sólidos para calcular.",
+  "Die Auswahl enthält keine festen Bauteile zum Berechnen.",
+  "La sélection ne contient pas de composants solides à calculer."
+ ],
+ "Selecione um ou mais componentes para ver o peso e o baricentro.": [
+  "Seleziona uno o più componenti per vedere il peso e il baricentro.",
+  "Select one or more components to see the weight and centre of gravity.",
+  "Seleccione uno o más componentes para ver el peso y el baricentro.",
+  "Wählen Sie ein oder mehrere Bauteile, um Gewicht und Schwerpunkt zu sehen.",
+  "Sélectionnez un ou plusieurs composants pour voir le poids et le centre de gravité."
+ ],
+ "Calcular a seleção": [
+  "Calcola la selezione",
+  "Calculate selection",
+  "Calcular la selección",
+  "Auswahl berechnen",
+  "Calculer la sélection"
+ ],
+ "Calcular tudo o que está visível": [
+  "Calcola tutto ciò che è visibile",
+  "Calculate everything visible",
+  "Calcular todo lo visible",
+  "Alles Sichtbare berechnen",
+  "Calculer tout ce qui est visible"
+ ],
+ "Materiais…": [
+  "Materiali…",
+  "Materials…",
+  "Materiales…",
+  "Materialien…",
+  "Matériaux…"
+ ],
+ "Considerei aço carbono ({0} kg/m³) como padrão. Se for outro material, troque aqui:": [
+  "Ho considerato acciaio al carbonio ({0} kg/m³) come predefinito. Se è un altro materiale, cambialo qui:",
+  "Carbon steel ({0} kg/m³) was used by default. If it is another material, change it here:",
+  "Se consideró acero al carbono ({0} kg/m³) por defecto. Si es otro material, cámbielo aquí:",
+  "Als Standard wurde Kohlenstoffstahl ({0} kg/m³) angenommen. Bei anderem Material hier ändern:",
+  "L'acier au carbone ({0} kg/m³) a été pris par défaut. Si c'est un autre matériau, changez-le ici :"
+ ],
+ "Trocar material…": [
+  "Cambia materiale…",
+  "Change material…",
+  "Cambiar material…",
+  "Material ändern…",
+  "Changer le matériau…"
+ ],
+ "Selecionar estes": [
+  "Seleziona questi",
+  "Select these",
+  "Seleccionar estos",
+  "Diese auswählen",
+  "Sélectionner ceux-ci"
+ ],
+ "Este componente não tem material no arquivo.": [
+  "Questo componente non ha materiale nel file.",
+  "This component has no material in the file.",
+  "Este componente no tiene material en el archivo.",
+  "Dieses Bauteil hat in der Datei kein Material.",
+  "Ce composant n'a pas de matériau dans le fichier."
+ ],
+ "{0} componentes sem material no arquivo.": [
+  "{0} componenti senza materiale nel file.",
+  "{0} components have no material in the file.",
+  "{0} componentes sin material en el archivo.",
+  "{0} Bauteile ohne Material in der Datei.",
+  "{0} composants sans matériau dans le fichier."
+ ],
+ "Material não reconhecido: {0}.": [
+  "Materiale non riconosciuto: {0}.",
+  "Material not recognised: {0}.",
+  "Material no reconocido: {0}.",
+  "Material nicht erkannt: {0}.",
+  "Matériau non reconnu : {0}."
+ ],
+ "Baricentro": [
+  "Baricentro",
+  "Centre of gravity",
+  "Baricentro",
+  "Schwerpunkt",
+  "Centre de gravité"
+ ],
+ "O de cada componente": [
+  "Quello di ogni componente",
+  "Each component's",
+  "El de cada componente",
+  "Der jedes Bauteils",
+  "Celui de chaque composant"
+ ],
+ "Criar ponto": [
+  "Crea punto",
+  "Create point",
+  "Crear punto",
+  "Punkt erstellen",
+  "Créer un point"
+ ],
+ "{0} componentes não formam um sólido fechado e ficaram fora do peso.": [
+  "{0} componenti non formano un solido chiuso e sono esclusi dal peso.",
+  "{0} components are not closed solids and were left out of the weight.",
+  "{0} componentes no forman un sólido cerrado y quedaron fuera del peso.",
+  "{0} Bauteile sind keine geschlossenen Körper und fehlen im Gewicht.",
+  "{0} composants ne forment pas un solide fermé et sont exclus du poids."
+ ],
+ "{0} componentes têm peso aproximado, por causa de camadas sem espessura ou falhas na malha.": [
+  "{0} componenti hanno un peso approssimato, per strati senza spessore o difetti nella mesh.",
+  "{0} components have an approximate weight, because of layers without thickness or mesh flaws.",
+  "{0} componentes tienen un peso aproximado, por capas sin espesor o fallos en la malla.",
+  "{0} Bauteile haben ein ungefähres Gewicht, wegen Schichten ohne Dicke oder Netzfehlern.",
+  "{0} composants ont un poids approximatif, à cause de couches sans épaisseur ou de défauts du maillage."
+ ],
+ "No arquivo: {0}": [
+  "Nel file: {0}",
+  "In the file: {0}",
+  "En el archivo: {0}",
+  "In der Datei: {0}",
+  "Dans le fichier : {0}"
+ ],
+ "Salvar a lista com peso e baricentro de cada componente": [
+  "Salva l'elenco con peso e baricentro di ogni componente",
+  "Save the list with the weight and centre of gravity of each component",
+  "Guardar la lista con peso y baricentro de cada componente",
+  "Liste mit Gewicht und Schwerpunkt jedes Bauteils speichern",
+  "Enregistrer la liste avec le poids et le centre de gravité de chaque composant"
+ ],
+ "Voltar ao do arquivo": [
+  "Torna a quello del file",
+  "Back to the file's",
+  "Volver al del archivo",
+  "Zurück zur Datei",
+  "Revenir à celui du fichier"
+ ],
+ "Desfazer os materiais escolhidos por você nesta seleção": [
+  "Annulla i materiali scelti da te in questa selezione",
+  "Undo the materials you chose for this selection",
+  "Deshacer los materiales elegidos por usted en esta selección",
+  "Von Ihnen gewählte Materialien in dieser Auswahl zurücksetzen",
+  "Annuler les matériaux choisis par vous dans cette sélection"
+ ],
+ "Calculado pelo volume do modelo: peças curvas são facetadas e uma peça simplificada pesa diferente da real. Confira antes de usar em içamento ou transporte.": [
+  "Calcolato dal volume del modello: le parti curve sono sfaccettate e un pezzo semplificato pesa in modo diverso da quello reale. Verifica prima di usarlo per sollevamento o trasporto.",
+  "Calculated from the model volume: curved parts are faceted, and a simplified part weighs differently from the real one. Check before using it for lifting or transport.",
+  "Calculado por el volumen del modelo: las piezas curvas son facetadas y una pieza simplificada pesa distinto de la real. Verifique antes de usarlo para izaje o transporte.",
+  "Berechnet aus dem Modellvolumen: Rundungen sind facettiert, und ein vereinfachtes Teil wiegt anders als das echte. Vor Hub oder Transport prüfen.",
+  "Calculé à partir du volume du modèle : les courbes sont facettées et une pièce simplifiée pèse différemment de la pièce réelle. Vérifiez avant tout levage ou transport."
+ ],
+ "Aço carbono": [
+  "Acciaio al carbonio",
+  "Carbon steel",
+  "Acero al carbono",
+  "Kohlenstoffstahl",
+  "Acier au carbone"
+ ],
+ "Aço inox 304": [
+  "Acciaio inox 304",
+  "Stainless steel 304",
+  "Acero inoxidable 304",
+  "Edelstahl 304",
+  "Acier inoxydable 304"
+ ],
+ "Aço inox 316": [
+  "Acciaio inox 316",
+  "Stainless steel 316",
+  "Acero inoxidable 316",
+  "Edelstahl 316",
+  "Acier inoxydable 316"
+ ],
+ "Ferro fundido": [
+  "Ghisa",
+  "Cast iron",
+  "Hierro fundido",
+  "Gusseisen",
+  "Fonte"
+ ],
+ "Concreto armado": [
+  "Calcestruzzo armato",
+  "Reinforced concrete",
+  "Hormigón armado",
+  "Stahlbeton",
+  "Béton armé"
+ ],
+ "Bloco de concreto": [
+  "Blocco di calcestruzzo",
+  "Concrete block",
+  "Bloque de hormigón",
+  "Betonblock",
+  "Bloc de béton"
+ ],
+ "Isolante (lã mineral)": [
+  "Isolante (lana minerale)",
+  "Insulation (mineral wool)",
+  "Aislante (lana mineral)",
+  "Dämmung (Mineralwolle)",
+  "Isolant (laine minérale)"
+ ],
+ "Alumínio": [
+  "Alluminio",
+  "Aluminium",
+  "Aluminio",
+  "Aluminium",
+  "Aluminium"
+ ],
+ "Cobre": [
+  "Rame",
+  "Copper",
+  "Cobre",
+  "Kupfer",
+  "Cuivre"
+ ],
+ "Bronze": [
+  "Bronzo",
+  "Bronze",
+  "Bronce",
+  "Bronze",
+  "Bronze"
+ ],
+ "Latão": [
+  "Ottone",
+  "Brass",
+  "Latón",
+  "Messing",
+  "Laiton"
+ ],
+ "Titânio": [
+  "Titanio",
+  "Titanium",
+  "Titanio",
+  "Titan",
+  "Titane"
+ ],
+ "Chumbo": [
+  "Piombo",
+  "Lead",
+  "Plomo",
+  "Blei",
+  "Plomb"
+ ],
+ "PVC": [
+  "PVC",
+  "PVC",
+  "PVC",
+  "PVC",
+  "PVC"
+ ],
+ "Polietileno (PEAD)": [
+  "Polietilene (HDPE)",
+  "Polyethylene (HDPE)",
+  "Polietileno (PEAD)",
+  "Polyethylen (HDPE)",
+  "Polyéthylène (PEHD)"
+ ],
+ "Polipropileno (PP)": [
+  "Polipropilene (PP)",
+  "Polypropylene (PP)",
+  "Polipropileno (PP)",
+  "Polypropylen (PP)",
+  "Polypropylène (PP)"
+ ],
+ "Nylon": [
+  "Nylon",
+  "Nylon",
+  "Nylon",
+  "Nylon",
+  "Nylon"
+ ],
+ "PTFE": [
+  "PTFE",
+  "PTFE",
+  "PTFE",
+  "PTFE",
+  "PTFE"
+ ],
+ "ABS": [
+  "ABS",
+  "ABS",
+  "ABS",
+  "ABS",
+  "ABS"
+ ],
+ "Fibra de vidro (PRFV)": [
+  "Vetroresina (PRFV)",
+  "Fibreglass (GRP)",
+  "Fibra de vidrio (PRFV)",
+  "Glasfaserkunststoff (GFK)",
+  "Fibre de verre (PRV)"
+ ],
+ "Borracha": [
+  "Gomma",
+  "Rubber",
+  "Caucho",
+  "Gummi",
+  "Caoutchouc"
+ ],
+ "Vidro": [
+  "Vetro",
+  "Glass",
+  "Vidrio",
+  "Glas",
+  "Verre"
+ ],
+ "Madeira": [
+  "Legno",
+  "Timber",
+  "Madera",
+  "Holz",
+  "Bois"
+ ],
+ "Gesso acartonado": [
+  "Cartongesso",
+  "Plasterboard",
+  "Cartón yeso",
+  "Gipskarton",
+  "Plaque de plâtre"
+ ],
+ "Cerâmica": [
+  "Ceramica",
+  "Ceramic",
+  "Cerámica",
+  "Keramik",
+  "Céramique"
+ ],
+ "Alvenaria de tijolo": [
+  "Muratura in mattoni",
+  "Brick masonry",
+  "Albañilería de ladrillo",
+  "Ziegelmauerwerk",
+  "Maçonnerie de briques"
+ ],
+ "Concreto": [
+  "Calcestruzzo",
+  "Concrete",
+  "Hormigón",
+  "Beton",
+  "Béton"
+ ],
+ "Asfalto": [
+  "Asfalto",
+  "Asphalt",
+  "Asfalto",
+  "Asphalt",
+  "Asphalte"
+ ],
+ "Solo": [
+  "Terreno",
+  "Soil",
+  "Suelo",
+  "Boden",
+  "Sol"
+ ],
+ "Água": [
+  "Acqua",
+  "Water",
+  "Agua",
+  "Wasser",
+  "Eau"
+ ],
+ "Cimento e argamassa": [
+  "Cemento e malta",
+  "Cement and mortar",
+  "Cemento y mortero",
+  "Zement und Mörtel",
+  "Ciment et mortier"
+ ],
+ "Zinco": [
+  "Zinco",
+  "Zinc",
+  "Zinc",
+  "Zink",
+  "Zinc"
+ ],
+ "Níquel": [
+  "Nichel",
+  "Nickel",
+  "Níquel",
+  "Nickel",
+  "Nickel"
+ ],
+ "Granito e mármore": [
+  "Granito e marmo",
+  "Granite and marble",
+  "Granito y mármol",
+  "Granit und Marmor",
+  "Granit et marbre"
+ ],
+ "Acrílico e policarbonato": [
+  "Acrilico e policarbonato",
+  "Acrylic and polycarbonate",
+  "Acrílico y policarbonato",
+  "Acryl und Polycarbonat",
+  "Acrylique et polycarbonate"
+ ],
+ "Ar (camada vazia)": [
+  "Aria (strato vuoto)",
+  "Air (empty layer)",
+  "Aire (capa vacía)",
+  "Luft (leere Schicht)",
+  "Air (couche vide)"
+ ],
+ "Plástico (genérico)": [
+  "Plastica (generica)",
+  "Plastic (generic)",
+  "Plástico (genérico)",
+  "Kunststoff (allgemein)",
+  "Plastique (générique)"
+ ],
+ "Filtro": [
+  "Filtro",
+  "Filter",
+  "Filtro",
+  "Filter",
+  "Filtre"
+ ],
+ "Filtrar por material, perfil, nome, cor, peso e outras propriedades": [
+  "Filtra per materiale, profilo, nome, colore, peso e altre proprietà",
+  "Filter by material, profile, name, color, weight and other properties",
+  "Filtrar por material, perfil, nombre, color, peso y otras propiedades",
+  "Nach Material, Profil, Name, Farbe, Gewicht und weiteren Eigenschaften filtern",
+  "Filtrer par matériau, profil, nom, couleur, poids et autres propriétés"
+ ],
+ "{0}. Fica na árvore, riscado, e sai do peso, das interferências e das exportações. Ctrl+Z desfaz.": [
+  "{0}. Resta nell'albero, barrato, ed esce da peso, interferenze ed esportazioni. Ctrl+Z annulla.",
+  "{0}. It stays in the tree, crossed out, and is left out of weight, clashes and exports. Ctrl+Z undoes.",
+  "{0}. Queda en el árbol, tachado, y sale del peso, las interferencias y las exportaciones. Ctrl+Z deshace.",
+  "{0}. Bleibt durchgestrichen im Baum und zählt nicht für Gewicht, Kollisionen und Export. Strg+Z macht es rückgängig.",
+  "{0}. Reste dans l'arbre, barré, et n'entre plus dans le poids, les interférences et les exports. Ctrl+Z annule."
+ ],
+ "componente suprimido": [
+  "componente soppresso",
+  "component suppressed",
+  "componente suprimido",
+  "Komponente unterdrückt",
+  "composant supprimé"
+ ],
+ "componentes suprimidos": [
+  "componenti soppressi",
+  "components suppressed",
+  "componentes suprimidos",
+  "Komponenten unterdrückt",
+  "composants supprimés"
+ ],
+ "componente reativado": [
+  "componente riattivato",
+  "component unsuppressed",
+  "componente reactivado",
+  "Komponente wieder aktiviert",
+  "composant réactivé"
+ ],
+ "componentes reativados": [
+  "componenti riattivati",
+  "components unsuppressed",
+  "componentes reactivados",
+  "Komponenten wieder aktiviert",
+  "composants réactivés"
+ ],
+ "suprimido": [
+  "soppresso",
+  "suppressed",
+  "suprimido",
+  "unterdrückt",
+  "supprimé"
+ ],
+ "suprimidos": [
+  "soppressi",
+  "suppressed",
+  "suprimidos",
+  "unterdrückt",
+  "supprimés"
+ ],
+ "Suprimir": [
+  "Sopprimi",
+  "Suppress",
+  "Suprimir",
+  "Unterdrücken",
+  "Supprimer du calcul"
+ ],
+ "Reativar": [
+  "Riattiva",
+  "Unsuppress",
+  "Reactivar",
+  "Wieder aktivieren",
+  "Réactiver"
+ ],
+ "Reativar suprimidos ({0})": [
+  "Riattiva soppressi ({0})",
+  "Unsuppress all ({0})",
+  "Reactivar suprimidos ({0})",
+  "Unterdrückte aktivieren ({0})",
+  "Réactiver les supprimés ({0})"
+ ],
+ "Peso e baricentro deste item": [
+  "Peso e baricentro di questo elemento",
+  "Weight and center of gravity of this item",
+  "Peso y centro de gravedad de este elemento",
+  "Gewicht und Schwerpunkt dieses Elements",
+  "Poids et centre de gravité de cet élément"
+ ],
+ "Reativar este item": [
+  "Riattiva questo elemento",
+  "Unsuppress this item",
+  "Reactivar este elemento",
+  "Dieses Element wieder aktivieren",
+  "Réactiver cet élément"
+ ],
+ "Suprimir este item": [
+  "Sopprimi questo elemento",
+  "Suppress this item",
+  "Suprimir este elemento",
+  "Dieses Element unterdrücken",
+  "Supprimer cet élément du calcul"
+ ],
+ "Mais opções deste item": [
+  "Altre opzioni di questo elemento",
+  "More options for this item",
+  "Más opciones de este elemento",
+  "Weitere Optionen für dieses Element",
+  "Plus d'options pour cet élément"
+ ],
+ "Prévia sempre ativa: ligada. Pare o mouse sobre um item da árvore para ver só ele": [
+  "Anteprima sempre attiva: accesa. Ferma il mouse su un elemento dell'albero per vedere solo quello",
+  "Always-on preview: on. Rest the mouse on a tree item to see just that item",
+  "Vista previa siempre activa: encendida. Detén el ratón sobre un elemento del árbol para ver solo ese",
+  "Vorschau immer aktiv: ein. Maus auf einem Baumelement ruhen lassen, um nur dieses zu sehen",
+  "Aperçu toujours actif : activé. Laissez la souris sur un élément de l'arbre pour ne voir que lui"
+ ],
+ "Prévia sempre ativa: mostrar o item ao passar o mouse na árvore": [
+  "Anteprima sempre attiva: mostra l'elemento passando il mouse sull'albero",
+  "Always-on preview: show the item when the mouse is over it in the tree",
+  "Vista previa siempre activa: mostrar el elemento al pasar el ratón por el árbol",
+  "Vorschau immer aktiv: Element beim Überfahren im Baum zeigen",
+  "Aperçu toujours actif : montrer l'élément au survol dans l'arbre"
+ ],
+ "Lendo os valores…": [
+  "Lettura dei valori…",
+  "Reading values…",
+  "Leyendo los valores…",
+  "Werte werden gelesen…",
+  "Lecture des valeurs…"
+ ],
+ "Lendo os valores… {0}%": [
+  "Lettura dei valori… {0}%",
+  "Reading values… {0}%",
+  "Leyendo los valores… {0}%",
+  "Werte werden gelesen… {0}%",
+  "Lecture des valeurs… {0}%"
+ ],
+ "Mostrando 400 de {0}. Digite para achar o valor.": [
+  "Mostrati 400 di {0}. Scrivi per trovare il valore.",
+  "Showing 400 of {0}. Type to find the value.",
+  "Mostrando 400 de {0}. Escribe para encontrar el valor.",
+  "400 von {0} angezeigt. Tippen, um den Wert zu finden.",
+  "400 sur {0} affichés. Tapez pour trouver la valeur."
+ ],
+ "Achar na lista": [
+  "Cerca nell'elenco",
+  "Find in list",
+  "Buscar en la lista",
+  "In der Liste suchen",
+  "Chercher dans la liste"
+ ],
+ "Nenhum valor encontrado nos modelos abertos.": [
+  "Nessun valore trovato nei modelli aperti.",
+  "No values found in the open models.",
+  "No se encontraron valores en los modelos abiertos.",
+  "Keine Werte in den geöffneten Modellen gefunden.",
+  "Aucune valeur trouvée dans les modèles ouverts."
+ ],
+ "Filtro avançado": [
+  "Filtro avanzato",
+  "Advanced filter",
+  "Filtro avanzado",
+  "Erweiterter Filter",
+  "Filtre avancé"
+ ],
+ "Atender a todas as condições": [
+  "Soddisfa tutte le condizioni",
+  "Match all conditions",
+  "Cumplir todas las condiciones",
+  "Alle Bedingungen erfüllen",
+  "Remplir toutes les conditions"
+ ],
+ "Atender a qualquer uma": [
+  "Soddisfa una qualsiasi",
+  "Match any condition",
+  "Cumplir cualquiera",
+  "Eine beliebige erfüllen",
+  "Remplir l'une d'elles"
+ ],
+ "Como combinar": [
+  "Come combinare",
+  "How to combine",
+  "Cómo combinar",
+  "Verknüpfung",
+  "Comment combiner"
+ ],
+ "De": [
+  "Da",
+  "From",
+  "Desde",
+  "Von",
+  "De"
+ ],
+ "Até": [
+  "A",
+  "To",
+  "Hasta",
+  "Bis",
+  "À"
+ ],
+ "Escolha pelo menos um valor para filtrar.": [
+  "Scegli almeno un valore per filtrare.",
+  "Choose at least one value to filter.",
+  "Elige al menos un valor para filtrar.",
+  "Wähle mindestens einen Wert zum Filtern.",
+  "Choisissez au moins une valeur à filtrer."
+ ],
+ "Só no que está visível": [
+  "Solo su ciò che è visibile",
+  "Visible items only",
+  "Solo en lo visible",
+  "Nur Sichtbares",
+  "Seulement ce qui est visible"
+ ],
+ "Salvar filtro": [
+  "Salva filtro",
+  "Save filter",
+  "Guardar filtro",
+  "Filter speichern",
+  "Enregistrer le filtre"
+ ],
+ "Limpar": [
+  "Pulisci",
+  "Clear",
+  "Limpiar",
+  "Zurücksetzen",
+  "Effacer"
+ ],
+ "Filtro, refeito a cada uso": [
+  "Filtro, rifatto a ogni uso",
+  "Filter, run again each time",
+  "Filtro, se repite en cada uso",
+  "Filter, wird jedes Mal neu ausgeführt",
+  "Filtre, relancé à chaque utilisation"
+ ],
+ "Tipo de componente": [
+  "Tipo di componente",
+  "Component type",
+  "Tipo de componente",
+  "Komponententyp",
+  "Type de composant"
+ ],
+ "Outra propriedade…": [
+  "Altra proprietà…",
+  "Other property…",
+  "Otra propiedad…",
+  "Andere Eigenschaft…",
+  "Autre propriété…"
+ ],
+ "entre": [
+  "tra",
+  "between",
+  "entre",
+  "zwischen",
+  "entre"
+ ],
+ "é um destes": [
+  "è uno di questi",
+  "is one of",
+  "es uno de estos",
+  "ist einer von",
+  "est l'un de"
+ ],
+ "não é nenhum destes": [
+  "non è nessuno di questi",
+  "is none of",
+  "no es ninguno de estos",
+  "ist keiner von",
+  "n'est aucun de"
+ ],
+ "não contém": [
+  "non contiene",
+  "does not contain",
+  "no contiene",
+  "enthält nicht",
+  "ne contient pas"
+ ],
+ "começa com": [
+  "inizia con",
+  "starts with",
+  "empieza por",
+  "beginnt mit",
+  "commence par"
+ ],
+ "está preenchido": [
+  "è compilato",
+  "is filled in",
+  "está rellenado",
+  "ist ausgefüllt",
+  "est rempli"
+ ],
+ "está vazio": [
+  "è vuoto",
+  "is empty",
+  "está vacío",
+  "ist leer",
+  "est vide"
+ ],
+ "(sem cor)": [
+  "(senza colore)",
+  "(no color)",
+  "(sin color)",
+  "(ohne Farbe)",
+  "(sans couleur)"
+ ],
+ "(o arquivo não informa)": [
+  "(il file non lo indica)",
+  "(not in the file)",
+  "(el archivo no lo indica)",
+  "(nicht in der Datei)",
+  "(absent du fichier)"
+ ],
+ "(vazio)": [
+  "(vuoto)",
+  "(empty)",
+  "(vacío)",
+  "(leer)",
+  "(vide)"
+ ],
+ "peso informado por você": [
+  "peso inserito da te",
+  "weight entered by you",
+  "peso indicado por ti",
+  "von dir eingegebenes Gewicht",
+  "poids saisi par vous"
+ ],
+ "Veio do arquivo original: {0}": [
+  "Viene dal file originale: {0}",
+  "From the original file: {0}",
+  "Viene del archivo original: {0}",
+  "Aus der Originaldatei: {0}",
+  "Vient du fichier d'origine : {0}"
+ ],
+ "Veio do arquivo original, em camadas: {0}": [
+  "Viene dal file originale, a strati: {0}",
+  "From the original file, in layers: {0}",
+  "Viene del archivo original, en capas: {0}",
+  "Aus der Originaldatei, in Schichten: {0}",
+  "Vient du fichier d'origine, en couches : {0}"
+ ],
+ "Escolhido por você. No arquivo: {0}": [
+  "Scelto da te. Nel file: {0}",
+  "Chosen by you. In the file: {0}",
+  "Elegido por ti. En el archivo: {0}",
+  "Von dir gewählt. In der Datei: {0}",
+  "Choisi par vous. Dans le fichier : {0}"
+ ],
+ "Escolhido por você. O arquivo não informa.": [
+  "Scelto da te. Il file non lo indica.",
+  "Chosen by you. The file does not say.",
+  "Elegido por ti. El archivo no lo indica.",
+  "Von dir gewählt. Die Datei enthält keine Angabe.",
+  "Choisi par vous. Le fichier ne l'indique pas."
+ ],
+ "Colocado pelo programa: o arquivo não informa o material.": [
+  "Messo dal programma: il file non indica il materiale.",
+  "Set by the program: the file does not give the material.",
+  "Puesto por el programa: el archivo no indica el material.",
+  "Vom Programm gesetzt: Die Datei nennt kein Material.",
+  "Mis par le programme : le fichier n'indique pas le matériau."
+ ],
+ "Colocado pelo programa: não reconheci “{0}”, que está no arquivo.": [
+  "Messo dal programma: non riconosco “{0}”, che è nel file.",
+  "Set by the program: “{0}” from the file was not recognized.",
+  "Puesto por el programa: no reconocí “{0}”, que está en el archivo.",
+  "Vom Programm gesetzt: „{0}“ aus der Datei wurde nicht erkannt.",
+  "Mis par le programme : « {0} », présent dans le fichier, n'est pas reconnu."
+ ],
+ "Digite outro total para trocar. Ele é repartido entre os componentes na proporção do peso de cada um.": [
+  "Scrivi un altro totale per cambiarlo. Viene ripartito tra i componenti in proporzione al loro peso.",
+  "Type another total to change it. It is split among the components in proportion to their weight.",
+  "Escribe otro total para cambiarlo. Se reparte entre los componentes en proporción a su peso.",
+  "Anderen Gesamtwert eingeben. Er wird im Verhältnis der Gewichte auf die Komponenten verteilt.",
+  "Tapez un autre total pour le changer. Il est réparti entre les composants selon leur poids."
+ ],
+ "Digite outro valor para trocar o peso deste componente": [
+  "Scrivi un altro valore per cambiare il peso di questo componente",
+  "Type another value to change this component's weight",
+  "Escribe otro valor para cambiar el peso de este componente",
+  "Anderen Wert eingeben, um das Gewicht dieser Komponente zu ändern",
+  "Tapez une autre valeur pour changer le poids de ce composant"
+ ],
+ "Peso informado por você. ": [
+  "Peso inserito da te. ",
+  "Weight entered by you. ",
+  "Peso indicado por ti. ",
+  "Von dir eingegebenes Gewicht. ",
+  "Poids saisi par vous. "
+ ],
+ "Voltar ao calculado ({0})": [
+  "Torna al calcolato ({0})",
+  "Back to calculated ({0})",
+  "Volver al calculado ({0})",
+  "Zurück zum berechneten ({0})",
+  "Revenir au calculé ({0})"
+ ],
+ "Peso total": [
+  "Peso totale",
+  "Total weight",
+  "Peso total",
+  "Gesamtgewicht",
+  "Poids total"
+ ],
+ "Considerei aço carbono. Se for outro, troque acima.": [
+  "Ho considerato acciaio al carbonio. Se è un altro, cambialo sopra.",
+  "Carbon steel was assumed. If it is something else, change it above.",
+  "Consideré acero al carbono. Si es otro, cámbialo arriba.",
+  "Kohlenstoffstahl angenommen. Falls anders, oben ändern.",
+  "Acier au carbone supposé. Si c'est un autre, changez-le ci-dessus."
+ ],
+ "do arquivo original": [
+  "dal file originale",
+  "from the original file",
+  "del archivo original",
+  "aus der Originaldatei",
+  "du fichier d'origine"
+ ],
+ "{0} componentes sem material conhecido no arquivo. Considerei aço carbono; troque na lista se for outro.": [
+  "{0} componenti senza materiale noto nel file. Ho considerato acciaio al carbonio; cambialo nell'elenco se è un altro.",
+  "{0} components without a known material in the file. Carbon steel was assumed; change it in the list if needed.",
+  "{0} componentes sin material conocido en el archivo. Consideré acero al carbono; cámbialo en la lista si es otro.",
+  "{0} Komponenten ohne bekanntes Material in der Datei. Kohlenstoffstahl angenommen; bei Bedarf in der Liste ändern.",
+  "{0} composants sans matériau connu dans le fichier. Acier au carbone supposé ; changez-le dans la liste si besoin."
+ ],
+ "Este componente não forma um sólido fechado, por isso não tem peso calculado.": [
+  "Questo componente non forma un solido chiuso, quindi non ha un peso calcolato.",
+  "This component is not a closed solid, so it has no calculated weight.",
+  "Este componente no forma un sólido cerrado, por eso no tiene peso calculado.",
+  "Diese Komponente ist kein geschlossener Körper und hat daher kein berechnetes Gewicht.",
+  "Ce composant n'est pas un solide fermé, il n'a donc pas de poids calculé."
+ ],
+ "Considerar como maciço (aproximado)": [
+  "Considera pieno (approssimato)",
+  "Treat as solid (approximate)",
+  "Considerar como macizo (aproximado)",
+  "Als Vollkörper rechnen (ungefähr)",
+  "Considérer comme plein (approximatif)"
+ ],
+ "Peso aproximado: há camadas sem espessura ou falhas na malha.": [
+  "Peso approssimato: ci sono strati senza spessore o difetti nella mesh.",
+  "Approximate weight: some layers have no thickness or the mesh has gaps.",
+  "Peso aproximado: hay capas sin espesor o fallos en la malla.",
+  "Ungefähres Gewicht: Schichten ohne Dicke oder Fehler im Netz.",
+  "Poids approximatif : couches sans épaisseur ou défauts du maillage."
+ ],
+ "Deixar os abertos de fora": [
+  "Lascia fuori quelli aperti",
+  "Leave open ones out",
+  "Dejar fuera los abiertos",
+  "Offene weglassen",
+  "Exclure les ouverts"
+ ],
+ "Baricentro na tela": [
+  "Baricentro sullo schermo",
+  "Center of gravity on screen",
+  "Centro de gravedad en pantalla",
+  "Schwerpunkt anzeigen",
+  "Centre de gravité à l'écran"
+ ],
+ "Calculado pelo volume do modelo. Confira antes de usar em içamento ou transporte.": [
+  "Calcolato dal volume del modello. Verifica prima di usarlo per sollevamento o trasporto.",
+  "Calculated from the model volume. Check before using it for lifting or transport.",
+  "Calculado por el volumen del modelo. Compruébalo antes de usarlo en izaje o transporte.",
+  "Aus dem Modellvolumen berechnet. Vor Hebe- oder Transportarbeiten prüfen.",
+  "Calculé d'après le volume du modèle. Vérifiez avant un levage ou un transport."
+ ],
+ "Grupo {0}": [
+  "Gruppo {0}",
+  "Group {0}",
+  "Grupo {0}",
+  "Gruppe {0}",
+  "Groupe {0}"
+ ],
+ "Nome do grupo": [
+  "Nome del gruppo",
+  "Group name",
+  "Nombre del grupo",
+  "Gruppenname",
+  "Nom du groupe"
+ ],
+ "Clique para dar um nome ao grupo": [
+  "Clicca per dare un nome al gruppo",
+  "Click to name the group",
+  "Haz clic para poner nombre al grupo",
+  "Klicken, um die Gruppe zu benennen",
+  "Cliquez pour nommer le groupe"
+ ],
+ "É uma máquina ou um conjunto? Digite o peso real e ele vale para o grupo.": [
+  "È una macchina o un assieme? Scrivi il peso reale e vale per il gruppo.",
+  "Is this a machine or an assembly? Type the real weight and it applies to the group.",
+  "¿Es una máquina o un conjunto? Escribe el peso real y vale para el grupo.",
+  "Maschine oder Baugruppe? Echtes Gewicht eingeben, es gilt für die Gruppe.",
+  "Une machine ou un ensemble ? Tapez le poids réel, il vaut pour le groupe."
+ ],
+ "Selecionar o grupo inteiro: {0} componentes, {1}": [
+  "Seleziona tutto il gruppo: {0} componenti, {1}",
+  "Select the whole group: {0} components, {1}",
+  "Seleccionar todo el grupo: {0} componentes, {1}",
+  "Ganze Gruppe auswählen: {0} Komponenten, {1}",
+  "Sélectionner tout le groupe : {0} composants, {1}"
+ ],
+ "Componente suprimido: não entra no peso.": [
+  "Componente soppresso: non conta nel peso.",
+  "Suppressed component: not counted in the weight.",
+  "Componente suprimido: no cuenta en el peso.",
+  "Unterdrückte Komponente: zählt nicht zum Gewicht.",
+  "Composant supprimé : ne compte pas dans le poids."
+ ],
+ "Pesos informados por você": [
+  "Pesi inseriti da te",
+  "Weights entered by you",
+  "Pesos indicados por ti",
+  "Von dir eingegebene Gewichte",
+  "Poids saisis par vous"
+ ],
+ "Ainda não há atualização publicada para esta forma de instalar.": [
+  "Non c'è ancora un aggiornamento pubblicato per questo tipo di installazione.",
+  "No update has been published for this kind of installation yet.",
+  "Aún no hay una actualización publicada para esta forma de instalar.",
+  "Für diese Installationsart gibt es noch kein Update.",
+  "Aucune mise à jour publiée pour ce type d'installation."
+ ],
+ "O pacote baixado não confere com a assinatura do autor e foi descartado.": [
+  "Il pacchetto scaricato non corrisponde alla firma dell'autore ed è stato scartato.",
+  "The downloaded package does not match the author's signature and was discarded.",
+  "El paquete descargado no coincide con la firma del autor y se descartó.",
+  "Das heruntergeladene Paket passt nicht zur Signatur des Autors und wurde verworfen.",
+  "Le paquet téléchargé ne correspond pas à la signature de l'auteur et a été rejeté."
+ ],
+ "Não foi possível falar com o GitHub. Verifique a internet e tente de novo.": [
+  "Impossibile contattare GitHub. Controlla la connessione e riprova.",
+  "Could not reach GitHub. Check your connection and try again.",
+  "No se pudo contactar con GitHub. Revisa tu conexión e inténtalo de nuevo.",
+  "GitHub nicht erreichbar. Prüfe die Verbindung und versuche es erneut.",
+  "Impossible de joindre GitHub. Vérifiez la connexion et réessayez."
+ ],
+ "Quer saber quando sair uma versão nova?": [
+  "Vuoi sapere quando esce una nuova versione?",
+  "Want to know when a new version comes out?",
+  "¿Quieres saber cuándo sale una versión nueva?",
+  "Möchtest du erfahren, wenn eine neue Version erscheint?",
+  "Voulez-vous savoir quand une nouvelle version sort ?"
+ ],
+ "O programa pergunta ao GitHub, no máximo uma vez por dia, qual é a última versão. Nenhum arquivo ou dado seu é enviado. O GitHub conta essas consultas, sem dizer quem fez, e vê o endereço de internet, como qualquer site.": [
+  "Il programma chiede a GitHub, al massimo una volta al giorno, qual è l'ultima versione. Nessun file o dato tuo viene inviato. GitHub conta queste richieste, senza dire chi le ha fatte, e vede l'indirizzo Internet, come qualsiasi sito.",
+  "The program asks GitHub, at most once a day, which version is the latest. None of your files or data are sent. GitHub counts these requests, without saying who made them, and sees the internet address, like any website.",
+  "El programa pregunta a GitHub, como máximo una vez al día, cuál es la última versión. No se envía ningún archivo ni dato tuyo. GitHub cuenta estas consultas, sin decir quién las hizo, y ve la dirección de internet, como cualquier sitio.",
+  "Das Programm fragt GitHub höchstens einmal am Tag nach der neuesten Version. Es werden keine Dateien oder Daten von dir gesendet. GitHub zählt diese Anfragen, ohne zu sagen, von wem sie kommen, und sieht die Internetadresse, wie jede Website.",
+  "Le programme demande à GitHub, au plus une fois par jour, quelle est la dernière version. Aucun de vos fichiers ni données n'est envoyé. GitHub compte ces demandes, sans dire qui les a faites, et voit l'adresse Internet, comme tout site."
+ ],
+ "Sim, avisar": [
+  "Sì, avvisami",
+  "Yes, tell me",
+  "Sí, avisarme",
+  "Ja, benachrichtigen",
+  "Oui, m'avertir"
+ ],
+ "Não, obrigado": [
+  "No, grazie",
+  "No, thanks",
+  "No, gracias",
+  "Nein, danke",
+  "Non, merci"
+ ],
+ "Tudo bem. Se mudar de ideia, ligue em Sobre.": [
+  "Va bene. Se cambi idea, attivalo in Informazioni.",
+  "All right. If you change your mind, turn it on in About.",
+  "De acuerdo. Si cambias de idea, actívalo en Acerca de.",
+  "In Ordnung. Du kannst es später unter Über einschalten.",
+  "D'accord. Si vous changez d'avis, activez-le dans À propos."
+ ],
+ "Atualização pronta": [
+  "Aggiornamento pronto",
+  "Update ready",
+  "Actualización lista",
+  "Update bereit",
+  "Mise à jour prête"
+ ],
+ "Ela entra quando o programa abrir de novo. Se houver projeto sem salvar, o programa pergunta antes de fechar.": [
+  "Si applica alla prossima apertura del programma. Se c'è un progetto non salvato, il programma chiede prima di chiudersi.",
+  "It takes effect the next time the program opens. If a project is not saved, the program asks before closing.",
+  "Se aplica la próxima vez que se abra el programa. Si hay un proyecto sin guardar, el programa pregunta antes de cerrarse.",
+  "Es wird beim nächsten Start wirksam. Bei nicht gespeichertem Projekt fragt das Programm vor dem Schließen.",
+  "Elle s'applique à la prochaine ouverture du programme. Si un projet n'est pas enregistré, le programme demande avant de se fermer."
+ ],
+ "Reiniciar agora": [
+  "Riavvia ora",
+  "Restart now",
+  "Reiniciar ahora",
+  "Jetzt neu starten",
+  "Redémarrer maintenant"
+ ],
+ "Versão {0} disponível": [
+  "Versione {0} disponibile",
+  "Version {0} available",
+  "Versión {0} disponible",
+  "Version {0} verfügbar",
+  "Version {0} disponible"
+ ],
+ "Você está na {0}. O download tem {1}.": [
+  "Hai la {0}. Il download è di {1}.",
+  "You have {0}. The download is {1}.",
+  "Tienes la {0}. La descarga es de {1}.",
+  "Du hast {0}. Der Download umfasst {1}.",
+  "Vous avez la {0}. Le téléchargement fait {1}."
+ ],
+ "Desta vez vai o instalador completo.": [
+  "Questa volta serve il programma di installazione completo.",
+  "This time it is the full installer.",
+  "Esta vez es el instalador completo.",
+  "Diesmal ist es das vollständige Installationsprogramm.",
+  "Cette fois, c'est l'installateur complet."
+ ],
+ "O que mudou": [
+  "Cosa è cambiato",
+  "What changed",
+  "Qué cambió",
+  "Was ist neu",
+  "Ce qui a changé"
+ ],
+ "Baixando a atualização…": [
+  "Scaricamento dell'aggiornamento…",
+  "Downloading the update…",
+  "Descargando la actualización…",
+  "Update wird heruntergeladen…",
+  "Téléchargement de la mise à jour…"
+ ],
+ "Avisar quando houver versão nova": [
+  "Avvisa quando c'è una nuova versione",
+  "Tell me when there is a new version",
+  "Avisar cuando haya una versión nueva",
+  "Bei neuer Version benachrichtigen",
+  "M'avertir quand une nouvelle version sort"
+ ],
+ "Procurar agora": [
+  "Cerca ora",
+  "Check now",
+  "Buscar ahora",
+  "Jetzt suchen",
+  "Vérifier maintenant"
+ ],
+ "Procurando…": [
+  "Ricerca…",
+  "Checking…",
+  "Buscando…",
+  "Suche…",
+  "Recherche…"
+ ],
+ "Você já está na versão mais nova.": [
+  "Hai già la versione più recente.",
+  "You already have the latest version.",
+  "Ya tienes la versión más reciente.",
+  "Du hast bereits die neueste Version.",
+  "Vous avez déjà la dernière version."
+ ],
+ "Ocultar a seleção ou a peça embaixo do mouse (Tab). Shift+Tab traz de volta": [
+  "Nascondi la selezione o il pezzo sotto il mouse (Tab). Shift+Tab lo riporta",
+  "Hide the selection or the part under the mouse (Tab). Shift+Tab brings it back",
+  "Ocultar la selección o la pieza bajo el ratón (Tab). Shift+Tab la recupera",
+  "Auswahl oder Teil unter der Maus ausblenden (Tab). Umschalt+Tab holt es zurück",
+  "Masquer la sélection ou la pièce sous la souris (Tab). Maj+Tab la ramène"
+ ],
+ "Esconder e trazer de volta": [
+  "Nascondere e riportare",
+  "Hide and bring back",
+  "Ocultar y recuperar",
+  "Aus- und einblenden",
+  "Masquer et ramener"
+ ],
+ "Tab esconde a seleção ou a peça embaixo do mouse; Shift+Tab traz de volta": [
+  "Tab nasconde la selezione o il pezzo sotto il mouse; Shift+Tab lo riporta",
+  "Tab hides the selection or the part under the mouse; Shift+Tab brings it back",
+  "Tab oculta la selección o la pieza bajo el ratón; Shift+Tab la recupera",
+  "Tab blendet die Auswahl oder das Teil unter der Maus aus; Umschalt+Tab holt es zurück",
+  "Tab masque la sélection ou la pièce sous la souris ; Maj+Tab la ramène"
+ ],
+ "Tubos vazados": [
+  "Tubi cavi",
+  "Hollow pipes",
+  "Tubos huecos",
+  "Hohle Rohre",
+  "Tubes creux"
+ ],
+ "Liga e desliga: tubos desenhados como barra maciça viram tubos com furo, pela espessura dos dados do arquivo": [
+  "Attiva e disattiva: i tubi disegnati come barra piena diventano cavi, con lo spessore preso dai dati del file",
+  "On and off: pipes drawn as solid bars become hollow, using the wall thickness in the file data",
+  "Activa y desactiva: los tubos dibujados como barra maciza pasan a ser huecos, con el espesor de los datos del archivo",
+  "Ein und aus: Als Vollstab gezeichnete Rohre werden hohl, mit der Wanddicke aus den Dateidaten",
+  "Active et désactive : les tubes dessinés comme barre pleine deviennent creux, avec l'épaisseur des données du fichier"
+ ],
+ "Tubo vazado…": [
+  "Tubo cavo…",
+  "Hollow pipe…",
+  "Tubo hueco…",
+  "Hohles Rohr…",
+  "Tube creux…"
+ ],
+ "Os tubos dos modelos IFC saem maciços, como no arquivo original. Vazados, eles saem em NWD, NWC, DWG e STEP.": [
+  "I tubi dei modelli IFC escono pieni, come nel file originale. Cavi, escono in NWD, NWC, DWG e STEP.",
+  "Pipes from IFC models are exported solid, as in the original file. They are exported hollow in NWD, NWC, DWG and STEP.",
+  "Los tubos de los modelos IFC salen macizos, como en el archivo original. Huecos, salen en NWD, NWC, DWG y STEP.",
+  "Rohre aus IFC-Modellen werden massiv exportiert, wie in der Originaldatei. Hohl werden sie in NWD, NWC, DWG und STEP exportiert.",
+  "Les tubes des modèles IFC sortent pleins, comme dans le fichier d'origine. Creux, ils sortent en NWD, NWC, DWG et STEP."
+ ],
+ "Peso gravado no arquivo por este programa. ": [
+  "Peso salvato nel file da questo programma. ",
+  "Weight saved in the file by this program. ",
+  "Peso guardado en el archivo por este programa. ",
+  "Von diesem Programm in der Datei gespeichertes Gewicht. ",
+  "Poids enregistré dans le fichier par ce programme. "
+ ],
+ "Vazado. {0}": [
+  "Cavo. {0}",
+  "Hollow. {0}",
+  "Hueco. {0}",
+  "Hohl. {0}",
+  "Creux. {0}"
+ ],
+ "Maciço: o arquivo não informa a espessura": [
+  "Pieno: il file non indica lo spessore",
+  "Solid: the file does not give the wall thickness",
+  "Macizo: el archivo no indica el espesor",
+  "Massiv: Die Datei nennt keine Wanddicke",
+  "Plein : le fichier n'indique pas l'épaisseur"
+ ],
+ "Dos diâmetros externo e interno do arquivo": [
+  "Dai diametri esterno e interno del file",
+  "From the outer and inner diameters in the file",
+  "De los diámetros exterior e interior del archivo",
+  "Aus Außen- und Innendurchmesser der Datei",
+  "Des diamètres extérieur et intérieur du fichier"
+ ],
+ "Da espessura informada no arquivo": [
+  "Dallo spessore indicato nel file",
+  "From the wall thickness in the file",
+  "Del espesor indicado en el archivo",
+  "Aus der Wanddicke in der Datei",
+  "De l'épaisseur indiquée dans le fichier"
+ ],
+ "Do schedule informado no arquivo": [
+  "Dallo schedule indicato nel file",
+  "From the schedule in the file",
+  "Del schedule indicado en el archivo",
+  "Aus dem Schedule in der Datei",
+  "Du schedule indiqué dans le fichier"
+ ],
+ "Do nome da peça no arquivo": [
+  "Dal nome del pezzo nel file",
+  "From the part name in the file",
+  "Del nombre de la pieza en el archivo",
+  "Aus dem Teilenamen in der Datei",
+  "Du nom de la pièce dans le fichier"
+ ],
+ "Escolhida por você": [
+  "Scelta da te",
+  "Chosen by you",
+  "Elegido por ti",
+  "Von dir gewählt",
+  "Choisie par vous"
+ ],
+ "Do tubo ligado a esta conexão": [
+  "Dal tubo collegato a questo raccordo",
+  "From the pipe joined to this fitting",
+  "Del tubo unido a esta conexión",
+  "Vom Rohr, das an diesem Formstück anliegt",
+  "Du tube relié à ce raccord"
+ ],
+ "Trocar a espessura": [
+  "Cambia lo spessore",
+  "Change the thickness",
+  "Cambiar el espesor",
+  "Wanddicke ändern",
+  "Changer l'épaisseur"
+ ],
+ "Procurando tubos… {0}%": [
+  "Ricerca dei tubi… {0}%",
+  "Looking for pipes… {0}%",
+  "Buscando tubos… {0}%",
+  "Rohre werden gesucht… {0}%",
+  "Recherche des tubes… {0}%"
+ ],
+ "Não foi possível vazar os tubos: {0}": [
+  "Impossibile svuotare i tubi: {0}",
+  "Could not make the pipes hollow: {0}",
+  "No se pudieron ahuecar los tubos: {0}",
+  "Rohre konnten nicht ausgehöhlt werden: {0}",
+  "Impossible de creuser les tubes : {0}"
+ ],
+ "tubo vazado": [
+  "tubo reso cavo",
+  "pipe made hollow",
+  "tubo hueco",
+  "Rohr ausgehöhlt",
+  "tube creusé"
+ ],
+ "tubos vazados": [
+  "tubi resi cavi",
+  "pipes made hollow",
+  "tubos huecos",
+  "Rohre ausgehöhlt",
+  "tubes creusés"
+ ],
+ "{0} continuam maciços, sem espessura informada.": [
+  "{0} restano pieni, senza spessore indicato.",
+  "{0} are still solid, with no thickness given.",
+  "{0} siguen macizos, sin espesor indicado.",
+  "{0} bleiben massiv, ohne Wanddicke.",
+  "{0} restent pleins, sans épaisseur indiquée."
+ ],
+ "Encontrei {0} tubos maciços, mas o arquivo não informa a espessura.": [
+  "Trovati {0} tubi pieni, ma il file non indica lo spessore.",
+  "Found {0} solid pipes, but the file does not give the wall thickness.",
+  "Encontré {0} tubos macizos, pero el archivo no indica el espesor.",
+  "{0} massive Rohre gefunden, aber die Datei nennt keine Wanddicke.",
+  "{0} tubes pleins trouvés, mais le fichier n'indique pas l'épaisseur."
+ ],
+ "Não encontrei tubos maciços nos modelos abertos. Para uma peça que o arquivo não diz ser tubo, clique nela com o botão direito e escolha Tubo vazado.": [
+  "Nessun tubo pieno nei modelli aperti. Per un pezzo che il file non indica come tubo, clicca con il tasto destro e scegli Tubo cavo.",
+  "No solid pipes found in the open models. For a part the file does not mark as a pipe, right-click it and choose Hollow pipe.",
+  "No encontré tubos macizos en los modelos abiertos. Para una pieza que el archivo no indica como tubo, haz clic derecho y elige Tubo hueco.",
+  "Keine massiven Rohre in den geöffneten Modellen. Bei einem Teil, das die Datei nicht als Rohr nennt: Rechtsklick und Hohles Rohr wählen.",
+  "Aucun tube plein dans les modèles ouverts. Pour une pièce que le fichier n'indique pas comme tube, clic droit et Tube creux."
+ ],
+ "Deixar maciço": [
+  "Lascia pieno",
+  "Leave solid",
+  "Dejar macizo",
+  "Massiv lassen",
+  "Laisser plein"
+ ],
+ "Digitar a espessura…": [
+  "Scrivi lo spessore…",
+  "Type the thickness…",
+  "Escribir el espesor…",
+  "Wanddicke eingeben…",
+  "Saisir l'épaisseur…"
+ ],
+ "Espessura da parede": [
+  "Spessore della parete",
+  "Wall thickness",
+  "Espesor de la pared",
+  "Wanddicke",
+  "Épaisseur de paroi"
+ ],
+ "A espessura precisa ser maior que zero e menor que o raio do tubo.": [
+  "Lo spessore deve essere maggiore di zero e minore del raggio del tubo.",
+  "The thickness must be greater than zero and less than the pipe radius.",
+  "El espesor debe ser mayor que cero y menor que el radio del tubo.",
+  "Die Wanddicke muss größer als null und kleiner als der Rohrradius sein.",
+  "L'épaisseur doit être supérieure à zéro et inférieure au rayon du tube."
+ ],
+ "Tubo vazado": [
+  "Tubo cavo",
+  "Hollow pipe",
+  "Tubo hueco",
+  "Hohles Rohr",
+  "Tube creux"
+ ],
+ "Tubos sem espessura no arquivo": [
+  "Tubi senza spessore nel file",
+  "Pipes with no thickness in the file",
+  "Tubos sin espesor en el archivo",
+  "Rohre ohne Wanddicke in der Datei",
+  "Tubes sans épaisseur dans le fichier"
+ ],
+ "Escolha a parede. Vale para as peças selecionadas.": [
+  "Scegli la parete. Vale per i pezzi selezionati.",
+  "Choose the wall. It applies to the selected parts.",
+  "Elige la pared. Vale para las piezas seleccionadas.",
+  "Wanddicke wählen. Gilt für die ausgewählten Teile.",
+  "Choisissez la paroi. Vaut pour les pièces sélectionnées."
+ ],
+ "Escolha a parede de cada diâmetro. O que ficar como maciço não muda.": [
+  "Scegli la parete per ogni diametro. Ciò che resta pieno non cambia.",
+  "Choose the wall for each diameter. What stays solid does not change.",
+  "Elige la pared de cada diámetro. Lo que quede macizo no cambia.",
+  "Wanddicke für jeden Durchmesser wählen. Was massiv bleibt, ändert sich nicht.",
+  "Choisissez la paroi pour chaque diamètre. Ce qui reste plein ne change pas."
+ ],
+ "Para todos:": [
+  "Per tutti:",
+  "For all:",
+  "Para todos:",
+  "Für alle:",
+  "Pour tous :"
+ ],
+ "Diâmetro externo": [
+  "Diametro esterno",
+  "Outer diameter",
+  "Diámetro exterior",
+  "Außendurchmesser",
+  "Diamètre extérieur"
+ ],
+ "Tubos": [
+  "Tubi",
+  "Pipes",
+  "Tubos",
+  "Rohre",
+  "Tubes"
+ ],
+ "A seleção não tem peça com duas pontas redondas, que é o que dá para vazar: tubos, curvas, luvas e reduções. Tês e válvulas ficam como estão.": [
+  "La selezione non ha pezzi con due estremità tonde, le uniche che si possono svuotare: tubi, curve, manicotti e riduzioni. Tee e valvole restano come sono.",
+  "The selection has no part with two round ends, which is what can be made hollow: pipes, bends, couplings and reducers. Tees and valves stay as they are.",
+  "La selección no tiene piezas con dos extremos redondos, que es lo que se puede ahuecar: tubos, curvas, manguitos y reducciones. Las tes y válvulas quedan como están.",
+  "Die Auswahl enthält kein Teil mit zwei runden Enden. Aushöhlen geht bei Rohren, Bögen, Muffen und Reduzierungen. T-Stücke und Ventile bleiben, wie sie sind.",
+  "La sélection n'a pas de pièce à deux extrémités rondes, seules à pouvoir être creusées : tubes, coudes, manchons et réductions. Tés et vannes restent tels quels."
+ ],
+ "{0} peças da seleção não têm duas pontas redondas e ficam como estão.": [
+  "{0} pezzi della selezione non hanno due estremità tonde e restano come sono.",
+  "{0} parts in the selection do not have two round ends and stay as they are.",
+  "{0} piezas de la selección no tienen dos extremos redondos y quedan como están.",
+  "{0} Teile der Auswahl haben keine zwei runden Enden und bleiben, wie sie sind.",
+  "{0} pièces de la sélection n'ont pas deux extrémités rondes et restent telles quelles."
+ ],
+ "Parede de {0}": [
+  "Parete di {0}",
+  "Wall of {0}",
+  "Pared de {0}",
+  "Wand {0}",
+  "Paroi de {0}"
+ ],
+ "Grupo de peso": [
+  "Gruppo di peso",
+  "Weight group",
+  "Grupo de peso",
+  "Gewichtsgruppe",
+  "Groupe de poids"
+ ],
+ "Suprimido": [
+  "Soppresso",
+  "Suppressed",
+  "Suprimido",
+  "Unterdrückt",
+  "Supprimé du calcul"
+ ],
+ "Oculto": [
+  "Nascosto",
+  "Hidden",
+  "Oculto",
+  "Ausgeblendet",
+  "Masqué"
+ ],
+ "Peso alterado por você": [
+  "Peso modificato da te",
+  "Weight changed by you",
+  "Peso cambiado por ti",
+  "Von dir geändertes Gewicht",
+  "Poids modifié par vous"
+ ],
+ "Peso gravado no arquivo": [
+  "Peso salvato nel file",
+  "Weight saved in the file",
+  "Peso guardado en el archivo",
+  "In der Datei gespeichertes Gewicht",
+  "Poids enregistré dans le fichier"
+ ],
+ "Material escolhido por você": [
+  "Materiale scelto da te",
+  "Material chosen by you",
+  "Material elegido por ti",
+  "Von dir gewähltes Material",
+  "Matériau choisi par vous"
+ ],
+ "Material colocado pelo programa": [
+  "Materiale messo dal programma",
+  "Material set by the program",
+  "Material puesto por el programa",
+  "Vom Programm gesetztes Material",
+  "Matériau mis par le programme"
+ ],
+ "Movido": [
+  "Spostato",
+  "Moved",
+  "Movido",
+  "Verschoben",
+  "Déplacé"
+ ],
+ "Cor alterada": [
+  "Colore modificato",
+  "Color changed",
+  "Color cambiado",
+  "Farbe geändert",
+  "Couleur modifiée"
+ ],
+ "Transparente": [
+  "Trasparente",
+  "Transparent",
+  "Transparente",
+  "Transparent",
+  "Transparent"
+ ],
+ "Propriedades editadas": [
+  "Proprietà modificate",
+  "Properties edited",
+  "Propiedades editadas",
+  "Eigenschaften bearbeitet",
+  "Propriétés modifiées"
+ ],
+ "(sem alteração)": [
+  "(senza modifiche)",
+  "(no changes)",
+  "(sin cambios)",
+  "(ohne Änderung)",
+  "(sans modification)"
+ ],
+ "Peças somadas ({0})": [
+  "Pezzi sommati ({0})",
+  "Parts added up ({0})",
+  "Piezas sumadas ({0})",
+  "Summierte Teile ({0})",
+  "Pièces additionnées ({0})"
+ ],
+ "Tirar da soma": [
+  "Togli dalla somma",
+  "Remove from the total",
+  "Quitar de la suma",
+  "Aus der Summe entfernen",
+  "Retirer du total"
+ ],
+ "Ctrl + clique, na tela ou na árvore, soma mais peças. De novo na mesma peça, tira.": [
+  "Ctrl + clic, sullo schermo o nell'albero, somma altri pezzi. Di nuovo sullo stesso pezzo, lo toglie.",
+  "Ctrl + click, on screen or in the tree, adds more parts. Again on the same part removes it.",
+  "Ctrl + clic, en pantalla o en el árbol, suma más piezas. Otra vez en la misma pieza, la quita.",
+  "Strg + Klick, in der Ansicht oder im Baum, addiert weitere Teile. Erneut auf dasselbe Teil entfernt es.",
+  "Ctrl + clic, à l'écran ou dans l'arbre, ajoute des pièces. Encore sur la même pièce, la retire."
+ ],
+ "Do código da linha: {0}": [
+  "Dal codice della linea: {0}",
+  "From the line number: {0}",
+  "Del código de la línea: {0}",
+  "Aus der Leitungsnummer: {0}",
+  "Du numéro de ligne : {0}"
+ ],
+ "Suprimidos": [
+  "Soppressi",
+  "Suppressed",
+  "Suprimidos",
+  "Unterdrückt",
+  "Supprimés du calcul"
+ ],
+ "Ocultos": [
+  "Nascosti",
+  "Hidden",
+  "Ocultos",
+  "Ausgeblendet",
+  "Masqués"
+ ],
+ "Peso alterado": [
+  "Peso modificato",
+  "Weight changed",
+  "Peso cambiado",
+  "Gewicht geändert",
+  "Poids modifié"
+ ],
+ "Material alterado": [
+  "Materiale modificato",
+  "Material changed",
+  "Material cambiado",
+  "Material geändert",
+  "Matériau modifié"
+ ],
+ "Um componente sem material conhecido no arquivo. Considerei aço carbono; troque na lista se for outro.": [
+  "Un componente senza materiale noto nel file. Ho considerato acciaio al carbonio; cambialo nell'elenco se è un altro.",
+  "One component without a known material in the file. Carbon steel was assumed; change it in the list if needed.",
+  "Un componente sin material conocido en el archivo. Consideré acero al carbono; cámbialo en la lista si es otro.",
+  "Eine Komponente ohne bekanntes Material in der Datei. Kohlenstoffstahl angenommen; bei Bedarf in der Liste ändern.",
+  "Un composant sans matériau connu dans le fichier. Acier au carbone supposé ; changez-le dans la liste si besoin."
+ ],
+ "Classe {0}": [
+  "Classe {0}",
+  "Class {0}",
+  "Clase {0}",
+  "Klasse {0}",
+  "Classe {0}"
+ ],
+ "Sem classe na linha": [
+  "Senza classe nella linea",
+  "No class in the line number",
+  "Sin clase en la línea",
+  "Ohne Klasse in der Leitungsnummer",
+  "Sans classe dans la ligne"
+ ],
+ "tubo": [
+  "tubo",
+  "pipe",
+  "tubo",
+  "Rohr",
+  "tube"
+ ],
+ "tubos": [
+  "tubi",
+  "pipes",
+  "tubos",
+  "Rohre",
+  "tubes"
+ ],
+ "Schedule da classe": [
+  "Schedule della classe",
+  "Schedule for the class",
+  "Schedule de la clase",
+  "Schedule der Klasse",
+  "Schedule de la classe"
+ ],
+ "Schedule da classe…": [
+  "Schedule della classe…",
+  "Schedule for the class…",
+  "Schedule de la clase…",
+  "Schedule der Klasse…",
+  "Schedule de la classe…"
+ ],
+ "O código da linha traz a classe da tubulação, mas não a espessura. Veja na especificação do projeto o schedule de cada classe e escolha aqui: vale para todos os tubos dela.": [
+  "Il codice della linea riporta la classe della tubazione, ma non lo spessore. Guarda nella specifica del progetto lo schedule di ogni classe e sceglilo qui: vale per tutti i suoi tubi.",
+  "The line number gives the piping class, but not the wall thickness. Look up the schedule of each class in the project's piping specification and choose it here: it applies to all its pipes.",
+  "El código de la línea trae la clase de la tubería, pero no el espesor. Consulta en la especificación del proyecto el schedule de cada clase y elígelo aquí: vale para todos sus tubos.",
+  "Die Leitungsnummer nennt die Rohrklasse, aber nicht die Wanddicke. Schedule jeder Klasse in der Rohrklassenspezifikation nachsehen und hier wählen: gilt für alle ihre Rohre.",
+  "Le numéro de ligne donne la classe de tuyauterie, mais pas l'épaisseur. Cherchez le schedule de chaque classe dans la spécification du projet et choisissez-le ici : il vaut pour tous ses tubes."
+ ],
+ "Outros diâmetros ({0}): parafusos, pinos ou tubing": [
+  "Altri diametri ({0}): bulloni, perni o tubing",
+  "Other diameters ({0}): bolts, pins or tubing",
+  "Otros diámetros ({0}): tornillos, pasadores o tubing",
+  "Andere Durchmesser ({0}): Schrauben, Stifte oder Tubing",
+  "Autres diamètres ({0}) : boulons, axes ou tubing"
+ ],
+ "Classe {0} no código da linha": [
+  "Classe {0} nel codice della linea",
+  "Class {0} in the line number",
+  "Clase {0} en el código de la línea",
+  "Klasse {0} in der Leitungsnummer",
+  "Classe {0} dans le numéro de ligne"
+ ],
+ "Espessuras por classe…": [
+  "Spessori per classe…",
+  "Thickness by class…",
+  "Espesores por clase…",
+  "Wanddicken je Klasse…",
+  "Épaisseurs par classe…"
+ ],
+ "Norma": [
+  "Norma",
+  "Standard",
+  "Norma",
+  "Norm",
+  "Norme"
+ ],
+ "Série ou schedule": [
+  "Serie o schedule",
+  "Series or schedule",
+  "Serie o schedule",
+  "Reihe oder Schedule",
+  "Série ou schedule"
+ ],
+ "Espessura para todos": [
+  "Spessore per tutti",
+  "Thickness for all",
+  "Espesor para todos",
+  "Wanddicke für alle",
+  "Épaisseur pour tous"
+ ],
+ "Material dos tubos": [
+  "Materiale dei tubi",
+  "Pipe material",
+  "Material de los tubos",
+  "Rohrmaterial",
+  "Matériau des tubes"
+ ],
+ "Material: não mudar": [
+  "Materiale: non cambiare",
+  "Material: do not change",
+  "Material: no cambiar",
+  "Material: nicht ändern",
+  "Matériau : ne pas changer"
+ ],
+ "Preencher todos com…": [
+  "Compila tutti con…",
+  "Fill all with…",
+  "Rellenar todos con…",
+  "Alle ausfüllen mit…",
+  "Remplir tous avec…"
+ ],
+ "Escolha por diâmetro": [
+  "Scegli per diametro",
+  "Choose by diameter",
+  "Elige por diámetro",
+  "Je Durchmesser wählen",
+  "Choisir par diamètre"
+ ],
+ "Peças selecionadas": [
+  "Pezzi selezionati",
+  "Selected parts",
+  "Piezas seleccionadas",
+  "Ausgewählte Teile",
+  "Pièces sélectionnées"
+ ],
+ "Normal": [
+  "Normale",
+  "Normal",
+  "Normal",
+  "Normal",
+  "Normale"
+ ],
+ "Média": [
+  "Media",
+  "Medium",
+  "Media",
+  "Mittel",
+  "Moyenne"
+ ],
+ "Pesada": [
+  "Pesante",
+  "Heavy",
+  "Pesada",
+  "Schwer",
+  "Forte"
+ ],
+ "aço carbono": [
+  "acciaio al carbonio",
+  "carbon steel",
+  "acero al carbono",
+  "Kohlenstoffstahl",
+  "acier au carbone"
+ ],
+ "inox": [
+  "inox",
+  "stainless",
+  "inox",
+  "Edelstahl",
+  "inox"
+ ],
+ "sem costura": [
+  "senza saldatura",
+  "seamless",
+  "sin costura",
+  "nahtlos",
+  "sans soudure"
+ ],
+ "com costura": [
+  "saldato",
+  "welded",
+  "con costura",
+  "geschweißt",
+  "soudé"
+ ],
+ "para rosca": [
+  "filettabile",
+  "threadable",
+  "para rosca",
+  "für Gewinde",
+  "à fileter"
+ ],
+ "O código da linha traz a classe da tubulação, mas não a espessura. Escolha a norma e o schedule de cada classe, conforme a especificação do projeto, ou digite a espessura.": [
+  "Il codice della linea riporta la classe della tubazione, ma non lo spessore. Scegli la norma e lo schedule di ogni classe, secondo la specifica del progetto, oppure scrivi lo spessore.",
+  "The line number gives the piping class, but not the wall thickness. Choose the standard and schedule of each class, following the project specification, or type the thickness.",
+  "El código de la línea trae la clase de la tubería, pero no el espesor. Elige la norma y el schedule de cada clase, según la especificación del proyecto, o escribe el espesor.",
+  "Die Leitungsnummer nennt die Rohrklasse, aber nicht die Wanddicke. Norm und Schedule jeder Klasse gemäß Projektspezifikation wählen oder die Wanddicke eingeben.",
+  "Le numéro de ligne donne la classe de tuyauterie, mais pas l'épaisseur. Choisissez la norme et le schedule de chaque classe, selon la spécification du projet, ou tapez l'épaisseur."
+ ],
+ "Escolha a norma e a parede, ou digite a espessura. Vale para as peças selecionadas.": [
+  "Scegli la norma e la parete, oppure scrivi lo spessore. Vale per i pezzi selezionati.",
+  "Choose the standard and the wall, or type the thickness. It applies to the selected parts.",
+  "Elige la norma y la pared, o escribe el espesor. Vale para las piezas seleccionadas.",
+  "Norm und Wanddicke wählen oder eingeben. Gilt für die ausgewählten Teile.",
+  "Choisissez la norme et la paroi, ou tapez l'épaisseur. Vaut pour les pièces sélectionnées."
+ ],
+ "Escolha a norma e a parede de cada diâmetro, ou digite a espessura. O que ficar como maciço não muda.": [
+  "Scegli la norma e la parete per ogni diametro, oppure scrivi lo spessore. Ciò che resta pieno non cambia.",
+  "Choose the standard and the wall for each diameter, or type the thickness. What stays solid does not change.",
+  "Elige la norma y la pared de cada diámetro, o escribe el espesor. Lo que quede macizo no cambia.",
+  "Norm und Wanddicke für jeden Durchmesser wählen oder eingeben. Was massiv bleibt, ändert sich nicht.",
+  "Choisissez la norme et la paroi pour chaque diamètre, ou tapez l'épaisseur. Ce qui reste plein ne change pas."
+ ],
+ "Auto": [
+  "Auto",
+  "Auto",
+  "Auto",
+  "Auto",
+  "Auto"
+ ],
+ "{0} em Auto": [
+  "{0} in Auto",
+  "{0} on Auto",
+  "{0} en Auto",
+  "{0} auf Auto",
+  "{0} en Auto"
+ ],
+ "Espessura dos tubos": [
+  "Spessore dei tubi",
+  "Pipe wall thickness",
+  "Espesor de los tubos",
+  "Wanddicke der Rohre",
+  "Épaisseur des tubes"
+ ],
+ "Auto: espessura lida nos dados do arquivo.": [
+  "Auto: spessore letto nei dati del file.",
+  "Auto: thickness read from the file data.",
+  "Auto: espesor leído en los datos del archivo.",
+  "Auto: Wanddicke aus den Dateidaten gelesen.",
+  "Auto : épaisseur lue dans les données du fichier."
+ ],
+ "O arquivo já informa a espessura de todos estes tubos. Troque só o que estiver errado.": [
+  "Il file riporta già lo spessore di tutti questi tubi. Cambia solo ciò che è sbagliato.",
+  "The file already gives the thickness of all these pipes. Change only what is wrong.",
+  "El archivo ya informa el espesor de todos estos tubos. Cambia solo lo que esté mal.",
+  "Die Datei enthält bereits die Wanddicke aller dieser Rohre. Nur ändern, was falsch ist.",
+  "Le fichier donne déjà l'épaisseur de tous ces tubes. Ne changez que ce qui est faux."
+ ],
+ "Dados técnicos": [
+  "Dati tecnici",
+  "Technical data",
+  "Datos técnicos",
+  "Technische Daten",
+  "Données techniques"
+ ],
+ "O que você fez e o que aconteceu?": [
+  "Cosa hai fatto e cosa è successo?",
+  "What did you do and what happened?",
+  "¿Qué hiciste y qué pasó?",
+  "Was haben Sie getan und was ist passiert?",
+  "Qu'avez-vous fait et que s'est-il passé ?"
+ ],
+ "Mensagem: {0}": [
+  "Messaggio: {0}",
+  "Message: {0}",
+  "Mensaje: {0}",
+  "Meldung: {0}",
+  "Message : {0}"
+ ],
+ "Não foi possível copiar os dados técnicos.": [
+  "Impossibile copiare i dati tecnici.",
+  "Could not copy the technical data.",
+  "No se pudieron copiar los datos técnicos.",
+  "Technische Daten konnten nicht kopiert werden.",
+  "Impossible de copier les données techniques."
+ ],
+ "Problema no Prosperus View": [
+  "Problema in Prosperus View",
+  "Problem in Prosperus View",
+  "Problema en Prosperus View",
+  "Problem in Prosperus View",
+  "Problème dans Prosperus View"
+ ],
+ "Cole aqui os dados técnicos com Ctrl+V:": [
+  "Incolla qui i dati tecnici con Ctrl+V:",
+  "Paste the technical data here with Ctrl+V:",
+  "Pega aquí los datos técnicos con Ctrl+V:",
+  "Technische Daten hier mit Strg+V einfügen:",
+  "Collez ici les données techniques avec Ctrl+V :"
+ ],
+ "O GitHub abriu no navegador. Cole os dados técnicos com Ctrl+V no fim do texto e confirme o envio.": [
+  "GitHub si è aperto nel browser. Incolla i dati tecnici con Ctrl+V alla fine del testo e conferma l'invio.",
+  "GitHub opened in your browser. Paste the technical data with Ctrl+V at the end of the text and confirm.",
+  "GitHub se abrió en el navegador. Pega los datos técnicos con Ctrl+V al final del texto y confirma el envío.",
+  "GitHub wurde im Browser geöffnet. Technische Daten mit Strg+V am Textende einfügen und Absenden bestätigen.",
+  "GitHub s'est ouvert dans le navigateur. Collez les données techniques avec Ctrl+V à la fin du texte et confirmez l'envoi."
+ ],
+ "Relatar problema": [
+  "Segnala un problema",
+  "Report a problem",
+  "Informar de un problema",
+  "Problem melden",
+  "Signaler un problème"
+ ],
+ "Relatar problema…": [
+  "Segnala un problema…",
+  "Report a problem…",
+  "Informar de un problema…",
+  "Problem melden…",
+  "Signaler un problème…"
+ ],
+ "Relatar": [
+  "Segnala",
+  "Report",
+  "Informar",
+  "Melden",
+  "Signaler"
+ ],
+ "O relato fica público no GitHub, e é preciso ter uma conta lá. Não escreva nomes de clientes nem de projetos.": [
+  "La segnalazione è pubblica su GitHub e serve un account. Non scrivere nomi di clienti o progetti.",
+  "The report is public on GitHub, and you need an account there. Do not write client or project names.",
+  "El informe es público en GitHub y hace falta una cuenta. No escribas nombres de clientes ni de proyectos.",
+  "Die Meldung ist auf GitHub öffentlich, ein Konto ist nötig. Keine Kunden- oder Projektnamen angeben.",
+  "Le signalement est public sur GitHub et il faut un compte. N'écrivez pas de noms de clients ni de projets."
+ ],
+ "Dados técnicos que vão junto. Nomes de arquivos e pastas já foram retirados; confira e apague o que não quiser enviar.": [
+  "Dati tecnici allegati. I nomi di file e cartelle sono già stati tolti; controlla e cancella ciò che non vuoi inviare.",
+  "Technical data included. File and folder names were already removed; check it and delete anything you do not want to send.",
+  "Datos técnicos incluidos. Los nombres de archivos y carpetas ya se quitaron; revisa y borra lo que no quieras enviar.",
+  "Beigefügte technische Daten. Datei- und Ordnernamen wurden bereits entfernt; prüfen und löschen, was nicht gesendet werden soll.",
+  "Données techniques jointes. Les noms de fichiers et de dossiers ont déjà été retirés ; vérifiez et effacez ce que vous ne voulez pas envoyer."
+ ],
+ "Salvar em arquivo": [
+  "Salva in un file",
+  "Save to file",
+  "Guardar en archivo",
+  "In Datei speichern",
+  "Enregistrer dans un fichier"
+ ],
+ "Copiar e abrir no GitHub": [
+  "Copia e apri su GitHub",
+  "Copy and open on GitHub",
+  "Copiar y abrir en GitHub",
+  "Kopieren und auf GitHub öffnen",
+  "Copier et ouvrir sur GitHub"
+ ],
+ "Maciço": [
+  "Pieno",
+  "Solid",
+  "Macizo",
+  "Massiv",
+  "Plein"
+ ],
+ "Atualizando…": [
+  "Aggiornamento…",
+  "Updating…",
+  "Actualizando…",
+  "Wird aktualisiert…",
+  "Mise à jour…"
+ ],
+ "O arquivo mudou no disco": [
+  "Il file è cambiato su disco",
+  "The file changed on disk",
+  "El archivo cambió en el disco",
+  "Die Datei wurde geändert",
+  "Le fichier a changé sur le disque"
+ ],
+ "arquivo de peça mudou no disco": [
+  "file di parte cambiato su disco",
+  "part file changed on disk",
+  "archivo de pieza cambió en el disco",
+  "Teiledatei wurde geändert",
+  "fichier de pièce modifié sur le disque"
+ ],
+ "arquivos de peça mudaram no disco": [
+  "file di parte cambiati su disco",
+  "part files changed on disk",
+  "archivos de pieza cambiaron en el disco",
+  "Teiledateien wurden geändert",
+  "fichiers de pièce modifiés sur le disque"
+ ],
+ "Lê o arquivo de novo e mantém o que você fez aqui": [
+  "Rilegge il file e mantiene ciò che hai fatto qui",
+  "Reads the file again and keeps what you did here",
+  "Lee el archivo de nuevo y mantiene lo que hiciste aquí",
+  "Liest die Datei neu und behält Ihre Änderungen",
+  "Relit le fichier et garde ce que vous avez fait ici"
+ ],
+ "Substituir…": [
+  "Sostituisci…",
+  "Replace…",
+  "Sustituir…",
+  "Ersetzen…",
+  "Remplacer…"
+ ],
+ "Troca por outra versão do arquivo e mantém o que você fez aqui": [
+  "Sostituisce con un'altra versione del file e mantiene ciò che hai fatto qui",
+  "Swaps in another version of the file and keeps what you did here",
+  "Cambia por otra versión del archivo y mantiene lo que hiciste aquí",
+  "Ersetzt durch eine andere Version der Datei und behält Ihre Änderungen",
+  "Remplace par une autre version du fichier et garde ce que vous avez fait ici"
+ ],
+ "Limpar alterações": [
+  "Annulla modifiche",
+  "Clear changes",
+  "Borrar cambios",
+  "Änderungen verwerfen",
+  "Effacer les modifications"
+ ],
+ "Volta as peças a como vieram no arquivo": [
+  "Riporta i pezzi a come erano nel file",
+  "Restores the parts to how they came in the file",
+  "Devuelve las piezas a como venían en el archivo",
+  "Setzt die Teile auf den Stand der Datei zurück",
+  "Remet les pièces comme dans le fichier"
+ ],
+ "A versão que já estava aberta continua como estava.": [
+  "La versione già aperta resta com'era.",
+  "The version already open stays as it was.",
+  "La versión que ya estaba abierta sigue como estaba.",
+  "Die bereits geöffnete Version bleibt unverändert.",
+  "La version déjà ouverte reste inchangée."
+ ],
+ "{0} atualizado.": [
+  "{0} aggiornato.",
+  "{0} updated.",
+  "{0} actualizado.",
+  "{0} aktualisiert.",
+  "{0} mis à jour."
+ ],
+ "O que você fez foi mantido.": [
+  "Le tue modifiche sono state mantenute.",
+  "Your changes were kept.",
+  "Tus cambios se mantuvieron.",
+  "Ihre Änderungen wurden übernommen.",
+  "Vos modifications ont été gardées."
+ ],
+ "O que você fez foi mantido, menos em {0}, que não encontrei na versão nova.": [
+  "Le tue modifiche sono state mantenute, tranne per {0}, non trovati nella nuova versione.",
+  "Your changes were kept, except for {0} not found in the new version.",
+  "Tus cambios se mantuvieron, salvo en {0} que no encontré en la versión nueva.",
+  "Ihre Änderungen wurden übernommen, außer bei {0}, die in der neuen Version nicht gefunden wurden.",
+  "Vos modifications ont été gardées, sauf pour {0} introuvables dans la nouvelle version."
+ ],
+ "\"{0}\" mudou desde que o projeto foi salvo. O que você fez foi mantido, menos em {1}, que não encontrei na versão nova.": [
+  "\"{0}\" è cambiato da quando il progetto è stato salvato. Le tue modifiche sono state mantenute, tranne per {1}, non trovati nella nuova versione.",
+  "\"{0}\" changed since the project was saved. Your changes were kept, except for {1} not found in the new version.",
+  "\"{0}\" cambió desde que se guardó el proyecto. Tus cambios se mantuvieron, salvo en {1} que no encontré en la versión nueva.",
+  "\"{0}\" wurde seit dem Speichern des Projekts geändert. Ihre Änderungen wurden übernommen, außer bei {1}, die in der neuen Version nicht gefunden wurden.",
+  "\"{0}\" a changé depuis l'enregistrement du projet. Vos modifications ont été gardées, sauf pour {1} introuvables dans la nouvelle version."
+ ],
+ "\"{0}\" mudou no disco. Clique em Atualizar no cartão dele, em Modelos, para carregar a versão nova.": [
+  "\"{0}\" è cambiato su disco. Fai clic su Aggiorna nella sua scheda, in Modelli, per caricare la nuova versione.",
+  "\"{0}\" changed on disk. Click Update on its card, under Models, to load the new version.",
+  "\"{0}\" cambió en el disco. Haz clic en Actualizar en su tarjeta, en Modelos, para cargar la versión nueva.",
+  "\"{0}\" wurde geändert. Auf der Karte unter Modelle auf Aktualisieren klicken, um die neue Version zu laden.",
+  "\"{0}\" a changé sur le disque. Cliquez sur Mettre à jour sur sa carte, dans Modèles, pour charger la nouvelle version."
+ ],
+ "{0} voltou a como veio no arquivo.": [
+  "{0} è tornato com'era nel file.",
+  "{0} is back to how it came in the file.",
+  "{0} volvió a como venía en el archivo.",
+  "{0} entspricht wieder der Datei.",
+  "{0} est revenu comme dans le fichier."
+ ],
+ "Desfaz todas as edições feitas aqui em \"{0}\" e abre o desenho de novo. Não dá para desfazer.": [
+  "Annulla tutte le modifiche fatte qui a \"{0}\" e riapre il disegno. Non si può annullare.",
+  "Discards all edits made here to \"{0}\" and opens the drawing again. This cannot be undone.",
+  "Descarta todas las ediciones hechas aquí en \"{0}\" y vuelve a abrir el dibujo. No se puede deshacer.",
+  "Verwirft alle hier gemachten Änderungen an \"{0}\" und öffnet die Zeichnung neu. Kann nicht rückgängig gemacht werden.",
+  "Annule toutes les modifications faites ici sur \"{0}\" et rouvre le dessin. Irréversible."
+ ],
+ "Volta as peças de \"{0}\" a como vieram no arquivo: cores, transparência, peças movidas, ocultas, suprimidas e apagadas, propriedades, materiais, pesos e espessuras de tubo. A posição e a escala do modelo ficam. Não dá para desfazer.": [
+  "Riporta i pezzi di \"{0}\" a come erano nel file: colori, trasparenza, pezzi spostati, nascosti, soppressi ed eliminati, proprietà, materiali, pesi e spessori dei tubi. La posizione e la scala del modello restano. Non si può annullare.",
+  "Restores the parts of \"{0}\" to how they came in the file: colors, transparency, moved, hidden, suppressed and deleted parts, properties, materials, weights and pipe thicknesses. The model position and scale stay. This cannot be undone.",
+  "Devuelve las piezas de \"{0}\" a como venían en el archivo: colores, transparencia, piezas movidas, ocultas, suprimidas y borradas, propiedades, materiales, pesos y espesores de tubo. La posición y la escala del modelo se mantienen. No se puede deshacer.",
+  "Setzt die Teile von \"{0}\" auf den Stand der Datei zurück: Farben, Transparenz, verschobene, ausgeblendete, unterdrückte und gelöschte Teile, Eigenschaften, Materialien, Gewichte und Rohrwanddicken. Position und Maßstab des Modells bleiben. Kann nicht rückgängig gemacht werden.",
+  "Remet les pièces de \"{0}\" comme dans le fichier : couleurs, transparence, pièces déplacées, masquées, supprimées et effacées, propriétés, matériaux, poids et épaisseurs de tube. La position et l'échelle du modèle restent. Irréversible."
+ ],
+ "o arquivo \"{0}\" mudou no disco depois de aberto. Clique em Atualizar no cartão dele e exporte de novo.": [
+  "il file \"{0}\" è cambiato su disco dopo l'apertura. Fai clic su Aggiorna nella sua scheda ed esporta di nuovo.",
+  "the file \"{0}\" changed on disk after it was opened. Click Update on its card and export again.",
+  "el archivo \"{0}\" cambió en el disco después de abrirlo. Haz clic en Actualizar en su tarjeta y exporta de nuevo.",
+  "die Datei \"{0}\" wurde nach dem Öffnen geändert. Auf der Karte auf Aktualisieren klicken und erneut exportieren.",
+  "le fichier \"{0}\" a changé sur le disque après son ouverture. Cliquez sur Mettre à jour sur sa carte et exportez à nouveau."
+ ],
+ "peça": [
+  "pezzo",
+  "part",
+  "pieza",
+  "Teil",
+  "pièce"
+ ],
+ "peças": [
+  "pezzi",
+  "parts",
+  "piezas",
+  "Teilen",
+  "pièces"
+ ],
+ "{0}: {1} depois da montagem ({2}). Mostrei a versão nova, na posição em que a montagem foi salva.": [
+  "{0}: {1} dopo l'assieme ({2}). Mostro la versione nuova, nella posizione in cui l'assieme è stato salvato.",
+  "{0}: {1} after the assembly ({2}). The new version is shown, in the position saved in the assembly.",
+  "{0}: {1} después del ensamblaje ({2}). Se muestra la versión nueva, en la posición guardada en el ensamblaje.",
+  "{0}: {1} nach der Baugruppe ({2}). Gezeigt wird die neue Version an der in der Baugruppe gespeicherten Position.",
+  "{0} : {1} après l'assemblage ({2}). La nouvelle version est affichée, à la position enregistrée dans l'assemblage."
+ ],
+ "peça gravada": [
+  "parte salvata",
+  "part saved",
+  "pieza guardada",
+  "Teil gespeichert",
+  "pièce enregistrée"
+ ],
+ "peças gravadas": [
+  "parti salvate",
+  "parts saved",
+  "piezas guardadas",
+  "Teile gespeichert",
+  "pièces enregistrées"
+ ],
+ "Alterações": [
+  "Modifiche",
+  "Changes",
+  "Cambios",
+  "Änderungen",
+  "Modifications"
  ]
 }

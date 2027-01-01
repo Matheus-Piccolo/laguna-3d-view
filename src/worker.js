@@ -191,13 +191,19 @@ function material(id, depth = 0) {
   if (m.Material) return material(val(m.Material), depth + 1);
   return [fmt(m.Name)].filter(Boolean);
 }
+// Nome do perfil da peça: no material (conjunto de perfis) ou no sólido extrudado que a desenha
+function perfil(id, tid) {
+  const m = line(relMat.get(id) || relMat.get(tid)); const deMat = x => { if (!x) return ''; const s = x.ForProfileSet ? line(val(x.ForProfileSet)) : x; for (const r of refs(s?.MaterialProfiles)) { const p = line(r), q = p && line(val(p.Profile)), n = q && fmt(q.ProfileName); if (n) return n; } return ''; }; let n = m ? deMat(m) : ''; if (n) return n;
+  let sobra = 40; const anda = (r, k) => { if (!r || k > 7 || sobra-- < 0) return ''; const t = typeName(r).toUpperCase(); if (/PROFILEDEF$/.test(t)) return fmt(line(r)?.ProfileName) || ''; const c = /^IFC(EXTRUDEDAREASOLID|EXTRUDEDAREASOLIDTAPERED|REVOLVEDAREASOLID|SURFACECURVESWEPTAREASOLID|FIXEDREFERENCESWEPTAREASOLID)$/.test(t) ? ['SweptArea'] : /^IFCBOOLEAN/.test(t) ? ['FirstOperand'] : { IFCPRODUCTDEFINITIONSHAPE: ['Representations'], IFCSHAPEREPRESENTATION: ['Items'], IFCMAPPEDITEM: ['MappingSource'], IFCREPRESENTATIONMAP: ['MappedRepresentation'], IFCCSGSOLID: ['TreeRootExpression'], IFCSECTIONEDSOLIDHORIZONTAL: ['CrossSections'] }[t]; if (!c) return ''; const l = line(r); for (const x of refs(l?.[c[0]])) { const y = anda(x, k + 1); if (y) return y; } return ''; };
+  try { return anda(val(line(id)?.Representation), 0); } catch { return ''; }
+}
 function props(id) {
   const l = line(id) || {}, out = [];
   const rows = [['Classe', typeName(id)]];
   for (const [k, n] of [['Name', 'Nome'], ['LongName', 'Nome longo'], ['Description', 'Descrição'], ['ObjectType', 'Tipo do objeto'], ['PredefinedType', 'Tipo predefinido'], ['Tag', 'Marca'], ['Elevation', 'Elevação'], ['OverallHeight', 'Altura total'], ['OverallWidth', 'Largura total'], ['GlobalId', 'GlobalId']])
     if (val(l[k]) != null && val(l[k]) !== '') rows.push([n, fmt(l[k])]);
   out.push({ sys: true, name: 'Identificação', rows });
-  const tid = relType.get(id), mats = material(relMat.get(id) || relMat.get(tid));
+  const tid = relType.get(id), pf = perfil(id, tid); if (pf) rows.push(['Perfil', pf]); const mats = material(relMat.get(id) || relMat.get(tid));
   if (mats.length) out.push({ sys: true, name: 'Materiais', rows: mats.map((m, i) => [`Material ${i + 1}`, m]) });
   for (const p of relProps.get(id) || []) { const s = pset(p); if (s) out.push(s); }
   if (tid) {

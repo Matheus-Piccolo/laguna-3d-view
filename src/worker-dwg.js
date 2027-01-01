@@ -62,7 +62,7 @@ function build(src, d) {
     const b = blocks[path[path.length - 1]] || { b: '?', a: [] }; n = { id: ++node, c: [] }; nodes.set(key, n);
     els[n.id] = ['Bloco', attr(b, 'NB') || clean(b.b), '', '']; props.set(n.id, { b }); holder(path.slice(0, -1)).c.push(n); return n;
   };
-  for (const [key, list] of groups) {
+  const chv = {}; for (const [key, list] of groups) {
     for (const i of list) i.w = i.k === 'solid' || whole(i);
     const solid = list.filter(i => i.w).map(i => [i]), loose = list.filter(i => !i.w), sets = [...solid, ...(loose.length > 1 ? sew(loose) : loose.length ? [loose] : [])];
     const { p: path, l: layer } = list[0], h = holder(path); let ln = byLayer.get(key);
@@ -82,7 +82,7 @@ function build(src, d) {
         const s = c.idx.n; for (let k = 0; k < ni; k++) c.idx.a[s + k] = base + S.idx[it.i[0] + k];
         c.pos.n = p; c.nrm.n = c.col.n = n; c.idx.n = s + ni; c.items.push(e, s, ni); tris += ni / 3;
       }
-      els[e] = [set[0].k === 'solid' ? 'Sólido' : 'Malha', set[0].n || '', '', clean(layer)]; ln.c.push({ id: e, c: [] });
+      chv[e] = set[0].h + '|' + path.join('/'); els[e] = [set[0].k === 'solid' ? 'Sólido' : 'Malha', set[0].n || '', '', clean(layer)]; ln.c.push({ id: e, c: [] });
       props.set(e, { box, layer, b: blocks[path[path.length - 1]], kinds: [...new Set(set.map(i => i.t))], n: set.length, h: set[0].h });
     }
   }
@@ -91,7 +91,7 @@ function build(src, d) {
   const names = {}; for (const l of byLayer.values()) for (const c of l.c) names[c.id] = els[c.id][1] || els[l.id][1];
   open.forEach(c => c.pos.n && finish(c, post));
   const info = {}; for (const [k, v] of props) if (v.box) info[k] = [['Camada', clean(v.layer)], ...(v.b ? [['Bloco', clean(v.b.b)], ...v.b.a.filter(a => !/^PSOL/.test(a[0]))] : [])];
-  post({ t: 'done', origin, tris, count: id, tree, els, unit: 1, map: null, schema: d.dxf ? 'DXF' : 'DWG', names, info, lost, known });
+  post({ t: 'done', origin, tris, count: id, tree, els, unit: 1, map: null, schema: d.dxf ? 'DXF' : 'DWG', names, info, lost, known, chv });
 }
 
 function read(id, name) {

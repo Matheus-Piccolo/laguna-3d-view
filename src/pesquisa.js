@@ -11,7 +11,7 @@ export function pesquisa(ctx) {
     const list = [...docs.values()].filter(d => v.models.has(d.id)), total = list.reduce((s, d) => s + v.models.get(d.id).items.size, 0) || 1; let done = 0; draw(0);
     try {
       for (const d of list) {
-        const m = v.models.get(d.id), ids = [...m.items.keys()].filter(e => !m.deleted.has(e)), S = 1500;
+        const m = v.models.get(d.id), ids = [...m.items.keys()].filter(e => !v.fora(m, e)), S = 1500;
         for (let i = 0; i < ids.length; i += S) {
           const part = ids.slice(i, i + S), r = await d.find(part, q); if (my !== run || !box) return;
           for (const id of part) {

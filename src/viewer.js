@@ -1,5 +1,6 @@
 // Motor 3D: modelos, câmera, seleção, encaixe, cortes e anotações. Eixos do IFC (Z para cima), em metros.
 import { VERT, letra, sinal, corDe, mostrado } from './eixos.js';
+import { newChunk, finish, MAX_VERTS } from './malha.js';
 import * as THREE from 'three';
 import { MeshBVH } from 'three-mesh-bvh';
 import { T, loc } from './idioma.js';
@@ -7,23 +8,29 @@ import { TIPOS } from './revisao.js';
 import { porJanela } from './janela.js';
 import { iniciaNuvem } from './nuvem.js';
 
+const FANT = 0x40000000;
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const Z = V(0, 0, 1), RAD = Math.PI / 180, FOV = 45;
 const nf = (n, d = 3) => n.toLocaleString(loc(), { minimumFractionDigits: d, maximumFractionDigits: d });
 // Unidade em que as medidas aparecem; por dentro tudo é metro
-const UN = { m: [1, 3, 3], cm: [100, 1, 1], mm: [1000, 0, 1], pol: [1 / .0254, 3, 3], frac: [1 / .0254, 3, 3] };
-export const unit = { k: 'm', get f() { return UN[this.k][0]; }, get s() { return this.k === 'pol' || this.k === 'frac' ? '"' : ' ' + this.k; }, get name() { return this.k === 'pol' || this.k === 'frac' ? T('pol') : this.k; } };
+const UN = { m: [1, 3, 3], cm: [100, 1, 1], mm: [1000, 0, 1], pol: [1 / .0254, 3, 3], frac: [1 / .0254, 3, 3], pe: [1 / .3048, 2, 3], pefrac: [1 / .3048, 3, 3] };
+export const unit = { k: 'm', get f() { return UN[this.k][0]; }, get s() { return { pol: '"', frac: '"', pe: ' ft', pefrac: '' }[this.k] ?? ' ' + this.k; }, get name() { return { pol: T('pol'), frac: T('pol'), pe: 'ft', pefrac: 'ft' }[this.k] || this.k; }, get imp() { return /^(pol|frac|pe|pefrac)$/.test(this.k); } };
 // Fração de polegada até 1/16, como em catálogo: 3/4, 1 1/2. O sinal ≈ avisa quando houve arredondamento
 export function inchFraction(n) {
   const t = Math.round(Math.abs(n) * 16), near = Math.abs(Math.abs(n) * 16 - t) / 16 * 25.4 > .05 ? '≈ ' : '', w = Math.floor(t / 16);
   let a = t % 16, b = 16; while (a && a % 2 === 0) { a /= 2; b /= 2; }
   return near + (n < 0 && t ? '-' : '') + (a ? (w ? `${w} ` : '') + `${a}/${b}` : String(w));
 }
-export const fmtN = n => { const [f, a, b] = UN[unit.k]; return unit.k === 'frac' ? inchFraction(n * f) : (n * f).toLocaleString(loc(), { minimumFractionDigits: a, maximumFractionDigits: b }).replace(/^-(0(?:[.,]0+)?)$/, '$1'); };
+// Pés e polegadas, como nas plantas americanas: 5'-3 3/4". Arredonda a 1/16 de polegada; ≈ avisa quando houve arredondamento
+export function peFracao(n) {
+  const p = Math.abs(n) * 12, t = Math.round(p * 16), near = Math.abs(p * 16 - t) / 16 * 25.4 > .05 ? '≈ ' : '', w = Math.floor(t / 192);
+  return near + (n < 0 && t ? '-' : '') + (w ? `${w}'-${t % 192 && t % 192 < 16 ? '0 ' : ''}` : '') + inchFraction(t % 192 / 16) + '"';
+}
+export const fmtN = n => { const [f, a, b] = UN[unit.k]; return unit.k === 'frac' ? inchFraction(n * f) : unit.k === 'pefrac' ? peFracao(n * f) : (n * f).toLocaleString(loc(), { minimumFractionDigits: a, maximumFractionDigits: b }).replace(/^-(0(?:[.,]0+)?)$/, '$1'); };
 export const fmtM = n => fmtN(n) + unit.s;
 // Área: m² nas unidades métricas (mm² quando é muito pequena) e pés ou polegadas quadradas nas outras
-export const fmtV = a => (unit.s === '"' ? (a / .028316846592).toLocaleString(loc(), { minimumFractionDigits: 3, maximumFractionDigits: 3 }) + ' ft³' : a.toLocaleString(loc(), { minimumFractionDigits: 3, maximumFractionDigits: 3 }) + ' m³');
-export const fmtA = a => { const f = (n, d) => n.toLocaleString(loc(), { minimumFractionDigits: d, maximumFractionDigits: d }); if (a < 0) return '-' + fmtA(-a); if (unit.s === '"') return a > .0929 ? f(a / .09290304, 2) + ' ft²' : f(a / .00064516, 2) + ' in²'; return a >= .01 ? f(a, a < 10 ? 4 : 2) + ' m²' : f(a * 1e6, 1) + ' mm²'; };
+export const fmtV = a => (unit.imp ? (a / .028316846592).toLocaleString(loc(), { minimumFractionDigits: 3, maximumFractionDigits: 3 }) + ' ft³' : a.toLocaleString(loc(), { minimumFractionDigits: 3, maximumFractionDigits: 3 }) + ' m³');
+export const fmtA = a => { const f = (n, d) => n.toLocaleString(loc(), { minimumFractionDigits: d, maximumFractionDigits: d }); if (a < 0) return '-' + fmtA(-a); if (unit.imp) return a > .0929 ? f(a / .09290304, 2) + ' ft²' : f(a / .00064516, 2) + ' in²'; return a >= .01 ? f(a, a < 10 ? 4 : 2) + ' m²' : f(a * 1e6, 1) + ' mm²'; };
 
 const COLD = Symbol('no disco');
 const retasDe = l => { const o = new Map(); for (let i = 0; i < (l || []).length; i += 5) o.set(l[i], l.slice(i + 1, i + 5)); return o; };
@@ -54,7 +61,7 @@ export class Viewer {
     // Um pequeno recuo das faces deixa as arestas limpas por cima
     this.style = 'arestas'; this.tela = { value: new THREE.Vector2(1, 1) }; const back = { polygonOffset: true, polygonOffsetFactor: .4, polygonOffsetUnits: 2 }; this.paper = new THREE.MeshBasicMaterial({ color: '#f6f8fa', side: THREE.DoubleSide, ...back });
     this.lineMats = [this.lineMat('#1c2730', false), this.lineMat('#8b98a3', true)];
-    this.mats = { solid: mat(back), glass: mat({ transparent: true, depthWrite: false }), ghost: mat({ transparent: true, opacity: .16, depthWrite: false }) };
+    this.mats = { solid: mat(back), glass: mat({ transparent: true, depthWrite: false }), ghost: mat({ transparent: true, opacity: .16, depthWrite: false }), veu: mat({ transparent: true, depthWrite: false, ...back }) };
     this.selMat = new THREE.MeshLambertMaterial({ color: '#0a84c6', emissive: '#0a4f86', emissiveIntensity: .6, side: THREE.DoubleSide, transparent: true, opacity: .85, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
     this.canvas = this.renderer.domElement;
     this.over = document.createElement('canvas'); this.over.className = 'over';
@@ -79,10 +86,12 @@ export class Viewer {
   get lined() { return this.style === 'arestas' || this.style === 'visiveis' || this.style === 'ocultas'; }
   // Resto do modelo transparente, para o que está selecionado aparecer através de tudo
   setDim(on) { if (!!this.dim === !!on) return; this.dim = !!on; this.applyMats(); }
-  setStyle(s) { this.style = s; this.xray = s === 'raiox'; this.applyMats(); return this.makeEdges(); }
+  setStyle(s) { this.leve = false; this.style = s; this.xray = s === 'raiox'; this.applyMats(); return this.makeEdges(); }
   // As arestas são calculadas só quando pedidas, em vários processos
-  // Arestas ligadas por padrão, menos em modelos enormes (com limite menor no modo econômico), onde só entram a pedido
-  okLines() { if (this.wantLines) return true; let n = 0, eco = false; for (const m of this.models.values()) for (const c of m.chunks) { n += (c.eco ? c.ni : c.idx.length) / 3; eco ||= c.eco; } this.tris = n; return n <= (eco ? 6e6 : 12e6); }
+  // Arestas ligadas por padrão, menos em modelos enormes, onde só entram a pedido. O limite vem da memória e da placa de vídeo (tetoArestas, em triângulos)
+  okLines() { let n = 0, eco = false; for (const m of this.models.values()) for (const c of m.chunks) { n += (c.eco ? c.ni : c.idx.length) / 3; eco ||= c.eco; } this.tris = n; return this.wantLines || n <= (this.tetoArestas || (eco ? 6e6 : 12e6)); }
+  // Se a imagem engasga num modelo grande, as arestas somem enquanto a câmera anda e voltam quando ela para
+  get semLinhas() { return !!(this.leve && this.moving && this.style === 'arestas'); }
   makeEdges() {
     if (!this.lined) return Promise.resolve(); const jobs = [];
     // Em modelos enormes as arestas gastariam gigabytes: só são calculadas se a pessoa pedir
@@ -97,19 +106,19 @@ export class Viewer {
     }))).then(() => { this.emit('edges', 0); this.redraw(); });
   }
   addLines(m, c, d) {
-    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(d.p, 3)); g.setAttribute('na', new THREE.BufferAttribute(d.a, 4, true)); g.setAttribute('nb', new THREE.BufferAttribute(d.b, 4, true)); g.boundingSphere = c.geo.boundingSphere;
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(d.p, 3)); g.setAttribute('na', new THREE.BufferAttribute(d.a, 4, true)); g.setAttribute('nb', new THREE.BufferAttribute(d.b, 4, true)); g.boundingSphere = c.geo.boundingSphere; if (c.eco) for (const k of ['position', 'na', 'nb']) g.attributes[k].onUpload(function () { this.array = null; });
     const [a, b] = this.lineMats.map((x, i) => { const l = new THREE.LineSegments(g, x); l.renderOrder = 1.5 - i * .1; m.group.add(l); return l; }); c.lines = { g, a, b, items: d.items }; this.lineIndex(m, c); this.lineVis(c); this.redraw();
   }
   lineIndex(m, c) {
-    const { g, items } = c.lines; if (!g.index) { if (!m.hidden.size && !m.deleted.size) return; g.setIndex(new THREE.BufferAttribute(new Uint32Array(g.attributes.position.count), 1)); } const x = g.index.array; let k = 0; for (let i = 0; i < items.length; i += 3) if (!this.off(m, items[i])) for (let j = items[i + 1], e = j + items[i + 2]; j < e; j++) x[k++] = j; g.index.needsUpdate = true; g.setDrawRange(0, k);
+    const { g, items } = c.lines; if (!g.index) { if (!this.algumOff(m)) return; g.setIndex(new THREE.BufferAttribute(new Uint32Array(g.attributes.position.count), 1)); } const x = g.index.array; let k = 0; for (let i = 0; i < items.length; i += 3) if (!this.off(m, items[i])) for (let j = items[i + 1], e = j + items[i + 2]; j < e; j++) x[k++] = j; g.index.needsUpdate = true; g.setDrawRange(0, k);
   }
-  lineVis(c) { if (!c.lines) return; const on = this.lined && !this.duo && !this.dim; c.lines.a.visible = on; c.lines.b.visible = on && this.style === 'ocultas'; }
+  lineVis(c, on = true) { if (!c.lines) return; on = on && this.lined && !this.duo && !this.dim && !this.semLinhas; c.lines.a.visible = on; c.lines.b.visible = on && this.style === 'ocultas'; }
   dropLines(c) { if (!c.lines) return; c.lines.a.removeFromParent(); c.lines.b.removeFromParent(); c.lines.g.dispose(); c.lines = null; }
   emit(n, ...a) { this.on[n] && this.on[n](...a); }
   redraw() { if (!this.raf) this.raf = requestAnimationFrame(() => { this.raf = 0; this.render(); }); }
   // Em movimento: se os quadros ficam lentos, as peças que aparecem muito pequenas voltam só quando a câmera para
   motion() {
-    const t = performance.now(); if (this.moving && this.beat) { const d = t - this.beat; if (d < 400) this.pace = (this.pace || 16) * .8 + d * .2; } this.beat = t; this.moving = true;
+    const t = performance.now(); if (this.moving && this.beat) { const d = t - this.beat; if (d < 400) this.pace = (this.pace || 16) * .8 + d * .2; } this.beat = t; this.moving = true; if (this.pace > 45 && this.tris > 5e6) this.leve = true;
     this.minPx = this.pace > 45 ? 14 : this.pace > 30 ? 7 : this.pace > 24 ? 3 : 0; clearTimeout(this.rest); this.rest = setTimeout(() => { this.moving = false; this.minPx = 0; this.beat = 0; this.redraw(); }, 160);
   }
   resize() {
@@ -127,7 +136,7 @@ export class Viewer {
     if (first) this.ref = { origin: [...d.origin], map: d.map || null };
     // Com só STEP aberto, o primeiro IFC georreferenciado passa a definir as coordenadas reais
     if (!first && !this.ref.map && d.map && [...this.models.values()].every(x => x.step)) this.ref.map = d.map;
-    const m = { step: /^(STEP|DWG|DXF|NWD|NWC|SolidWorks|Inventor)( 2D| \d+)?$/.test(d.schema) || !!d.boneco || !!d.malha, boneco: !!d.boneco, plan: d.plan ? { alpha: 1, top: false, ...d.plan, centers: d.centers, marcos: d.marcos, irmaos: new Map((d.irmaos || []).flatMap(g => g.map(i => [i, g]))), travadas: new Set(), retas: retasDe(d.retas), desl: new Set(d.hidden || []) } : null, extras: [], yup: false, id, name, origin: d.origin, map: d.map, chunks: [], items: new Map(), hidden: new Set(), deleted: new Set(), tintas: new Map(), moves: new Map(), orig: new Map(), scale: 1, visible: true, off: [0, 0, 0], rot3: [0, 0, 0], group: new THREE.Group(), feats: new Map(), hasSel: false };
+    const m = { step: /^(STEP|DWG|DXF|NWD|NWC|SolidWorks|Inventor)( 2D| \d+)?$/.test(d.schema) || !!d.boneco || !!d.malha, boneco: !!d.boneco, plan: d.plan ? { alpha: 1, top: false, ...d.plan, centers: d.centers, marcos: d.marcos, irmaos: new Map((d.irmaos || []).flatMap(g => g.map(i => [i, g]))), travadas: new Set(), retas: retasDe(d.retas), desl: new Set(d.hidden || []) } : null, extras: [], yup: false, id, name, origin: d.origin, map: d.map, chunks: [], items: new Map(), hidden: new Set(), deleted: new Set(), supr: new Set(), tintas: new Map(), vidros: new Map(), moves: new Map(), orig: new Map(), scale: 1, visible: true, off: [0, 0, 0], rot3: [0, 0, 0], group: new THREE.Group(), feats: new Map(), hasSel: false };
     for (const c of chunks) {
       if (c.eco) { this.addPaged(m, c); continue; }
       this.addPlain(m, c);
@@ -137,7 +146,7 @@ export class Viewer {
     for (const i of d.imgs || []) this.imagem(m, i);
     this.models.set(id, m); this.scene.add(m.group); if (m.plan && this.dark) this.tint(m);
     this.place(m); this.applyMats();
-    m.far = !first && this.farAway(m); this.makeEdges();
+    m.far = !first && this.farAway(m); this.leve = false; this.makeEdges();
     return m;
   }
   imagem(m, i) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(i.pos, 3)); g.setAttribute('uv', new THREE.BufferAttribute(i.uv, 2)); const t = new THREE.DataTexture(i.rgba, i.w, i.h); t.colorSpace = THREE.SRGBColorSpace; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.generateMipmaps = true; t.needsUpdate = true; const x = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: t, transparent: true, opacity: i.op, depthWrite: false, side: THREE.DoubleSide })); x.renderOrder = 1.5; x.userData.ent = i.id; m.group.add(x); m.extras.push(x);  return x; }
@@ -153,7 +162,7 @@ export class Viewer {
       }
     } if (mexeu) { T.clear(); for (const id of m.items.keys()) if (fn(id)) T.add(id); this.tint(m); this.redraw(); }
   }
-  setDark(on) { this.dark = on; this.scene.background = new THREE.Color(on ? '#1d242b' : this.flat ? '#f7f9fa' : '#e9edf1'); for (const m of this.models.values()) if (m.plan) this.tint(m); this.redraw(); }
+  setDark(on) { this.dark = on; this.scene.background = new THREE.Color(on ? (this.flat ? '#000000' : '#1d242b') : this.flat ? '#f7f9fa' : '#e9edf1'); for (const m of this.models.values()) if (m.plan) this.tint(m); this.redraw(); }
   // Tamanho do modelo em relação ao arquivo original. keep: 'base' mantém o centro da base no lugar; 'origem', a origem do arquivo
   async setScale(m, scale, keep, store, onP) {
     const k = scale / m.scale; if (!(k > 0) || Math.abs(k - 1) < 1e-12) return; const foot = () => { const b = this.modelBox(m), c = b.getCenter(V()); return V(c.x, c.y, b.min.z); }, was = foot(), old = m.eco ? m.chunks.map(c => c.key) : [];
@@ -185,13 +194,14 @@ export class Viewer {
       ch.selGeo.setAttribute('position', g.attributes.position); ch.selGeo.setAttribute('normal', g.attributes.normal);
       ch.selGeo.boundingSphere = g.boundingSphere;
       ch.sel = new THREE.Mesh(ch.selGeo, ch.plan === 'wire' ? (this.selWire ||= new THREE.MeshBasicMaterial({ color: '#0a84c6', wireframe: true, depthTest: false, transparent: true })) : this.selMat); ch.sel.visible = false; ch.sel.renderOrder = 2;
-      m.group.add(ch.mesh, ch.sel); m.chunks.push(ch); if (m.tintas.size) this.tinge(m, ch); return ch;
+      m.group.add(ch.mesh, ch.sel); m.chunks.push(ch); if (m.tintas.size || m.vidros.size) this.tinge(m, ch); return ch;
   }
 
   /* ---------- modo econômico ---------- */
   // Troca o modo de um modelo já aberto, sem reler o arquivo. store(bloco, n) grava um bloco e devolve o resumo
   // k: também multiplica o tamanho do modelo em relação à origem do arquivo
   async convert(m, eco, store, onP = () => {}, k = 1) {
+    const ocos = !!m.fant?.size; if (ocos) this.desvaza(m);
     const old = m.chunks, next = [], pair = new Map(), moved = new Set(m.moves.keys());
     for (let i = 0; i < old.length; i++) {
       const c = old[i]; if (this.models.get(m.id) !== m) return; const info = c.info.slice();
@@ -209,7 +219,7 @@ export class Viewer {
     for (const c of old) { this.freeQuery(c); this.dropLines(c); if (c.eco) { c.pin = false; this.unload(m, c); c.drop(); c.mem = null; } c.mesh.removeFromParent(); c.sel.removeFromParent(); c.geo.dispose(); c.selGeo.dispose(); }
     if (k !== 1) this.nuvem.escala(m, k); m.chunks = []; m.items = new Map((m.nuvens || []).map(x => [x.id, []])); m.eco = false; for (const n of next) { const ch = eco ? (this.addPaged(m, n), n) : this.addPlain(m, n); pair.set(n, ch); }
     for (const l of m.orig.values()) for (const o of l) { o.c = pair.get(pair.get(o.c)) || o.c; if (k !== 1) o.pos = Float32Array.from(o.pos, x => x * k); }
-    m.hasSel = true; m.feats.clear(); this.refreshHidden(m); this.applyMats(); this.makeEdges(); this.redraw();
+    m.hasSel = true; m.feats.clear(); this.refreshHidden(m); this.applyMats(); this.makeEdges(); this.redraw(); if (ocos) this.emit('revaza', m);
   }
   addPaged(m, c) {
     const g = (c.geo = new THREE.BufferGeometry()), b = new THREE.Box3(), n = (c.n = c.items.length / 3); m.eco = true; c.starts = new Uint32Array(n);
@@ -223,8 +233,8 @@ export class Viewer {
   fill(m, c, d) {
     const g = c.geo, keep = c.pin; this.freeSel(c); g.dispose(); const free = a => (keep ? a : a.onUpload(function () { this.array = null; })); if (!c.on) this.used += c.bytes;
     g.setAttribute('position', free(new THREE.BufferAttribute(d.pos, 3))); g.setAttribute('normal', free(new THREE.BufferAttribute(d.nrm, 4, true))); g.setAttribute('color', free(new THREE.BufferAttribute(this.pintado(m, c, d.col, d.idx), 4, true)));
-    let x = d.idx, k = x.length; c.full = !(m.hidden.size || m.deleted.size) || this.offs(m, c) === 0; if (!c.full) { x = new Uint32Array(k); k = 0; for (let i = 0; i < c.n; i++) if (!this.off(m, c.items[i * 3])) { const s = c.starts[i], n = c.items[i * 3 + 2]; x.set(d.idx.subarray(s, s + n), k); k += n; } x = k ? x.slice(0, k) : x.slice(0, 3); } else if (keep) x = x.slice();
-    g.setIndex(free(new THREE.BufferAttribute(x, 1))); g.setDrawRange(0, k); c.on = true; c.redo = false; c.mesh.visible = true; this.rev = (this.rev || 0) + 1; this.selPaged(m, c, d.idx);
+    let x = d.idx, k = x.length; const veu = this.temVeu(m, c); let kc = 0; c.full = !veu && (!this.algumOff(m) || this.offs(m, c) === 0); if (!c.full) { x = new Uint32Array(k); [kc, k] = this.ordena(m, c, d.idx, x); x = k ? x.slice(0, k) : x.slice(0, 3); } else if (keep) x = x.slice();
+    g.setIndex(free(new THREE.BufferAttribute(x, 1))); g.setDrawRange(0, k); this.grupos(m, c, veu, kc, k); c.on = true; c.redo = false; c.mesh.visible = true; this.rev = (this.rev || 0) + 1; this.selPaged(m, c, d.idx);
   }
   unload(m, c) { if (!c.on || c.pin) return; this.dropLines(c); this.freeSel(c); c.geo.dispose(); for (const k of ['position', 'normal', 'color']) c.geo.deleteAttribute(k); c.geo.setIndex(null); c.on = c.mesh.visible = c.sel.visible = false; this.used -= c.bytes; }
   offs(m, c) { let n = 0; for (let i = 0; i < c.n; i++) if (this.off(m, c.items[i * 3])) n++; return n; }
@@ -241,7 +251,7 @@ export class Viewer {
     for (const [m, c] of this.ecos()) {
       S.copy(c.geo.boundingSphere).applyMatrix4(m.group.matrixWorld); const d = Math.max(this.slack(.01), S.center.distanceTo(this.cam.position) - S.radius), px = this.ortho ? c.big * this.h / this.viewH : c.big * K / d;
       if (c.seen !== m.vis || c.seen === undefined) { c.dead = this.offs(m, c) === c.n; c.seen = m.vis; }
-      c.cand = m.visible && !c.dead && px >= 1.2 && F.intersectsSphere(S); if (c.on) c.mesh.visible = m.visible && !c.occ && (!this.minPx || px >= this.minPx);
+      c.cand = m.visible && !c.dead && px >= 1.2 && F.intersectsSphere(S); if (c.on) { c.mesh.visible = m.visible && !c.occ && (!this.minPx || px >= this.minPx); this.lineVis(c, c.mesh.visible); }
       c.pri = c.pin ? 1e12 : !m.visible || c.dead || c.occ || !F.intersectsSphere(S) ? 0 : px; c.want = false; all.push([m, c]);
     }
     if (!all.length) return 0; all.sort((a, b) => b[1].pri - a[1].pri);
@@ -341,6 +351,29 @@ export class Viewer {
     return out;
   }
 
+  /* ---------- tubos vazados ---------- */
+  // Troca a malha de algumas peças. A original fica no bloco, com um número de fantasma que nunca é desenhado, para poder voltar
+  // novos: Map(peça -> { pos, nrm, idx, col: [r, g, b, a] })
+  vaza(m, novos) {
+    m.fant ||= new Set(); m.trocas ||= new Map(); const mexe = new Set(), movidas = [], por = [newChunk(false), newChunk(true)], feitos = [];
+    const poe = (c, transp) => { if (c.items.length) finish(c, d => { const { t, ...x } = d; feitos.push(x); }); por[transp ? 1 : 0] = newChunk(transp); };
+    for (const [id, g] of novos) {
+      if (m.trocas.has(id) || !m.items.has(id)) continue; const D = m.moves.get(id); if (D) { movidas.push([id, D.clone()]); this.setMove(m, id, null); const I = D.clone().invert(), R = new THREE.Matrix3().setFromMatrix4(I), q = V(); for (let i = 0; i < g.pos.length; i += 3) { q.set(g.pos[i], g.pos[i + 1], g.pos[i + 2]).applyMatrix4(I).toArray(g.pos, i); q.set(g.nrm[i], g.nrm[i + 1], g.nrm[i + 2]).applyMatrix3(R).toArray(g.nrm, i); } } const l = [], partes = m.items.get(id); let transp = false;
+      for (const [c, s] of partes) { transp ||= c.transp; let i = c.starts.indexOf(s); while (i >= 0 && c.items[i * 3] !== id) i = c.starts.indexOf(s, i + 1); if (i < 0) continue; c.items[i * 3] = id + FANT; m.fant.add(id + FANT); l.push([c, i]); mexe.add(c); }
+      m.trocas.set(id, { l, partes }); m.items.set(id, []); /* fica no mesmo lugar da lista; a parte nova entra em addPlain */ m.feats.delete(id); m.pesoC?.delete(id);
+      let c = por[transp ? 1 : 0]; const nv = g.pos.length / 3; if (c.pos.n / 3 + nv > MAX_VERTS) { poe(c, transp); c = por[transp ? 1 : 0]; } const b = c.pos.n / 3, s = c.idx.n; c.pos.need(nv * 3); c.nrm.need(nv * 4); c.col.need(nv * 4); c.idx.need(g.idx.length);
+      c.pos.a.set(g.pos, b * 3); for (let i = 0; i < nv; i++) { for (let k = 0; k < 3; k++) c.nrm.a[(b + i) * 4 + k] = g.nrm[i * 3 + k]; c.nrm.a[(b + i) * 4 + 3] = 0; c.col.a.set(g.col, (b + i) * 4); } for (let i = 0; i < g.idx.length; i++) c.idx.a[s + i] = g.idx[i] + b; c.pos.n += nv * 3; c.nrm.n += nv * 4; c.col.n += nv * 4; c.idx.n += g.idx.length; c.items.push(id, s, g.idx.length);
+    }
+    por.forEach((c, i) => poe(c, !!i)); m.ocos = [...(m.ocos || []), ...feitos.map(c => this.addPlain(m, c))]; this.refaz(m, mexe, movidas);
+  }
+  // Volta as peças pedidas, ou todas, ao que veio no arquivo
+  desvaza(m) {
+    if (!m.trocas?.size) return; const mexe = new Set(), movidas = [];
+    for (const id of m.trocas.keys()) { const D = m.moves.get(id); if (D) { movidas.push([id, D.clone()]); this.setMove(m, id, null); } }
+    for (const c of m.ocos || []) { this.freeQuery(c); this.dropLines(c); c.mesh.removeFromParent(); c.sel.removeFromParent(); c.geo.dispose(); c.selGeo.dispose(); m.chunks.splice(m.chunks.indexOf(c), 1); }
+    for (const [id, { l, partes }] of m.trocas) { for (const [c, i] of l) { c.items[i * 3] = id; mexe.add(c); } m.items.set(id, partes); m.feats.delete(id); m.pesoC?.delete(id); } m.ocos = []; m.trocas.clear(); m.fant.clear(); this.refaz(m, mexe, movidas);
+  }
+  refaz(m, mexe, movidas) { for (const c of mexe) this.dropLines(c); for (const [id, D] of movidas) this.setMove(m, id, D); m.compC = null; m.hasSel = true; if (movidas.length) this.settle(); this.refreshHidden(m); this.applyMats(); this.makeEdges(); this.emit('malhas', m); this.redraw(); }
   // Malha de cada peça em coordenadas do próprio arquivo (STEP e DWG)
   removeModel(id) {
     const m = this.models.get(id); if (!m) return;
@@ -353,6 +386,17 @@ export class Viewer {
     const b = new THREE.Box3();
     for (const c of m.chunks) b.union(c.geo.boundingBox.clone().applyMatrix4(m.group.matrixWorld));
     return m.nuvens ? this.nuvem.caixa(m, null, b) : b;
+  }
+  // Maior medida da peça. Peça inclinada: a diagonal da caixa enganaria, então procura a direção mais comprida pelos vértices
+  tamanho(m, e) {
+    const P = m.items.get(e) || []; let n = 0; for (const p of P) n += p[2]; if (!n) return 0; const dado = c => (c.eco && !c.pin ? c.mem : c);
+    // Bloco que está só no disco: vale a caixa da peça
+    if (P.some(p => !dado(p[0]))) { const b = new THREE.Box3(); for (const [c, , , i] of P) if (c.eco && !c.pin) { const a = c.info, k = i * 7; b.expandByPoint(V(a[k], a[k + 1], a[k + 2])).expandByPoint(V(a[k + 3], a[k + 4], a[k + 5])); } return Math.max(...b.getSize(V()).toArray()) * m.scale; }
+    const passo = Math.max(1, Math.floor(n / 3000)), pt = []; for (const [c, s, q] of P) { const d = dado(c); for (let i = s; i < s + q; i += passo) { const k = d.idx[i] * 3; pt.push(d.pos[k], d.pos[k + 1], d.pos[k + 2]); } }
+    const longe = a => { let r = a, L = -1; for (let i = 0; i < pt.length; i += 3) { const d = (pt[i] - pt[a]) ** 2 + (pt[i + 1] - pt[a + 1]) ** 2 + (pt[i + 2] - pt[a + 2]) ** 2; if (d > L) { L = d; r = i; } } return [r, L]; }, [a] = longe(0), [b] = longe(a), u = [0, 1, 2].map(k => pt[b + k] - pt[a + k]), l = Math.hypot(...u) || 1;
+    // A diagonal liga cantos opostos: projeta nas arestas do sentido do comprimento, que são as mais longas quase paralelas a ela
+    let melhor = 0, dir = u.map(x => x / l); for (const [c, s, q] of P) { const d = dado(c); for (let i = s, t = 0; i + 2 < s + q && t < 6000; i += 3, t++) for (let j = 0; j < 3; j++) { const x = d.idx[i + j] * 3, y = d.idx[i + (j + 1) % 3] * 3, w = [d.pos[y] - d.pos[x], d.pos[y + 1] - d.pos[x + 1], d.pos[y + 2] - d.pos[x + 2]], L = Math.hypot(...w), co = Math.abs(w[0] * u[0] + w[1] * u[1] + w[2] * u[2]) / (L * l || 1); if (co > .8) { const [lo, hi] = [Infinity, -Infinity], nota = L * co * co * co; if (nota > melhor) { melhor = nota; dir = w.map(z => z / L); } } } }
+    let lo = Infinity, hi = -Infinity; for (let i = 0; i < pt.length; i += 3) { const h = pt[i] * dir[0] + pt[i + 1] * dir[1] + pt[i + 2] * dir[2]; if (h < lo) lo = h; if (h > hi) hi = h; } return (hi - lo) * m.scale;
   }
   itemsBox(m, ids, b = new THREE.Box3()) {
     const v = V(), M = m.group.matrixWorld;
@@ -376,13 +420,13 @@ export class Viewer {
     return out.sort((a, b) => a.d - b.d);
   }
   applyMats() {
-    for (const m of this.models.values()) { m.group.visible = m.visible; if (m.plan) { for (const c of m.chunks) { c.mesh.material = this.planMat(m, c.plan); c.mesh.renderOrder = (m.plan.top ? 5 : 1.6) + (c.plan === 'wire' ? .2 : 0); } continue; } for (const c of m.chunks) { c.mesh.material = !this.duo && (this.style === 'visiveis' || this.style === 'ocultas') ? this.paper : (m.mats || this.mats)[this.xray || this.duo || this.dim ? 'ghost' : c.transp ? 'glass' : 'solid']; this.lineVis(c); } }
+    for (const m of this.models.values()) { m.group.visible = m.visible; if (m.plan) { for (const c of m.chunks) { c.mesh.material = this.planMat(m, c.plan); c.mesh.renderOrder = (m.plan.top ? 5 : 1.6) + (c.plan === 'wire' ? .2 : 0); } continue; } for (const c of m.chunks) { this.veste(m, c); this.lineVis(c); } }
     this.redraw();
   }
   // Uma cor única para o modelo inteiro; null volta às cores do IFC
   setColor(m, color) {
-    const old = m.mats; m.color = color; m.mats = null; if (m.tintas.size) for (const c of m.chunks) this.tinge(m, c);
-    if (color && !m.tintas.size) {
+    const old = m.mats; m.color = color; m.mats = null; const peca = m.tintas.size || m.vidros.size; if (peca) for (const c of m.chunks) this.tinge(m, c);
+    if (color && !peca) {
       const mk = o => new THREE.MeshLambertMaterial({ color, side: THREE.DoubleSide, ...o });
       m.mats = { solid: mk({ polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }), glass: mk({ transparent: true, opacity: .4, depthWrite: false }), ghost: mk({ transparent: true, opacity: .28, depthWrite: false }) };
     }
@@ -390,8 +434,8 @@ export class Viewer {
   }
   // Cores por peça: m.tintas guarda { peça: '#rrggbb' }. As cores do arquivo (c.col) não mudam; o que se desenha é uma cópia pintada
   pintado(m, c, col, idx) {
-    if (!m.tintas.size) return col; let o = null; const rgb = new Map(), lin = h => { let k = rgb.get(h); if (!k) { const x = new THREE.Color(h); rgb.set(h, (k = [x.r, x.g, x.b].map(y => Math.round(y * 255)))); } return k; };
-    for (let i = 0; i < c.n; i++) { const h = m.tintas.get(c.items[i * 3]) || m.color; if (!h) continue; o ||= col.slice(); const k = lin(h); for (let j = c.starts[i], e = j + c.items[i * 3 + 2]; j < e; j++) { const q = idx[j] * 4; o[q] = k[0]; o[q + 1] = k[1]; o[q + 2] = k[2]; } }
+    if (!m.tintas.size && !m.vidros.size) return col; let o = null; const rgb = new Map(), lin = h => { let k = rgb.get(h); if (!k) { const x = new THREE.Color(h); rgb.set(h, (k = [x.r, x.g, x.b].map(y => Math.round(y * 255)))); } return k; };
+    for (let i = 0; i < c.n; i++) { const h = m.tintas.get(c.items[i * 3]) || m.color, a = m.vidros.get(c.items[i * 3]); if (!h && !a) continue; o ||= col.slice(); const k = h && lin(h); for (let j = c.starts[i], e = j + c.items[i * 3 + 2]; j < e; j++) { const q = idx[j] * 4; if (k) { o[q] = k[0]; o[q + 1] = k[1]; o[q + 2] = k[2]; } if (a) o[q + 3] = Math.round(a * (c.transp ? col[q + 3] : 255)); } }
     return o || col;
   }
   tinge(m, c) {
@@ -412,16 +456,43 @@ export class Viewer {
     m.vis = (m.vis || 0) + 1;
     for (const c of m.chunks) {
       if (c.eco) { if (!c.on) continue; const n = this.offs(m, c); if (n === c.n && !c.pin) this.unload(m, c); else if (n || !c.full) { if (c.mem) { this.fill(m, c, c.mem); if (c.lines) this.lineIndex(m, c); } else c.redo = true; } continue; }
-      const none = !m.hidden.size && !m.deleted.size && !m.subst?.size; if (none && c.geo.index.array === c.idx) { if (c.lines) this.lineIndex(m, c); continue; }
-      if (c.geo.index.array === c.idx) c.geo.index.array = c.idx.slice(); const a = c.geo.index.array; let k = 0;
+      const veu = this.temVeu(m, c), none = !veu && !this.algumOff(m) && !m.subst?.size; if (none && c.geo.index.array === c.idx) { if (c.lines) this.lineIndex(m, c); continue; }
+      if (c.geo.index.array === c.idx) c.geo.index.array = c.idx.slice(); const a = c.geo.index.array; let k = 0, kc = 0;
       if (none) { a.set(c.idx); k = c.idx.length; } else {
-        for (let i = 0; i < c.n; i++) if (!this.off(m, c.items[i * 3])) { const s = c.starts[i], n = c.items[i * 3 + 2]; a.set(c.idx.subarray(s, s + n), k); k += n; }
+        [kc, k] = this.ordena(m, c, c.idx, a);
       }
-      c.geo.index.needsUpdate = true; c.geo.setDrawRange(0, k); if (c.lines) this.lineIndex(m, c);
+      this.grupos(m, c, veu, kc, k); c.geo.index.needsUpdate = true; c.geo.setDrawRange(0, k); if (c.lines) this.lineIndex(m, c);
     }
     this.refreshSel(m); this.redraw();
   }
-  off(m, e) { return m.hidden.has(e) || m.deleted.has(e) || (m.subst !== undefined && m.subst.has(e)); }
+  /* ---------- transparência por peça ---------- */
+  // m.vidros guarda { peça: opacidade de 0 a 1 }. No bloco, as peças opacas vêm primeiro e as transparentes depois, cada parte com o seu material
+  temVeu(m, c) { if (m.vidros.size) for (let i = 0; i < c.n; i++) if (m.vidros.has(c.items[i * 3])) return true; return false; }
+  ordena(m, c, idx, out) {
+    let k = 0, kc = 0; for (const veu of [false, true]) { if (veu) { kc = k; if (!m.vidros.size) break; } for (let i = 0; i < c.n; i++) { const e = c.items[i * 3]; if (m.vidros.has(e) !== veu || this.off(m, e)) continue; const s = c.starts[i], n = c.items[i * 3 + 2]; out.set(idx.subarray(s, s + n), k); k += n; } } return [kc, k];
+  }
+  grupos(m, c, veu, kc, k) { c.geo.clearGroups(); c.veu = veu; if (veu) { if (kc) c.geo.addGroup(0, kc, 0); if (k > kc) c.geo.addGroup(kc, k - kc, 1); } this.veste(m, c); }
+  // Material do bloco conforme o modo visual
+  veste(m, c) {
+    if (m.plan) return; const papel = !this.duo && (this.style === 'visiveis' || this.style === 'ocultas'), fantasma = this.xray || this.duo || this.dim, M = m.mats || this.mats, x = papel ? this.paper : M[fantasma ? 'ghost' : c.transp ? 'glass' : 'solid'];
+    c.mesh.material = c.veu ? [x, papel || fantasma ? x : this.mats.veu] : x;
+  }
+  // Muda a opacidade de algumas peças; 1 ou null volta ao normal
+  setVidros(m, pares) {
+    const had = m.vidros.size > 0, mexe = new Set(); for (const [e, a] of pares) { if (!m.items.has(e)) continue; a > 0 && a < 1 ? m.vidros.set(e, a) : m.vidros.delete(e); for (const p of m.items.get(e)) if (p[0].mesh) mexe.add(p[0]); }
+    if (m.color && had !== m.vidros.size > 0) { this.setColor(m, m.color); for (const c of m.chunks) mexe.add(c); }
+    for (const c of mexe) this.tinge(m, c); this.refreshHidden(m); this.applyMats();
+  }
+  algumOff(m) { return m.fant?.size > 0 || m.hidden.size > 0 || m.deleted.size > 0 || m.supr.size > 0; }
+  // Suprimida: continua na árvore, mas fora da vista, do peso, das interferências e das exportações até ser reativada
+  fora(m, e) { return m.deleted.has(e) || m.supr.has(e); }
+  setSupr(m, ids, on) {
+    const s = this.selection.get(m.id); for (const e of ids) if (m.items.has(e)) { if (on) { m.supr.add(e); s?.delete(e); } else m.supr.delete(e); }
+    if (s && !s.size) this.selection.delete(m.id); this.refreshHidden(m);
+  }
+  // Peça oculta embaixo do ponteiro: por um instante, só as ocultas contam
+  pickOculta(x, y) { this.soOcultas = true; try { return this.pick(x, y); } finally { this.soOcultas = false; } }
+  off(m, e) { if (this.soOcultas) return !m.hidden.has(e) || m.deleted.has(e) || m.supr.has(e) || !!m.fant?.has(e); return (m.fant !== undefined && m.fant.has(e)) || m.hidden.has(e) || m.deleted.has(e) || m.supr.has(e) || (m.subst !== undefined && m.subst.has(e)); }
   // Apagar só tira do programa e das exportações; o arquivo original fica como está
   setDeleted(m, ids, del) {
     const s = this.selection.get(m.id);
@@ -430,7 +501,7 @@ export class Viewer {
   }
   outsideBox(m) {
     const out = []; if (!this.box) return out;
-    for (const e of m.items.keys()) if (!m.deleted.has(e) && !this.itemsBox(m, [e]).intersectsBox(this.box)) out.push(e);
+    for (const e of m.items.keys()) if (!this.fora(m, e) && !this.itemsBox(m, [e]).intersectsBox(this.box)) out.push(e);
     return out;
   }
   setHidden(m, ids, hide) { for (const e of ids) if (m.items.has(e)) hide ? m.hidden.add(e) : m.hidden.delete(e); this.refreshHidden(m); }
@@ -503,7 +574,7 @@ export class Viewer {
   bounds() { const b = new THREE.Box3(); for (const m of this.models.values()) if (m.visible) b.union(this.modelBox(m)); return b; }
   visibleBox() {
     const b = new THREE.Box3();
-    for (const m of this.models.values()) if (m.visible) m.hidden.size || m.deleted.size || m.subst?.size ? this.itemsBox(m, [...m.items.keys()].filter(e => !this.off(m, e)), b) : b.union(this.modelBox(m));
+    for (const m of this.models.values()) if (m.visible) this.algumOff(m) || m.subst?.size ? this.itemsBox(m, [...m.items.keys()].filter(e => !this.off(m, e)), b) : b.union(this.modelBox(m));
     if (this.box && this.box.on && !b.isEmpty()) { const k = b.clone().intersect(this.box); if (!k.isEmpty()) return k; }
     return b;
   }
@@ -585,7 +656,7 @@ export class Viewer {
     const F = new THREE.Frustum().setFromProjectionMatrix(new THREE.Matrix4().multiplyMatrices(this.cam.projectionMatrix, this.cam.matrixWorldInverse)), S = new THREE.Sphere(), K = this.h / (2 * Math.tan(FOV / 2 * RAD)), now = performance.now();
     for (const m of this.models.values()) for (const c of m.chunks) {
       if (c.eco) continue; S.copy(c.geo.boundingSphere).applyMatrix4(m.group.matrixWorld); const d = Math.max(this.slack(.01), S.center.distanceTo(this.cam.position) - S.radius), px = this.ortho ? c.big * this.h / this.viewH : c.big * K / d;
-      c.cand = m.visible && px >= .8 && c.geo.drawRange.count > 0 && F.intersectsSphere(S); const on = c.cand && !c.occ && (!this.minPx || px >= this.minPx); c.mesh.visible = on; if (c.lines) { c.lines.a.visible = on && this.lined && !this.duo && !this.dim; c.lines.b.visible = c.lines.a.visible && this.style === 'ocultas'; } if (on || c.sel.visible) c.last = now;
+      c.cand = m.visible && px >= .8 && c.geo.drawRange.count > 0 && F.intersectsSphere(S); const on = c.cand && !c.occ && (!this.minPx || px >= this.minPx); c.mesh.visible = on; this.lineVis(c, on); if (on || c.sel.visible) c.last = now;
       else if (!c.freed && c.last && now - c.last > 15000) { c.geo.dispose(); c.selGeo.dispose(); c.lines?.g.dispose(); c.freed = true; } if (on) c.freed = false;
     }
     clearTimeout(this.tidy); if ([...this.models.values()].some(m => m.chunks.some(c => !c.eco && !c.mesh.visible && !c.freed && c.last))) this.tidy = setTimeout(() => this.redraw(), 16000);
@@ -710,7 +781,13 @@ export class Viewer {
   // Troca os pedaços de uma linha tracejada pela linha inteira
   inteiras(m, S) { const R = m.plan.retas; if (!R?.size) return S; const vi = new Set(), o = []; for (const s of S) { const q = R.get(s.id); if (!q) { o.push(s); continue; } if (vi.has(s.id)) continue; vi.add(s.id); const D = m.moves.get(s.id), f = (x, y) => { const p = V(x * m.scale, y * m.scale, 0); if (D) p.applyMatrix4(D); return p.applyMatrix4(m.group.matrixWorld); }; o.push({ ...s, a: f(q[0], q[1]), b: f(q[2], q[3]) }); } return o; }
   // Além dos encaixes do modelo: cruzamento de linhas infinitas e, para criá-las, o plano horizontal quando não há peça sob o ponteiro
+  // Baricentro que está na tela também serve de ponto de medida. Ele fica dentro da peça ou no vazio, então não depende de acertar uma face
+  snapCG(x, y) { let b = null; for (const k of this.cgs || []) { const p = this.toScene(k.p); if (!this.front(p)) continue; const [X, Y] = this.screen(p), d = Math.hypot(X - x, Y - y); if (d < (k.g ? 14 : 9) && (!b || d < b.d)) b = { d, p }; } return b; }
   snapAt(x, y) {
+    const s = this.snapE(x, y), b = this.snapCG(x, y); if (!b) return s; if (s && /canto|meio|cruz|centro/.test(s.kind)) { const [X, Y] = this.screen(s.p); if (Math.hypot(X - x, Y - y) < b.d) return s; }
+    return { p: b.p, kind: 'centro', hit: s?.hit || { m: [...this.models.values()].find(q => q.visible), p: b.p } };
+  }
+  snapE(x, y) {
     const s = this.snapM(x, y); if (!/^(eixo|dist|ang|coord|poli|area|menos|volume|ponto|piquete)$/.test(this.tool)) return s; const m = () => [...this.models.values()].find(q => q.visible);
     const E = this.oculto?.has('eixo') ? [] : this.marks.filter(k => k.kind === 'eixo' && k.on !== false).slice(0, 200); let best = null;
     for (let i = 0; i < E.length; i++) for (let j = i + 1; j < E.length; j++) { const a = E[i], b = E[j], ux = a.q[0] - a.p[0], uy = a.q[1] - a.p[1], wx = b.q[0] - b.p[0], wy = b.q[1] - b.p[1], D = ux * wy - uy * wx; if (Math.abs(D) < 1e-6 * Math.hypot(ux, uy) * Math.hypot(wx, wy) || !D) continue; const t = ((b.p[0] - a.p[0]) * wy - (b.p[1] - a.p[1]) * wx) / D, p = this.toScene([a.p[0] + ux * t, a.p[1] + uy * t, a.p[2]]); if (!this.front(p)) continue; const [X, Y] = this.screen(p), d = Math.hypot(X - x, Y - y); if (d < 12 && (!best || d < best.d)) best = { d, p }; }
@@ -886,6 +963,8 @@ export class Viewer {
       for (const [w, c] of [[4, '#ffffffb0'], [forte ? 2.6 : 1.6, col]]) { g.setLineDash(c === col ? [16, 5, 3, 5] : []); g.lineWidth = w; g.strokeStyle = c; g.beginPath(); g.moveTo(...l[0]); g.lineTo(...l[1]); g.stroke(); } g.setLineDash([]); if (!nome) return null;
       const m = this.segment(at(e.lo), at(e.hi)), n = (m && recorta(m, 18)) || recorta(s, 18); return n && [n, nome, col];
     };
+    // Baricentros: o do conjunto com o peso ao lado, o de cada peça menor
+    for (const k of this.cgs || []) { const p = this.toScene(k.p); if (!this.front(p)) continue; const [x, y] = this.screen(p), R = k.g ? 10 : 5; g.lineWidth = k.g ? 2 : 1.2; g.fillStyle = '#fff'; g.strokeStyle = '#111'; g.beginPath(); g.arc(x, y, R, 0, 7); g.fill(); g.fillStyle = '#111'; for (const a of [0, Math.PI]) { g.beginPath(); g.moveTo(x, y); g.arc(x, y, R, a, a + Math.PI / 2); g.closePath(); g.fill(); } g.beginPath(); g.arc(x, y, R, 0, 7); g.stroke(); if (k.g) { g.beginPath(); for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { g.moveTo(x + dx * R, y + dy * R); g.lineTo(x + dx * (R + 7), y + dy * (R + 7)); } g.stroke(); } if (k.t) tag(p, [k.t], k.g ? '#8a1f6b' : '#4b5a66', 16, k.g ? -16 : -10); }
     const bolhas = []; for (const k of this.marks) if (k.kind === 'eixo' && k.on !== false && (k.hot || !this.oculto?.has('eixo'))) { const b = eixo(k.p, k.q, k.name, k.hot ? '#b3420b' : k.color, k.hot); if (b) bolhas.push(b); }
     for (const [[a, b], t, c] of bolhas) { bolha(a, t, c); if (Math.hypot(a[0] - b[0], a[1] - b[1]) > 40) bolha(b, t, c); }
     for (const k of this.marks) if (k.kind !== 'eixo' && k.on !== false && (k.hot || !this.oculto?.has(k.kind))) {
@@ -1162,7 +1241,7 @@ export class Viewer {
       };
     });
     el.addEventListener('pointerleave', () => { if (this.hotCube || this.overCube) { this.hotCube = null; this.overCube = false; this.redraw(); } });
-    const end = e => { const d = drag; drag = null; if (d && d.win) { const q = this.marq, [x, y] = at(e), add = e.ctrlKey || e.metaKey; if (e.type !== 'pointerup') { this.marq = null; this.redraw(); } else if (q) this.window({ ...q, x1: x, y1: y }, e.shiftKey ? 'sub' : add ? 'add' : ''); else if (!d.moved) this.click(d.sx, d.sy, add || e.shiftKey); return; } if (d && d.cube) { if (!d.moved && e.type === 'pointerup') this.cubeClick(d.cube); return; } if (d && d.was) { this.settle(); this.emit('moved', d.was); return; } if (d && !d.moved && d.b === 0 && e.type === 'pointerup') this.click(d.sx, d.sy, e.ctrlKey || e.metaKey); };
+    const end = e => { const d = drag; drag = null; if (d && d.win) { const q = this.marq, [x, y] = at(e), add = e.ctrlKey || e.metaKey; if (e.type !== 'pointerup') { this.marq = null; this.redraw(); } else if (q) this.window({ ...q, x1: x, y1: y }, e.shiftKey ? 'sub' : add ? 'add' : ''); else if (!d.moved) this.click(d.sx, d.sy, add || e.shiftKey); return; } if (d && d.cube) { if (!d.moved && e.type === 'pointerup') this.cubeClick(d.cube); return; } if (d && d.was) { this.settle(); this.emit('moved', d.was); return; } if (d && !d.moved && d.b === 0 && e.type === 'pointerup') this.click(d.sx, d.sy, e.ctrlKey || e.metaKey); if (d && !d.moved && d.b === 2 && e.type === 'pointerup' && this.models.size) { const c = this.cubeAt(); if (this.flat || Math.hypot(d.sx - c.x, d.sy - c.y) >= 60) this.emit('ctx', e.clientX, e.clientY, d.sx, d.sy); } };
     el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
     el.addEventListener('dblclick', e => { if (/^(area|menos|volume|poli|edlinha)$/.test(this.tool)) { const l = this.draft; if (l.length > (/^(poli|edlinha)$/.test(this.tool) ? 2 : 3) && l.at(-1).distanceTo(l.at(-2)) < 1e-9) l.pop(); this.closeArea(); return; } if (this.cubeHit(...at(e))) return; if (this.flat && this.tool === 'select' && this.selection.size && this.on.duplo) { this.emit('duplo'); return; } if ((this.tool === 'select' || this.tool === 'mover') && this.selection.size) this.fit(); });
     el.addEventListener('wheel', e => { e.preventDefault(); const [x, y] = at(e); this.zoom(x, y, Math.sign(e.deltaY) * Math.min(1, Math.abs(e.deltaY) / 100 + .1)); }, { passive: false });

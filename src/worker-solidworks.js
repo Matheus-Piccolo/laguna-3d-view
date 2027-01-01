@@ -1,5 +1,6 @@
 // Peças e montagens do SolidWorks: monta a cena com as malhas gravadas nos próprios arquivos
 import { abrir, arvore, erro, guardadas, peca, propriedades, tela, vezes } from './solidworks.js';
+import { repetidas, reparte } from './sw-corpos.js';
 import { acharEm } from './achar.js';
 import { setEco } from './malha.js';
 import { novaCena, corpo, fecha } from './cena.js';
@@ -7,13 +8,17 @@ import { novaCena, corpo, fecha } from './cena.js';
 const post = (m, t) => self.postMessage(m, t || []), GRUPO = 1e8, CINZA = [202, 209, 238], sem = s => s.replace(/@[^/]*/g, ''), base = p => String(p).split(/[\\/]/).pop();
 const info = new Map(), pedidos = new Map(); let nPed = 0;
 // Peças que não têm malha dentro da montagem são lidas da pasta dela
-const pede = arq => new Promise(ok => { const k = ++nPed; pedidos.set(k, ok); post({ t: 'vizinho', k, arq }); });
+const pede = (arq, novo) => new Promise(ok => { const k = ++nPed; pedidos.set(k, ok); post({ t: 'vizinho', k, arq, novo }); });
+// Tamanho e quantidade de pontos: diz se duas malhas da mesma peça são diferentes
+const medida = l => { const b = [1 / 0, 1 / 0, 1 / 0, -1 / 0, -1 / 0, -1 / 0]; let n = 0; for (const f of l) { const P = f.pos; n += P.length; for (let i = 0; i < P.length; i++) { const j = i % 3; if (P[i] < b[j]) b[j] = P[i]; if (P[i] > b[j + 3]) b[j + 3] = P[i]; } } return { b, n }; };
 
+// A mesma peça aparece muitas vezes na montagem: a divisão em corpos é feita uma vez só
+const divisoes = new WeakMap(), divide = (g, q) => { let D = divisoes.get(g); if (!D) divisoes.set(g, (D = reparte(g.faces, q.corpos.map(c => c.n)).map(([a, z]) => ({ a, z, fora: new Set(repetidas(g.faces.slice(a, z))) })))); return D; };
 /** Junta as faces guardadas com os corpos e cores da montagem: [{ nome, material, faces }] */
 function junta(g, q) {
   const antes = g.antes.at(-1), cor = (f, i, c) => { const a = q?.faces.get(i) || (f.cor && f) || (c?.cor && c) || q?.geral || antes || { cor: CINZA, alfa: 1 }; return { ...f, cor: a.cor, alfa: a.alfa }; };
   if (!q || q.n !== g.faces.length || !q.corpos.length) return [{ nome: '', material: '', faces: g.faces.map((f, i) => cor(f, -1, null)) }];
-  let i = 0; return q.corpos.map(c => ({ nome: c.nome, material: c.material, faces: g.faces.slice(i, i + c.n).map(f => cor(f, i++, c)) }));
+  const D = divide(g, q); return D.map(({ a, z, fora }, j) => { const c = q.corpos[j]; return { nome: c.nome, material: c.material, faces: g.faces.slice(a, z).map((f, i) => (fora.has(i) ? null : cor(f, a + i, c))).filter(Boolean) }; });
 }
 async function carrega(d) {
   setEco(d.eco); post({ t: 'progress', p: .05, stage: 'lendo o SolidWorks' }); const arq = abrir(d.bytes), cena = Object.assign(novaCena(), { chapas: [0, 0, 0] }), els = {}, dados = {}, hidden = [], faltam = new Set(), config = new Set(); let id = 0, grupos = 0, count = 0;
@@ -23,7 +28,7 @@ async function carrega(d) {
     if (!l.length) return null; if (l.length === 1) { els[l[0]][1] = nome; return { id: l[0], c: [] }; }
     const g = GRUPO + ++grupos; els[g] = ['Conjunto', nome, '', '']; info.set(g, { rows: linhas }); return { id: g, c: l.map(x => ({ id: x, c: [] })) };
   };
-  let raiz = null; const arv = arvore(arq);
+  let raiz = null, listaNovas = []; const arv = arvore(arq);
   if (!arv) {
     const cs = peca(arq); if (!cs) throw erro('o arquivo não tem a malha de tela gravada. Abra no SolidWorks, reconstrua com Ctrl+Q e salve de novo.');
     raiz = poe(cs, null, nomeArq, [['Arquivo', d.nome], ...prop]); raiz = raiz && { id: 0, c: [raiz] };
@@ -38,25 +43,30 @@ async function carrega(d) {
       try { let by = acha(arq, n) || await pede(x.arq); for (let i = pais.length - 1; !by && i >= 0; i--) by = acha(await montagem(pais[i]), n); if (by) { const a = abrir(by); r = { corpos: peca(a), rows: propriedades(a), config: a.config }; } } catch { /* conta como ausente */ }
       lidos.set(n, r); return r;
     };
+    // Peça alterada depois que a montagem foi salva: a malha guardada na montagem é a antiga, vale a do arquivo da peça
+    const novas = new Map(), recentes = new Set(), nova = async (x, g) => {
+      const n = base(x.arq); if (!n) return null; if (!novas.has(n)) { let r = null; try { const by = await pede(x.arq, true); if (by) { const a = abrir(by); r = { corpos: peca(a), config: a.config }; } } catch { /* vale a da montagem */ } novas.set(n, r); } const r = novas.get(n); if (!r?.corpos || (r.config && x.config && r.config !== x.config)) return null;
+      const A = medida(g.faces), B = medida(r.corpos.flatMap(c => c.faces)); if (A.n === B.n && A.b.every((q, i) => Math.abs(q - B.b[i]) < 1e-6)) return null; recentes.add(n); return r.corpos;
+    };
     const anda = async (l, M, oculto, pais = []) => {
       const s = [];
       for (const x of l) {
         const T = M ? vezes(x.M, M) : x.M, esc = oculto || x.oculto, linhas = [['Arquivo', base(x.arq)], ...(x.config ? [['Configuração', x.config]] : [])];
         if (x.montagem) { const c = await anda(x.filhos, T, esc, [...pais, x]); if (c.length) { const g = GRUPO + ++grupos; els[g] = ['Conjunto', x.nome, '', '']; info.set(g, { rows: linhas }); s.push({ id: g, c }); } continue; }
         const g = cache.de(x.caminho); let corpos = null;
-        if (g) corpos = junta(g, cores.get(sem(x.caminho)) || cores.get(cache.dono(x.caminho) || ''));
+        if (g) corpos = await nova(x, g) || junta(g, cores.get(sem(x.caminho)) || cores.get(cache.dono(x.caminho) || ''));
         else { const r = await doArquivo(x, pais); if (r?.corpos) { corpos = r.corpos; linhas.push(...r.rows); if (r.config && x.config && r.config !== x.config) config.add(x.nome); } else if (!esc) faltam.add(base(x.arq) || x.nome); }
         if (corpos) { const n = poe(corpos, T, x.nome, linhas, esc); if (n) s.push(n); }
         if (++feitos % 25 === 0) post({ t: 'progress', p: .1 + .85 * feitos / total, stage: 'montando a geometria' });
       }
       return s;
     };
-    const c = await anda(arv.filhos, null, false); if (c.length) { const g = GRUPO + ++grupos; els[g] = ['Conjunto', nomeArq, '', '']; info.set(g, { rows: [['Arquivo', d.nome], ...(arv.config ? [['Configuração', arv.config]] : []), ...prop] }); raiz = { id: 0, c: [{ id: g, c }] }; }
+    const c = await anda(arv.filhos, null, false); listaNovas = [...recentes]; if (c.length) { const g = GRUPO + ++grupos; els[g] = ['Conjunto', nomeArq, '', '']; info.set(g, { rows: [['Arquivo', d.nome], ...(arv.config ? [['Configuração', arv.config]] : []), ...prop] }); raiz = { id: 0, c: [{ id: g, c }] }; }
     if (!raiz && faltam.size) throw erro(['as peças desta montagem não foram encontradas. Deixe os arquivos SLDPRT na mesma pasta, ou abra a montagem no SolidWorks e salve de novo. Faltou: {0}', [...faltam].slice(0, 4).join(', ')].join('\u0001'));
   }
   if (!raiz) throw erro('o arquivo não tem geometria 3D para mostrar.');
   fecha(cena);
-  post({ t: 'done', origin: cena.origem, tris: cena.tris, count, tree: raiz, els, unit: 1, map: null, hidden, yup: !(arv && cena.chapas[2] > cena.chapas[1] * 1.5), chapas: cena.chapas, dados, faltam: [...faltam], outraConfig: [...config], schema: arq.ano ? `SolidWorks ${arq.ano}` : 'SolidWorks' });
+  post({ t: 'done', origin: cena.origem, tris: cena.tris, count, tree: raiz, els, unit: 1, map: null, hidden, yup: !(arv && cena.chapas[2] > cena.chapas[1] * 1.5), chapas: cena.chapas, dados, faltam: [...faltam], outraConfig: [...config], recentes: listaNovas, schema: arq.ano ? `SolidWorks ${arq.ano}` : 'SolidWorks' });
 }
 const props = (id, name) => { const x = info.get(id) || { rows: [] }, b = x.b; return [{ sys: true, name: 'Identificação', rows: [['Classe', { k: b ? 'Peça SolidWorks' : 'Conjunto SolidWorks' }], ['Nome', name || '']] }, ...(x.rows.length ? [{ name: 'SolidWorks', rows: x.rows }] : []), ...(b ? [{ sys: true, name: 'Dimensões gerais', rows: ['X', 'Y', 'Z'].map((a, j) => [`Em ${a}`, { m: b[1][j] - b[0][j] }]) }] : [])]; };
 self.onmessage = async ({ data: d }) => {

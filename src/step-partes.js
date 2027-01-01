@@ -9,8 +9,8 @@ const mul = (A, B) => { const C = new Array(12); for (let r = 0; r < 3; r++) for
 const inv = A => { const R = [A[0], A[4], A[8], A[1], A[5], A[9], A[2], A[6], A[10]], t = [A[3], A[7], A[11]], o = []; for (let r = 0; r < 3; r++) o.push(R[r * 3], R[r * 3 + 1], R[r * 3 + 2], -(R[r * 3] * t[0] + R[r * 3 + 1] * t[1] + R[r * 3 + 2] * t[2])); return o; };
 export const ID = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0];
 
-export function plan(bytes, cores) {
-  const f = parse(bytes), n = f.ids.length; if (!n) return null; const raw = f.raw, k = id => f.at.get(id), arg = id => { const i = k(id); return i === undefined ? null : split(raw(i)); };
+export function plan(bytes, cores, f = parse(bytes)) {
+  const n = f.ids.length; if (!n) return null; const raw = f.raw, k = id => f.at.get(id), arg = id => { const i = k(id); return i === undefined ? null : split(raw(i)); };
   const by = new Map(); f.types.forEach((t, i) => { const a = by.get(t); a ? a.push(i) : by.set(t, [i]); }); const all = t => (by.get(t) || []);
   if (all('EXTERNALLY_DEFINED_CLASS').length || all('DOCUMENT_FILE').length || all('ASSEMBLY_COMPONENT_USAGE').length) return null;
   /* produtos */

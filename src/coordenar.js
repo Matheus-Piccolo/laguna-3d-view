@@ -4,7 +4,7 @@ import { Vector3 } from 'three';
 import { fmtM, unit } from './viewer.js';
 import { loc, T, N, P, E, errText } from './idioma.js';
 
-export function coordenar({ v, docs, el, $, cls, mark, toast, menu, trash, getViews, applyView, showR }) {
+export function coordenar({ filtros, reativa, v, docs, el, $, cls, mark, toast, menu, trash, getViews, applyView, showR }) {
   const line = (t, fn, dis = false, tip = t) => el('button', { className: 'line', textContent: t, title: tip, disabled: dis, onclick: fn });
   const sel = (list, val, fn, label) => { const s = el('select', { ariaLabel: label || '', onchange: e => fn(e.target.value) }, ...list.map(([k, t]) => el('option', { value: k, textContent: t }))); s.value = val; return s; };
   const norm = s => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
@@ -32,45 +32,44 @@ export function coordenar({ v, docs, el, $, cls, mark, toast, menu, trash, getVi
   const groups = rows => { const m = new Map(); for (const [t, a, b, len] of rows) if (a && b) { if (!m.has(t)) m.set(t, []); m.get(t).push([a, len ? b + ' m' : b]); } return [...m].map(([name, rows]) => ({ name, n: name, rows })); };
 
   /* ---------- conjuntos de busca ---------- */
-  let sets = [], rules = [{ f: 'nome', p: '', op: 'tem', v: '' }], found = null, busy = false;
-  const FIELDS = () => [['nome', T('Nome')], ['classe', T('Classe')], ['prop', T('Propriedade')]], OPS = () => [['tem', T('contém')], ['ig', T('é igual a')], ['dif', T('é diferente de')], ['mai', T('maior que')], ['men', T('menor que')], ['ex', T('existe')]];
-  const number = s => { const m = /^\s*(-?\d+(?:[.,]\d+)?)/.exec(String(s)); return m ? Number(m[1].replace(',', '.')) : NaN; };
-  function hit(op, val, want) {
-    const a = norm(val), b = norm(want), x = number(val), y = number(want), nums = /^\s*-?\d+(?:[.,]\d+)?\s*$/.test(want) && !Number.isNaN(x) && /^\s*-?\d+(?:[.,]\d+)?(\s?\S{0,3})?\s*$/.test(val), eq = nums ? Math.abs(x - y) < 1e-6 : a === b;
-    return op === 'ex' ? a !== '' : op === 'tem' ? a.includes(b) : op === 'ig' ? eq : op === 'dif' ? !eq : op === 'mai' ? x > y : x < y;
-  }
-  async function query(rs, onP) {
-    const out = new Map(), need = rs.some(r => r.f === 'prop'), list = [...docs.values()].filter(d => v.models.has(d.id));
-    for (const [i, d] of list.entries()) {
-      const m = v.models.get(d.id), tab = need ? await table(d, p => onP && onP((i + p) / list.length)) : null, ids = new Set();
-      for (const id of m.items.keys()) {
-        if (m.deleted.has(id)) continue; const e = d.els[id] || ['', ''];
-        const ok = rs.every(r => { if (r.f === 'nome') return hit(r.op, e[1], r.v); if (r.f === 'classe') return r.op === 'dif' ? hit('dif', e[0], r.v) && hit('dif', cls(e[0]), r.v) : hit(r.op, e[0], r.v) || hit(r.op, cls(e[0]), r.v);
-          const w = norm(r.p), rows = (tab.get(id) || []).filter(x => norm(x[1]) === w || norm(x[0] + ' / ' + x[1]) === w); return r.op === 'dif' ? rows.length > 0 && rows.every(x => hit('dif', x[2], r.v)) : rows.some(x => hit(r.op, x[2], r.v)); });
-        if (ok) ids.add(id);
-      }
-      if (ids.size) out.set(d.id, ids);
-    }
-    return out;
-  }
+  let sets = [], rules = null, ouE = false, soVe = false, found = null, busy = false, vezF = 0, nomesP = null; const F = filtros(rowsOf), VAL = new WeakMap(); // condição -> valores existentes
+  const regras = () => (rules ||= [F.novo('material')]), query = (rs, onP, o = {}) => { const my = ++vezF; return F.busca(rs.map(F.arruma), { ...o, vale: () => my === vezF, passo: onP }); };
   const size = m => [...m.values()].reduce((s, x) => s + x.size, 0), copy = m => new Map([...m].map(([k, s]) => [k, new Set(s)]));
-  const resolve = async s => (s.rules ? query(s.rules) : new Map([...s.ids].filter(([k]) => v.models.has(k)).map(([k, x]) => [k, new Set([...x].filter(i => { const m = v.models.get(k); return m.items.has(i) && !m.deleted.has(i); }))])));
+  const resolve = async s => (s.rules ? (await query(s.rules, undefined, { ou: !!s.ou, visivel: !!s.ve })) || new Map() : new Map([...s.ids].filter(([k]) => v.models.has(k)).map(([k, x]) => [k, new Set([...x].filter(i => { const m = v.models.get(k); return m.items.has(i) && !v.fora(m, i); }))])));
   async function run(fn) { if (busy) return; busy = true; paintSets(); try { await fn(); } catch (e) { console.error(e); toast(errText(e), true); } finally { busy = false; paintSets(); } }
   const bar = p => { const b = $('#p-conjuntos .bar'); if (b) { b.hidden = false; b.firstChild.style.width = p * 100 + '%'; } };
+  // Lista de valores que existem no modelo, com a quantidade, para marcar como num filtro de planilha
+  async function listaDe(r, box) {
+    const st = box.querySelector('.st'); let e = VAL.get(r); const k = [r.f, r.p, soVe].join('|');
+    if (!e || e.k !== k || e.rev !== revF || r.f === 'sit' || r.f === 'grupo') { const my = (r.vez = (r.vez || 0) + 1); st.textContent = T('Lendo os valores…'); let l; try { l = await F.existentes(r, { visivel: soVe, vale: () => r.vez === my && box.isConnected, passo: p => { if (st.isConnected) st.textContent = T('Lendo os valores… {0}%', Math.round(p * 100)); } }); } catch (x) { console.error(x); if (st.isConnected) st.textContent = errText(x); return; } if (!l || !box.isConnected) return; e = { k, rev: revF, l }; VAL.set(r, e); }
+    let q = ''; const rol = el('div', { className: 'rol' }), desenha = () => { const w = norm(q), l = e.l.filter(x => !w || norm(x.t).includes(w)); rol.replaceChildren(...l.slice(0, 400).map(x => el('label', { title: x.t }, el('input', { type: 'checkbox', checked: r.l.includes(x.k), onchange: ev => { r.l = ev.target.checked ? [...r.l, x.k] : r.l.filter(y => y !== x.k); } }), x.cor ? el('i', { className: 'pt', style: `background:${x.cor}` }) : null, el('span', { textContent: x.t }), el('small', { textContent: N(x.n) }))), l.length > 400 ? el('p', { className: 'note', textContent: T('Mostrando 400 de {0}. Digite para achar o valor.', N(l.length)) }) : ''); };
+    st.remove(); desenha(); box.replaceChildren(e.l.length > 8 ? el('input', { type: 'text', placeholder: T('Achar na lista'), ariaLabel: T('Achar na lista'), oninput: x => { q = x.target.value; desenha(); }, onkeydown: x => x.stopPropagation() }) : '', rol, ...(e.l.length ? [] : [el('p', { className: 'note', textContent: T('Nenhum valor encontrado nos modelos abertos.') })]));
+  }
+  let revF = 0; const mudouF = () => { revF++; nomesP = null; for (const d of docs.values()) { d.pavs = null; } };
+  // Atalhos no topo do filtro: o que a pessoa mudou, com a quantidade
+  function contas() {
+    const b = $('#p-conjuntos .atal'); if (!b) return; const q = { Suprimido: 0, Oculto: 0, 'Peso alterado por você': 0, 'Material escolhido por você': 0, 'Tubo vazado': 0 };
+    for (const d of docs.values()) { const m = v.models.get(d.id); if (!m || m.boneco) continue; const vivo = e => m.items.has(e) && !m.deleted.has(e); q.Suprimido += [...m.supr].filter(vivo).length; for (const e of m.hidden) if (vivo(e) && !m.supr.has(e)) q.Oculto++; for (const e of d.pesoM?.keys() || []) if (vivo(e)) q['Peso alterado por você']++; for (const e of d.mat?.keys() || []) if (vivo(e)) q['Material escolhido por você']++; q['Tubo vazado'] += m.trocas?.size || 0; }
+    const k = JSON.stringify(q); if (b.dataset.k === k + busy) return; b.dataset.k = k + busy; b.replaceChildren(...Object.entries({ Suprimido: 'Suprimidos', Oculto: 'Ocultos', 'Peso alterado por você': 'Peso alterado', 'Material escolhido por você': 'Material alterado', 'Tubo vazado': 'Tubos vazados' }).map(([a, t]) => el('button', { type: 'button', className: 'chip', disabled: !q[a] || busy, onclick: () => { rules = [{ ...F.novo('sit'), l: [a] }]; ouE = soVe = false; paintSets(); $('#p-conjuntos .filtra').click(); } }, el('span', { textContent: T(t) }), el('small', { textContent: N(q[a]) }))));
+  }
   function paintSets() {
-    const box = $('#p-conjuntos'), has = v.models.size > 0; box.replaceChildren(el('h3', { textContent: T('Buscar por propriedade') }));
-    const names = new Set(); for (const d of docs.values()) if (d.tab) for (const rows of d.tab.values()) { if (names.size > 3000) break; for (const r of rows) names.add(r[1]); }
-    const dl = el('datalist', { id: 'dlp' }, ...[...names].sort().map(n => el('option', { value: n }))); box.append(dl);
-    rules.forEach((r, i) => box.append(el('div', { className: 'rule' }, sel(FIELDS(), r.f, k => { r.f = k; paintSets(); if (k === 'prop' && !names.size && has) run(async () => { for (const d of docs.values()) if (v.models.has(d.id)) await table(d, bar); }); }, T('Onde procurar')),
-      r.f === 'prop' ? el('input', { type: 'text', value: r.p, placeholder: T('Nome da propriedade'), ariaLabel: T('Nome da propriedade'), oninput: e => { r.p = e.target.value; } }) : null, sel(OPS(), r.op, k => { r.op = k; paintSets(); }, T('Condição')),
-      r.op === 'ex' ? null : el('input', { type: 'text', value: r.v, placeholder: T('Valor'), ariaLabel: T('Valor'), oninput: e => { r.v = e.target.value; }, onkeydown: e => { if (e.key === 'Enter') go(); } }), rules.length > 1 ? trash(() => { rules.splice(i, 1); paintSets(); }) : null)));
-    box.querySelectorAll('.rule input').forEach(i => { if (i.placeholder === T('Nome da propriedade')) i.setAttribute('list', 'dlp'); });
-    const go = () => run(async () => { found = await query(rules, bar); v.setSelection(copy(found)); });
-    box.append(el('div', { className: 'btns' }, line(T('Mais uma condição'), () => { rules.push({ f: 'nome', p: '', op: 'tem', v: '' }); paintSets(); }), el('button', { className: 'primary', textContent: T('Buscar'), disabled: !has || busy, onclick: go })), el('div', { className: 'bar', hidden: !busy }, el('i')));
-    if (found) { const n = size(found); box.append(el('div', { className: 'res' }, el('span', { textContent: n ? P(n, 'encontrado', 'encontrados') : T('Nada encontrado com essas condições.') }), n ? line(T('Isolar'), () => { v.isolate(copy(found)); v.fit(false); mark(); }) : null, n ? line(T('Salvar busca'), () => { sets.push({ name: rules.map(r => (r.f === 'prop' ? r.p + ' ' : '') + r.v).join(', ').trim() || T('Conjunto {0}', sets.length + 1), rules: rules.map(r => ({ ...r })) }); mark(); paintSets(); paintClash(); }) : null)); }
+    const box = $('#p-conjuntos'), has = v.models.size > 0, R = regras(); box.replaceChildren(el('h3', { textContent: T('Filtro avançado') }), el('div', { className: 'atal' })); queueMicrotask(contas);
+    const entra = e => { e.stopPropagation(); if (e.key === 'Enter') { e.target.blur(); go(); } }, campo = (r, k, dica, num) => el('input', { type: 'text', inputMode: num ? 'decimal' : 'text', value: r[k], placeholder: dica, ariaLabel: dica, oninput: e => { r[k] = e.target.value; }, onkeydown: entra });
+    if (R.length > 1) box.append(el('div', { className: 'eou' }, sel([['e', T('Atender a todas as condições')], ['ou', T('Atender a qualquer uma')]], ouE ? 'ou' : 'e', k => { ouE = k === 'ou'; }, T('Como combinar'))));
+    R.forEach((r, i) => {
+      const um = /^(um|nen)$/.test(r.op), num = F.tipo(r.f) === 'num', c = el('div', { className: 'rule' }, sel(F.campos().map(x => [x[0], x[1]]), r.f, k => { R[i] = F.novo(k); paintSets(); }, T('Onde procurar')), sel([...F.OPS(r.f), ...(r.op === 'dif' ? [['dif', T('é diferente de')]] : [])], r.op, k => { r.op = k; paintSets(); }, T('Condição')), R.length > 1 ? trash(() => { R.splice(i, 1); paintSets(); }) : null);
+      if (r.f === 'prop') { const id = 'dlp' + i, dl = el('datalist', { id }), inp = campo(r, 'p', T('Nome da propriedade')); inp.setAttribute('list', id); inp.classList.add('cheio'); inp.onchange = () => { r.l = []; if (um) paintSets(); }; inp.onfocus = async () => { if (!nomesP && has) nomesP = F.propriedades(); const l = await nomesP; if (l && !dl.children.length) dl.append(...l.slice(0, 4000).map(n => el('option', { value: n }))); }; c.append(inp, dl); }
+      if (um) { if (has && (r.f !== 'prop' || r.p.trim())) { const b = el('div', { className: 'vals' }, el('p', { className: 'note st' })); c.append(b); queueMicrotask(() => { if (b.isConnected && !box.hidden) listaDe(r, b); }); } }
+      else if (!/^(ex|vz)$/.test(r.op)) { c.append(campo(r, 'v', r.op === 'ent' ? T('De') : T('Valor'), num)); if (r.op === 'ent') c.append(campo(r, 'v2', T('Até'), num)); }
+      box.append(c);
+    });
+    const go = () => run(async () => { if (!R.some(F.pronta)) { toast(T('Escolha pelo menos um valor para filtrar.')); return; } const x = await query(R, bar, { ou: ouE, visivel: soVe }); if (!x) return; found = x; v.setSelection(copy(found)); if (size(found)) v.fit(); });
+    box.append(el('label', { className: 'sov' }, el('input', { type: 'checkbox', checked: soVe, onchange: e => { soVe = e.target.checked; paintSets(); } }), T('Só no que está visível')),
+      el('div', { className: 'btns' }, line(T('Mais uma condição'), () => { R.push(F.novo(['material', 'perfil', 'nome', 'cor', 'peso'].find(f => !R.some(r => r.f === f)) || 'nome')); paintSets(); }), el('button', { className: 'primary filtra', textContent: T('Filtrar'), disabled: !has || busy, onclick: go }), busy ? line(T('Parar'), () => { vezF++; }) : null), el('div', { className: 'bar', hidden: !busy }, el('i')));
+    if (found) { const n = size(found); box.append(el('div', { className: 'res' }, el('span', { textContent: n ? P(n, 'encontrado', 'encontrados') : T('Nada encontrado com essas condições.') }), n && [...found].some(([k, s]) => [...s].some(e => v.models.get(k)?.supr.has(e))) ? line(T('Reativar'), () => reativa(copy(found))) : null, n && [...found].some(([k, s]) => [...s].some(e => v.models.get(k)?.hidden.has(e))) ? line(T('Mostrar'), () => { for (const [k, s] of found) { const m = v.models.get(k); if (m) v.setHidden(m, s, false); } mark(); v.emit('visibility'); paintSets(); }) : null, n ? line(T('Isolar'), () => { v.isolate(copy(found)); v.fit(false); mark(); }) : null, n ? line(T('Ocultar'), () => { for (const [k, s] of found) { const m = v.models.get(k); if (m) v.setHidden(m, s, true); } v.select(null); mark(); v.emit('visibility'); }) : null, n ? line(T('Selecionar'), () => v.setSelection(copy(found))) : null, n ? line(T('Salvar filtro'), () => { const rs = R.filter(F.pronta); sets.push({ name: rs.map(F.resumo).join(ouE ? ' / ' : ', ').slice(0, 90) || T('Conjunto {0}', sets.length + 1), rules: rs.map(r => ({ f: r.f, p: r.p, op: r.op, v: r.v, v2: r.v2, l: [...r.l] })), ou: ouE || undefined, ve: soVe || undefined }); mark(); paintSets(); paintClash(); }) : null, line(T('Limpar'), () => { rules = null; found = null; ouE = false; v.select(null); paintSets(); }))); }
     box.append(el('h3', { textContent: T('Conjuntos salvos') }), el('div', { className: 'btns' }, line(T('Salvar a seleção atual'), () => { sets.push({ name: T('Conjunto {0}', sets.length + 1), ids: copy(v.selection) }); mark(); paintSets(); paintClash(); }, !v.selection.size)));
     if (!sets.length) box.append(el('p', { className: 'note', textContent: T('Um conjunto guarda uma seleção ou uma busca para usar de novo, inclusive na verificação de interferências.') }));
-    sets.forEach((s, i) => box.append(el('div', { className: 'card' }, el('div', { className: 'm' }, el('input', { type: 'text', value: s.name, ariaLabel: T('Nome do conjunto'), onchange: e => { s.name = e.target.value; mark(); paintClash(); } }), el('div', { className: 'd', textContent: s.rules ? T('Busca, refeita a cada uso') : P([...s.ids.values()].reduce((a, x) => a + x.size, 0), 'elemento', 'elementos') }),
+    sets.forEach((s, i) => box.append(el('div', { className: 'card' }, el('div', { className: 'm' }, el('input', { type: 'text', value: s.name, ariaLabel: T('Nome do conjunto'), onchange: e => { s.name = e.target.value; mark(); paintClash(); } }), el('div', { className: 'd', textContent: s.rules ? T('Filtro, refeito a cada uso') : P([...s.ids.values()].reduce((a, x) => a + x.size, 0), 'elemento', 'elementos') }),
       el('div', { className: 'btns' }, line(T('Selecionar'), () => run(async () => { const r = await resolve(s); v.setSelection(r); if (!r.size) toast(T('Nada encontrado com essas condições.')); }), busy), line(T('Isolar'), () => run(async () => { const r = await resolve(s); if (!r.size) { toast(T('Nada encontrado com essas condições.')); return; } v.isolate(r); v.fit(false); mark(); }), busy))), trash(() => { sets.splice(i, 1); mark(); paintSets(); paintClash(); }))));
   }
 
@@ -81,7 +80,7 @@ export function coordenar({ v, docs, el, $, cls, mark, toast, menu, trash, getVi
   async function pickSet(k) {
     if (k === 'sel') { if (!v.selection.size) throw E('selecione elementos no modelo antes de verificar.'); return copy(v.selection); }
     if (k.startsWith('c:')) { const s = sets[+k.slice(2)]; if (!s) throw E('esse conjunto não existe mais.'); return resolve(s); }
-    const ms = k === 'todos' ? [...v.models.values()].filter(m => m.visible && !m.plan && !m.boneco) : [v.models.get(k.slice(2))].filter(m => m && !m.plan); return new Map(ms.map(m => [m.id, new Set([...m.items.keys()].filter(e => !m.deleted.has(e)))]));
+    const ms = k === 'todos' ? [...v.models.values()].filter(m => m.visible && !m.plan && !m.boneco) : [v.models.get(k.slice(2))].filter(m => m && !m.plan); return new Map(ms.map(m => [m.id, new Set([...m.items.keys()].filter(e => !v.fora(m, e)))]));
   }
   const key = c => c.a.join(':') + '|' + c.b.join(':');
   async function verify() {
@@ -167,12 +166,12 @@ export function coordenar({ v, docs, el, $, cls, mark, toast, menu, trash, getVi
   }
 
   /* ---------- projeto ---------- */
-  const state = order => { const ix = new Map(order.map((k, i) => [k, i])); return { sets: sets.map(s => ({ name: s.name, rules: s.rules, ids: s.ids && [...s.ids].filter(([k]) => ix.has(k)).map(([k, x]) => [ix.get(k), [...x]]) })), clash: ran || clashes.length ? { list: clashes.filter(alive).map(c => ({ ...c, a: [ix.get(c.a[0]), c.a[1]], b: [ix.get(c.b[0]), c.b[1]] })), kind: test.kind, tol: test.tol, other: test.other } : null }; };
+  const state = order => { const ix = new Map(order.map((k, i) => [k, i])); return { sets: sets.map(s => ({ name: s.name, rules: s.rules, ou: s.ou, ve: s.ve, ids: s.ids && [...s.ids].filter(([k]) => ix.has(k)).map(([k, x]) => [ix.get(k), [...x]]) })), clash: ran || clashes.length ? { list: clashes.filter(alive).map(c => ({ ...c, a: [ix.get(c.a[0]), c.a[1]], b: [ix.get(c.b[0]), c.b[1]] })), kind: test.kind, tol: test.tol, other: test.other } : null }; };
   function restore(d, ids) {
-    reset(); const ok = (i, e) => ids[i] && v.models.get(ids[i])?.items.has(e); sets = (Array.isArray(d.sets) ? d.sets : []).map(s => ({ name: String(s.name), ...(Array.isArray(s.rules) ? { rules: s.rules } : { ids: new Map((s.ids || []).filter(([i]) => ids[i]).map(([i, x]) => [ids[i], new Set(x)])) }) }));
+    reset(); const ok = (i, e) => ids[i] && v.models.get(ids[i])?.items.has(e); sets = (Array.isArray(d.sets) ? d.sets : []).map(s => ({ name: String(s.name), ...(Array.isArray(s.rules) ? { rules: s.rules.map(F.arruma), ou: !!s.ou, ve: !!s.ve } : { ids: new Map((s.ids || []).filter(([i]) => ids[i]).map(([i, x]) => [ids[i], new Set(x)])) }) }));
     if (d.clash) { const k = ST().map(x => x[0]); clashes = (d.clash.list || []).filter(c => ok(...c.a) && ok(...c.b) && k.includes(c.s)).map(c => ({ ...c, a: [ids[c.a[0]], c.a[1]], b: [ids[c.b[0]], c.b[1]] })); ran = true; test = { ...test, kind: d.clash.kind === 'folga' ? 'folga' : 'dura', tol: Number(d.clash.tol) || 0, other: d.clash.other !== false }; }
   }
-  function reset() { if (worker) { worker.terminate(); worker = null; } sets = []; clashes = []; ran = false; cur = null; found = null; note = ''; filter = ''; test.a = test.b = 'todos'; v.clearClash(); }
-  const drop = () => { found = null; if (cur && !alive(cur)) clear(); clashes = Object.assign(clashes.filter(alive), { cfg: clashes.cfg }); };
-  return { table, rowsOf, groups, paintSets, paintClash, state, restore, reset, drop, clear, viewsBcf, bcf, addSet: (name, ids) => { sets.push({ name: name || T('Conjunto {0}', sets.length + 1), ids: copy(ids) }); mark(); paintSets(); paintClash(); }, retitle: () => { for (const d of docs.values()) d.tab = null; }, active: () => !!cur, _: { get clashes() { return clashes; }, get sets() { return sets; }, test, verify, focus, bcf, report } };
+  function reset() { if (worker) { worker.terminate(); worker = null; } sets = []; rules = null; mudouF(); clashes = []; ran = false; cur = null; found = null; note = ''; filter = ''; test.a = test.b = 'todos'; v.clearClash(); }
+  const drop = () => { found = null; mudouF(); if (cur && !alive(cur)) clear(); clashes = Object.assign(clashes.filter(alive), { cfg: clashes.cfg }); };
+  return { contas, mudouF, table, rowsOf, groups, paintSets, paintClash, state, restore, reset, drop, clear, viewsBcf, bcf, addSet: (name, ids) => { sets.push({ name: name || T('Conjunto {0}', sets.length + 1), ids: copy(ids) }); mark(); paintSets(); paintClash(); }, retitle: () => { for (const d of docs.values()) d.tab = null; }, active: () => !!cur, _: { get clashes() { return clashes; }, get sets() { return sets; }, test, verify, focus, bcf, report } };
 }

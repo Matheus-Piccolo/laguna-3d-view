@@ -4,10 +4,13 @@ import occt from 'occt-import-js';
 import init, { inventor } from '../dwg/cadnativo/cadnativo.js';
 import { acharEm } from './achar.js';
 import { setEco } from './malha.js';
+import { fluxo, propriedadesOle } from './ole.js';
 import { novaCena, corpo, fecha } from './cena.js';
 
 const post = (m, t) => self.postMessage(m, t || []), GRUPO = 1e8, CINZA = [190, 196, 204], base = p => String(p).split(/[\\/*]/).pop(), semExt = n => n.replace(/\.[^.]+$/, '');
 const erro = (...a) => new Error(a.join('\u0001')), info = new Map(), pedidos = new Map(); let nPed = 0, lib = null;
+// O que a peça declara: material e densidade ficam na lista de propriedades do projeto
+const declara = bytes => { try { const p = propriedadesOle(fluxo(bytes, '\u0005PypkizqiUjudbposAayal4qdGf')), m = p.get(20), d = p.get(61), o = []; if (typeof m === 'string' && m.trim()) o.push(['Material', m.trim()]); if (typeof d === 'number' && d >= .01 && d < 25) o.push(['Densidade', `${+(d * 1000).toPrecision(6)} kg/m³`]); return o; } catch { return []; } };
 const pede = arq => new Promise(ok => { const k = ++nPed; pedidos.set(k, ok); post({ t: 'vizinho', k, arq }); });
 const TOLERA = new Set(['geometry.pcurve-undecoded', 'geometry.support-chart-unresolved']), srgb = c => 255 * (c <= .0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - .055);
 const vezes = (A, B) => { if (!B) return A; const R = new Array(16).fill(0); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) for (let k = 0; k < 4; k++) R[i * 4 + j] += A[i * 4 + k] * B[k * 4 + j]; return R; };
@@ -41,14 +44,14 @@ async function carrega(d) {
     if (!l.length) return null; if (l.length === 1) return { id: l[0], c: [] }; l.forEach((k, i) => { els[k][1] = `${nome} [${i + 1}]`; });
     const g = GRUPO + ++grupos; els[g] = ['Conjunto', nome, '', '']; info.set(g, { rows: linhas }); return { id: g, c: l.map(x => ({ id: x, c: [] })) };
   };
-  const arquivo = async arq => { const n = base(arq).toLowerCase(); if (lidos.has(n)) return lidos.get(n); let r = null; const by = await pede(arq); if (by) try { r = le(by); } catch { r = { falha: 'parcial' }; } lidos.set(n, r); return r; };
+  const arquivo = async arq => { const n = base(arq).toLowerCase(); if (lidos.has(n)) return lidos.get(n); let r = null; const by = await pede(arq); if (by) try { r = le(by); r.extra = declara(by); } catch { r = { falha: 'parcial' }; } lidos.set(n, r); return r; };
   const anda = async (j, M, oculto, nivel) => {
     const defs = new Map(j.definicoes.map(p => [p.id, p])), s = [];
     for (const o of j.ocorrencias) {
       const p = defs.get(o.prototype), arq = p?.storage?.path || '', n = base(arq), nome = o.name || semExt(n), T = vezes(matriz(o.transform), M), esc = oculto || o.visible === false || o.visibility === 'hidden', linhas = [['Arquivo', n]];
       const r = arq && await arquivo(arq); if (!r) { if (!esc) faltam.add(n || nome); continue; } if (r.falha) { if (!esc) (r.falha === 'vazia' ? vazias : parciais).add(n); continue; }
       if (r.j.ocorrencias.length) { if (nivel > 20) continue; const c = await anda(r.j, T, esc, nivel + 1); if (c.length) { const g = GRUPO + ++grupos; els[g] = ['Conjunto', nome, '', '']; info.set(g, { rows: linhas }); s.push({ id: g, c }); } }
-      else if (r.corpos) { const q = poe(r.corpos, T, nome, linhas, esc); if (q) s.push(q); }
+      else if (r.corpos) { const q = poe(r.corpos, T, nome, [...linhas, ...(r.extra || [])], esc); if (q) s.push(q); }
       if (++feitos % 5 === 0) post({ t: 'progress', p: .1 + .85 * (1 - Math.exp(-feitos / 60)), stage: 'montando a geometria' });
     }
     return s;
@@ -57,7 +60,7 @@ async function carrega(d) {
   if (!conj) {
     if (topo.falha === 'vazia') throw erro(/\.iam$/i.test(d.nome) ? 'a montagem está vazia ou guarda as peças de um jeito que ainda não é lido.' : 'o arquivo não tem um sólido gravado.');
     if (topo.falha) throw erro('esta peça tem superfícies que ainda não são lidas por completo, e por isso não foi aberta. Exporte em STEP pelo Inventor e abra o STEP.');
-    const q = poe(topo.corpos, null, nomeArq, [['Arquivo', d.nome]], false); raiz = q && { id: 0, c: [q] };
+    const q = poe(topo.corpos, null, nomeArq, [['Arquivo', d.nome], ...declara(d.bytes)], false); raiz = q && { id: 0, c: [q] };
   } else {
     if (topo.falha) throw erro('só {0} dos {1} itens desta montagem puderam ser lidos, e por isso ela não foi aberta. Exporte em STEP pelo Inventor e abra o STEP.', topo.j.relatorio.coverage.assembly_occurrences_transferred, topo.j.relatorio.coverage.assembly_occurrences);
     const c = await anda(topo.j, null, false, 0);

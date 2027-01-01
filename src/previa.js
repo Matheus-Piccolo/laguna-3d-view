@@ -16,15 +16,17 @@ async function malha(v, m, ids, vivo) {
   return { total, mostra: l.length, partes: sai.map((o, i) => (o.ni ? { transp: !!i, pos: cola(Float32Array, o.pos, o.nv * 3), nrm: cola(Int8Array, o.nrm, o.nv * 4), col: cola(Uint8Array, o.col, o.nv * 4), idx: cola(Uint32Array, o.idx, o.ni) } : null)).filter(Boolean) };
 }
 
-export function previa({ v, host, el, svg, T, N, medida, id = 'previa' }) {
+export function previa({ v, host, el, svg, T, N, medida, aoFechar, id = 'previa' }) {
   let box = null, R, cena, cam, grupo, alvo = new THREE.Vector3(), raio = 1, th = 0, ph = 0, dist = 1, vez = 0, chave = null, pedido = 0, tit, info, tela;
   const desenha = () => { if (pedido || !box) return; pedido = requestAnimationFrame(() => { pedido = 0; if (!box) return; const p = new THREE.Vector3(Math.cos(ph) * Math.cos(th), Math.cos(ph) * Math.sin(th), Math.sin(ph)); cam.position.copy(alvo).addScaledVector(p, dist); cam.near = Math.max(dist - raio * 3, dist / 500); cam.far = dist + raio * 4; cam.up.set(0, 0, 1); cam.lookAt(alvo); cam.updateProjectionMatrix(); cena.sol.position.copy(cam.position).add(new THREE.Vector3(0, 0, raio)); cena.sol.target.position.copy(alvo); cena.sol.target.updateMatrixWorld(); R.render(cena, cam); }); };
   const limpa = () => { if (!grupo) return; grupo.traverse(x => { x.geometry?.dispose(); x.material?.dispose(); }); grupo.removeFromParent(); grupo = null; };
-  const volta = () => { th = -2.2; ph = .5; const t = Math.tan(cam.fov / 2 * Math.PI / 180) * Math.min(1, cam.aspect); dist = raio / Math.sin(Math.atan(t)) * .92; alvo.set(0, 0, 0); desenha(); };
+  // Some sem desmontar: ao passar o mouse pela árvore ela vai e vem muitas vezes
+  const esconde = () => { vez++; chave = null; if (box) { box.hidden = true; limpa(); } };
+  const volta = () => { th = -2.2; ph = .5; const t = Math.tan(cam.fov / 2 * Math.PI / 180) * Math.min(1, cam.aspect); dist = raio / Math.sin(Math.atan(t)) * 1.06; alvo.set(0, 0, 0); desenha(); };
   const mede = () => { if (!box) return; const w = tela.clientWidth, h = tela.clientHeight; if (!w || !h) return; R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); desenha(); };
   function monta() {
     tela = el('canvas', { tabIndex: 0 }); tit = el('b'); info = el('small');
-    box = el('div', { id }, el('div', { className: 'cab' }, tit, el('button', { className: 'eye', title: T('Enquadrar'), ariaLabel: T('Enquadrar'), onclick: volta }, svg('M3 8V3h5|M16 3h5v5|M21 16v5h-5|M8 21H3v-5')), el('button', { className: 'eye', title: T('Fechar'), ariaLabel: T('Fechar'), onclick: () => fecha() }, svg('M5 5l14 14|M19 5L5 19'))), tela, info); host.append(box);
+    box = el('div', { id }, el('div', { className: 'cab' }, tit, el('button', { className: 'eye', title: T('Enquadrar'), ariaLabel: T('Enquadrar'), onclick: volta }, svg('M3 8V3h5|M16 3h5v5|M21 16v5h-5|M8 21H3v-5')), el('button', { className: 'eye', title: T('Fechar'), ariaLabel: T('Fechar'), onclick: () => { esconde(); aoFechar?.(); } }, svg('M5 5l14 14|M19 5L5 19'))), tela, info); host.append(box);
     R = new THREE.WebGLRenderer({ canvas: tela, antialias: true }); R.setPixelRatio(Math.min(2, devicePixelRatio)); cena = new THREE.Scene(); cena.background = new THREE.Color('#f7f9fa'); cam = new THREE.PerspectiveCamera(35, 1, .01, 100);
     cena.add(new THREE.HemisphereLight('#ffffff', '#9aa3ad', 2.1)); cena.sol = new THREE.DirectionalLight('#ffffff', 1.5); cena.add(cena.sol, cena.sol.target);
     let p = null; tela.onpointerdown = e => { p = [e.clientX, e.clientY, e.button]; tela.setPointerCapture(e.pointerId); }; tela.onpointerup = tela.onpointercancel = () => { p = null; }; tela.oncontextmenu = e => e.preventDefault();
@@ -33,8 +35,8 @@ export function previa({ v, host, el, svg, T, N, medida, id = 'previa' }) {
     new ResizeObserver(mede).observe(tela); mede();
   }
   function fecha() { vez++; chave = null; if (!box) return; limpa(); R.dispose(); R.forceContextLoss(); box.remove(); box = null; }
-  async function mostra(k, m, ids, nome) {
-    const my = ++vez; chave = k; if (!box) monta(); tit.textContent = nome; tit.title = nome; info.textContent = T('Montando a prévia…');
+  async function mostra(k, m, ids, nome, y) {
+    const my = ++vez; chave = k; if (!box) monta(); box.hidden = false; if (y !== undefined) box.style.top = Math.max(12, Math.min(host.clientHeight - box.offsetHeight - 12, y - 60)) + 'px'; tit.textContent = nome; tit.title = nome; info.textContent = T('Montando a prévia…');
     let d; try { d = await malha(v, m, ids, () => my === vez); } catch (e) { console.error(e); if (my === vez) info.textContent = T('Não foi possível montar a prévia.'); return; } if (!d || my !== vez || !box) return;
     poe(d, m.group.quaternion);
   }
@@ -46,5 +48,5 @@ export function previa({ v, host, el, svg, T, N, medida, id = 'previa' }) {
     cena.add(grupo); grupo.updateMatrixWorld(true); const b = new THREE.Box3().setFromObject(grupo, true), c = b.getCenter(new THREE.Vector3()), s = b.getSize(new THREE.Vector3()); grupo.position.copy(c).negate(); grupo.updateMatrixWorld(true); raio = Math.max(1e-4, s.length() / 2);
     info.textContent = [s.x, s.y, s.z].map(medida).join(' × ') + (d.mostra < d.total ? ' · ' + T('prévia parcial: as {0} maiores peças de {1}', N(d.mostra), N(d.total)) : ''); volta();
   }
-  return { mostra, bruta, fecha, get chave() { return chave; }, get aberta() { return !!box; }, _: () => ({ grupo, cam, R }) };
+  return { mostra, bruta, fecha, esconde, get box() { return box; }, get chave() { return chave; }, get aberta() { return !!box && !box.hidden; }, _: () => ({ grupo, cam, R }) };
 }

@@ -11,9 +11,13 @@ function arrasta(e, move, fim) {
 export function divisoria(painel, chave, lado, fim) {
   const d = document.createElement('div'), poe = w => { const max = Math.max(220, innerWidth * .45); painel.style.width = w ? Math.round(Math.min(max, Math.max(200, w))) + 'px' : ''; }, larg = () => painel.getBoundingClientRect().width, guarda = () => { grava(chave, painel.style.width ? parseInt(painel.style.width, 10) : null); fim?.(); };
   d.className = 'divi'; d.tabIndex = 0; d.setAttribute('role', 'separator'); d.setAttribute('aria-orientation', 'vertical'); d.title = d.ariaLabel = T('Arraste para ajustar a largura. Clique duplo volta ao tamanho padrão.');
-  d.onpointerdown = e => { const w = larg(); arrasta(e, dx => poe(w + dx * lado), guarda); }; d.ondblclick = () => { poe(0); guarda(); };
-  d.onkeydown = e => { const s = { ArrowLeft: -16, ArrowRight: 16 }[e.key]; if (!s) return; e.preventDefault(); e.stopPropagation(); poe(larg() + s * lado); guarda(); };
-  poe(le(chave)); return d;
+  d.onpointerdown = e => { if (painel.classList.contains('rec')) return; const w = larg(); arrasta(e, dx => poe(w + dx * lado), guarda); }; d.ondblclick = () => { poe(0); guarda(); };
+  d.onkeydown = e => { const s = { ArrowLeft: -16, ArrowRight: 16 }[e.key]; if (!s || painel.classList.contains('rec')) return; e.preventDefault(); e.stopPropagation(); poe(larg() + s * lado); guarda(); };
+  // Recolher: o painel sai do lugar sem perder a largura, a aba aberta nem a posição da lista
+  const b = document.createElement('button'); b.className = 'recolhe ' + (lado > 0 ? 'e' : 'd'); b.type = 'button'; b.onpointerdown = b.ondblclick = e => e.stopPropagation(); b.onkeydown = e => { if (/^Arrow| $|Enter/.test(e.key)) e.stopPropagation(); };
+  const fecha = (on, salva = true) => { painel.classList.toggle('rec', on); d.classList.toggle('fechada', on); b.textContent = on === lado > 0 ? '\u203a' : '\u2039'; b.title = b.ariaLabel = on ? T('Mostrar o painel') : T('Recolher o painel'); b.setAttribute('aria-expanded', String(!on)); if (salva) { grava('rec-' + chave, on || null); fim?.(); } };
+  b.onclick = e => { e.stopPropagation(); fecha(!painel.classList.contains('rec')); }; painel.abre = () => { if (painel.classList.contains('rec')) fecha(false); }; d.append(b);
+  poe(le(chave)); fecha(!!le('rec-' + chave), false); return d;
 }
 /** Alças nas divisões do cabeçalho de uma lista. A última coluna ocupa a sobra */
 export function colunas(tab, chave) {
