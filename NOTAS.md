@@ -4,6 +4,14 @@ Baixe **Instalar-Prosperus-View.exe** e abra. Ele troca a versão antiga e mant�
 
 **Correção da 0.24.1:** montagens do SolidWorks podiam abrir com peças fora do lugar e cores trocadas. Se você tem a 0.24.0, atualize.
 
+**Novo na 0.24.7:** corrigida a exportação de modelos enormes para Navisworks, que podia parar no meio.
+
+**Novo na 0.24.6:** um NWD editado sai igual ao original, menos no que foi mexido: cores, transparência, fundo, luzes e itens ocultos são mantidos.
+
+**Novo na 0.24.5:** a exportação para Navisworks usa vários núcleos, e o arquivo sai bem menor, porque peças iguais são gravadas uma vez só.
+
+**Novo na 0.24.4:** modelos enormes podem ser exportados sem faltar memória, e o botão direito ganhou escalar, informar peso, marcar na árvore e exportar a seleção.
+
 **Novo na 0.24.3:**
 
 - Montagens do Inventor abrem mesmo com peças faltando ou que antes eram recusadas, com as posições e as cores da montagem salva

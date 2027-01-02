@@ -6,6 +6,32 @@ Baixe **Instalar-Prosperus-View.exe** e abra. Se o Windows mostrar um aviso, cli
 
 **Converte i file NWD di Navisworks in DWG, STEP e IFC, ed esporta anche in NWD.** Visualizzatore 3D gratuito per Windows a 64 bit, offline, senza account.
 
+## 0.24.7
+
+- Corrigido: a exportação de um modelo enorme para NWD ou NWC podia parar no meio em computadores com vários núcleos.
+
+## 0.24.6
+
+- Um NWD editado e exportado de novo em NWD agora é gravado a partir do arquivo original: só muda o que foi mexido. Cores, transparência, materiais, fundo, luzes, câmera, normais e itens ocultos passam como estavam.
+- Itens ocultos continuam ocultos também nas outras exportações para NWD e NWC.
+- Corrigido: a transparência escolhida no programa podia não sair no NWD de modelos grandes.
+- Cores muito escuras não viram mais preto.
+
+## 0.24.5
+
+- Exportação para NWD e NWC muito mais rápida: a geometria é preparada e comprimida por vários núcleos ao mesmo tempo.
+- Arquivo bem menor: peças iguais, mesmo giradas, são gravadas uma vez só, e as propriedades de cada nível ficam só no nível delas, sem cópia em cada peça.
+- O índice espacial do NWD agora junta peças vizinhas, para o Navisworks achar mais depressa o que aparece na tela.
+- Triângulos sem área não são mais gravados.
+
+## 0.24.4
+
+- Exportação de modelos enormes: a geometria e as propriedades passam pelo disco aos trechos, em vez de irem todas para a memória. Vale para NWD, NWC, IFC e STEP.
+- Um modelo que não cabe em um DWG só sai em vários arquivos, na mesma posição.
+- Aviso quando o modelo é grande demais para a memória e a operação vai demorar. A exportação mostra a porcentagem e pode ser cancelada.
+- Botão direito completo também com a ferramenta Janela: ocultar, mover, apagar, peso e as outras ações valem para a seleção.
+- Novo no botão direito: **Escalar** só as peças selecionadas, **Informar peso**, **Marcar na árvore**, **Exportar a seleção**, **Salvar como conjunto** e **Limpar a seleção**.
+
 ## 0.24.3
 
 - **Volume** passou para o Ambiente 3D, no grupo Medir: contorne a base e digite a altura, ou clique num ponto do modelo que esteja na altura do topo. O volume aparece desenhado na tela.
