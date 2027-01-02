@@ -169,7 +169,7 @@ export function merge(list, { fileName = 'juntos.ifc', date = new Date(), onProg
   const target = fams.size > 1 ? 'IFC4' : files[0].fam, schema = fams.size > 1 ? 'IFC4' : files[0].schema;
   const rep = { schema, guids: 0, generic: 0, dropped: 0, removed: 0, converted: [], units: [], entities: 0 };
   const guids = new Set(), chunks = []; let buf = [], size = 0;
-  const flush = () => { if (buf.length) chunks.push(enc(buf.join(''))); buf = []; size = 0; };
+  const flush = () => { if (buf.length) chunks.push(new Blob([enc(buf.join(''))])); buf = []; size = 0; }; // Blob: o navegador passa para o disco o que não cabe na memória
   const put = s => { buf.push(s); size += s.length; if (size > 4e6) flush(); };
   const out = (id, t, a) => { put(`#${id}=${t}(${a});\n`); rep.entities++; };
   const q = s => "'" + [...s].map(c => { const n = c.codePointAt(0); return c === "'" ? "''" : c === '\\' ? '\\\\' : n < 127 && n > 31 ? c : n < 65536 ? `\\X2\\${n.toString(16).toUpperCase().padStart(4, '0')}\\X0\\` : ''; }).join('') + "'";

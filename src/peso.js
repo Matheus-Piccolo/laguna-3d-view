@@ -171,7 +171,17 @@ export function peso(ctx) {
     caixa.replaceChildren(...C); marcas();
   }
   // Botão da barra: leva ao painel e mostra o baricentro na tela; de novo, tira a marca
-  function abre() { mostraCG = true; ctx.vaiAo(); if (!res && !ocupado) mudou(true); else pinta(); sync(); requestAnimationFrame(() => caixa.scrollIntoView({ block: 'nearest' })); }
+  // Peso informado pelo menu: uma peça, ou o total de uma máquina com muitas
+  function digita() {
+    const n = [...v.selection.values()].reduce((a, s) => a + s.size, 0), imp = unit().imp, i = el('input', { type: 'text', inputMode: 'decimal' }), d = el('dialog', { id: 'dpeso' }, el('h2', { textContent: T('Informar peso') }), el('p', { className: 'note', textContent: n > 1 ? T('Digite o peso real dos {0} componentes juntos. Ele vale para o grupo e é repartido entre eles.', N(n)) : T('Digite o peso real deste componente.') }), n > LIMITE ? el('p', { className: 'note', textContent: T('{0} componentes selecionados. O cálculo pode levar alguns minutos.', N(n)) }) : '',
+      el('label', { className: 'fld' }, el('span', { textContent: `${T('Peso')} (${imp ? 'lb' : 'kg'})` }), i), el('div', { className: 'btns end' }, el('button', { type: 'button', className: 'line', textContent: T('Cancelar'), onclick: () => d.close() }), el('button', { type: 'button', className: 'primary', textContent: T('Aplicar'), onclick: async () => {
+        const t = i.value.trim().replace(/\s/g, ''), x = Number(/,\d*$/.test(t) ? t.replace(/\./g, '').replace(',', '.') : t); if (!t || !(x >= 0) || !Number.isFinite(x)) { i.focus(); return; } d.close(); tudo = false; mostraCG = true; ctx.vaiAo(); clearTimeout(espera); if (!res?.linhas || ocupado) await calcula();
+        if (res?.linhas?.length && !ocupado) informa(res.linhas, x * (imp ? .45359237 : 1)); else if (!ocupado) toast(T('A seleção não tem componentes sólidos para calcular.'));
+      } })));
+    d.onkeydown = e => { if (e.key === 'Enter' && e.target === i) { e.preventDefault(); d.querySelector('.primary').click(); } }; d.onclose = () => d.remove(); document.body.append(d); d.showModal(); i.focus();
+  }
+  // ja: pedido direto pelo menu; calcula mesmo uma seleção grande
+  function abre(ja) { mostraCG = true; ctx.vaiAo(); if (!res && !ocupado) { if (ja === true && v.selection.size) { tudo = false; clearTimeout(espera); calcula(); } else mudou(true); } else pinta(); sync(); requestAnimationFrame(() => caixa.scrollIntoView({ block: 'nearest' })); }
   function fecha() { mostraCG = mostraCada = false; if (tudo) { vez++; tudo = false; res = null; ocupado = ''; } pinta(); sync(); }
   // A seleção mudou, ou algo na cena: refaz a conta
   function mudou(ja) { vez++; clearTimeout(espera); if (v.selection.size) tudo = false; const n = [...v.selection.values()].reduce((a, s) => a + s.size, 0); if (!tudo && (!n || n > LIMITE)) { res = null; ocupado = ''; pinta(); return; } if (ja !== true) { res = null; ocupado = T('Calculando…'); pinta(); } espera = setTimeout(calcula, ja === true ? 0 : 120); }
@@ -182,5 +192,5 @@ export function peso(ctx) {
   const traz = l => { for (const m of Array.isArray(l) ? l : []) if (/^\w{1,40}$/.test(m?.k) && typeof m.n === 'string' && m.d > 0 && !(cfg.novos ||= []).some(x => x.k === m.k)) cfg.novos.push({ k: m.k, n: m.n.slice(0, 80), d: +m.d }); };
   const grupos = () => { const u = new Set([...docs.values()].flatMap(d => [...(d.pesoG?.values() || [])])), l = [...nomesG].filter(([k]) => u.has(k)); return l.length ? l : undefined; };
   const trazG = l => { for (const x of Array.isArray(l) ? l : []) if (Array.isArray(x) && /^\w{1,40}$/.test(x[0]) && typeof x[1] === 'string') nomesG.set(x[0], x[1].slice(0, 80)); pinta(); };
-  return { atribui, nomeGrupo: (d, id) => nomesG.get(d.pesoG?.get(id)) || '', grava, grupos, trazG, abre, fecha, alterna: () => (mostraCG ? fecha() : abre()), aberto: () => mostraCG, el: caixa, mudou, volta, porMat, porPeso, mede, nomeMat, lib, restaura, estado, traz, pinta, get res() { return res; } };
+  return { atribui, nomeGrupo: (d, id) => nomesG.get(d.pesoG?.get(id)) || '', grava, grupos, trazG, abre, digita, fecha, alterna: () => (mostraCG ? fecha() : abre()), aberto: () => mostraCG, el: caixa, mudou, volta, porMat, porPeso, mede, nomeMat, lib, restaura, estado, traz, pinta, get res() { return res; } };
 }

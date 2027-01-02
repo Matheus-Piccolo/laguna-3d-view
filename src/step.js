@@ -100,6 +100,8 @@ function trace(pts, T, R, reg, s, D, M, n) {
   return loops.map(l => l[1]);
 }
 
+// Números dos registros, sem um texto na memória para cada um
+class Lista { constructor() { this.a = new Uint32Array(4096); this.n = 0; } poe(x) { if (this.n === this.a.length) { const b = new Uint32Array(this.n * 2); b.set(this.a); this.a = b; } this.a[this.n++] = x; } }
 /** models: [{ name, chunks:[{pos,idx,col,items}], origin, yup, T:{ang,t}, color, names }]; shift: deslocamento em metros a subtrair */
 export async function writeStep(models, { fileName, emit, shift = [0, 0, 0], date = new Date(), onProgress = () => {} }) {
   const chunks = [], rep = { solids: 0, surfaces: 0, parts: 0 }; let buf = [], size = 0, id = 0;
@@ -112,7 +114,7 @@ export async function writeStep(models, { fileName, emit, shift = [0, 0, 0], dat
   const un = w('UNCERTAINTY_MEASURE_WITH_UNIT', `LENGTH_MEASURE(1.E-02),${mm},'distance_accuracy_value',''`);
   const ctx = W(`(GEOMETRIC_REPRESENTATION_CONTEXT(3)GLOBAL_UNCERTAINTY_ASSIGNED_CONTEXT((${un}))GLOBAL_UNIT_ASSIGNED_CONTEXT((${mm},${ra},${sr}))REPRESENTATION_CONTEXT('',''))`);
   const o = w('CARTESIAN_POINT', "'',(0.,0.,0.)"), ax = w('AXIS2_PLACEMENT_3D', `'',${o},${w('DIRECTION', "'',(0.,0.,1.)")},${w('DIRECTION', "'',(1.,0.,0.)")}`);
-  let serial = 0; const dirs = new Map(), vecs = new Map(), styled = [], colors = new Map(), prods = [];
+  let serial = 0; const dirs = new Map(), vecs = new Map(), styled = new Lista(), colors = new Map(), prods = [];
   const product = (name, repId) => { const p = w('PRODUCT', `'${++serial}',${q(name)},'',(${pc})`), d = w('PRODUCT_DEFINITION', `'design','',${w('PRODUCT_DEFINITION_FORMATION', `'','',${p}`)},${dc}`); prods.push(p); w('SHAPE_DEFINITION_REPRESENTATION', `${w('PRODUCT_DEFINITION_SHAPE', `'','',${d}`)},${repId}`); return { d, r: repId }; };
   // As montagens são escritas no fim, já com a posição de todas as suas peças
   const asms = [], asm = name => { const r = '#' + ++id, a = product(name, r); a.ax = [ax]; asms.push(a); return a; };
@@ -140,7 +142,7 @@ export async function writeStep(models, { fileName, emit, shift = [0, 0, 0], dat
       return w('ADVANCED_FACE', `'',(${bounds}),${w('PLANE', `'',${w('AXIS2_PLACEMENT_3D', `'',${pt(f.loops[0][0])[0]},${dir(n)},${dir(x.map(v => v / lx))}`)}`)},.T.`);
     });
     const it = comp.closed ? w('MANIFOLD_SOLID_BREP', `'',${w('CLOSED_SHELL', `'',(${fs})`)}`) : w('SHELL_BASED_SURFACE_MODEL', `'',(${w('OPEN_SHELL', `'',(${fs})`)})`);
-    comp.closed ? rep.solids++ : rep.surfaces++; for (const x of comp.closed ? [it] : fs) styled.push(w('STYLED_ITEM', `'color',(${color(col)}),${x}`)); return it;
+    comp.closed ? rep.solids++ : rep.surfaces++; for (const x of comp.closed ? [it] : fs) { w('STYLED_ITEM', `'color',(${color(col)}),${x}`); styled.poe(id); } return it;
   };
   const hex = x => Math.round(255 * (x <= .0031308 ? x * 12.92 : 1.055 * x ** (1 / 2.4) - .055)).toString(16).padStart(2, '0');
   const total = models.reduce((s, m) => s + m.chunks.reduce((a, c) => a + (c.n ?? c.idx.length), 0), 0); let done = 0, last = 0;
@@ -166,7 +168,8 @@ export async function writeStep(models, { fileName, emit, shift = [0, 0, 0], dat
   }
   for (const a of asms) raw(`${a.r}=SHAPE_REPRESENTATION('',(${a.ax}),${ctx});\n`);
   for (let i = 0; i < prods.length; i += 5000) w('PRODUCT_RELATED_PRODUCT_CATEGORY', `'part',$,(${prods.slice(i, i + 5000)})`);
-  if (styled.length) w('MECHANICAL_DESIGN_GEOMETRIC_PRESENTATION_REPRESENTATION', `'',(${styled}),${ctx}`);
+  // Em grupos: uma lista só, num modelo enorme, passaria do tamanho que um texto pode ter
+  for (let i = 0; i < styled.n; i += 50000) { w('MECHANICAL_DESIGN_GEOMETRIC_PRESENTATION_REPRESENTATION', `'',(${Array.from(styled.a.subarray(i, Math.min(styled.n, i + 50000)), x => '#' + x)}),${ctx}`); if (chunks.length) await drain(); }
   raw('ENDSEC;\nEND-ISO-10303-21;\n'); chunks.push(enc.encode(buf.join(''))); await drain(); onProgress(1);
   return rep;
 }

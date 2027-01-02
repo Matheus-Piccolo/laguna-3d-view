@@ -324,9 +324,9 @@ export class Viewer {
   setMove(m, id, D) {
     const parts = m.items.get(id); if (!parts) return; for (const p of parts) if (p[0].eco) this.pinChunk(m, p[0]); let o = m.orig.get(id);
     if (!o) m.orig.set(id, (o = parts.map(([c, s, n]) => { const k = [...new Set(c.idx.subarray(s, s + n))].sort((a, b) => a - b); return { c, k, pos: Float32Array.from(k.flatMap(i => [c.pos[i * 3], c.pos[i * 3 + 1], c.pos[i * 3 + 2]])), nrm: Int8Array.from(k.flatMap(i => [c.nrm[i * 4], c.nrm[i * 4 + 1], c.nrm[i * 4 + 2]])) }; })));
-    const e = (D || new THREE.Matrix4()).elements;
+    const e = (D || new THREE.Matrix4()).elements, q = Math.hypot(e[0], e[1], e[2]) || 1; // q: peça escalada; a normal continua com tamanho 1
     for (const { c, k, pos, nrm } of o) {
-      for (let i = 0; i < k.length; i++) for (let j = 0; j < 3; j++) { c.pos[k[i] * 3 + j] = e[j] * pos[i * 3] + e[4 + j] * pos[i * 3 + 1] + e[8 + j] * pos[i * 3 + 2] + e[12 + j]; c.nrm[k[i] * 4 + j] = Math.round(e[j] * nrm[i * 3] + e[4 + j] * nrm[i * 3 + 1] + e[8 + j] * nrm[i * 3 + 2]); }
+      for (let i = 0; i < k.length; i++) for (let j = 0; j < 3; j++) { c.pos[k[i] * 3 + j] = e[j] * pos[i * 3] + e[4 + j] * pos[i * 3 + 1] + e[8 + j] * pos[i * 3 + 2] + e[12 + j]; c.nrm[k[i] * 4 + j] = Math.round((e[j] * nrm[i * 3] + e[4 + j] * nrm[i * 3 + 1] + e[8 + j] * nrm[i * 3 + 2]) / q); }
       const a = k[0], n = k[k.length - 1] - a + 1; for (const [t, w] of [['position', 3], ['normal', 4]]) { const x = c.geo.attributes[t]; x.addUpdateRange(a * w, n * w); x.needsUpdate = true; } c.stale = true;
     }
     if (D) m.moves.set(id, D); else { m.moves.delete(id); m.orig.delete(id); } m.feats.delete(id); for (const x of m.nuvens || []) if (x.id === id) this.nuvem.ajusta(m, x);
@@ -340,6 +340,17 @@ export class Viewer {
   }
   // Aplica uma transformação da cena às peças selecionadas
   transform(sel, M) { const at = this.selC && this.selC.clone().applyMatrix4(M); for (const [id, set] of sel) { const m = this.models.get(id); if (this.whole(m, set)) { this.moveModel(m, M); continue; } const L = m.inv.clone().multiply(M).multiply(m.group.matrixWorld); for (const e of set) if (m.items.has(e)) this.setMove(m, e, L.clone().multiply(m.moves.get(e) || new THREE.Matrix4())); } this.selC = at; this.redraw(); }
+  // Escala só as peças selecionadas em volta de um ponto da cena. Devolve como estavam, para desfazer
+  escalaSel(sel, f, c) {
+    const M = new THREE.Matrix4().makeTranslation(c).multiply(new THREE.Matrix4().makeScale(f, f, f)).multiply(new THREE.Matrix4().makeTranslation(c.clone().negate())), was = [];
+    for (const [id, set] of sel) { const m = this.models.get(id), L = m.inv.clone().multiply(M).multiply(m.group.matrixWorld); for (const e of set) if (m.items.has(e)) { const D = m.moves.get(e); was.push([id, e, D?.clone() || null]); this.setMove(m, e, L.clone().multiply(D || new THREE.Matrix4())); } }
+    this.selC = null; this.settle(); return was;
+  }
+  // O IFC não guarda escala por peça: lá ela sai no tamanho original, no mesmo centro
+  rigida(m, e, D) {
+    const k = D.elements, q = Math.hypot(k[0], k[1], k[2]); if (Math.abs(q - 1) < 1e-4) return [k.slice(), false]; const b = new THREE.Box3(), p = V(); for (const { pos } of m.orig.get(e) || []) for (let i = 0; i < pos.length; i += 3) b.expandByPoint(p.set(pos[i], pos[i + 1], pos[i + 2]));
+    const c = b.isEmpty() ? V() : b.getCenter(V()), R = D.clone(); for (const i of [0, 1, 2, 4, 5, 6, 8, 9, 10]) R.elements[i] /= q; R.setPosition(0, 0, 0); const t = c.clone().applyMatrix4(D).sub(c.clone().applyMatrix4(R)); return [R.setPosition(t).elements.slice(), true];
+  }
   settle() { for (const m of this.models.values()) if (m.plan) this.segue(m); for (const m of this.models.values()) for (const c of m.chunks) if (c.stale) { c.stale = false; c.bvh.refit(); c.geo.computeBoundingBox(); c.geo.computeBoundingSphere(); c.selGeo.boundingSphere = c.geo.boundingSphere; this.dropLines(c); } this.makeEdges(); this.redraw(); }
   moveState(sel) { const o = []; for (const [id, set] of sel) { const m = this.models.get(id); if (this.whole(m, set)) { o.push([id, null, m.off.some(Boolean) || m.rot3.some(Boolean) ? { off: [...m.off], rot3: [...m.rot3] } : null]); continue; } for (const e of set) if (m.items.has(e)) o.push([id, e, m.moves.get(e)?.clone() || null]); } return o; }
   setMoveState(l) { for (const [id, e, D] of l) { const m = this.models.get(id); if (m && e === null) { m.off = D ? [...D.off] : [0, 0, 0]; m.rot3 = D ? [...D.rot3] : [0, 0, 0]; this.place(m); } else if (m) this.setMove(m, e, D); } this.selC = null; this.settle(); }

@@ -60,5 +60,5 @@ export class Repeats {
   maybe(mi, e) { return this.seen.get(this.sig[mi].get(e)) > 1; }
   key(bodies) { return bodies.map(b => `${b.P.length}:${b.I.length}:${b.col}:${b.I.slice(0, 60)}`).join('|'); }
   find(bodies) { for (const k of this.known.get(this.key(bodies)) || []) { const D = rigid(k, bodies); if (D) return [k, D]; } return null; }
-  add(bodies, x) { const f = frame(bodies[0].P), key = this.key(bodies), l = this.known.get(key) || []; if (!f || l.length > 40 || this.size > 5e8) return null; for (const b of bodies) this.size += b.P.byteLength + b.I.byteLength; const k = { ...x, f, P: bodies.map(b => b.P), I: bodies.map(b => b.I) }; l.push(k); this.known.set(key, l); return k; }
+  add(bodies, x) { const f = frame(bodies[0].P), key = this.key(bodies), l = this.known.get(key) || []; if (!f || l.length > 40 || this.size > 2.5e8) return null; for (const b of bodies) this.size += b.P.byteLength + b.I.byteLength; const k = { ...x, f, P: bodies.map(b => b.P), I: bodies.map(b => b.I) }; l.push(k); this.known.set(key, l); return k; }
 }

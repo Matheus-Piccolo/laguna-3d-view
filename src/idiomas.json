@@ -12864,5 +12864,215 @@
   "Haz clic en un punto del modelo a la altura de la parte superior",
   "Einen Punkt des Modells auf Höhe der Oberkante anklicken",
   "Cliquez sur un point du modèle à la hauteur du sommet"
+ ],
+ "Escalar…": [
+  "Scala…",
+  "Scale…",
+  "Escalar…",
+  "Skalieren…",
+  "Mettre à l'échelle…"
+ ],
+ "Informar peso…": [
+  "Indica il peso…",
+  "Enter weight…",
+  "Indicar el peso…",
+  "Gewicht angeben…",
+  "Indiquer le poids…"
+ ],
+ "Informar peso": [
+  "Indica il peso",
+  "Enter weight",
+  "Indicar el peso",
+  "Gewicht angeben",
+  "Indiquer le poids"
+ ],
+ "Limpar a seleção": [
+  "Annulla la selezione",
+  "Clear selection",
+  "Quitar la selección",
+  "Auswahl aufheben",
+  "Effacer la sélection"
+ ],
+ "Escalar a seleção": [
+  "Scala la selezione",
+  "Scale selection",
+  "Escalar la selección",
+  "Auswahl skalieren",
+  "Mettre la sélection à l'échelle"
+ ],
+ "Maior lado": [
+  "Lato maggiore",
+  "Longest side",
+  "Lado mayor",
+  "Längste Seite",
+  "Plus grand côté"
+ ],
+ "O centro da seleção": [
+  "Il centro della selezione",
+  "The centre of the selection",
+  "El centro de la selección",
+  "Die Mitte der Auswahl",
+  "Le centre de la sélection"
+ ],
+ "O centro da base da seleção": [
+  "Il centro della base della selezione",
+  "The centre of the base of the selection",
+  "El centro de la base de la selección",
+  "Die Mitte der Unterseite der Auswahl",
+  "Le centre de la base de la sélection"
+ ],
+ "{0}. Ctrl+Z desfaz.": [
+  "{0}. Ctrl+Z annulla.",
+  "{0}. Ctrl+Z undoes it.",
+  "{0}. Ctrl+Z lo deshace.",
+  "{0}. Strg+Z macht es rückgängig.",
+  "{0}. Ctrl+Z annule."
+ ],
+ "peça escalada": [
+  "parte scalata",
+  "part scaled",
+  "pieza escalada",
+  "Teil skaliert",
+  "pièce mise à l'échelle"
+ ],
+ "peças escaladas": [
+  "parti scalate",
+  "parts scaled",
+  "piezas escaladas",
+  "Teile skaliert",
+  "pièces mises à l'échelle"
+ ],
+ "{0} no tamanho original: o IFC não guarda escala por peça. Para levar a escala, exporte em outro formato.": [
+  "{0} nella dimensione originale: l'IFC non conserva la scala per parte. Per mantenere la scala, esporta in un altro formato.",
+  "{0} at the original size: IFC does not store a scale per part. To keep the scale, export to another format.",
+  "{0} con el tamaño original: el IFC no guarda la escala por pieza. Para conservar la escala, exporta en otro formato.",
+  "{0} in Originalgröße: IFC speichert keinen Maßstab pro Teil. Um den Maßstab zu behalten, in ein anderes Format exportieren.",
+  "{0} à la taille d'origine : l'IFC ne conserve pas d'échelle par pièce. Pour garder l'échelle, exportez dans un autre format."
+ ],
+ "peça saiu": [
+  "parte esportata",
+  "part exported",
+  "pieza exportada",
+  "Teil exportiert",
+  "pièce exportée"
+ ],
+ "peças saíram": [
+  "parti esportate",
+  "parts exported",
+  "piezas exportadas",
+  "Teile exportiert",
+  "pièces exportées"
+ ],
+ "Digite o peso real dos {0} componentes juntos. Ele vale para o grupo e é repartido entre eles.": [
+  "Inserisci il peso reale dei {0} componenti insieme. Vale per il gruppo e viene ripartito tra loro.",
+  "Enter the real weight of the {0} components together. It applies to the group and is shared among them.",
+  "Escribe el peso real de los {0} componentes juntos. Vale para el grupo y se reparte entre ellos.",
+  "Tatsächliches Gewicht der {0} Komponenten zusammen eingeben. Es gilt für die Gruppe und wird auf sie verteilt.",
+  "Saisissez le poids réel des {0} composants ensemble. Il vaut pour le groupe et est réparti entre eux."
+ ],
+ "Digite o peso real deste componente.": [
+  "Inserisci il peso reale di questo componente.",
+  "Enter the real weight of this component.",
+  "Escribe el peso real de este componente.",
+  "Tatsächliches Gewicht dieser Komponente eingeben.",
+  "Saisissez le poids réel de ce composant."
+ ],
+ "Modelo muito grande: o programa vai usar o disco como memória, e a exportação pode levar vários minutos.": [
+  "Modello molto grande: il programma userà il disco come memoria e l'esportazione può richiedere diversi minuti.",
+  "Very large model: the program will use the disk as memory, and the export may take several minutes.",
+  "Modelo muy grande: el programa usará el disco como memoria y la exportación puede tardar varios minutos.",
+  "Sehr großes Modell: Das Programm nutzt die Festplatte als Speicher, der Export kann mehrere Minuten dauern.",
+  "Modèle très volumineux : le programme utilisera le disque comme mémoire et l'export peut prendre plusieurs minutes."
+ ],
+ "Exportando… {0}%": [
+  "Esportazione… {0}%",
+  "Exporting… {0}%",
+  "Exportando… {0}%",
+  "Export läuft… {0}%",
+  "Exportation… {0} %"
+ ],
+ "{0} é muito grande para a memória livre: o programa está usando o disco. Girar, medir e exportar podem demorar mais.": [
+  "{0} è troppo grande per la memoria libera: il programma sta usando il disco. Ruotare, misurare ed esportare possono richiedere più tempo.",
+  "{0} is too large for the free memory: the program is using the disk. Rotating, measuring and exporting may take longer.",
+  "{0} es demasiado grande para la memoria libre: el programa está usando el disco. Girar, medir y exportar pueden tardar más.",
+  "{0} ist zu groß für den freien Speicher: Das Programm nutzt die Festplatte. Drehen, Messen und Exportieren können länger dauern.",
+  "{0} est trop volumineux pour la mémoire libre : le programme utilise le disque. Pivoter, mesurer et exporter peuvent prendre plus de temps."
+ ],
+ "Marcar na árvore": [
+  "Spunta nell'albero",
+  "Tick in the tree",
+  "Marcar en el árbol",
+  "Im Baum ankreuzen",
+  "Cocher dans l'arborescence"
+ ],
+ "Desmarcar na árvore": [
+  "Togli la spunta nell'albero",
+  "Untick in the tree",
+  "Desmarcar en el árbol",
+  "Im Baum abwählen",
+  "Décocher dans l'arborescence"
+ ],
+ "Exportar a seleção…": [
+  "Esporta la selezione…",
+  "Export selection…",
+  "Exportar la selección…",
+  "Auswahl exportieren…",
+  "Exporter la sélection…"
+ ],
+ "Somente a seleção": [
+  "Solo la selezione",
+  "Selection only",
+  "Solo la selección",
+  "Nur die Auswahl",
+  "Seulement la sélection"
+ ],
+ "Saem só os elementos selecionados: {0}. ": [
+  "Vengono esportati solo gli elementi selezionati: {0}. ",
+  "Only the selected elements are exported: {0}. ",
+  "Salen solo los elementos seleccionados: {0}. ",
+  "Nur die ausgewählten Elemente werden exportiert: {0}. ",
+  "Seuls les éléments sélectionnés sont exportés : {0}. "
+ ],
+ "Saem também os selecionados que estão ocultos ou cortados. ": [
+  "Vengono esportati anche i selezionati nascosti o tagliati. ",
+  "Selected elements that are hidden or cut are exported too. ",
+  "Salen también los seleccionados ocultos o cortados. ",
+  "Auch ausgeblendete oder geschnittene ausgewählte Elemente werden exportiert. ",
+  "Les éléments sélectionnés masqués ou coupés sont aussi exportés. "
+ ],
+ "-selecionados": [
+  "-selezionati",
+  "-selected",
+  "-seleccionados",
+  "-ausgewaehlt",
+  "-selectionnes"
+ ],
+ "Se não couber em um DWG só, ele sai em vários arquivos.": [
+  "Se non entra in un solo DWG, viene diviso in più file.",
+  "If it does not fit in a single DWG, it is split into several files.",
+  "Si no cabe en un solo DWG, sale en varios archivos.",
+  "Passt es nicht in eine einzelne DWG, wird es auf mehrere Dateien verteilt.",
+  "S'il ne tient pas dans un seul DWG, il est réparti en plusieurs fichiers."
+ ],
+ "O modelo não cabe em um DWG só e saiu em {0} arquivos, na mesma pasta e na mesma posição.": [
+  "Il modello non entra in un solo DWG ed è stato salvato in {0} file, nella stessa cartella e nella stessa posizione.",
+  "The model does not fit in a single DWG and was saved as {0} files, in the same folder and position.",
+  "El modelo no cabe en un solo DWG y se guardó en {0} archivos, en la misma carpeta y posición.",
+  "Das Modell passt nicht in eine einzelne DWG und wurde in {0} Dateien gespeichert, im selben Ordner und an derselben Position.",
+  "Le modèle ne tient pas dans un seul DWG et a été enregistré en {0} fichiers, dans le même dossier et à la même position."
+ ],
+ "As vistas salvas e os conjuntos do Navisworks ficaram de fora, porque o modelo foi editado.": [
+  "Le viste salvate e i gruppi di Navisworks non sono stati inclusi, perché il modello è stato modificato.",
+  "Navisworks saved viewpoints and sets were left out because the model was edited.",
+  "Las vistas guardadas y los conjuntos de Navisworks no se incluyeron porque el modelo fue editado.",
+  "Die gespeicherten Ansichten und Sätze aus Navisworks wurden nicht übernommen, weil das Modell bearbeitet wurde.",
+  "Les vues enregistrées et les jeux de Navisworks n'ont pas été inclus, car le modèle a été modifié."
+ ],
+ "Algumas cores ou transparências trocadas dentro do Navisworks podem ter ficado de fora.": [
+  "Alcuni colori o trasparenze modificati in Navisworks potrebbero non essere stati inclusi.",
+  "Some colours or transparencies changed inside Navisworks may have been left out.",
+  "Es posible que algunos colores o transparencias cambiados en Navisworks no se hayan incluido.",
+  "Einige in Navisworks geänderte Farben oder Transparenzen wurden möglicherweise nicht übernommen.",
+  "Certaines couleurs ou transparences modifiées dans Navisworks n'ont peut-être pas été incluses."
  ]
 }
